@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: '작은학교 이음', template: '%s · 작은학교 이음' },
   description: '전남광주 작은학교를 찾고, 전학·정주 지원정책을 확인하고, 학교 공식 연락처로 상담을 문의하는 안내 서비스',
-  openGraph: { siteName: '작은학교 이음', locale: 'ko_KR', type: 'website' }
+  openGraph: { siteName: '작은학교 이음', locale: 'ko_KR', type: 'website', images: [{ url: '/og.png', width: 1200, height: 630, alt: '작은학교 이음 · 작아도 오지게 키우는 학교' }] },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] }
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f3f5f7' }, { media: '(prefers-color-scheme: dark)', color: '#0b1118' }] };
 
