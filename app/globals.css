@@ -903,3 +903,6 @@ a { color: var(--navy); }
 .hero-copy h1 { margin: 10px 0 0; padding: 0; color: #fff; font-family: "Gothic A1", var(--font-display); font-weight: 900; font-size: clamp(1.2rem, 8.4cqw, 2.4rem); line-height: 1.15; letter-spacing: -.045em; white-space: nowrap; text-shadow: 0 2px 14px rgba(0, 0, 0, .25); }
 .hero-copy h1 em { color: #ffd23f; background: none; font-style: normal; }
 .hero-sub { margin: 6px 0 0; font-size: .875rem; color: rgba(255, 255, 255, .82); }
+
+/* v11 (2026-12-06): 슬로건 "작아도 오지게 키우는 학교"로 한 글자 늘어 크기 조정 */
+.hero-copy h1 { font-size: clamp(1.1rem, 7.6cqw, 2.3rem); }

@@ -145,7 +145,7 @@ function startIeum3D(canvas, THREE, opts) {
   function buildWords(name) {
     const st = STYLES[name] || STYLES.brand; clearWords(); words.style = name;
     if (name === 'none') { words.cloth = null; return; }
-    const TITLE = [['작은학교 ', false], ['이음', true]], SLOGAN = [['작아도 ', false], ['오지게', true], [' 크는 학교', false]];
+    const TITLE = [['작은학교 ', false], ['이음', true]], SLOGAN = [['작아도 ', false], ['오지게', true], [' 키우는 학교', false]];
     if (name === 'sign') {
       const title = textMesh(TITLE, 1.05, 0.3, st), W = title.userData.width + 1.0, H = 1.65;
       const tg = grp(); tg.position.set(0, 0, 8.6); tg.rotation.x = -0.12;
@@ -155,7 +155,7 @@ function startIeum3D(canvas, THREE, opts) {
       title.position.set(0, 0.55 + H / 2 - 0.42, 0.14); tg.add(title); words.title = tg;
       const bw = 6.0, bh = 0.95, sg = grp(); sg.position.set(0, 0, 2.6);
       [-bw / 2 - 0.08, bw / 2 + 0.08].forEach((px) => add(new T.CylinderGeometry(0.05, 0.06, 2.4, 8), C.dark, px, 1.2, 0, sg));
-      const cloth = add(new T.PlaneGeometry(bw, bh, 24, 1), new T.MeshLambertMaterial({ map: bannerTexture([['작아도 ', '#ffffff'], ['오지게', '#ffd23f'], [' 크는 학교', '#ffffff']], bw, bh, '#1b3a8c'), side: T.DoubleSide }), 0, 1.95, 0, sg);
+      const cloth = add(new T.PlaneGeometry(bw, bh, 24, 1), new T.MeshLambertMaterial({ map: bannerTexture([['작아도 ', '#ffffff'], ['오지게', '#ffd23f'], [' 키우는 학교', '#ffffff']], bw, bh, '#1b3a8c'), side: T.DoubleSide }), 0, 1.95, 0, sg);
       cloth.userData.base = cloth.geometry.attributes.position.array.slice(); words.slogan = sg; words.cloth = cloth;
       return;
     }
