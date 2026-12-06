@@ -1,5 +1,5 @@
 import { perClass } from './format';
-import { sidoLabel } from './regions';
+import { groupOf } from './regions';
 import type { School } from './types';
 
 export interface Prefs {
@@ -17,7 +17,7 @@ export function matchPrefs(s: School, p: Prefs | null): string[] | null {
   if (!p) return null;
   const hits: string[] = [];
   if (p.sigungu && p.sigungu === s.region_sigungu) hits.push(`희망 지역(${p.sigungu})`);
-  else if (!p.sigungu && p.area && p.area === s.region_sido) hits.push(`희망 시·도(${sidoLabel(p.area)})`);
+  else if (!p.sigungu && p.area && groupOf(p.area) === groupOf(s.region_sido)) hits.push(`희망 시·도(${groupOf(p.area)})`);
   if (p.type && p.type === s.type) hits.push(`학교 유형(${p.type})`);
   (p.tags || []).forEach((t) => { if (s.tags.includes(t)) hits.push(t); });
   const cs = CLASS_SIZES.find((c) => c.v && c.v === p.class_size);

@@ -8,7 +8,7 @@ import { matchPrefs, type Prefs } from '@/lib/match';
 import type { School } from '@/lib/types';
 import { K, lsGet, lsSet } from './local';
 import KrMap from './KrMap';
-import { sidoLabel } from '@/lib/regions';
+import { groupOf } from '@/lib/regions';
 import SchoolCard from './SchoolCard';
 
 const SIZE = [
@@ -31,11 +31,11 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
     // 주소의 ?tag= ?sigungu= ?q= 를 우선, 없으면 지난 필터
     const fromUrl: Partial<F> = {};
     if (params.get('tag')) fromUrl.tags = [params.get('tag')!];
-    if (params.get('area')) fromUrl.area = params.get('area')!;
+    if (params.get('area')) fromUrl.area = groupOf(params.get('area')!);
     if (params.get('sigungu')) { fromUrl.sigungu = params.get('sigungu')!; fromUrl.area = fromUrl.area || areaOfSigungu(regions, fromUrl.sigungu); }
     if (params.get('q')) fromUrl.q = params.get('q')!;
     const saved = lsGet<F | null>(K.filters, null);
-    setF(Object.keys(fromUrl).length ? { ...empty, view: saved?.view || 'map', ...fromUrl } : { ...empty, ...(saved || {}) });
+    setF(Object.keys(fromUrl).length ? { ...empty, view: saved?.view || 'map', ...fromUrl } : { ...empty, ...(saved || {}), area: groupOf(saved?.area || '') });
     setPrefs(lsGet<Prefs | null>(K.prefs, null));
     setFavs(lsGet<string[]>(K.fav, []));
   }, [params, regions]);
@@ -45,16 +45,16 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
     const q = f.q.trim().toLowerCase();
     const sz = SIZE.find((s) => s.v === f.size)!;
     return schools.filter((s) => {
-      if (f.area && s.region_sido !== f.area) return false;
+      if (f.area && groupOf(s.region_sido) !== f.area) return false;
       if (f.sigungu && s.region_sigungu !== f.sigungu) return false;
       if (f.type && s.type !== f.type) return false;
       if (f.size && !(s.total_students != null && sz.t(s.total_students))) return false;
       if (f.tags.some((t) => !s.tags.includes(t))) return false;
-      if (q && ![s.name, sidoLabel(s.region_sido), s.region_sigungu, s.type, s.intro_title, s.slogan, s.tags.join(' '), (s.activities || []).join(' '), (s.special_programs || []).map((x) => x.title).join(' ')].join(' ').toLowerCase().includes(q)) return false;
+      if (q && ![s.name, groupOf(s.region_sido), s.region_sigungu, s.type, s.intro_title, s.slogan, s.tags.join(' '), (s.activities || []).join(' '), (s.special_programs || []).map((x) => x.title).join(' ')].join(' ').toLowerCase().includes(q)) return false;
       return true;
     });
   }, [f, schools]);
-  const counts = useMemo(() => { const c: Record<string, number> = {}; for (const s of schools) c[s.region_sido] = (c[s.region_sido] || 0) + 1; return c; }, [schools]);
+  const counts = useMemo(() => { const c: Record<string, number> = {}; for (const s of schools) { const g = groupOf(s.region_sido); c[g] = (c[g] || 0) + 1; } return c; }, [schools]);
   const sgList = f.area ? regions[f.area] || [] : [];
 
   return (
@@ -73,7 +73,7 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
           <input id="f-q" type="search" aria-label="학교 검색" placeholder="학교, 지역, 활동(승마·오케스트라…)으로 검색" value={f.q} onChange={(e) => update({ q: e.target.value })} />
         </div>
         <div className="filters">
-          <div><label htmlFor="f-area">시·도</label><select id="f-area" value={f.area} onChange={(e) => update({ area: e.target.value, sigungu: '' })}><option value="">전국</option>{Object.keys(regions).filter((a) => counts[a]).map((a) => <option key={a} value={a}>{sidoLabel(a)} ({counts[a]})</option>)}</select></div>
+          <div><label htmlFor="f-area">시·도</label><select id="f-area" value={f.area} onChange={(e) => update({ area: e.target.value, sigungu: '' })}><option value="">전국</option>{Object.keys(regions).filter((a) => counts[a]).map((a) => <option key={a} value={a}>{a} ({counts[a]})</option>)}</select></div>
           <div><label htmlFor="f-sigungu">시·군·구</label><select id="f-sigungu" value={f.sigungu} onChange={(e) => update({ sigungu: e.target.value, area: f.area || areaOfSigungu(regions, e.target.value) })}><option value="">{f.area ? '전체 시·군·구' : '시·도를 먼저 고르세요'}</option>{sgList.map((s) => <option key={s}>{s}</option>)}</select></div>
           <div><label htmlFor="f-type">학교 유형</label><select id="f-type" value={f.type} onChange={(e) => update({ type: e.target.value })}><option value="">전체 유형</option>{types.map((t) => <option key={t}>{t}</option>)}</select></div>
           <div><label htmlFor="f-size">학생 수</label><select id="f-size" value={f.size} onChange={(e) => update({ size: e.target.value })}>{SIZE.map((s) => <option key={s.v} value={s.v}>{s.l}</option>)}</select></div>

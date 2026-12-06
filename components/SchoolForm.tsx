@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { sidoLabel } from '@/lib/regions';
+import { partLabel } from '@/lib/regions';
 import { useRouter } from 'next/navigation';
 import { useRef, useState, useTransition } from 'react';
 import { analyzeCurriculum, demoHomepageDraft, submitSchool } from '@/app/school/actions';
@@ -161,7 +161,7 @@ export default function SchoolForm(props: Props) {
           {locked ? <p className="meta">학교명·지역·유형을 바꿔야 하면 관리자에게 따로 요청해 주세요.</p> : null}
           {text('name', '학교명 (필수)', { readOnly: locked, placeholder: '예: ○○초등학교' })}
           <div className="grid-2">
-            <div className="field"><label htmlFor="r-region_sido">시·도 (필수)</label><select id="r-region_sido" disabled={locked} value={d.region_sido} onChange={(e) => set({ region_sido: e.target.value, region_sigungu: '' })}><option value="">선택</option>{Object.keys(regions).map((a) => <option key={a} value={a}>{sidoLabel(a)}</option>)}</select>{err('region_sido')}</div>
+            <div className="field"><label htmlFor="r-region_sido">시·도 (필수)</label><select id="r-region_sido" disabled={locked} value={d.region_sido} onChange={(e) => set({ region_sido: e.target.value, region_sigungu: '' })}><option value="">선택</option>{Object.keys(regions).map((a) => <option key={a} value={a}>{partLabel(a)}</option>)}</select>{err('region_sido')}</div>
             <div className="field"><label htmlFor="r-region_sigungu">시·군·구 (필수)</label><select id="r-region_sigungu" disabled={locked} value={d.region_sigungu} onChange={(e) => set({ region_sigungu: e.target.value })}><option value="">선택</option>{(regions[d.region_sido] || []).map((s) => <option key={s}>{s}</option>)}</select>{err('region_sigungu')}</div>
             <div className="field"><label htmlFor="r-type">학교 유형 (필수)</label><select id="r-type" disabled={locked} value={d.type} onChange={(e) => set({ type: e.target.value })}><option value="">선택</option>{types.map((t) => <option key={t}>{t}</option>)}</select>{err('type')}</div>
             {text('official_phone', '학교 공식 전화 (필수)', { type: 'tel', hint: '교무실 등 학교 대표 번호. 개인 휴대전화는 넣지 마세요.' })}

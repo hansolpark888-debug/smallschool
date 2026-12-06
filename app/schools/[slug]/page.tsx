@@ -12,7 +12,7 @@ import TagBasis from '@/components/TagBasis';
 import ZoneMap from '@/components/ZoneMap';
 import SchoolComments from '@/components/SchoolComments';
 import { isDemoMode } from '@/lib/config';
-import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
+import { DETAILED_SIDO, groupOf, sidoLabel } from '@/lib/regions';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,7 +39,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
   const ovNote = (f: 'total_students' | 'total_classes', unit: string) => ov[f] ? <span className="ov">학교 수정 · 공개자료 값 {String(ov[f]!.public ?? '—')}{unit}</span> : null;
   return (
     <>
-      <nav className="meta"><Link href="/schools">학교 찾기</Link> › <Link href={`/schools?area=${encodeURIComponent(s.region_sido)}`}>{sidoLabel(s.region_sido)}</Link> › <Link href={`/schools?area=${encodeURIComponent(s.region_sido)}&sigungu=${encodeURIComponent(s.region_sigungu)}`}>{s.region_sigungu}</Link> › {s.name}</nav>
+      <nav className="meta"><Link href="/schools">학교 찾기</Link> › <Link href={`/schools?area=${encodeURIComponent(groupOf(s.region_sido))}`}>{sidoLabel(s.region_sido)}</Link> › <Link href={`/schools?area=${encodeURIComponent(groupOf(s.region_sido))}&sigungu=${encodeURIComponent(s.region_sigungu)}`}>{s.region_sigungu}</Link> › {s.name}</nav>
       <header className="detail-head">
         <div className="row"><SchoolBadge s={s} /><span className="meta">{s.region_sigungu} <span className="area">{sidoLabel(s.region_sido)}</span> · {s.type}</span></div>
         <div className="card-head"><h1>{s.name}</h1><FavButton slug={s.slug} name={s.name} /></div>

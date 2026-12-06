@@ -3,7 +3,7 @@ import SchoolCard from '@/components/SchoolCard';
 import HeroArt from '@/components/HeroArt';
 import { getPolicies, getSchools } from '@/lib/data';
 import { TAG_GROUPS } from '@/lib/sample-data';
-import { REGIONS, sidoLabel } from '@/lib/regions';
+import { AREAS, groupOf } from '@/lib/regions';
 import { isDemoMode, useSampleSchools } from '@/lib/config';
 import { REAL_META } from '@/lib/real-schools';
 
@@ -21,14 +21,14 @@ export default async function Home() {
   if (pin) recent.splice(Math.floor(Math.random() * (recent.length + 1)), 0, pin);
   const counts: Record<string, number> = {};
   const tagCounts: Record<string, number> = {};
-  schools.forEach((s) => { const k = s.region_sido + '|' + s.region_sigungu; counts[k] = (counts[k] || 0) + 1; counts[s.region_sido] = (counts[s.region_sido] || 0) + 1; s.tags.forEach((t) => { tagCounts[t] = (tagCounts[t] || 0) + 1; }); });
+  schools.forEach((s) => { const g = groupOf(s.region_sido); const k = g + '|' + s.region_sigungu; counts[k] = (counts[k] || 0) + 1; counts[g] = (counts[g] || 0) + 1; s.tags.forEach((t) => { tagCounts[t] = (tagCounts[t] || 0) + 1; }); });
   const total = schools.reduce((a, s) => a + (s.total_students || 0), 0);
   return (
     <>
       <section className="hero hero-min"><div className="hero-card hero-navy">
         <HeroArt>
           <div className="hero-copy">
-            <p className="hero-area"><b>{schools.some((x) => !['광주권', '전남권'].includes(x.region_sido)) ? '전국' : '전남·광주'}</b> 작은학교 {schools.length.toLocaleString('ko-KR')}곳</p>
+            <p className="hero-area"><b>{schools.some((x) => !['광주권', '전남권'].includes(x.region_sido)) ? '전국' : '전남광주'}</b> 작은학교 {schools.length.toLocaleString('ko-KR')}곳</p>
             <p className="hero-lock"><svg viewBox="0 0 64 56" width="24" height="21" aria-hidden="true"><path d="M6 24 32 6l26 18" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /><circle cx="24" cy="38" r="11" fill="none" stroke="#ffc933" strokeWidth="6" /><circle cx="40" cy="38" r="11" fill="none" stroke="#fff" strokeWidth="6" /></svg>작은학교 이음</p>
             <h1>작아서 <em>더 크게</em> 자라는 학교</h1>
             <p className="hero-sub">찾는 가족과 기다리는 학교를 잇습니다</p>
@@ -49,12 +49,12 @@ export default async function Home() {
         <p className="meta">{isDemoMode && useSampleSchools ? '가상 예시' : `학교알리미 ${REAL_META.year} 공시 · 학생 ${REAL_META.max_students}명 이하`}</p>
       </section>
       <section className="section"><h2>지역으로 찾기</h2>
-        <div className="area-list">{Object.keys(REGIONS).filter((a) => counts[a]).map((a) => {
-          const sgs = REGIONS[a].filter((sg) => counts[a + '|' + sg]);
+        <div className="area-list">{Object.keys(AREAS).filter((a) => counts[a]).map((a) => {
+          const sgs = AREAS[a].filter((sg) => counts[a + '|' + sg]);
           return (
             <details className="area" key={a}>
-              <summary><b>{sidoLabel(a)}</b><span className="meta">학교 {counts[a]}곳{sgs.length > 1 ? ` · ${sgs.length}개 시·군·구` : ''}</span></summary>
-              <div className="chips"><Link className="chip" href={`/schools?area=${encodeURIComponent(a)}`}>{sidoLabel(a)} 전체<span className="chip-n">{counts[a]}</span></Link>{sgs.map((sg) => <Link key={sg} className="chip" href={`/schools?area=${encodeURIComponent(a)}&sigungu=${encodeURIComponent(sg)}`}>{sg}<span className="chip-n">{counts[a + '|' + sg]}</span></Link>)}</div>
+              <summary><b>{a}</b><span className="meta">학교 {counts[a]}곳{sgs.length > 1 ? ` · ${sgs.length}개 시·군·구` : ''}</span></summary>
+              <div className="chips"><Link className="chip" href={`/schools?area=${encodeURIComponent(a)}`}>{a} 전체<span className="chip-n">{counts[a]}</span></Link>{sgs.map((sg) => <Link key={sg} className="chip" href={`/schools?area=${encodeURIComponent(a)}&sigungu=${encodeURIComponent(sg)}`}>{sg}<span className="chip-n">{counts[a + '|' + sg]}</span></Link>)}</div>
             </details>
           );
         })}</div>
