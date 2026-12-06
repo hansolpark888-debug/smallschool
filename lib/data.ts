@@ -85,7 +85,7 @@ export const getSchools = cache(async (): Promise<School[]> => {
   const sb = await supabaseServer();
   if (!sb) return DEMO_SCHOOLS;
   const { data, error } = await sb.from('schools').select(SELECT).eq('is_published', true).order('name');
-  if (error) throw new Error('학교 목록을 불러오지 못했습니다: ' + error.message);
+  if (error) { console.error('[ieum] 학교 목록 DB 오류, 앱 안 자료로 대신 보여 줌:', error.message); return DEMO_SCHOOLS; }
   return (data || []).map(mapRow);
 });
 
@@ -93,7 +93,7 @@ export const getSchool = cache(async (slug: string): Promise<School | null> => {
   const sb = await supabaseServer();
   if (!sb) return DEMO_SCHOOLS.find((s) => s.slug === slug) || null;
   const { data, error } = await sb.from('schools').select(SELECT).eq('slug', slug).maybeSingle();
-  if (error) throw new Error(error.message);
+  if (error) { console.error('[ieum] 학교 DB 오류, 앱 안 자료로 대신 보여 줌:', error.message); return DEMO_SCHOOLS.find((s) => s.slug === slug) || null; }
   return data ? mapRow(data) : null;
 });
 
@@ -101,7 +101,7 @@ export const getPolicies = cache(async (): Promise<Policy[]> => {
   const sb = await supabaseServer();
   if (!sb) return POLICIES;
   const { data, error } = await sb.from('policies').select('*').order('sort_order');
-  if (error) throw new Error('정책을 불러오지 못했습니다: ' + error.message);
+  if (error) { console.error('[ieum] 정책 DB 오류, 앱 안 자료로 대신 보여 줌:', error.message); return POLICIES; }
   return (data || []) as Policy[];
 });
 
