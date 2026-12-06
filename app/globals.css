@@ -984,3 +984,17 @@ a { color: var(--navy); }
 .hero-lock svg { width: 20px; height: 17px; }
 .hero-copy h1 { margin: 3px 0 0; line-height: 1.02; }
 .hero-sub { margin: 1px 0 0; font-size: .75rem; line-height: 1.18; }
+
+/* 내 위치 주변 학교 (위치는 화면 안에서만 사용) */
+.near-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 2px 0 10px; }
+.near-btn { gap: 6px; }
+.near-on { font-size: .8125rem; font-weight: 700; color: var(--navy); }
+.near-note { flex-basis: 100%; margin: 0; font-size: .75rem; }
+.near-note [role="alert"] { color: var(--warn); font-weight: 600; }
+.km { font-size: .8125rem; font-weight: 700; color: var(--navy); }
+.kmap .map-name.faint { letter-spacing: 0; fill: var(--fg-3); font-weight: 500; }
+.kmap .map-school { letter-spacing: 0; fill: var(--fg); font-weight: 700; font-family: var(--font-body); paint-order: stroke; stroke: var(--surface); stroke-linejoin: round; pointer-events: none; }
+.kmap .me-halo { fill: color-mix(in srgb, #2b7cff 22%, transparent); animation: me-pulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.kmap .me-core { fill: #2b7cff; stroke: #fff; stroke-width: 2px; }
+@keyframes me-pulse { 0%, 100% { transform: scale(.8); opacity: .9; } 50% { transform: scale(1.15); opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .kmap .me-halo { animation: none; } }

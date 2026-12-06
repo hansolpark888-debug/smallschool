@@ -10,6 +10,7 @@ import { K, lsGet, lsSet } from './local';
 import KrMap from './KrMap';
 import { groupOf } from '@/lib/regions';
 import SchoolCard from './SchoolCard';
+import { distKm, inKorea, type LatLng } from '@/lib/geo';
 
 const SIZE = [
   { v: '', l: '전체 학생 수', t: (_: number) => true },
@@ -27,6 +28,9 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
   const [prefs, setPrefs] = useState<Prefs | null>(null);
   const [favs, setFavs] = useState<string[]>([]);
   const [shown, setShown] = useState(PAGE);
+  // 내 위치: 버튼을 눌렀을 때만 브라우저에 묻고, 이 화면의 메모리에만 둡니다(서버 전송·저장·기록 없음, 새로고침하면 사라짐).
+  const [me, setMe] = useState<LatLng | null>(null);
+  const [geo, setGeo] = useState<'' | 'wait' | string>('');
   useEffect(() => {
     // 주소의 ?tag= ?sigungu= ?q= 를 우선, 없으면 지난 필터
     const fromUrl: Partial<F> = {};
@@ -39,7 +43,20 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
     setPrefs(lsGet<Prefs | null>(K.prefs, null));
     setFavs(lsGet<string[]>(K.fav, []));
   }, [params, regions]);
-  function update(p: Partial<F>) { setShown(PAGE); const n = { ...f, ...p }; if (p.area !== undefined && n.sigungu && !(regions[n.area] || []).includes(n.sigungu) && n.area) n.sigungu = ''; setF(n); lsSet(K.filters, n); }
+  function findMe() {
+    if (!('geolocation' in navigator)) { setGeo('이 브라우저에서는 위치 기능을 쓸 수 없어요. 시·도를 골라 찾아 주세요.'); return; }
+    setGeo('wait');
+    navigator.geolocation.getCurrentPosition((pos) => {
+      const p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      if (!inKorea(p)) { setGeo('지금 위치가 국내가 아니라서 가까운 학교를 보여 드릴 수 없어요.'); return; }
+      setMe(p); setGeo(''); setShown(PAGE);
+      if (f.area || f.sigungu) update({ area: '', sigungu: '' }); // 시·도 경계 너머 가까운 학교도 보이게
+    }, (err) => {
+      setGeo(err.code === 1 ? '위치 사용이 허용되지 않았어요. 주소창 옆 자물쇠(또는 설정)에서 위치를 허용한 뒤 다시 눌러 주세요.'
+        : err.code === 3 ? '위치를 찾는 데 시간이 오래 걸려요. 잠시 뒤 다시 눌러 주세요.' : '지금은 위치를 찾을 수 없어요. 잠시 뒤 다시 눌러 주세요.');
+    }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 });
+  }
+  function update(p: Partial<F>) { setShown(PAGE); if (p.area) setMe(null); const n = { ...f, ...p }; if (p.area !== undefined && n.sigungu && !(regions[n.area] || []).includes(n.sigungu) && n.area) n.sigungu = ''; setF(n); lsSet(K.filters, n); }
 
   const list = useMemo(() => {
     const q = f.q.trim().toLowerCase();
@@ -54,6 +71,14 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
       return true;
     });
   }, [f, schools]);
+  // 내 위치를 켜면 가까운 순으로 정렬(좌표 없는 학교는 맨 뒤)
+  const dist = useMemo(() => {
+    if (!me) return null;
+    const m: Record<string, number> = {};
+    for (const s of list) if (s.lat != null && s.lng != null) m[s.slug] = distKm(me, { lat: s.lat, lng: s.lng });
+    return m;
+  }, [me, list]);
+  const sorted = useMemo(() => dist ? [...list].sort((a, b) => (dist[a.slug] ?? 1e9) - (dist[b.slug] ?? 1e9)) : list, [list, dist]);
   const counts = useMemo(() => { const c: Record<string, number> = {}; for (const s of schools) { const g = groupOf(s.region_sido); c[g] = (c[g] || 0) + 1; } return c; }, [schools]);
   const sgList = f.area ? regions[f.area] || [] : [];
 
@@ -67,7 +92,13 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
         </div>
       </div>
       {stats ? <p className="meta find-stats">{stats} · <Link href="/prefs">나의 조건</Link></p> : null}
-      {f.view === 'map' ? <div id="map-slot"><KrMap schools={list} favs={favs} area={f.area} sel={f.sigungu} onPick={(p) => update({ area: p.area, sigungu: p.sigungu || '' })} />{f.area ? <button type="button" className="btn ghost small map-back" onClick={() => update({ area: '', sigungu: '' })}>← 전국 보기</button> : null}</div> : null}
+      {f.view === 'map' ? <div id="map-slot"><KrMap schools={list} favs={favs} area={f.area} sel={f.sigungu} me={me} onPick={(p) => update({ area: p.area, sigungu: p.sigungu || '' })} />{f.area || me ? <button type="button" className="btn ghost small map-back" onClick={() => { setMe(null); update({ area: '', sigungu: '' }); }}>← 전국 보기</button> : null}</div> : null}
+      <div className="near-row">
+        {me
+          ? <><span className="near-on">내 위치에서 가까운 순으로 보는 중</span><button type="button" className="btn ghost small" onClick={() => setMe(null)}>내 위치 끄기</button></>
+          : <button type="button" className="btn secondary small near-btn" onClick={findMe} disabled={geo === 'wait'} aria-describedby="near-note">{geo === 'wait' ? '위치 찾는 중…' : <><span aria-hidden="true">◎</span> 내 위치 주변 학교 보기</>}</button>}
+        <p className="meta near-note" id="near-note">{geo && geo !== 'wait' ? <span role="alert">{geo}</span> : '위치는 이 화면에서만 쓰고 서버로 보내거나 저장하지 않아요.'}</p>
+      </div>
       <form id="filter-form" className="stack" role="search" style={{ gap: 10 }} onSubmit={(e) => e.preventDefault()}>
         <div className="search">
           <input id="f-q" type="search" aria-label="학교 검색" placeholder="학교, 지역, 활동(승마·오케스트라…)으로 검색" value={f.q} onChange={(e) => update({ q: e.target.value })} />
@@ -88,14 +119,14 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
         </details>
       </form>
       <div className="toolbar">
-        <p className="count" id="result-count" aria-live="polite">조건에 맞는 학교 {list.length}곳</p>
-        <button type="button" className="btn ghost small" id="reset-filters" onClick={() => update({ ...empty, view: f.view })}>필터 초기화</button>
+        <p className="count" id="result-count" aria-live="polite">조건에 맞는 학교 {list.length}곳{me ? ' · 가까운 순' : ''}</p>
+        <button type="button" className="btn ghost small" id="reset-filters" onClick={() => { setMe(null); update({ ...empty, view: f.view }); }}>필터 초기화</button>
       </div>
       {prefs ? <p className="meta">나의 조건과 맞는 항목 표시 중 · <a href="/prefs">조건</a></p> : null}
       {list.length === 0
         ? <div className="empty"><p>조건에 맞는 학교가 없습니다. 필터를 줄이거나 다른 지역을 선택해 보세요.</p><button type="button" className="btn secondary" onClick={() => update({ ...empty, view: f.view })}>필터 초기화</button></div>
         : <>
-          <div className="list">{list.slice(0, shown).map((s) => <SchoolCard key={s.slug} s={s} hits={prefs ? matchPrefs(s, prefs) : null} />)}</div>
+          <div className="list">{sorted.slice(0, shown).map((s) => <SchoolCard key={s.slug} s={s} hits={prefs ? matchPrefs(s, prefs) : null} km={dist?.[s.slug]} />)}</div>
           {list.length > shown ? <div className="more-row"><button type="button" className="btn secondary" onClick={() => setShown(shown + PAGE)}>{Math.min(PAGE, list.length - shown)}곳 더 보기 <span className="meta">({shown}/{list.length})</span></button></div> : null}
         </>}
     </>
