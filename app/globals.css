@@ -975,3 +975,12 @@ a { color: var(--navy); }
 .hero-copy h1 { margin: 3px 0 0; line-height: 1.12; }
 .hero-sub { margin: 4px 0 0; font-size: .8125rem; line-height: 1.38; }
 .hero-veil { background: linear-gradient(to top, rgba(16, 32, 84, .92) 0%, rgba(16, 32, 84, .55) 22%, rgba(16, 32, 84, 0) 40%); }
+
+/* v16 (2026-12-06): 알약은 왼쪽 위에 가볍게(노란 바탕·남색 글씨), 로고·슬로건·부제 최대한 촘촘히 */
+.hero-area { background: rgba(255, 212, 92, .92); border: 0; box-shadow: 0 1px 6px rgba(16, 32, 84, .18); color: #1b3a8c; font-weight: 700; }
+.hero-area b { color: #1b3a8c; font-weight: 900; }
+.hero-copy { padding-bottom: 10px; }
+.hero-lock { font-size: .85rem; line-height: 1; }
+.hero-lock svg { width: 20px; height: 17px; }
+.hero-copy h1 { margin: 3px 0 0; line-height: 1.02; }
+.hero-sub { margin: 1px 0 0; font-size: .75rem; line-height: 1.18; }
