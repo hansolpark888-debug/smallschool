@@ -91,28 +91,48 @@ function startIeum3D(canvas, THREE) {
   const clouds = [0, 1, 2, 3].map((i) => { const g = grp(); [[0, 0, 0, 0.9], [0.8, -0.1, 0.2, 0.65], [-0.8, -0.15, -0.1, 0.6]].forEach(([x, y, z, r]) => add(sph(r, 8), C.white, x, y, z, g, false)); g.userData.a = i * 1.6; g.userData.h = 8 + (i % 2) * 1.5; return g; });
 
 
-  // 3D 글자: 캔버스에 그린 글자를 여러 장 겹쳐 두께를 냄 (한글 글꼴 파일 없이 가볍게)
-  function text3d(parts, height, depth) {
-    const fs = 150, pad = 24, cv = document.createElement('canvas'), cx = cv.getContext('2d');
-    const font = '800 ' + fs + 'px "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-    cx.font = font; const w = Math.ceil(parts.reduce((m, p) => m + cx.measureText(p[0]).width, 0)) + pad * 2, h = fs + pad * 2;
-    cv.width = w; cv.height = h; cx.font = font; cx.textBaseline = 'middle'; cx.lineJoin = 'round';
-    let x = pad; parts.forEach(([str, col]) => { cx.lineWidth = 16; cx.strokeStyle = '#ffffff'; cx.strokeText(str, x, h / 2 + 6); cx.fillStyle = col; cx.fillText(str, x, h / 2 + 6); x += cx.measureText(str).width; });
-    const tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
-    const g = new T.Group(), H = height, W = H * (w / h), geo = new T.PlaneGeometry(W, H), N = 9;
-    const side = new T.MeshLambertMaterial({ map: tex, alphaTest: 0.5, color: '#6f7899', side: T.DoubleSide });
-    const front = new T.MeshLambertMaterial({ map: tex, alphaTest: 0.5 });
-    for (let i = 0; i < N; i++) { const m = new T.Mesh(geo, i === N - 1 ? front : side); m.position.z = (i / (N - 1)) * depth; if (i === N - 1) { m.castShadow = true; m.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: tex, alphaTest: 0.5 }); } m.receiveShadow = true; g.add(m); }
+  // 3D 글자: Gothic A1 Black(SIL OFL 1.1) 글자 13개의 윤곽선만 담아 입체로 뽑아냄 (둥근 모서리)
+  const GLYPHS = {"unitsPerEm":1024,"ascender":817,"glyphs":{"작":{"a":1044,"o":"m 724 123 l 183 123 l 183 256 l 885 256 l 885 -92 l 724 -92 l 724 123 z m 885 288 l 722 288 l 722 890 l 885 890 l 885 649 l 1001 649 l 1001 501 l 885 501 l 885 288 z m 138 294 l 42 397 q 277 514 287 666 l 287 666 l 288 706 l 102 706 l 102 842 l 648 842 l 648 706 l 465 706 l 465 667 q 472 587 542 520 q 611 452 692 412 l 692 412 l 604 311 q 549 334 483 384 q 416 434 378 484 l 378 484 q 338 427 269 372 q 200 316 138 294 l 138 294 z"},"은":{"a":1044,"o":"m 889 -70 l 184 -70 l 184 215 l 345 215 l 345 66 l 889 66 l 889 -70 z m 995 266 l 45 266 l 45 401 l 995 401 l 995 266 z m 146 676 l 146 676 q 146 743 200 791 q 254 839 338 861 q 421 883 523 883 l 523 883 q 624 883 708 861 q 792 839 846 791 q 900 743 900 676 l 900 676 q 900 609 846 561 q 791 512 708 490 q 624 468 523 468 l 523 468 q 420 468 337 490 q 253 512 200 561 q 146 609 146 676 z m 323 676 l 323 676 q 323 633 380 612 q 437 591 523 591 l 523 591 q 610 591 666 612 q 722 633 722 676 l 722 676 q 722 718 666 740 q 609 761 523 761 l 523 761 q 438 761 381 740 q 323 718 323 676 z"},"학":{"a":1044,"o":"m 728 69 l 191 69 l 191 193 l 889 193 l 889 -104 l 728 -104 l 728 69 z m 888 225 l 724 225 l 724 890 l 888 890 l 888 590 l 1006 590 l 1006 441 l 888 441 l 888 225 z m 568 748 l 190 748 l 190 869 l 568 869 l 568 748 z m 671 589 l 61 589 l 61 708 l 671 708 l 671 589 z m 95 407 l 95 407 q 95 484 177 525 q 258 565 378 565 l 378 565 q 498 565 580 524 q 661 482 661 406 l 661 406 q 661 330 580 289 q 499 248 378 248 l 378 248 q 258 248 177 289 q 95 330 95 407 z m 262 407 l 262 407 q 262 357 378 357 l 378 357 q 426 357 460 369 q 494 381 494 407 l 494 407 q 494 456 378 456 l 378 456 q 262 456 262 407 z"},"교":{"a":1044,"o":"m 995 8 l 45 8 l 45 150 l 228 150 l 228 481 l 389 481 l 389 150 l 485 150 l 485 481 l 646 481 l 646 150 l 995 150 l 995 8 z m 755 670 l 146 670 l 146 817 l 917 817 q 917 682 902 524 q 887 366 864 253 l 864 253 l 702 253 q 725 357 740 479 q 755 601 755 670 l 755 670 z"},"이":{"a":1044,"o":"m 922 -92 l 757 -92 l 757 890 l 922 890 l 922 -92 z m 102 455 l 102 455 q 102 629 171 736 q 240 843 363 843 l 363 843 q 486 843 555 736 q 624 629 624 455 l 624 455 q 624 278 555 172 q 486 66 363 66 l 363 66 q 240 66 171 173 q 102 279 102 455 z m 265 455 l 265 455 q 265 211 363 211 l 363 211 q 461 211 461 455 l 461 455 q 461 699 363 699 l 363 699 q 265 699 265 455 z"},"음":{"a":1044,"o":"m 871 -81 l 174 -81 l 174 267 l 871 267 l 871 -81 z m 334 140 l 334 46 l 711 46 l 711 140 l 334 140 z m 995 328 l 45 328 l 45 464 l 995 464 l 995 328 z m 145 700 l 145 700 q 145 761 200 804 q 254 847 337 866 q 420 885 522 885 l 522 885 q 623 885 706 866 q 789 847 844 804 q 898 761 898 700 l 898 700 q 898 639 844 596 q 789 553 706 534 q 623 514 522 514 l 522 514 q 420 514 337 533 q 253 552 199 596 q 145 639 145 700 z m 323 700 l 323 700 q 323 633 522 633 l 522 633 q 720 633 720 700 l 720 700 q 720 765 522 765 l 522 765 q 436 765 380 750 q 323 734 323 700 z"},"아":{"a":1044,"o":"m 873 -92 l 707 -92 l 707 890 l 873 890 l 873 517 l 1008 517 l 1008 359 l 873 359 l 873 -92 z m 80 454 l 80 454 q 80 628 148 736 q 215 843 336 843 l 336 843 q 457 843 525 736 q 592 628 592 454 l 592 454 q 592 277 525 171 q 457 65 336 65 l 336 65 q 215 65 148 171 q 80 277 80 454 z m 242 454 l 242 454 q 242 210 336 210 l 336 210 q 429 210 429 454 l 429 454 q 429 699 336 699 l 336 699 q 242 699 242 454 z"},"도":{"a":1044,"o":"m 995 1 l 45 1 l 45 145 l 437 145 l 437 393 l 606 393 l 606 145 l 995 145 l 995 1 z m 884 327 l 168 327 l 168 826 l 879 826 l 879 686 l 330 686 l 330 466 l 884 466 l 884 327 z"},"오":{"a":1044,"o":"m 995 1 l 45 1 l 45 144 l 438 144 l 438 339 l 606 339 l 606 144 l 995 144 l 995 1 z m 136 579 l 136 579 q 136 703 248 774 q 360 845 522 845 l 522 845 q 626 845 712 815 q 798 785 853 724 q 907 662 907 579 l 907 579 q 907 455 795 384 q 683 312 522 312 l 522 312 q 360 312 248 384 q 136 455 136 579 z m 314 579 l 314 579 q 314 515 373 479 q 431 442 522 442 l 522 442 q 613 442 671 479 q 729 515 729 579 l 729 579 q 729 643 671 679 q 612 715 522 715 l 522 715 q 432 715 373 679 q 314 642 314 579 z"},"지":{"a":1044,"o":"m 922 -92 l 757 -92 l 757 890 l 922 890 l 922 -92 z m 174 45 l 61 147 q 312 330 313 583 l 313 583 l 313 656 l 123 656 l 123 805 l 669 805 l 669 656 l 477 656 l 477 585 q 477 513 502 444 q 526 375 565 322 q 603 268 642 230 q 681 191 721 164 l 721 164 l 612 64 q 560 98 496 171 q 431 243 399 309 l 399 309 q 370 241 300 159 q 229 77 174 45 l 174 45 z"},"게":{"a":1044,"o":"m 941 -92 l 784 -92 l 784 890 l 941 890 l 941 -92 z m 569 363 l 453 363 l 453 520 l 569 520 l 569 864 l 718 864 l 718 -49 l 569 -49 l 569 363 z m 184 43 l 62 136 q 199 251 263 391 q 326 530 329 661 l 329 661 l 108 661 l 108 802 l 497 802 q 497 545 418 367 q 339 188 184 43 l 184 43 z"},"크":{"a":1044,"o":"m 995 21 l 45 21 l 45 162 l 995 162 l 995 21 z m 705 362 l 153 362 l 153 507 l 718 507 q 729 636 729 669 l 729 669 l 170 669 l 170 810 l 891 810 q 891 625 870 418 q 849 211 816 53 l 816 53 l 652 53 q 687 194 705 362 l 705 362 z"},"는":{"a":1044,"o":"m 895 -71 l 181 -71 l 181 248 l 342 248 l 342 69 l 895 69 l 895 -71 z m 995 299 l 45 299 l 45 435 l 995 435 l 995 299 z m 894 535 l 181 535 l 181 877 l 342 877 l 342 667 l 894 667 l 894 535 z"}}};
+  // 글자 윤곽: 가장 큰 윤곽과 같은 방향이면 바깥, 반대면 구멍(ㅇ 속 등)으로 묶음
+  function glyphShapes(sp) {
+    const subs = sp.subPaths.map((p) => { const pts = p.getPoints(); return { p, pts, area: T.ShapeUtils.area(pts) }; });
+    if (!subs.length) return [];
+    const big = subs.reduce((m, q) => (Math.abs(q.area) > Math.abs(m.area) ? q : m));
+    const outers = subs.filter((q) => Math.sign(q.area) === Math.sign(big.area)), holes = subs.filter((q) => Math.sign(q.area) !== Math.sign(big.area));
+    const inside = (pt, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a.y > pt.y) !== (b.y > pt.y) && pt.x < ((b.x - a.x) * (pt.y - a.y)) / (b.y - a.y) + a.x) c = !c; } return c; };
+    const shapes = outers.map((q) => { const sh = new T.Shape(); sh.curves = q.p.curves; sh.currentPoint = q.p.currentPoint; return { sh, q }; });
+    holes.forEach((h) => { const host = shapes.filter((o) => inside(h.pts[0], o.q.pts)).sort((m, n) => Math.abs(m.q.area) - Math.abs(n.q.area))[0]; if (host) { const hp = new T.Path(); hp.curves = h.p.curves; host.sh.holes.push(hp); } });
+    return shapes.map((o) => o.sh);
+  }
+  function textMesh(parts, size, depth) {
+    const k = size / GLYPHS.unitsPerEm, g = new T.Group(); let x = 0;
+    const meshes = [];
+    parts.forEach(([str, front, side]) => {
+      const shapes = [];
+      for (const ch of str) {
+        if (ch === ' ') { x += 300 * k; continue; }
+        const gl = GLYPHS.glyphs[ch]; if (!gl) continue;
+        const sp = new T.ShapePath(), o = gl.o.split(' ');
+        for (let i = 0; i < o.length;) { const c = o[i++], n = () => +o[i++];
+          if (c === 'm') sp.moveTo(x + n() * k, n() * k);
+          else if (c === 'l') sp.lineTo(x + n() * k, n() * k);
+          else if (c === 'q') { const a = x + n() * k, b = n() * k, cx = x + n() * k, cy = n() * k; sp.quadraticCurveTo(a, b, cx, cy); }
+          else if (c === 'b') { const a = x + n() * k, b = n() * k, c2 = x + n() * k, d = n() * k, e = x + n() * k, f = n() * k; sp.bezierCurveTo(a, b, c2, d, e, f); } }
+        shapes.push(...glyphShapes(sp)); x += gl.a * k;
+      }
+      const geo = new T.ExtrudeGeometry(shapes, { depth, curveSegments: 5, bevelEnabled: true, bevelThickness: depth * 0.12, bevelSize: size * 0.018, bevelSegments: 3 });
+      const mats = [new T.MeshStandardMaterial({ color: front, roughness: 0.35, metalness: 0.05, emissive: front, emissiveIntensity: 0.18 }), new T.MeshStandardMaterial({ color: side, roughness: 0.6 })];
+      const m = new T.Mesh(geo, mats); m.castShadow = true; m.receiveShadow = true; g.add(m); meshes.push(m);
+    });
+    meshes.forEach((m) => { m.position.x = -x / 2; m.position.z = -depth / 2; });
     return g;
   }
   const words = { title: null, slogan: null };
-  function placeWords() {
-    const title = text3d([['작은학교 ', '#1b3a8c'], ['이음', '#f2b400']], 1.8, 0.36);
-    const tg = grp(); tg.position.set(0, 0.02, 8.25); title.position.y = 0.85; title.rotation.x = -0.75; title.position.z = 0.35; tg.add(title); words.title = tg;
-    const slogan = text3d([['작아도 ', '#1b3a8c'], ['오지게', '#f2b400'], [' 크는 학교', '#1b3a8c']], 1.2, 0.24);
-    const sg = grp(); sg.position.set(0, -0.3, 13.9); slogan.rotation.x = -Math.PI / 2; sg.add(slogan); words.slogan = sg;
-  }
-  (document.fonts && document.fonts.load ? document.fonts.load('800 150px "Gothic A1"', '작은학교이음오지게').catch(() => {}) : Promise.resolve()).then(placeWords);
+  const NAVY = ['#2c56c9', '#0f1f55'], YEL = ['#ffd23f', '#cc8600'];
+  const title = textMesh([['작은학교 ', ...NAVY], ['이음', ...YEL]], 1.35, 0.5);
+  const tg = grp(); tg.position.set(0, 0.16, 8.3); title.rotation.x = -0.42; tg.add(title); words.title = tg;
+  const slogan = textMesh([['작아도 ', ...NAVY], ['오지게', ...YEL], [' 크는 학교', ...NAVY]], 0.92, 0.34);
+  const sg = grp(); sg.position.set(0, -0.2, 13.6); slogan.rotation.x = -0.22; sg.add(slogan); words.slogan = sg;
 
   // 카메라 구도
   const V = (x, y, z) => new T.Vector3(x, y, z);
@@ -122,7 +142,7 @@ function startIeum3D(canvas, THREE) {
     () => { const side = V(-st.busDir.z, 0, st.busDir.x); return [st.busP.clone().addScaledVector(st.busDir, -4.2).addScaledVector(side, 2.6).add(V(0, 2.1, 0)), st.busP.clone().addScaledVector(st.busDir, 2).add(V(0, 0.5, 0))]; }, // 버스 따라가기
     (t) => [V(2.6 + Math.sin(t * 0.3) * 0.6, 4.7, 4.6), V(0, 3.4, 0.9)],                                                // 지붕 위 고양이
     () => { const out = st.duckP.clone().setY(0).normalize(); return [st.duckP.clone().addScaledVector(out, 3.2).add(V(0, 0.8, 0)), st.duckP.clone().addScaledVector(out, -1.5).add(V(0, 0.6, 0))]; }, // 바다 오리
-    (t) => [V(Math.sin(t * 0.1) * 1.2, 23, 7.6), V(Math.sin(t * 0.1) * 1.2, 0, 7.5)],                                   // 하늘에서 (글자가 읽히게 북쪽이 위)
+    (t) => [V(Math.sin(t * 0.1) * 2, 17, 24), V(0, 0, 5.5)],                                   // 하늘에서 (글자가 읽히게 북쪽이 위)
     (t) => [V(Math.sin(t * 0.25) * 2, 7.4, 22), V(0, 0.4, 9.6)],                                                    // 이름 보기 (마지막)
   ];
   const SHOT = 5.5, BLEND = 1.6;
@@ -147,7 +167,7 @@ function startIeum3D(canvas, THREE) {
     const ra = t * 0.5; rabbit.position.set(-2.2 + Math.cos(ra) * 0.9, Math.abs(Math.sin(t * 5)) * 0.4, 3.3 + Math.sin(ra) * 0.5); rabbit.rotation.y = Math.atan2(-0.5 * Math.cos(ra), -0.9 * Math.sin(ra));
     birds.forEach((b) => { const i = b.userData.i, q = t * 0.25 + i * 0.5; b.position.set(Math.cos(q) * (7 + i * 0.8), 6 + Math.sin(t + i) * 0.4, Math.sin(q) * (7 + i * 0.8)); b.rotation.y = -q; const f = Math.sin(t * 10 + i) * 0.7; b.userData.wl.rotation.x = f; b.userData.wr.rotation.x = -f; });
     clouds.forEach((c) => { const q = c.userData.a + t * 0.02; c.position.set(Math.cos(q) * 15, c.userData.h, Math.sin(q) * 15); });
-    if (words.slogan) { words.slogan.position.y = -0.3 + Math.sin(t * 1.4) * 0.05; words.slogan.rotation.z = Math.sin(t * 0.9) * 0.02; }
+    if (words.slogan) { words.slogan.position.y = -0.2 + Math.sin(t * 1.4) * 0.06; words.slogan.rotation.z = Math.sin(t * 0.9) * 0.02; }
     trees.forEach((tr, i) => { tr.rotation.z = Math.sin(t * 1.3 + i) * 0.03; });
     // 카메라
     const n = shots.length, k = Math.floor(t / SHOT), local = t - k * SHOT;
