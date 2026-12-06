@@ -923,3 +923,12 @@ a { color: var(--navy); }
 .hero-min .hero-card.hero-navy { gap: 10px; padding-bottom: 10px; }
 .hero-min .hero-stage.hero-tall { aspect-ratio: auto; height: clamp(250px, calc(100svh - 430px), 520px); }
 .find-stats { margin: -4px 0 8px; }
+
+/* v12 (2026-12-06 반영): 첫 화면 아래 예전 내용 짧게 */
+.home-more { margin-top: 18px; }
+.home-stats { margin: 0; border: 1.5px solid var(--sky-line, #c9dbf6); border-radius: 12px; background: #fff; }
+.home-more .meta { margin: 6px 4px 0; }
+
+/* v13 첫 화면 지역 표시: 전남·광주 작은학교 N곳 (2026-12-06) */
+.hero-area { display: inline-block; margin: 0 0 10px; padding: 5px 11px; border-radius: 999px; background: rgba(255, 212, 92, .18); border: 1px solid rgba(255, 212, 92, .7); color: #fff; font-size: .8125rem; font-weight: 700; letter-spacing: -.01em; }
+.hero-area b { color: #ffd45c; font-weight: 800; }

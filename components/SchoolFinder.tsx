@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { TAG_GROUPS } from '@/lib/tags';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -61,7 +62,7 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
           <button type="button" data-view="list" aria-pressed={f.view !== 'map'} onClick={() => update({ view: 'list' })}>목록</button>
         </div>
       </div>
-      {stats ? <p className="meta find-stats">{stats}</p> : null}
+      {stats ? <p className="meta find-stats">{stats} · <Link href="/prefs">나의 조건</Link></p> : null}
       {f.view === 'map' && list.length ? <div id="map-slot"><MapDemo schools={list} favs={favs} sel={f.sigungu} /></div> : null}
       <form id="filter-form" className="stack" role="search" style={{ gap: 10 }} onSubmit={(e) => e.preventDefault()}>
         <div className="search">

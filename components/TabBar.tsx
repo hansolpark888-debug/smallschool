@@ -4,10 +4,10 @@ import { usePathname } from 'next/navigation';
 
 const TABS = [
   { href: '/', label: '홈', match: (p: string) => p === '/', icon: 'M3 11l9-7 9 7v9h-6v-6H9v6H3z' },
-  { href: '/schools', label: '학교지도', match: (p: string) => p.startsWith('/schools'), icon: 'M9 4l6 2 6-2v16l-6 2-6-2-6 2V6z M9 4v16 M15 6v16' },
+  { href: '/schools', label: '학교 찾기', match: (p: string) => p.startsWith('/schools') || p.startsWith('/prefs'), icon: 'M9 4l6 2 6-2v16l-6 2-6-2-6 2V6z M9 4v16 M15 6v16' },
   { href: '/support', label: '지원정책', match: (p: string) => p.startsWith('/support'), icon: 'M4 10l8-6 8 6M6 10v9h12v-9M10 19v-5h4v5' },
   { href: '/favorites', label: '관심학교', match: (p: string) => p.startsWith('/favorites'), icon: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z' },
-  { href: '/prefs', label: '나의 조건', match: (p: string) => p.startsWith('/prefs'), icon: 'M4 6h16M4 12h10M4 18h6' }
+  { href: '/school', label: '학교 홍보', match: (p: string) => p === '/school' || p.startsWith('/school/'), icon: 'M3 11l9-6.5 9 6.5M6 9.5V20h12V9.5M12 11a2 2 0 1 1 0 4a2 2 0 1 1 0-4M9 20c0-2.5 1.3-4 3-4s3 1.5 3 4' }
 ];
 
 export default function TabBar() {
