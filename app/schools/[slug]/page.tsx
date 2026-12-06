@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = `${s.name} (${sidoLabel(s.region_sido)} ${s.region_sigungu})`;
   const description = schoolDescription(s) + (isSample ? ' (가상 예시)' : '');
   const url = `/schools/${s.slug}`;
-  return { title, description, alternates: { canonical: url }, robots: isSample ? { index: false } : undefined, openGraph: { title: s.name, description, url, images: [{ url: '/og-v3.jpg', width: 1200, height: 630 }] } };
+  return { title, description, alternates: { canonical: url }, robots: isSample ? { index: false } : undefined, openGraph: { title: s.name, description, url } };
 }
 
 export default async function SchoolPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -55,7 +55,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         {isSample ? <p className="meta warn-text">가상 예시 학교 · 연락처 연결 안 됨</p> : null}
         {s.verification_status === 'school_submitted' ? <p className="meta">학교 제출 정보(관리자 승인)</p> : null}
         {isSample ? null : <ShareBox name={s.name} url={absUrl(`/schools/${s.slug}`)} />}
-        {inDb ? <div className="row"><Link className="btn ghost small" href={`/school/fix/${s.slug}`}>학교 담당자: 정보 고치기</Link></div> : null}
+        {isSample ? null : <div className="row">{inDb ? <Link className="btn ghost small" href={`/school/fix/${s.slug}`}>학교 담당자: 정보 고치기</Link> : null}<Link className="btn ghost small" href={`/schools/${s.slug}/promo`}>홍보 카드·배너</Link></div>}
       </header>
 
       {s.programs && s.programs.length ? (

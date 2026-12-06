@@ -36,7 +36,7 @@ export default async function SchoolHome() {
           {promo?.length ? <section className="section"><h2>우리 학교 홍보 상태</h2>
             {promo.map((p) => { const left = p.promotion_until ? Math.ceil((Date.parse(p.promotion_until) - now) / 86400_000) : 0; return (
               <div className="sub-card" key={p.id}><div className="card-head"><Link href={`/schools/${p.slug}`}><b>{p.name}</b></Link><span className={`badge ${left > 0 ? 'verified' : 'pending'}`}>{left > 0 ? `선한 광고 홍보 중 · ${left}일 남음` : '홍보 기간 끝남'}</span></div>
-                <p className="meta">마지막 정보 확인 {fmtDate(p.last_verified_at)}{left > 0 ? ` · ${fmtDate(p.promotion_until)}까지` : ' · 학교 정보를 새로 고치면 다시 홍보돼요'}</p></div>); })}
+                <p className="meta">마지막 정보 확인 {fmtDate(p.last_verified_at)}{left > 0 ? ` · ${fmtDate(p.promotion_until)}까지` : ' · 학교 정보를 새로 고치면 다시 홍보돼요'}</p><Link className="btn ghost small" href={`/schools/${p.slug}/promo`}>홍보 카드·배너·QR</Link></div>); })}
           </section> : null}
           <section className="section"><h2>내가 제출한 내용</h2>
             {subs.length ? subs.map((s) => (

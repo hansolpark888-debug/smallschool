@@ -1059,3 +1059,7 @@ a { color: var(--navy); }
 .home-news .news-card { padding: 12px 14px; gap: 3px; }
 .home-news .news-card .news-sum, .home-news .news-card .tags { display: none; }
 .home-news .news-title { font-size: 1rem; }
+
+/* 학교 홍보 자료 */
+.promo-img { display: block; width: 100%; max-width: 480px; height: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 6px 0 10px; }
+.code { white-space: pre-wrap; word-break: break-all; font-size: .75rem; background: var(--surface-2); padding: 12px; border-radius: var(--radius-s); }

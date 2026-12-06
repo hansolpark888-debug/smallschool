@@ -1,0 +1,3 @@
+IBM Plex Sans KR (Bold) — Copyright © 2017 IBM Corp. with Reserved Font Name "Plex".
+SIL Open Font License 1.1 — https://openfontlicense.org
+홍보 카드·배너·공유 썸네일 그림을 서버에서 만들 때만 씁니다(app/schools/[slug]/card, opengraph-image).
