@@ -27,7 +27,7 @@ export default async function Home() {
     <>
       <section className="hero"><div className="hero-card hero-navy">
         <HeroArt />
-        <div className="hero-head"><p className="eyebrow">전남광주 작은학교 탐색</p><h1>작아도 <em>오지게</em><br />크는 학교</h1></div>
+        <div className="hero-head"><p className="eyebrow">전남광주 작은학교 탐색</p><h1>작아도 <em>오지게</em> 크는 학교</h1></div>
         <dl className="hero-stats">
           <div><dt>작은 초등학교</dt><dd>{schools.length}<small>곳</small></dd></div>
           <div><dt>학생</dt><dd>{total.toLocaleString('ko-KR')}<small>명</small></dd></div>

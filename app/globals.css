@@ -877,3 +877,13 @@ a { color: var(--navy); }
 
 .school-note { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--surface-2, #f3f6fb); color: var(--fg); font-weight: 700; font-size: .875rem; }
 .dd-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* v8 (2026-12-06): 슬로건 한 줄, 첫 화면 장면은 '움직임 줄이기' 설정에서도 천천히 움직임 (사용자 요청) */
+.hero-navy h1 { white-space: nowrap; font-size: clamp(1.25rem, 6.2vw, 2rem); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene .hs-bus { animation: hs-bus 12s cubic-bezier(.45, 0, .25, 1) infinite !important; }
+  .hero-scene .hs-win { animation: hs-win 12s steps(1) infinite !important; }
+  .hero-scene .hs-link { animation: hs-link 2s linear infinite !important; }
+  .hero-scene .hs-cloud { animation: hs-cloud 30s linear infinite !important; }
+  .hero-scene .hs-flag { animation: hs-flag 2.4s ease-in-out infinite !important; }
+}
