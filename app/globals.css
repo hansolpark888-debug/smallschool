@@ -932,3 +932,13 @@ a { color: var(--navy); }
 /* v13 첫 화면 지역 표시: 전남·광주 작은학교 N곳 (2026-12-06) */
 .hero-area { display: inline-block; margin: 0 0 10px; padding: 5px 11px; border-radius: 999px; background: rgba(255, 212, 92, .18); border: 1px solid rgba(255, 212, 92, .7); color: #fff; font-size: .8125rem; font-weight: 700; letter-spacing: -.01em; }
 .hero-area b { color: #ffd45c; font-weight: 800; }
+
+/* v14 전국판 로고 A 두 고리 지붕 (2026-12-06) */
+.brand-mark.mk-a { width: 32px; height: 28px; }
+.brand-mark.mk-a circle { animation: none; transform: none; }
+.brand-mark.mk-a path { stroke: var(--navy); }
+.brand-mark.mk-a circle + circle { stroke: var(--navy); }
+.brand-mark.mk-a circle:first-of-type { fill: none; }
+.brand-mark.mk-a circle { fill: none; }
+:root[data-theme="dark"] .brand-mark.mk-a path, :root[data-theme="dark"] .brand-mark.mk-a circle + circle { stroke: #c9dbf6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-mark.mk-a path, :root:not([data-theme="light"]) .brand-mark.mk-a circle + circle { stroke: #c9dbf6; } }

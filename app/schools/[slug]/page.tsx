@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const s = await getSchool((await params).slug);
   if (!s) return { title: '학교를 찾을 수 없음' };
   const desc = `${s.region_sigungu} ${s.type} · 학생 ${s.total_students ?? '—'}명 · ${s.tags.join(', ') || '학교알리미 공시'}${s.verification_status === 'sample' ? ' (가상 예시)' : ''}`;
-  return { title: s.name, description: s.slogan || desc, openGraph: { title: s.name, description: desc, images: [{ url: '/og.png', width: 1200, height: 630 }] } };
+  return { title: s.name, description: s.slogan || desc, openGraph: { title: s.name, description: desc, images: [{ url: '/og-v2.png', width: 1200, height: 630 }] } };
 }
 
 export default async function SchoolPage({ params }: { params: Promise<{ slug: string }> }) {

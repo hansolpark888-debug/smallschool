@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: '작은학교 이음', template: '%s · 작은학교 이음' },
   description: '전남광주 작은학교를 찾고, 전학·정주 지원정책을 확인하고, 학교 공식 연락처로 상담을 문의하는 안내 서비스',
-  openGraph: { siteName: '작은학교 이음', locale: 'ko_KR', type: 'website', images: [{ url: '/og.png', width: 1200, height: 630, alt: '작은학교 이음 · 작아도 오지게 키우는 학교' }] },
-  twitter: { card: 'summary_large_image', images: ['/og.png'] }
+  openGraph: { siteName: '작은학교 이음', locale: 'ko_KR', type: 'website', images: [{ url: '/og-v2.png', width: 1200, height: 630, alt: '작은학교 이음 · 작아서 더 크게 자라는 학교' }] },
+  twitter: { card: 'summary_large_image', images: ['/og-v2.png'] }
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f3f5f7' }, { media: '(prefers-color-scheme: dark)', color: '#0b1118' }] };
 
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="topbar">
           <div className="wrap topbar-in">
             <Link className="brand" href="/" aria-label="작은학교 이음 홈">
-              <svg className="brand-mark" viewBox="6 0 68 76" aria-hidden="true"><g fill="none" strokeLinecap="round" strokeLinejoin="round"><path className="bm-n" d="M18 34V72h44V34" strokeWidth="7"/><circle className="bm-y" cx="40" cy="45" r="8"/><path className="bm-y" d="M26 72c0-11 6-17 14-17s14 6 14 17z"/><path className="bm-n" d="M10 37 40 15l30 22" strokeWidth="8"/><path className="bm-n" d="M40 15V3" strokeWidth="4"/><path className="bm-y bm-n" d="M40 3.5h11l-3 3.5 3 3.5H40z" strokeWidth="2"/></g></svg>
+              <svg className="brand-mark mk-a" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 24 32 6l26 18" fill="none" stroke="#1b3a8c" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /><circle cx="24" cy="38" r="11" fill="none" stroke="#ffc933" strokeWidth="6" /><circle cx="40" cy="38" r="11" fill="none" stroke="#1b3a8c" strokeWidth="6" /></svg>
               <span>작은학교 이음</span>
             </Link>
             <Link className="topbar-link" href="/school">학교 담당자</Link>
