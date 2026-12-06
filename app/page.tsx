@@ -44,10 +44,6 @@ export default async function Home() {
           <button className="btn" type="submit">찾기</button>
         </form>
       </div></section>
-      <section className="section"><h2>관심 분야로 찾기</h2>
-        <div className="tag-groups">{TAG_GROUPS.map((g) => <div className="tag-group" key={g.name}><span className="tg-name">{g.name}</span>
-          <div className="chips">{g.tags.filter((t) => tagCounts[t]).map((t) => <Link key={t} className={'chip' + (tagCounts[t] ? '' : ' chip-dim')} href={`/schools?tag=${encodeURIComponent(t)}`}>{t}{tagCounts[t] ? <span className="chip-n">{tagCounts[t]}</span> : null}</Link>)}</div></div>)}</div>
-      </section>
       <section className="section"><h2>지역으로 찾기</h2>
         <div className="area-list">{Object.keys(REGIONS).map((a) => {
           const n = REGIONS[a].reduce((m, sg) => m + (counts[sg] || 0), 0);
@@ -58,6 +54,10 @@ export default async function Home() {
             </details>
           );
         })}</div>
+      </section>
+      <section className="section"><h2>관심 분야로 찾기</h2>
+        <div className="tag-groups">{TAG_GROUPS.map((g) => <div className="tag-group" key={g.name}><span className="tg-name">{g.name}</span>
+          <div className="chips">{g.tags.filter((t) => tagCounts[t]).map((t) => <Link key={t} className={'chip' + (tagCounts[t] ? '' : ' chip-dim')} href={`/schools?tag=${encodeURIComponent(t)}`}>{t}{tagCounts[t] ? <span className="chip-n">{tagCounts[t]}</span> : null}</Link>)}</div></div>)}</div>
       </section>
       <Link className="support-cta" href="/support"><span><b>전학·정주 지원 정책 {policies.length}건</b><br /><span className="meta">농산어촌유학 체류비, 시·군 전입 지원 · 출처와 확인일 표시</span></span><span aria-hidden="true">›</span></Link>
       <section className="section">
