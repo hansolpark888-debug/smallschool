@@ -1,0 +1,2829 @@
+{
+ "meta": {
+  "method": "학교 홈페이지 소개 이미지 속 글을 선생님 컴퓨터에서 읽어 옮긴 뒤 낱말 분석 (scripts/merge-image-texts.mjs). 이미지 파일은 저장하지 않음",
+  "checked_on": "2026-12-04",
+  "excluded": [
+   "si-S140003461",
+   "si-S140001399",
+   "si-S140001775",
+   "si-S140001981",
+   "si-S140002045",
+   "si-S140003256",
+   "si-S140001317",
+   "si-S140003946",
+   "si-S140003926"
+  ]
+ },
+ "schools": [
+  {
+   "id": "si-S140000352",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "교육중점 실천과제: 기초·기본 학력 정착, 배움 중심 교육과정, 바른 생활 습관, 소통과 공감의 힘, 꿈과 끼 가꾸기, 문화·예술 체험 교육, 자치·동아리 활동 활성화, 생태 교육 강화 / 본교 특색 교육활동: 감성과 지성을 품은 '강진 자랑'",
+     "url": "https://gyesan.jge.es.kr/common/nttEditorImgView.do?imgKey=5ae2ccef9836c939b48daae1f731f097",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 1,
+     "evidence": "교육중점 실천과제: 기초·기본 학력 정착, 배움 중심 교육과정, 바른 생활 습관, 소통과 공감의 힘, 꿈과 끼 가꾸기, 문화·예술 체험 교육, 자치·동아리 활동 활성화, 생태 교육 강화 / 본교 특색 교육활동: 감성과 지성을 품은 '강진 자랑'",
+     "url": "https://gyesan.jge.es.kr/common/nttEditorImgView.do?imgKey=5ae2ccef9836c939b48daae1f731f097",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000348",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "디지털·AI 기반 문제해결 활동을 통한 학습자 주도성 수업 정착",
+     "url": "https://gjdong.jge.es.kr/common/nttEditorImgView.do?imgKey=73970d13e7e17c11ae5c7ab3dc2a7005",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "학교특색교육: 독서 기반 질문만들기 프로그램으로 학생 주도성 기르기. 책으로 여는 아침 시간, 필사하며 읽는 하루 독서 활동, IB의 명시적 개념을 활용한 질문으로 탐구하기, 학생 주도 프로젝트 학습",
+     "url": "https://gjdong.jge.es.kr/common/nttEditorImgView.do?imgKey=8a83385fc0cf838a3410c352be319faa",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000356",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "체육·건강",
+     "score": 2,
+     "evidence": "방과후학교 및 돌봄 프로그램: 현악Ⅰ·Ⅱ, 영어, 컴퓨터, 코딩(1-2), 수영(수영장), 돌봄프로그램 한자·영어·피아노, 예술활동부, 저녁 돌봄 토탈공예",
+     "url": "https://gj-doam.jge.es.kr/common/nttEditorImgView.do?imgKey=2deba67fe6fa45597ccdf415f08e28d1",
+     "kind": "image"
+    },
+    {
+     "tag": "돌봄",
+     "score": 3,
+     "evidence": "방과후학교 및 돌봄 프로그램: 현악Ⅰ·Ⅱ, 영어, 컴퓨터, 코딩(1-2), 수영(수영장), 돌봄프로그램 한자·영어·피아노, 예술활동부, 저녁 돌봄 토탈공예",
+     "url": "https://gj-doam.jge.es.kr/common/nttEditorImgView.do?imgKey=2deba67fe6fa45597ccdf415f08e28d1",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000359",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "주요교육활동: 독서·글쓰기 교육, 진로교육, 창의교육, 건강교육, 문화예술교육, 인성교육. 특색교육 '병영으로 떠나는 하멜탐험대' — 마을 연계 학교교육과정: 플로깅, 수인산성 탐방, 하멜기념관 견학, 연방죽 생태 체험, 마을가꾸기 가드닝, 학교 텃밭",
+     "url": "https://byeongyeong.jge.es.kr/images/web/byeongyeong_es/sub/img0105.png",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "주요교육활동: 독서·글쓰기 교육, 진로교육, 창의교육, 건강교육, 문화예술교육, 인성교육. 특색교육 '병영으로 떠나는 하멜탐험대' — 마을 연계 학교교육과정: 플로깅, 수인산성 탐방, 하멜기념관 견학, 연방죽 생태 체험, 마을가꾸기 가드닝, 학교 텃밭",
+     "url": "https://byeongyeong.jge.es.kr/images/web/byeongyeong_es/sub/img0105.png",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "주요교육활동: 독서·글쓰기 교육, 진로교육, 창의교육, 건강교육, 문화예술교육, 인성교육. 특색교육 '병영으로 떠나는 하멜탐험대' — 마을 연계 학교교육과정: 플로깅, 수인산성 탐방, 하멜기념관 견학, 연방죽 생태 체험, 마을가꾸기 가드닝, 학교 텃밭",
+     "url": "https://byeongyeong.jge.es.kr/images/web/byeongyeong_es/sub/img0105.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000364",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 3,
+     "evidence": "골프 동아리활동, 승마체험, 숲체험 동아리활동·생태전환교육",
+     "url": "https://jakchoen.jge.es.kr/common/nttEditorImgView.do?imgKey=7168d7d6cc3352c94ca25def3d1723bf",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000435",
+   "status": "empty",
+   "checked_on": "2026-12-04",
+   "tags": []
+  },
+  {
+   "id": "si-S140000439",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "동강 특색 교육: 동강 한마음 오케스트라(1인 1관현악기 연주 능력 기르기, 음악적 감수성과 창의성 신장), 동강 학생 자치",
+     "url": "https://donggang9.jge.es.kr/common/nttEditorImgView.do?imgKey=614af8766be0342c76cbabec9a20a657",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "교육중점: 체험 중심의 독서인문교육, 건강한 삶을 키우는 도전활동, 지속 가능한 삶을 위한 생태활동",
+     "url": "https://donggang9.jge.es.kr/common/nttEditorImgView.do?imgKey=43722fd65475be0cbff22ed03ea88c40",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000445",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "맞춤교육",
+     "score": 2,
+     "evidence": "맞춤형 해피타임 (인성·삶·존중 / 기초학력·독서·포용 / 끼·재능·감성)",
+     "url": "https://ghby.jge.es.kr/upload/ghby_es/cntntsFile/img_f251v6a46=9av56=41v57=85vcc=4c48vd63cv3079_v7586.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000452",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 6,
+     "evidence": "학교 특색 교육: 배움을 나누며 실천하는 자연교육 — 생태 텃밭정원 프로젝트. 텃밭을 가꾸며 생명의 소중함 알기, 생태감수성 기르기, 환경 보호의 마음 키우기",
+     "url": "https://yeongnam.jge.es.kr/images/web/yeongnam_es/sub/img0103.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000459",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "체육·건강",
+     "score": 2,
+     "evidence": "늘봄학교 프로그램: 뉴스포츠, 방송댄스, 미술종합, 판소리, 창의요리, 영어놀이",
+     "url": "https://pungnam.jge.es.kr/common/nttEditorImgView.do?imgKey=0c50238113de514e6fa40a657cf1c7ce",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000461",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": []
+  },
+  {
+   "id": "si-S140000514",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "마을과 함께하는 자연·문화 교육, 자연·예술 친화적 학교 공간. 학교자율사업: 예술체험 교육활동, [학교특색] 꿈을 키우는 독서교육",
+     "url": "https://seokgok.jge.es.kr/images/web/seokgok_es/sub/img0103.png",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "마을과 함께하는 자연·문화 교육, 자연·예술 친화적 학교 공간. 학교자율사업: 예술체험 교육활동, [학교특색] 꿈을 키우는 독서교육",
+     "url": "https://seokgok.jge.es.kr/images/web/seokgok_es/sub/img0103.png",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 1,
+     "evidence": "마을과 함께하는 자연·문화 교육, 자연·예술 친화적 학교 공간. 학교자율사업: 예술체험 교육활동, [학교특색] 꿈을 키우는 독서교육",
+     "url": "https://seokgok.jge.es.kr/images/web/seokgok_es/sub/img0103.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000562",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 4,
+     "evidence": "특색교육: 독서인문교육과 학생자치로 행복 가꾸기 — 학교 특색 1: 생각의 숲, 질문의 샘 독서인문교육 / 학교 특색 2: 학생 자치",
+     "url": "https://gydong.jge.es.kr/common/nttEditorImgView.do?imgKey=a93be008fff004881257d1bc3d4fc36d",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000577",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "중점교육활동: 독서인문교육, 디지털 역량, 생태 감수성, 문화·예술, 마을 연계 교육, 1인 1운동. 특색교육: '몸 튼튼 마음 튼튼 도전활동', '학생 자치역량 기르기'",
+     "url": "https://sepung.jge.es.kr/upload/sepung_es/cntntsFile/img_0743vb228=2fv84=44v97=86v4a=3e26va148v688f_v1182.png",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 1,
+     "evidence": "중점교육활동: 독서인문교육, 디지털 역량, 생태 감수성, 문화·예술, 마을 연계 교육, 1인 1운동. 특색교육: '몸 튼튼 마음 튼튼 도전활동', '학생 자치역량 기르기'",
+     "url": "https://sepung.jge.es.kr/upload/sepung_es/cntntsFile/img_0743vb228=2fv84=44v97=86v4a=3e26va148v688f_v1182.png",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 1,
+     "evidence": "중점교육활동: 독서인문교육, 디지털 역량, 생태 감수성, 문화·예술, 마을 연계 교육, 1인 1운동. 특색교육: '몸 튼튼 마음 튼튼 도전활동', '학생 자치역량 기르기'",
+     "url": "https://sepung.jge.es.kr/upload/sepung_es/cntntsFile/img_0743vb228=2fv84=44v97=86v4a=3e26va148v688f_v1182.png",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "중점교육활동: 독서인문교육, 디지털 역량, 생태 감수성, 문화·예술, 마을 연계 교육, 1인 1운동. 특색교육: '몸 튼튼 마음 튼튼 도전활동', '학생 자치역량 기르기'",
+     "url": "https://sepung.jge.es.kr/upload/sepung_es/cntntsFile/img_0743vb228=2fv84=44v97=86v4a=3e26va148v688f_v1182.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000591",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 5,
+     "evidence": "특색 교육 활동: 문화 예술 감수성 기르기, 태인갤러리 프로젝트(태인미술교실), 문화예술체험학습, 악기 교육(밴드, 플룻). 역점: 나도 그림책 작가, 도전! 수영 캠프, 생태전환교육(삼봉산 생태교육, 해안도로 플로깅)",
+     "url": "https://gy-taein.jge.es.kr/upload/gy-taein_es/cntntsFile/img_7f65v517e=47v14=4bvdc=b3vbf=d533v40cfv39d1_v9956.jpg",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "특색 교육 활동: 문화 예술 감수성 기르기, 태인갤러리 프로젝트(태인미술교실), 문화예술체험학습, 악기 교육(밴드, 플룻). 역점: 나도 그림책 작가, 도전! 수영 캠프, 생태전환교육(삼봉산 생태교육, 해안도로 플로깅)",
+     "url": "https://gy-taein.jge.es.kr/upload/gy-taein_es/cntntsFile/img_7f65v517e=47v14=4bvdc=b3vbf=d533v40cfv39d1_v9956.jpg",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 1,
+     "evidence": "특색 교육 활동: 문화 예술 감수성 기르기, 태인갤러리 프로젝트(태인미술교실), 문화예술체험학습, 악기 교육(밴드, 플룻). 역점: 나도 그림책 작가, 도전! 수영 캠프, 생태전환교육(삼봉산 생태교육, 해안도로 플로깅)",
+     "url": "https://gy-taein.jge.es.kr/upload/gy-taein_es/cntntsFile/img_7f65v517e=47v14=4bvdc=b3vbf=d533v40cfv39d1_v9956.jpg",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 1,
+     "evidence": "특색 교육 활동: 문화 예술 감수성 기르기, 태인갤러리 프로젝트(태인미술교실), 문화예술체험학습, 악기 교육(밴드, 플룻). 역점: 나도 그림책 작가, 도전! 수영 캠프, 생태전환교육(삼봉산 생태교육, 해안도로 플로깅)",
+     "url": "https://gy-taein.jge.es.kr/upload/gy-taein_es/cntntsFile/img_7f65v517e=47v14=4bvdc=b3vbf=d533v40cfv39d1_v9956.jpg",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000643",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "체육·건강",
+     "score": 2,
+     "evidence": "특색교육 '움틀 꿈틀 프로젝트': 건강하게 움틀 몸(몸 튼튼 도전활동, 생존수영, 계절 스포츠활동), 행복하게 꿈틀(꿈·끼 탐색주간). 역점활동: 온마을과 함께 성장하는 [구례 脈 잇기] 교육",
+     "url": "https://gwangui.jge.es.kr/images/web/gwangui_es/sub/img0105.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000647",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "교육목표: 자연을 사랑하고 문화예술을 즐기는 학생. 교육중점: 체험하며 자연과 교감하기, 문화예술 교육으로 풍성한 삶 살기",
+     "url": "https://muncheok.jge.es.kr/images/web/muncheok_es/sub/img0104.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000650",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 3,
+     "evidence": "교육중점: 독서로 키우는 생각하는 힘, STEAM-융합적 문제해결능력, 안심 늘봄(돌봄)교실, 스포츠로 즐거운 학교 생활. 특색교육: 독서인문교육, 원촌 프로젝트학습",
+     "url": "https://gr-wonchon.jge.es.kr/common/nttEditorImgView.do?imgKey=280177bf4b57360c8eaa2e914fdf9fc9",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 1,
+     "evidence": "교육중점: 독서로 키우는 생각하는 힘, STEAM-융합적 문제해결능력, 안심 늘봄(돌봄)교실, 스포츠로 즐거운 학교 생활. 특색교육: 독서인문교육, 원촌 프로젝트학습",
+     "url": "https://gr-wonchon.jge.es.kr/common/nttEditorImgView.do?imgKey=280177bf4b57360c8eaa2e914fdf9fc9",
+     "kind": "image"
+    },
+    {
+     "tag": "돌봄",
+     "score": 2,
+     "evidence": "교육중점: 독서로 키우는 생각하는 힘, STEAM-융합적 문제해결능력, 안심 늘봄(돌봄)교실, 스포츠로 즐거운 학교 생활. 특색교육: 독서인문교육, 원촌 프로젝트학습",
+     "url": "https://gr-wonchon.jge.es.kr/common/nttEditorImgView.do?imgKey=280177bf4b57360c8eaa2e914fdf9fc9",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000732",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": []
+  },
+  {
+   "id": "si-S140000790",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "중점과제: 건강한 심신을 위한 체력 향상 프로젝트, 친환경 생태체험중심 감성 교육, 다양한 문화예술 교육",
+     "url": "https://damju.jge.es.kr/images/web/damju_es/sub/img0201_2.png",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 4,
+     "evidence": "학교 특색 교육활동: 담주 愛 지역교육 – 담양 바로알기 프로젝트(생태 탐사, 디지털 도구 활용 컨텐츠 제작) / 담주 愛 건강 체력 교육(스포츠클럽, 계절별 스포츠 도전활동 수영·스케이트, 대나무 숲 걷기) / 담주 愛 글로벌 역량교육(원어민 화상교육, AI펭톡 영어)",
+     "url": "https://damju.jge.es.kr/damju_es/cm/cntnts/cntntsView.do?mi=54845&cntntsId=54845",
+     "kind": "html"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "학교 특색 교육활동: 담주 愛 지역교육 – 담양 바로알기 프로젝트(생태 탐사, 디지털 도구 활용 컨텐츠 제작) / 담주 愛 건강 체력 교육(스포츠클럽, 계절별 스포츠 도전활동 수영·스케이트, 대나무 숲 걷기) / 담주 愛 글로벌 역량교육(원어민 화상교육, AI펭톡 영어)",
+     "url": "https://damju.jge.es.kr/damju_es/cm/cntnts/cntntsView.do?mi=54845&cntntsId=54845",
+     "kind": "html"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 5,
+     "evidence": "학교 특색 교육활동: 담주 愛 지역교육 – 담양 바로알기 프로젝트(생태 탐사, 디지털 도구 활용 컨텐츠 제작) / 담주 愛 건강 체력 교육(스포츠클럽, 계절별 스포츠 도전활동 수영·스케이트, 대나무 숲 걷기) / 담주 愛 글로벌 역량교육(원어민 화상교육, AI펭톡 영어)",
+     "url": "https://damju.jge.es.kr/damju_es/cm/cntnts/cntntsView.do?mi=54845&cntntsId=54845",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000791",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": []
+  },
+  {
+   "id": "si-S140000795",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 4,
+     "evidence": "특색교육: AI 첨단기술과 문화·예술 융합교육으로 내 삶의 주인 되기 — 문화예술교육 여건 조성, AI 공간 구축·1인 1태블릿, AI기반 문화·예술 체험 프로그램, 봉산 관악부 운영",
+     "url": "https://bongsan6.jge.es.kr/bongsan6_es/cm/cntnts/cntntsView.do?mi=47577&cntntsId=47577",
+     "kind": "html"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 3,
+     "evidence": "특색교육: AI 첨단기술과 문화·예술 융합교육으로 내 삶의 주인 되기 — 문화예술교육 여건 조성, AI 공간 구축·1인 1태블릿, AI기반 문화·예술 체험 프로그램, 봉산 관악부 운영",
+     "url": "https://bongsan6.jge.es.kr/bongsan6_es/cm/cntnts/cntntsView.do?mi=47577&cntntsId=47577",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000801",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 4,
+     "evidence": "특색교육: READ로 그림책 작가 되기 — 맞춤형 독서능력 향상 프로그램, 온 책 읽기, 독서 2060 운동(하루 20분씩 연간 60권), 책 읽어주기 프로그램",
+     "url": "https://wolsan.jge.es.kr/wolsan_es/cm/cntnts/cntntsView.do?mi=145628&cntntsId=145628",
+     "kind": "html"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 2,
+     "evidence": "방과후학교: 사물놀이부, 죽공예부, 컴퓨터부, 뉴스포츠부, 드론부, 바이올린부, 배드민턴부, 방송댄스부",
+     "url": "https://wolsan.jge.es.kr/wolsan_es/cm/cntnts/cntntsView.do?mi=145635&cntntsId=145635",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000803",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "교육중점활동: 독서 인문 교육, AI·SW 교육, 기후위기 대응 환경 교육, 돌봄·방과후학교. 특색교육: 창평 의(義) - 함께 알아가는 우리 지역의 가치, 창평초 하모니 오케스트라",
+     "url": "https://changpyeong.jge.es.kr/common/nttEditorImgView.do?imgKey=5ae7ef57d45d50ab084ef721c21cfb76",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "교육중점활동: 독서 인문 교육, AI·SW 교육, 기후위기 대응 환경 교육, 돌봄·방과후학교. 특색교육: 창평 의(義) - 함께 알아가는 우리 지역의 가치, 창평초 하모니 오케스트라",
+     "url": "https://changpyeong.jge.es.kr/common/nttEditorImgView.do?imgKey=5ae7ef57d45d50ab084ef721c21cfb76",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "교육중점활동: 독서 인문 교육, AI·SW 교육, 기후위기 대응 환경 교육, 돌봄·방과후학교. 특색교육: 창평 의(義) - 함께 알아가는 우리 지역의 가치, 창평초 하모니 오케스트라",
+     "url": "https://changpyeong.jge.es.kr/common/nttEditorImgView.do?imgKey=5ae7ef57d45d50ab084ef721c21cfb76",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "교육중점활동: 독서 인문 교육, AI·SW 교육, 기후위기 대응 환경 교육, 돌봄·방과후학교. 특색교육: 창평 의(義) - 함께 알아가는 우리 지역의 가치, 창평초 하모니 오케스트라",
+     "url": "https://changpyeong.jge.es.kr/common/nttEditorImgView.do?imgKey=5ae7ef57d45d50ab084ef721c21cfb76",
+     "kind": "image"
+    },
+    {
+     "tag": "돌봄",
+     "score": 1,
+     "evidence": "교육중점활동: 독서 인문 교육, AI·SW 교육, 기후위기 대응 환경 교육, 돌봄·방과후학교. 특색교육: 창평 의(義) - 함께 알아가는 우리 지역의 가치, 창평초 하모니 오케스트라",
+     "url": "https://changpyeong.jge.es.kr/common/nttEditorImgView.do?imgKey=5ae7ef57d45d50ab084ef721c21cfb76",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000856",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 3,
+     "evidence": "특색교육: 바다와 함께 서산에서 세계로! 해양교육특성화 프로젝트 — 해양 생태 체험 및 탐방, 해상안전체험, 요트교실·해양레포츠, 바다 환경 정화활동, 해양쓰레기 업사이클링",
+     "url": "https://mokposeosan.jge.es.kr/mokposeosan_es/cm/cntnts/cntntsView.do?mi=111672&cntntsId=111672",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000868",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 7,
+     "evidence": "특색교육: BOOK돋움 독서인문교육으로 배움과 삶을 연결하는 힘 키우기 — 독서·토론·글쓰기, 아침 사제동행 독서, 학교 도서관 중심 수업, 학생 글쓰기 작품 책 발간",
+     "url": "https://mokpoimsung.jge.es.kr/mokpoimsung_es/cm/cntnts/cntntsView.do?mi=109716&cntntsId=109716",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000941",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 7,
+     "evidence": "교육중점: 독서토론글쓰기 교육으로 독서인문소양 기르기, 사제동행 학교스포츠클럽 활동",
+     "url": "https://samhyangdong.jge.es.kr/samhyangdong_es/cm/cntnts/cntntsView.do?mi=129720&cntntsId=129720",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000946",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 1,
+     "evidence": "학교 특색 교육활동: 「책 읽는 소리가 들리는 교실」 운영을 통한 책과 친해지기 — 학년별 그림책 표현, 생각 공책 쓰기",
+     "url": "https://unnam.jge.es.kr/unnam_es/cm/cntnts/cntntsView.do?mi=141871&cntntsId=141871",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000942",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "체육·건강",
+     "score": 3,
+     "evidence": "특색교육 '나도! 수영을 잘 할 수 있어요.' — 1~6학년 전교생 연 30시간, 영법 수영과 생존수영, 강사 1명당 학생 5명 맞춤형 교육",
+     "url": "https://sambuk.jge.es.kr/common/nttEditorImgView.do?imgKey=46177114b91fff724a2a53f3fa66bf71",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000953",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "2품: 영어 회화(AI 펭톡, AI 음성 인식 발음 교정). 3품: 도전 활동으로 몸과 마음 키우기 — 학년별 자전거 활동, 등산, 숲 체험·생태교육",
+     "url": "https://cheonggyenam.jge.es.kr/common/nttEditorImgView.do?imgKey=132b93b10668c9b8c452ac4bf1d84aec",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "2품: 영어 회화(AI 펭톡, AI 음성 인식 발음 교정). 3품: 도전 활동으로 몸과 마음 키우기 — 학년별 자전거 활동, 등산, 숲 체험·생태교육",
+     "url": "https://cheonggyenam.jge.es.kr/common/nttEditorImgView.do?imgKey=132b93b10668c9b8c452ac4bf1d84aec",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140003272",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 5,
+     "evidence": "특색교육 과제1: 책 속 마음성장 여행 — 독서 마라톤, 독서 골든벨, 작가 초청 강연, 독서 기반 토론·글쓰기",
+     "url": "https://illo.jge.es.kr/illo_es/cm/cntnts/cntntsView.do?mi=89064&cntntsId=89064",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000966",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "체육·건강",
+     "score": 3,
+     "evidence": "중점교육활동: 하루 100분 신체 운동, 뉴스포츠 및 수영, 비만 예방 맞춤 프로그램, 텃밭 가꾸기",
+     "url": "https://hyeongyeongbuk.jge.es.kr/hyeongyeongbuk_es/cm/cntnts/cntntsView.do?mi=87947&cntntsId=88028",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001018",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "특색 교육: 사계절 도전활동으로 체력UP·감성UP·행복UP — 자전거 라이딩, 문화·예술 체험, 생존 수영·수영 마스터, 작가와의 만남, 인라인롤러, 스키 마스터 프로젝트",
+     "url": "https://nodong.jge.es.kr/common/nttEditorImgView.do?imgKey=f60fd58c610812717faf3b6a27c85504",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 3,
+     "evidence": "특색 교육: 사계절 도전활동으로 체력UP·감성UP·행복UP — 자전거 라이딩, 문화·예술 체험, 생존 수영·수영 마스터, 작가와의 만남, 인라인롤러, 스키 마스터 프로젝트",
+     "url": "https://nodong.jge.es.kr/common/nttEditorImgView.do?imgKey=f60fd58c610812717faf3b6a27c85504",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001020",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "특색교육: 학생자치로 이루는 작은 사회, 공감소통 교육공동체 프로젝트. 주요 교육활동: 문화예술 감수성",
+     "url": "https://deukryangnam.jge.es.kr/upload/deukryangnam_es/cntntsFile/img_db87v4049=bav8f=45vfb=afvbc=a780vb2c2vf496_v5424.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001024",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 8,
+     "evidence": "특색교육: 독서인문 교육을 통한 생각 키우기 — 한 학기 한 권 읽기, 독서인문교육 주간, 독서 2060, 보성공공도서관 연계 독서교육",
+     "url": "https://miryeok.jge.es.kr/miryeok_es/cm/cntnts/cntntsView.do?mi=106452&cntntsId=106452",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001041",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "교육중점: 다양한 문화예술 체험, 건강한 몸과 마음 기르기",
+     "url": "https://yedang.jge.es.kr/yedang_es/cm/cntnts/cntntsView.do?mi=146990&cntntsId=146990",
+     "kind": "html"
+    },
+    {
+     "tag": "생태환경",
+     "score": 4,
+     "evidence": "특색 교육 활동: 우리 고장 탐사 프로젝트 — 농사 체험활동과 생태탐사로 생태적 감수성 기르기, 밭작물 심기·수확, 숲·호수체험, 3보향 얼 계승(소리와 풍류, 녹차 체험)",
+     "url": "https://yedang.jge.es.kr/yedang_es/cm/cntnts/cntntsView.do?mi=146992&cntntsId=146992",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001050",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "교육중점: 마을교육공동체, 생각을 키우는 독서·토론활동, 문화예술 체험활동",
+     "url": "https://joseong.jge.es.kr/joseong_es/cm/cntnts/cntntsView.do?mi=100152&cntntsId=100152",
+     "kind": "html"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 4,
+     "evidence": "SW선도학교(2018): 학교특색교육(SW교육) 연계, 방과후학교 SW교실, 엔트리·햄스터봇 피지컬 컴퓨팅, 아두이노",
+     "url": "https://joseong.jge.es.kr/images/web/joseong_es/sub/img060402.png",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "교육중점: 마을교육공동체, 생각을 키우는 독서·토론활동, 문화예술 체험활동",
+     "url": "https://joseong.jge.es.kr/joseong_es/cm/cntnts/cntntsView.do?mi=100152&cntntsId=100152",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001142",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 3,
+     "evidence": "특색교육1: 생태감수성을 기르는 '흑두루미 논 가꾸기 프로젝트'(친환경 유기농 벼농사, 연간 50시간). 특색교육2: '학년 도전 활동' — 걷기, 등산, 인라인 스케이트, 자전거, 철인2종(자전거·수영)",
+     "url": "https://suncheoninan.jge.es.kr/suncheoninan_es/cm/cntnts/cntntsView.do?mi=140824&cntntsId=140824",
+     "kind": "html"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 1,
+     "evidence": "특색교육1: 생태감수성을 기르는 '흑두루미 논 가꾸기 프로젝트'(친환경 유기농 벼농사, 연간 50시간). 특색교육2: '학년 도전 활동' — 걷기, 등산, 인라인 스케이트, 자전거, 철인2종(자전거·수영)",
+     "url": "https://suncheoninan.jge.es.kr/suncheoninan_es/cm/cntnts/cntntsView.do?mi=140824&cntntsId=140824",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001145",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "특색교육: 승주윈드오케스트라 운영(3~6학년 악기 연주, 주 4회 방과후). 인성쑥쑥 프로젝트(동화 읽기, 마음정원, 다도)",
+     "url": "https://seungju.jge.es.kr/seungju_es/cm/cntnts/cntntsView.do?mi=136145&cntntsId=136145",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001148",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "교육중점: 예술교육. 특색교육활동: 순천월평유적지 선사에서 미래로 프로젝트(유적 체험, 글쓰기, 창작 동요), 외서초 행복동행 오케스트라 운영(전교생)",
+     "url": "https://sc-oeseo.jge.es.kr/images/web/sc-oeseo_es/sub/img0104.png",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 1,
+     "evidence": "교육중점: 예술교육. 특색교육활동: 순천월평유적지 선사에서 미래로 프로젝트(유적 체험, 글쓰기, 창작 동요), 외서초 행복동행 오케스트라 운영(전교생)",
+     "url": "https://sc-oeseo.jge.es.kr/images/web/sc-oeseo_es/sub/img0104.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001151",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 7,
+     "evidence": "특색교육 과제1. 건강한 삶을 배우는 도전활동: 걷기 50리, 인라인 100리, 자전거 200리, 마을 산 오르기. 과제2. 마을을 살리는 친환경 생태교육: 텃밭 가꾸기, 맨발걷기 생태체험, 마을 생태계 탐방",
+     "url": "https://juam.jge.es.kr/images/web/juam_es/sub/img0105.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001153",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "AI·SW",
+     "score": 1,
+     "evidence": "학교특색활동: 도전! 나도 작가 — 전교생 그림책 만들기, 디지털드로잉 4-8컷 만화, 독서 및 지역 문화 콘텐츠 제작",
+     "url": "https://changchoncho.jge.es.kr/changchoncho_es/cm/cntnts/cntntsView.do?mi=50752&cntntsId=50752",
+     "kind": "html"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "학교특색활동: 도전! 나도 작가 — 전교생 그림책 만들기, 디지털드로잉 4-8컷 만화, 독서 및 지역 문화 콘텐츠 제작",
+     "url": "https://changchoncho.jge.es.kr/changchoncho_es/cm/cntnts/cntntsView.do?mi=50752&cntntsId=50752",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001157",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 5,
+     "evidence": "학교 특색교육 '마을과 잇다': 생태 놀이, 기후 환경교육, 탄소 중립 교육, 텃밭 가꾸기, 순천 그림책 도서관 나들이",
+     "url": "https://hrong.jge.es.kr/hrong_es/cm/cntnts/cntntsView.do?mi=83959&cntntsId=83959",
+     "kind": "html"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 3,
+     "evidence": "학교 특색교육 '마을과 잇다': 생태 놀이, 기후 환경교육, 탄소 중립 교육, 텃밭 가꾸기, 순천 그림책 도서관 나들이",
+     "url": "https://hrong.jge.es.kr/hrong_es/cm/cntnts/cntntsView.do?mi=83959&cntntsId=83959",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001162",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "민주시민학교: 마을생태텃밭, 학생 주도 학교 공간 수업, 학생자치 활성화",
+     "url": "https://hwangjeon.jge.es.kr/images/web/hwangjeon_es/sub/img0501.png",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "방과후학교: 태권도, 컴퓨터, 영어, 난타, 피아노, 미술, 로봇코딩 / 돌봄",
+     "url": "https://hwangjeon.jge.es.kr/hwangjeon_es/cm/cntnts/cntntsView.do?mi=85787&cntntsId=85787",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001248",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 4,
+     "evidence": "학교특색 1: 다도해 생태 프로젝트(다도해 생태 체험학습, 사계절 생태 프로젝트, 저탄소 녹색생활, 자원순환). 특색 2: INK 프로젝트로 나도 작가 되기(창의 글쓰기, 책 출판회). 교육중점: 독서·토론 교육의 활성화",
+     "url": "https://docho.jge.es.kr/docho_es/cm/cntnts/cntntsView.do?mi=56734&cntntsId=56734",
+     "kind": "html"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 3,
+     "evidence": "학교특색 1: 다도해 생태 프로젝트(다도해 생태 체험학습, 사계절 생태 프로젝트, 저탄소 녹색생활, 자원순환). 특색 2: INK 프로젝트로 나도 작가 되기(창의 글쓰기, 책 출판회). 교육중점: 독서·토론 교육의 활성화",
+     "url": "https://docho.jge.es.kr/docho_es/cm/cntnts/cntntsView.do?mi=56734&cntntsId=56734",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001253",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 5,
+     "evidence": "특색 교육 활동: 학교-마을과 함께 하는 뚜르드 비금 — 섬생태연구소·조류생태학교 연계 생태체험, 다도해국립해상공원 연계 환경교육, 학교 텃밭, 자전거 마을 탐방",
+     "url": "https://sa-bigeum.jge.es.kr/sa-bigeum_es/cm/cntnts/cntntsView.do?mi=127965&cntntsId=127965",
+     "kind": "html"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "중점 교육 활동: 독서·토론 글쓰기, 디지털 배움터 운영(코딩, AR, VR교육), 다양한 스포츠 활동",
+     "url": "https://sa-bigeum.jge.es.kr/sa-bigeum_es/cm/cntnts/cntntsView.do?mi=127964&cntntsId=127964",
+     "kind": "html"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 3,
+     "evidence": "중점 교육 활동: 독서·토론 글쓰기, 디지털 배움터 운영(코딩, AR, VR교육), 다양한 스포츠 활동",
+     "url": "https://sa-bigeum.jge.es.kr/sa-bigeum_es/cm/cntnts/cntntsView.do?mi=127964&cntntsId=127964",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001271",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 1,
+     "evidence": "특색교육: 글로벌 리더를 꿈꾸는 장한 암태인 프로젝트 — 독서 인증제, 1인 1악기 인증제, 우리 고장·도시 문화·해외 문화 체험학습",
+     "url": "https://amtae.jge.es.kr/upload/amtae_es/cntntsFile/img_cf19v0c9e=11v8b=48v8d=8bv60=c1c9vda69v098d_v4615.jpg",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001277",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "학교특색: 생각의 날개, 도전의 발걸음으로 삶의 주인공 되기 — 인문활동(학년별 동화·문학·위인전·인문철학 읽기), 도전활동(줄넘기, 자전거, 인라인스케이트, 배드민턴, 탁구, 클라이밍)",
+     "url": "https://aphae.jge.es.kr/common/nttEditorImgView.do?imgKey=66a11fd347dc32e8c81d587437740cab",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 1,
+     "evidence": "학교특색: 생각의 날개, 도전의 발걸음으로 삶의 주인공 되기 — 인문활동(학년별 동화·문학·위인전·인문철학 읽기), 도전활동(줄넘기, 자전거, 인라인스케이트, 배드민턴, 탁구, 클라이밍)",
+     "url": "https://aphae.jge.es.kr/common/nttEditorImgView.do?imgKey=66a11fd347dc32e8c81d587437740cab",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001282",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "특색교육: 몸과 마음이 자라는 봄봄 도전 활동 — 인라인 스케이트, 자전거, 승마 / 하루 30분 연간 60권 읽기, 한 학교 한 책 읽기, 질문하고 토론하는 독서인문교육. 작은학교 특색: 문화·예술·진로 프로그램",
+     "url": "https://imjanam.jge.es.kr/common/nttEditorImgView.do?imgKey=b3df0d516d45475780325252b8c35e8f",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 4,
+     "evidence": "특색교육: 몸과 마음이 자라는 봄봄 도전 활동 — 인라인 스케이트, 자전거, 승마 / 하루 30분 연간 60권 읽기, 한 학교 한 책 읽기, 질문하고 토론하는 독서인문교육. 작은학교 특색: 문화·예술·진로 프로그램",
+     "url": "https://imjanam.jge.es.kr/common/nttEditorImgView.do?imgKey=b3df0d516d45475780325252b8c35e8f",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001291",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "교육중점: '한 학기 한 권 읽기', 교육과정과 연계한 '독서인문교육', 디지털 활용 교육, 건강 체력 교실 운영",
+     "url": "https://jangsan.jge.es.kr/sa-jangsan_es/cm/cntnts/cntntsView.do?mi=128203&cntntsId=128203",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001310",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "노력중심: 독서·토론교육과 창의성 교육 강화",
+     "url": "https://palgeum.jge.es.kr/palgeum_es/cm/cntnts/cntntsView.do?mi=126652&cntntsId=126652",
+     "kind": "html"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 1,
+     "evidence": "특색교육: 놀이로 행복하고 배움으로 감동받는 놀이학교 — 전교생 건강놀이 프로그램, 토요스포츠 프로그램, 계절놀이 및 체험활동",
+     "url": "https://palgeum.jge.es.kr/palgeum_es/cm/cntnts/cntntsView.do?mi=126653&cntntsId=126653",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140003479",
+   "status": "empty",
+   "checked_on": "2026-12-04",
+   "tags": []
+  },
+  {
+   "id": "si-S140001392",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "특색교육: 사계절 행복 찾기 프로젝트(과학체험·생태교육, 생존수영·해양 안전체험, 문화 예술체험·독서행사, SW체험), 자신만만 경호 골프!(전교생 골프방과후학교 주 2회)",
+     "url": "https://gyeongho.jge.es.kr/gyeongho_es/cm/cntnts/cntntsView.do?mi=75032&cntntsId=75032",
+     "kind": "html"
+    },
+    {
+     "tag": "생태환경",
+     "score": 1,
+     "evidence": "특색교육: 사계절 행복 찾기 프로젝트(과학체험·생태교육, 생존수영·해양 안전체험, 문화 예술체험·독서행사, SW체험), 자신만만 경호 골프!(전교생 골프방과후학교 주 2회)",
+     "url": "https://gyeongho.jge.es.kr/gyeongho_es/cm/cntnts/cntntsView.do?mi=75032&cntntsId=75032",
+     "kind": "html"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 1,
+     "evidence": "특색교육: 사계절 행복 찾기 프로젝트(과학체험·생태교육, 생존수영·해양 안전체험, 문화 예술체험·독서행사, SW체험), 자신만만 경호 골프!(전교생 골프방과후학교 주 2회)",
+     "url": "https://gyeongho.jge.es.kr/gyeongho_es/cm/cntnts/cntntsView.do?mi=75032&cntntsId=75032",
+     "kind": "html"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 1,
+     "evidence": "특색교육: 사계절 행복 찾기 프로젝트(과학체험·생태교육, 생존수영·해양 안전체험, 문화 예술체험·독서행사, SW체험), 자신만만 경호 골프!(전교생 골프방과후학교 주 2회)",
+     "url": "https://gyeongho.jge.es.kr/gyeongho_es/cm/cntnts/cntntsView.do?mi=75032&cntntsId=75032",
+     "kind": "html"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 1,
+     "evidence": "특색교육: 사계절 행복 찾기 프로젝트(과학체험·생태교육, 생존수영·해양 안전체험, 문화 예술체험·독서행사, SW체험), 자신만만 경호 골프!(전교생 골프방과후학교 주 2회)",
+     "url": "https://gyeongho.jge.es.kr/gyeongho_es/cm/cntnts/cntntsView.do?mi=75032&cntntsId=75032",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001405",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "학교특색: 예술 체험으로 감성을 기르는 백초 — 방과후 그리기부·현악기부(바이올린, 첼로), 1인 1악기, 우쿨렐레·감성전통놀이 동아리, 백초갤러리",
+     "url": "https://baekcho.jge.es.kr/backcho_es/cm/cntnts/cntntsView.do?mi=42370&cntntsId=42370",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001407",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "특색과제1: 독서교육 활성화를 통한 사고력 기르기. 과제2: 골프교육을 통한 자신감 기르기. 교육중점: 다문화 이해 교육, 문화예술 감성 기르기",
+     "url": "https://bongdeok.jge.es.kr/bongdeok_es/cm/cntnts/cntntsView.do?mi=46910&cntntsId=46910",
+     "kind": "html"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 1,
+     "evidence": "특색과제1: 독서교육 활성화를 통한 사고력 기르기. 과제2: 골프교육을 통한 자신감 기르기. 교육중점: 다문화 이해 교육, 문화예술 감성 기르기",
+     "url": "https://bongdeok.jge.es.kr/bongdeok_es/cm/cntnts/cntntsView.do?mi=46910&cntntsId=46910",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140005331",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 1,
+     "evidence": "학교 특색 교육 활동: 나도 그림책 작가 활동으로 소통하기, 건강 체력 교실 운영. 실천과제: 특수교육(통합교육) 연구학교, 방과후학교, 학교스포츠클럽, 교육복지 우선지원 사업",
+     "url": "https://yssungsan.jge.es.kr/upload/yssungsan_es/cntntsFile/img_f657vb1af=52v08=4bv83=a4v18=3d07vf976v9cf6_v1442.png",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 2,
+     "evidence": "학교 특색 교육 활동: 나도 그림책 작가 활동으로 소통하기, 건강 체력 교실 운영. 실천과제: 특수교육(통합교육) 연구학교, 방과후학교, 학교스포츠클럽, 교육복지 우선지원 사업",
+     "url": "https://yssungsan.jge.es.kr/upload/yssungsan_es/cntntsFile/img_f657vb1af=52v08=4bv83=a4v18=3d07vf976v9cf6_v1442.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140004138",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "특색교육: 놀이중심 SW와 함께 『스마트역량 UP』 — 1~6학년 소프트웨어교육, 언플러그드·엔트리봇, 프로그래밍 페스티벌",
+     "url": "https://ys-shinpung.jge.es.kr/shinpung_es/cm/cntnts/cntntsView.do?mi=137057&cntntsId=137057",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001434",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 3,
+     "evidence": "교육중점: 독서·토론·글쓰기 교육 활성화",
+     "url": "https://yeosubs.jge.es.kr/yeosubs_es/cm/cntnts/cntntsView.do?mi=151426&cntntsId=151426",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001436",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 6,
+     "evidence": "특색교육: 독서인문 바탕위에 예술의 꿈을 펼치는 행복교육활동 — 아침 독서 동아리, 한 학기 온 책 읽기, 문화예술 체험, 공연·전시 감상, 피아노·오카리나",
+     "url": "https://ysbuk.jge.es.kr/ysbuk_es/cm/cntnts/cntntsView.do?mi=157010&cntntsId=157010",
+     "kind": "html"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 6,
+     "evidence": "특색교육: 독서인문 바탕위에 예술의 꿈을 펼치는 행복교육활동 — 아침 독서 동아리, 한 학기 온 책 읽기, 문화예술 체험, 공연·전시 감상, 피아노·오카리나",
+     "url": "https://ysbuk.jge.es.kr/ysbuk_es/cm/cntnts/cntntsView.do?mi=157010&cntntsId=157010",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001445",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 3,
+     "evidence": "특색 교육활동: 고운 소리 한 마음 활동으로 예술·감성 역량 기르기(오카리나·리코더 합주), 체험 중심 자전거 교육으로 건강·안전 역량 기르기. 교육중점: 문화예술 감성 교육",
+     "url": "https://jinnam.jge.es.kr/jinnam_e-wut/cm/cntnts/cntntsView.do?mi=96696&cntntsId=96696",
+     "kind": "html"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "특색 2. 체험·탐구 중심 AI·SW 교육으로 문제해결력 기르기",
+     "url": "https://jinnam.jge.es.kr/jinnam_e-wut/cm/cntnts/cntntsView.do?mi=96704&cntntsId=96704",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001462",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 4,
+     "evidence": "교육중점: 생각 키움! 독서인문교육, 문화예술교육, 생태전환교육. 특색교육활동: 여수 학생작가학교 — 독서, 토론, 글쓰기, 1인 1그림책 창작. 지역 역사 연계 독서인문교육 연구학교",
+     "url": "https://ys-hwayang.jge.es.kr/common/nttEditorImgView.do?imgKey=a762a3892fce18ce47183b66ec9b808a",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 1,
+     "evidence": "교육중점: 생각 키움! 독서인문교육, 문화예술교육, 생태전환교육. 특색교육활동: 여수 학생작가학교 — 독서, 토론, 글쓰기, 1인 1그림책 창작. 지역 역사 연계 독서인문교육 연구학교",
+     "url": "https://ys-hwayang.jge.es.kr/common/nttEditorImgView.do?imgKey=a762a3892fce18ce47183b66ec9b808a",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 3,
+     "evidence": "방과후학교: 국악 오케스트라(대금, 피리, 아쟁, 가야금, 해금, 타악), 스포츠, 컴퓨터(AI 이해·활용, 코딩 로봇), 독서·논술",
+     "url": "https://ys-hwayang.jge.es.kr/ys-hwayang_es/cm/cntnts/cntntsView.do?mi=155764&cntntsId=155764",
+     "kind": "html"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 9,
+     "evidence": "교육중점: 생각 키움! 독서인문교육, 문화예술교육, 생태전환교육. 특색교육활동: 여수 학생작가학교 — 독서, 토론, 글쓰기, 1인 1그림책 창작. 지역 역사 연계 독서인문교육 연구학교",
+     "url": "https://ys-hwayang.jge.es.kr/common/nttEditorImgView.do?imgKey=a762a3892fce18ce47183b66ec9b808a",
+     "kind": "image"
+    },
+    {
+     "tag": "돌봄",
+     "score": 2,
+     "evidence": "초등 돌봄교실 운영: 오후 돌봄 1~4학년 희망자, 방학 중 운영",
+     "url": "https://ys-hwayang.jge.es.kr/ys-hwayang_es/cm/cntnts/cntntsView.do?mi=155768&cntntsId=155768",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001437",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 8,
+     "evidence": "학교 특색 교육: 마음의 양식을 채우는 독서교육 — 독서·인문교육 수업 활성화, 독서광 프로그램",
+     "url": "https://yeosuseo.jge.es.kr/upload/yosuseo_es/cntntsFile/img_c34dv4079=25vac=44v5c=a6v9d=d909vca81v90d7_v4972.jpg",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001463",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": []
+  },
+  {
+   "id": "si-S140003499",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "교육중점: 감성·문화예술교육, 마을과 함께하는 교육. 특색교육: 마을과 함께하는 묘량마을 교육과정 운영(마을학교 연계)",
+     "url": "https://myjungang.jge.es.kr/upload/myjungang_es/cntntsFile/img_6fa1v392c=0bv8c=42v55=86v58=1438vd584v4f42_v236.jpg",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "선도학교: 인성 중심 독서·토론 수업을 통한 미래핵심역량 기르기",
+     "url": "https://myjungang.jge.es.kr/myjungang_es/cm/cntnts/cntntsView.do?mi=10212952&cntntsId=20249399",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001670",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 3,
+     "evidence": "자연 생태 체험 중심 생태 감수성. 특색 교육 활동: 마을과 함께 여는 배움 프로그램",
+     "url": "https://daema.jge.es.kr/common/nttEditorImgView.do?imgKey=513cc173858a9dc6ea80d8c4d5429e0c",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 3,
+     "evidence": "특색교육: 4S 도전 활동으로 체력 UP — 인라인스케이트, 수영 집중교육(강사 1인당 3~4명, 생존수영), 스키캠프",
+     "url": "https://daema.jge.es.kr/daema_es/cm/cntnts/cntntsView.do?mi=54336&cntntsId=54336",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001681",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "특색교육활동: '체력 & 자신감 UP' 굴비골에서 놀아요 — 아침 건강 10분 걷기, 도전 음악줄넘기, 스포츠 주간 / 웃·끼·자 공연(노래, 춤, 악기 연주)",
+     "url": "https://beobseongpo.jge.es.kr/beobseong_es/cm/cntnts/cntntsView.do?mi=43709&cntntsId=43709",
+     "kind": "html"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 3,
+     "evidence": "특색교육활동: '체력 & 자신감 UP' 굴비골에서 놀아요 — 아침 건강 10분 걷기, 도전 음악줄넘기, 스포츠 주간 / 웃·끼·자 공연(노래, 춤, 악기 연주)",
+     "url": "https://beobseongpo.jge.es.kr/beobseong_es/cm/cntnts/cntntsView.do?mi=43709&cntntsId=43709",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001700",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": []
+  },
+  {
+   "id": "si-S140001752",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": []
+  },
+  {
+   "id": "si-S140001753",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 3,
+     "evidence": "특색교육활동: 행복한 도포모꼬지 — 생태 체험(텃밭 가꾸기, 농장 체험, 월출산 숲사랑 체험), 다도 체험, 자전거 하이킹",
+     "url": "https://dopocho.jge.es.kr/dopocho_es/cm/cntnts/cntntsView.do?mi=59291&cntntsId=59291",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001763",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 7,
+     "evidence": "특색교육 2: 독서·토론 교육 활동을 통한 자기표현 능력 신장 — 아침 독서, 독서인문 동아리, 지역사회 연계 독서프로그램, 글쓰기 교육",
+     "url": "https://ya-seochang.jge.es.kr/common/nttEditorImgView.do?imgKey=9599f1d56ed0d38e06930a3d06d44f85",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001775",
+   "status": "excluded",
+   "reason": "같은 홈페이지 또는 다른 학교급 주소로 이어져 확인 필요"
+  },
+  {
+   "id": "si-S140001765",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 3,
+     "evidence": "또바기와 함께 성장하는 배움공동체 — 생태시민으로 자라는 또바기(탄소중립주간, 생태전환교육), 마을 연계 프로젝트",
+     "url": "https://sijong.jge.es.kr/common/nttEditorImgView.do?imgKey=a1027a901ac7d93034257c5553740960",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "방과후학교: 돌봄교실, 바이올린, 놀이체육, 배드민턴, 풋살, 사물놀이, 소프트웨어(AI실)",
+     "url": "https://sijong.jge.es.kr/sijong_es/cm/cntnts/cntntsView.do?mi=137373&cntntsId=137373",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001829",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "초·중 통합운영학교 연구학교(2025~2027): 독서인문교육, 생태교육, 진로교육을 조화롭게 구성한 금당팔경 초·중이음 교육과정",
+     "url": "https://kumdang.jge.ms.kr/kumdang_ms/cm/cntnts/cntntsView.do?mi=103678&cntntsId=103678",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001832",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "체육·건강",
+     "score": 2,
+     "evidence": "방과후학교: 창의미술, 영어회화, 피아노, 컴퓨터, 방송댄스, 뉴스포츠, AI",
+     "url": "https://geumildong.jge.es.kr/geumildong_es/cm/cntnts/cntntsView.do?mi=62741&cntntsId=62741",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001835",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 4,
+     "evidence": "특색교육: 감성 예술 활동을 통한 고운 심성 기르기 — 무용, 1인 1악기, 사진·연극·공예동아리, 금모래예술제, 금모래갤러리",
+     "url": "https://geumil.jge.es.kr/images/web/geumil_es/sub/img0202.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001844",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 7,
+     "evidence": "교육중점: 독서·토론교육, 생태환경교육 강화. 특색교육활동: 기후변화 환경교육을 담은 갈꽃 섬 생태 친화 교육 프로그램 — 생태 친화 체험 학습, 에코 활동, 생태친화 프로젝트수업",
+     "url": "https://nohwabuk.jge.es.kr/images/web/nohwabuk_es/sub/img0104.png",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "교육중점: 독서·토론교육, 생태환경교육 강화. 특색교육활동: 기후변화 환경교육을 담은 갈꽃 섬 생태 친화 교육 프로그램 — 생태 친화 체험 학습, 에코 활동, 생태친화 프로젝트수업",
+     "url": "https://nohwabuk.jge.es.kr/images/web/nohwabuk_es/sub/img0104.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001846",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 3,
+     "evidence": "실천과제: 독서인문교육, 문화예술 교육, 도전하고 성장하는 스포츠교육, SDGs 유네스코교육",
+     "url": "https://nohwa.jge.es.kr/upload/nohwa_es/cntntsFile/img_c41dv0c42=d9v30=42v93=b7v04=5752vf02fv77fb_v5865.jpg",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "특색교육 1: 해양생태 애(愛)해(海)라 교육 — 월별 해양생태 탐구, 해양쓰레기, 해양플로깅. 특색교육 2: 유네스코문화유산 체험학습",
+     "url": "https://nohwa.jge.es.kr/nohwa_es/cm/cntnts/cntntsView.do?mi=123699&cntntsId=123699",
+     "kind": "html"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 3,
+     "evidence": "실천과제: 독서인문교육, 문화예술 교육, 도전하고 성장하는 스포츠교육, SDGs 유네스코교육",
+     "url": "https://nohwa.jge.es.kr/upload/nohwa_es/cntntsFile/img_c41dv0c42=d9v30=42v93=b7v04=5752vf02fv77fb_v5865.jpg",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 3,
+     "evidence": "방과후학교: 뉴스포츠, 방송댄스, 장구교실, 플룻, 그림책으로 떠나는 세계여행, 원어민 영어, 배드민턴, 미술",
+     "url": "https://nohwa.jge.es.kr/common/nttEditorImgView.do?imgKey=032ac7b43bb90e1bf78a56c2718cf5d9",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001852",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 4,
+     "evidence": "학교특색 교육활동: 보길을 가꾸는 해양·생태환경, 건강·교통안전 교육 — 해양 환경 정화, 탄소 중립 주간, 자전거 타기 심폐지구력 증진",
+     "url": "https://bogil.jge.es.kr/bogil_es/cm/cntnts/cntntsView.do?mi=45924&cntntsId=45924",
+     "kind": "html"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "교육중점: 통합적 독서·토론 교육, 도란도란 건강증진 프로그램",
+     "url": "https://bogil.jge.es.kr/common/nttEditorImgView.do?imgKey=bf6b70346a9afe8146efec50cd744053",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001853",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 4,
+     "evidence": "특색 교육: 독서로 질문과 적용하는 힘 키우기(독서-글쓰기, 책 필사, 하루 독서 2060), 마을교육: 내 고장 제대로 알기(바다 체험, 해조류박람회)",
+     "url": "https://sangyong.jge.es.kr/common/nttEditorImgView.do?imgKey=c9003e77f53068cfb8ee1d0422ad060c",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001859",
+   "status": "empty",
+   "checked_on": "2026-12-04",
+   "tags": []
+  },
+  {
+   "id": "si-S140001878",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 1,
+     "evidence": "특색교육: 세상을 바꾸는 해피타임, 독서·건강 키움 프로젝트",
+     "url": "https://cheonghae.jge.es.kr/common/nttEditorImgView.do?imgKey=9ec4dd26aa3312986f4c1b7b229f5dd0",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001921",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 4,
+     "evidence": "특색교육활동: 문화·예술·진로 프로그램 — 1인 1악기, 앙상블 공연, 골프장 체험, SW·AI 교육 프로그램 / 생태·환경 프로그램",
+     "url": "https://donghwa.jge.es.kr/donghwa_es/cm/cntnts/cntntsView.do?mi=58950&cntntsId=58950",
+     "kind": "html"
+    },
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "특색교육활동: 문화·예술·진로 프로그램 — 1인 1악기, 앙상블 공연, 골프장 체험, SW·AI 교육 프로그램 / 생태·환경 프로그램",
+     "url": "https://donghwa.jge.es.kr/donghwa_es/cm/cntnts/cntntsView.do?mi=58950&cntntsId=58950",
+     "kind": "html"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "특색교육활동: 문화·예술·진로 프로그램 — 1인 1악기, 앙상블 공연, 골프장 체험, SW·AI 교육 프로그램 / 생태·환경 프로그램",
+     "url": "https://donghwa.jge.es.kr/donghwa_es/cm/cntnts/cntntsView.do?mi=58950&cntntsId=58950",
+     "kind": "html"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 2,
+     "evidence": "초등 돌봄·방과후: 돌봄(창의수학, 뉴스포츠, 골프, 피아노, 합창), 방과후(앙상블 바이올린·플루트·첼로, 뮤지컬, 골프, 이중언어 영어·베트남어)",
+     "url": "https://donghwa.jge.es.kr/common/nttEditorImgView.do?imgKey=d7375f54f755e25c3c7f9b97403b7bb2",
+     "kind": "image"
+    },
+    {
+     "tag": "돌봄",
+     "score": 2,
+     "evidence": "초등 돌봄·방과후: 돌봄(창의수학, 뉴스포츠, 골프, 피아노, 합창), 방과후(앙상블 바이올린·플루트·첼로, 뮤지컬, 골프, 이중언어 영어·베트남어)",
+     "url": "https://donghwa.jge.es.kr/common/nttEditorImgView.do?imgKey=d7375f54f755e25c3c7f9b97403b7bb2",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001929",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "특색교육: 예술감성교육으로 꿈·열정·도전 UP! — 사진과 영상교육, 악기 연주",
+     "url": "https://samseo.jge.es.kr/samseo_es/cm/cntnts/cntntsView.do?mi=129979&cntntsId=129979",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001882",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "역점교육: 마을 연계 친환경생태교육, 학생자치활동",
+     "url": "https://hwaheung.jge.es.kr/images/web/hwahuing_es/sub/img0201_03.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001931",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "중점 교육활동: 문화예술교육, 생태 환경 감수성. 특색교육활동: 글로벌 인재육성을 위한 미래형 영어교육 'MAY I AI?'",
+     "url": "https://js-yaksu.jge.es.kr/common/nttEditorImgView.do?imgKey=6cfc2198134ddcccf06d43fb607266bc",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "중점 교육활동: 문화예술교육, 생태 환경 감수성. 특색교육활동: 글로벌 인재육성을 위한 미래형 영어교육 'MAY I AI?'",
+     "url": "https://js-yaksu.jge.es.kr/common/nttEditorImgView.do?imgKey=6cfc2198134ddcccf06d43fb607266bc",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "중점 교육활동: 문화예술교육, 생태 환경 감수성. 특색교육활동: 글로벌 인재육성을 위한 미래형 영어교육 'MAY I AI?'",
+     "url": "https://js-yaksu.jge.es.kr/common/nttEditorImgView.do?imgKey=6cfc2198134ddcccf06d43fb607266bc",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001937",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "교육중점: 생태와 노작체험으로 삶 배우기, 다양한 신체활동, 환경보전활동, 문화 예술 체험 중심 방과후학교, 학교 텃밭 가꾸기. 특색교육: 자존감을 살리는 외발자전거 타기",
+     "url": "https://jinwondong.jge.es.kr/images/web/jinwondong_es/sub/img0203.png",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 3,
+     "evidence": "교육중점: 생태와 노작체험으로 삶 배우기, 다양한 신체활동, 환경보전활동, 문화 예술 체험 중심 방과후학교, 학교 텃밭 가꾸기. 특색교육: 자존감을 살리는 외발자전거 타기",
+     "url": "https://jinwondong.jge.es.kr/images/web/jinwondong_es/sub/img0203.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001970",
+   "status": "empty",
+   "checked_on": "2026-12-04",
+   "tags": []
+  },
+  {
+   "id": "si-S140001980",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "교육중점: 기후위기 환경 교육, 독서교육 활성화. 특색교육활동: 미래 DREAM 프로그램(진로)",
+     "url": "https://jh-anyang.jge.es.kr/jh-anyang_es/cm/cntnts/cntntsView.do?mi=94200&cntntsId=94200",
+     "kind": "html"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 1,
+     "evidence": "교육중점: 기후위기 환경 교육, 독서교육 활성화. 특색교육활동: 미래 DREAM 프로그램(진로)",
+     "url": "https://jh-anyang.jge.es.kr/jh-anyang_es/cm/cntnts/cntntsView.do?mi=94200&cntntsId=94200",
+     "kind": "html"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 2,
+     "evidence": "방과후학교: 방송댄스, 영어, 골프, 피아노, 미술회화, 뉴스포츠",
+     "url": "https://jh-anyang.jge.es.kr/jh-anyang_es/cm/cntnts/cntntsView.do?mi=94266&cntntsId=94266",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001981",
+   "status": "excluded",
+   "reason": "같은 홈페이지 또는 다른 학교급 주소로 이어져 확인 필요"
+  },
+  {
+   "id": "si-S140001985",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 5,
+     "evidence": "학교특색교육: 마을과 함께하는 친환경 스쿨 — 생태-eco(꿈농장, 생태환경교육), 건강-eco(골프, 승마 체험, 볼링), 예술감성-eco(국악·뮤지컬 감상, 문화 예술 동아리, 장동예술제). 자율사업: 독서인문",
+     "url": "https://jh-jangdong.jge.es.kr/common/nttEditorImgView.do?imgKey=49c18dbbef7142aa3abb3212fa11816c",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 4,
+     "evidence": "학교특색교육: 마을과 함께하는 친환경 스쿨 — 생태-eco(꿈농장, 생태환경교육), 건강-eco(골프, 승마 체험, 볼링), 예술감성-eco(국악·뮤지컬 감상, 문화 예술 동아리, 장동예술제). 자율사업: 독서인문",
+     "url": "https://jh-jangdong.jge.es.kr/common/nttEditorImgView.do?imgKey=49c18dbbef7142aa3abb3212fa11816c",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "학교특색교육: 마을과 함께하는 친환경 스쿨 — 생태-eco(꿈농장, 생태환경교육), 건강-eco(골프, 승마 체험, 볼링), 예술감성-eco(국악·뮤지컬 감상, 문화 예술 동아리, 장동예술제). 자율사업: 독서인문",
+     "url": "https://jh-jangdong.jge.es.kr/common/nttEditorImgView.do?imgKey=49c18dbbef7142aa3abb3212fa11816c",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001991",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 7,
+     "evidence": "특색교육: 3주체 생태환경교육 실천(친환경생태농사, 기후위기 대응교육, 탄소중립 중점학교), 도전! 자전거 활동",
+     "url": "https://jangheungnam.jge.es.kr/jangheungnam_es/cm/cntnts/cntntsView.do?mi=91210&cntntsId=91210",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001993",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "AI·SW",
+     "score": 1,
+     "evidence": "특색 교육 활동: 함께 성장하고 삶의 가치를 키우는 도전활동 — 스포츠 도전활동, 영어 도전활동, 디지털人 도전활동",
+     "url": "https://jangheung-seo.jge.es.kr/common/nttEditorImgView.do?imgKey=41fbc8af909d2b02c64cdff29cdbc990",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 1,
+     "evidence": "특색 교육 활동: 함께 성장하고 삶의 가치를 키우는 도전활동 — 스포츠 도전활동, 영어 도전활동, 디지털人 도전활동",
+     "url": "https://jangheung-seo.jge.es.kr/common/nttEditorImgView.do?imgKey=41fbc8af909d2b02c64cdff29cdbc990",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001995",
+   "status": "empty",
+   "checked_on": "2026-12-04",
+   "tags": []
+  },
+  {
+   "id": "si-S140002029",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 6,
+     "evidence": "특색교육: 삼나무 숲 생태 교실(숲 놀이, 산림 레포츠). 보배섬 문화·예술 프로젝트: 예술강사 코티칭, 숲속 음악회, 남도국악원 전통 문화·예술 체험, 밴드부, 강강술래",
+     "url": "https://jdgs.jge.es.kr/common/nttEditorImgView.do?imgKey=d1cc232e47f4b57f865c3a51b23c47b6",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 4,
+     "evidence": "특색교육: 삼나무 숲 생태 교실(숲 놀이, 산림 레포츠). 보배섬 문화·예술 프로젝트: 예술강사 코티칭, 숲속 음악회, 남도국악원 전통 문화·예술 체험, 밴드부, 강강술래",
+     "url": "https://jdgs.jge.es.kr/common/nttEditorImgView.do?imgKey=d1cc232e47f4b57f865c3a51b23c47b6",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002027",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "교육중점: 독서토론논술교육, 학교 체육교육과정, 스마트 교육. 특색교육활동: 4GO 온읽기를 통한 생각하는 힘 기르기",
+     "url": "https://gunnaebuk.jge.es.kr/images/web/gunnaebuk_es/sub/img0105.png",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 1,
+     "evidence": "교육중점: 독서토론논술교육, 학교 체육교육과정, 스마트 교육. 특색교육활동: 4GO 온읽기를 통한 생각하는 힘 기르기",
+     "url": "https://gunnaebuk.jge.es.kr/images/web/gunnaebuk_es/sub/img0105.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002036",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": []
+  },
+  {
+   "id": "si-S140002040",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 3,
+     "evidence": "특색교육: 오산 해오름 오케스트라 활동으로 예술 감성 가꾸기 — 3~6학년 오케스트라(현악·목관·금관·타악), 연 4회 이상 발표",
+     "url": "https://osan21.jge.es.kr/osan21_es/cm/cntnts/cntntsView.do?mi=126562&cntntsId=126562",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002050",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "경영방침: 생태환경교육, 돌봄교실, 전통문화예술교육, 독서·토론·글쓰기, SW 활용. 조도 특색교육: 책 읽기를 통한 창의적 사고력 기르기 — 사제동행 아침 독서, 독서인문 프로젝트, 슬로리딩, 별빛 야간 도서관, 독서·인문 축제",
+     "url": "https://jodo.jge.es.kr/images/web/jodo_es/sub/img0106.png",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "경영방침: 생태환경교육, 돌봄교실, 전통문화예술교육, 독서·토론·글쓰기, SW 활용. 조도 특색교육: 책 읽기를 통한 창의적 사고력 기르기 — 사제동행 아침 독서, 독서인문 프로젝트, 슬로리딩, 별빛 야간 도서관, 독서·인문 축제",
+     "url": "https://jodo.jge.es.kr/images/web/jodo_es/sub/img0106.png",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 1,
+     "evidence": "경영방침: 생태환경교육, 돌봄교실, 전통문화예술교육, 독서·토론·글쓰기, SW 활용. 조도 특색교육: 책 읽기를 통한 창의적 사고력 기르기 — 사제동행 아침 독서, 독서인문 프로젝트, 슬로리딩, 별빛 야간 도서관, 독서·인문 축제",
+     "url": "https://jodo.jge.es.kr/images/web/jodo_es/sub/img0106.png",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 9,
+     "evidence": "경영방침: 생태환경교육, 돌봄교실, 전통문화예술교육, 독서·토론·글쓰기, SW 활용. 조도 특색교육: 책 읽기를 통한 창의적 사고력 기르기 — 사제동행 아침 독서, 독서인문 프로젝트, 슬로리딩, 별빛 야간 도서관, 독서·인문 축제",
+     "url": "https://jodo.jge.es.kr/images/web/jodo_es/sub/img0106.png",
+     "kind": "image"
+    },
+    {
+     "tag": "돌봄",
+     "score": 1,
+     "evidence": "경영방침: 생태환경교육, 돌봄교실, 전통문화예술교육, 독서·토론·글쓰기, SW 활용. 조도 특색교육: 책 읽기를 통한 창의적 사고력 기르기 — 사제동행 아침 독서, 독서인문 프로젝트, 슬로리딩, 별빛 야간 도서관, 독서·인문 축제",
+     "url": "https://jodo.jge.es.kr/images/web/jodo_es/sub/img0106.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140003492",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 3,
+     "evidence": "특색교육: 전통과 기술을 잇는 디지털 창작학교 — AI진단 기반 개별화수업, 우리동네 예술학교(영상), 로봇코딩 동아리, 디지털 급수제, 진도 문화 유산 콘텐츠 제작",
+     "url": "https://jindoseo.jge.es.kr/common/nttEditorImgView.do?imgKey=0421e80a8921e86ac803bc98176d02cc",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "교육중점: 디지털 소양 기르기, 문화예술 체험하기, 기후위기에 대응하는 생태전환교육",
+     "url": "https://jindoseo.jge.es.kr/jindoseo_es/cm/cntnts/cntntsView.do?mi=96322&cntntsId=96322",
+     "kind": "html"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 6,
+     "evidence": "특색교육: 전통과 기술을 잇는 디지털 창작학교 — AI진단 기반 개별화수업, 우리동네 예술학교(영상), 로봇코딩 동아리, 디지털 급수제, 진도 문화 유산 콘텐츠 제작",
+     "url": "https://jindoseo.jge.es.kr/common/nttEditorImgView.do?imgKey=0421e80a8921e86ac803bc98176d02cc",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002103",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "특색교육: 나나활동으로 창의·인성 나래달기 — 감성중심 문화 예술 교육, 1인 1악기(오카리나, 리코더, 기타), SW 활용 성장 프로젝트",
+     "url": "https://ns.jge.es.kr/ns_es/cm/cntnts/cntntsView.do?mi=124698&cntntsId=124698",
+     "kind": "html"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 1,
+     "evidence": "특색교육: 나나활동으로 창의·인성 나래달기 — 감성중심 문화 예술 교육, 1인 1악기(오카리나, 리코더, 기타), SW 활용 성장 프로젝트",
+     "url": "https://ns.jge.es.kr/ns_es/cm/cntnts/cntntsView.do?mi=124698&cntntsId=124698",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002125",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "특색교육: 학생 주도 '이음 ON 데이' 월별 학교프로젝트(협동, 가족, 도전, AI, 예술), 마을교육공동체 협력",
+     "url": "https://ddhyanggyo.jge.es.kr/ddhyanggyo_es/cm/cntnts/cntntsView.do?mi=55766&cntntsId=55766",
+     "kind": "html"
+    },
+    {
+     "tag": "생태환경",
+     "score": 3,
+     "evidence": "프로그램: 환경·생태역사교육, 이음on데이(예술), 독서·인문 교육, AI·코딩 창의활동, 수영교실 운영, 생태놀이체험",
+     "url": "https://ddhyanggyo.jge.es.kr/common/nttEditorImgView.do?imgKey=aa89e012967257b1f1700ee23ac60a22",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 3,
+     "evidence": "프로그램: 환경·생태역사교육, 이음on데이(예술), 독서·인문 교육, AI·코딩 창의활동, 수영교실 운영, 생태놀이체험",
+     "url": "https://ddhyanggyo.jge.es.kr/common/nttEditorImgView.do?imgKey=aa89e012967257b1f1700ee23ac60a22",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "프로그램: 환경·생태역사교육, 이음on데이(예술), 독서·인문 교육, AI·코딩 창의활동, 수영교실 운영, 생태놀이체험",
+     "url": "https://ddhyanggyo.jge.es.kr/common/nttEditorImgView.do?imgKey=aa89e012967257b1f1700ee23ac60a22",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002116",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "교과: 독서인문교육 강화, 마을연계·생태환경 프로젝트, SW·AI 체험교육. 특색교육: 우리들의 이야기가 담긴 '월야 글수다' 발간",
+     "url": "https://wy.jge.es.kr/images/web/wy_es/sub/img_010501.png",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "교과: 독서인문교육 강화, 마을연계·생태환경 프로젝트, SW·AI 체험교육. 특색교육: 우리들의 이야기가 담긴 '월야 글수다' 발간",
+     "url": "https://wy.jge.es.kr/images/web/wy_es/sub/img_010501.png",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "교과: 독서인문교육 강화, 마을연계·생태환경 프로젝트, SW·AI 체험교육. 특색교육: 우리들의 이야기가 담긴 '월야 글수다' 발간",
+     "url": "https://wy.jge.es.kr/images/web/wy_es/sub/img_010501.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002162",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "특색교육: 365일 몸 튼튼 마음 튼튼(건강한 생활습관), Talk Talk 한 마산 영어학교. 교육중점: 꿈을 키우는 문화·예술·진로 활동",
+     "url": "https://hmasan.jge.es.kr/hmasan_es/cm/cntnts/cntntsView.do?mi=81373&cntntsId=81373",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002189",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "체육·건강",
+     "score": 3,
+     "evidence": "돌봄 프로그램(1~2학년): 흙놀이, 수영(수영장), 음악놀이, 전통놀이, 돌봄교실 월~금",
+     "url": "https://okcheon.jge.es.kr/okcheon_es/cm/cntnts/cntntsView.do?mi=124948&cntntsId=124948",
+     "kind": "html"
+    },
+    {
+     "tag": "돌봄",
+     "score": 2,
+     "evidence": "돌봄 프로그램(1~2학년): 흙놀이, 수영(수영장), 음악놀이, 전통놀이, 돌봄교실 월~금",
+     "url": "https://okcheon.jge.es.kr/okcheon_es/cm/cntnts/cntntsView.do?mi=124948&cntntsId=124948",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002190",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 4,
+     "evidence": "학교장 경영관: 문화예술과 생태 전환 교육으로 세계 민주 시민 육성. 탐독·탐탐으로 창의성 신장",
+     "url": "https://usuyeong.jge.es.kr/upload/usuyeong_es/cntntsFile/img_0a84ve30d=bdvc6=45vca=aevae=8613vcc1cv5f3a_v2331.png",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "독서·토론 수업, STEAM 수업. 방과후: 학생 뮤지컬부, 6남매 오케스트라, 외국어 교육",
+     "url": "https://usuyeong.jge.es.kr/images/web/usuyeong_es/sub/img0106_2.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002270",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 4,
+     "evidence": "특색 교육: 생각하는 힘을 키우는 '비봉 독서 마당'(아침 10분 독서, 독서 토론 글쓰기, 독서 인문 동아리), 탄소중립 친환경 '비봉 지킴이'(환경교육주간, 생태체험학습)",
+     "url": "https://neungju.jge.es.kr/common/nttEditorImgView.do?imgKey=0fd30aa06f411ad69b7363be85f586c4",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 7,
+     "evidence": "특색 교육: 생각하는 힘을 키우는 '비봉 독서 마당'(아침 10분 독서, 독서 토론 글쓰기, 독서 인문 동아리), 탄소중립 친환경 '비봉 지킴이'(환경교육주간, 생태체험학습)",
+     "url": "https://neungju.jge.es.kr/common/nttEditorImgView.do?imgKey=0fd30aa06f411ad69b7363be85f586c4",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002271",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 4,
+     "evidence": "교육중점: 문화예술 감성, Everyday Sports, 즐거운 놀이 활동",
+     "url": "https://dogokjung-ang.jge.es.kr/upload/dogokjung-ang_es/cntntsFile/img_5af5v96cf=1bv19=49vba=bevf0=84d0v1239va4c2_v6690.png",
+     "kind": "image"
+    },
+    {
+     "tag": "돌봄",
+     "score": 2,
+     "evidence": "방과후·돌봄: 돌봄교실, 피아노, 바이올린, 사물놀이, 코딩자격, 영어, 무용, 미술",
+     "url": "https://dogokjung-ang.jge.es.kr/dogokjung-ang_es/cm/cntnts/cntntsView.do?mi=57286&cntntsId=57286",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002272",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "특색교육: 도곡희망 Dream오케스트라(3~6학년 현악·관악·타악), '도곡북스토리' 독서 인문교육(사제동행 아침 독서, 작가와의 만남, 독서동아리, 그림책 만들기)",
+     "url": "https://hs-dogok.jge.es.kr/hs-dogok_es/cm/cntnts/cntntsView.do?mi=84194&cntntsId=84194",
+     "kind": "html"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "교육중점: AI 코스웨어 활용 맞춤형 교육, 디지털 아트 창작 교육, 학년별 도전활동(굴렁쇠, 인라인스케이트, 자전거)",
+     "url": "https://hs-dogok.jge.es.kr/hs-dogok_es/cm/cntnts/cntntsView.do?mi=84193&cntntsId=84193",
+     "kind": "html"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 5,
+     "evidence": "특색교육: 도곡희망 Dream오케스트라(3~6학년 현악·관악·타악), '도곡북스토리' 독서 인문교육(사제동행 아침 독서, 작가와의 만남, 독서동아리, 그림책 만들기)",
+     "url": "https://hs-dogok.jge.es.kr/hs-dogok_es/cm/cntnts/cntntsView.do?mi=84194&cntntsId=84194",
+     "kind": "html"
+    },
+    {
+     "tag": "돌봄",
+     "score": 2,
+     "evidence": "늘봄교실: 1~2학년 월~금 돌봄(바이올린, 골프, 피아노)",
+     "url": "https://hs-dogok.jge.es.kr/hs-dogok_es/cm/cntnts/cntntsView.do?mi=84204&cntntsId=20249905",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002274",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "체육·건강",
+     "score": 1,
+     "evidence": "교육중점: 체육교육 내실화. 특색교육: 우리고장 '복주골 얼' 잇기 — 한천농악 계승활동, 오지호 재능 이어가기",
+     "url": "https://dongbok.jge.es.kr/images/web/dongbok_es/sub/img0105.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002277",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 1,
+     "evidence": "특색: 도전! GOLDEN DREAM 프로젝트 — 골프·바둑 방과후와 대회, 사랑의 약속 글쓰기, 동시집·포토북 출판 기념회",
+     "url": "https://sapyeong.jge.es.kr/sapyeong_es/cm/cntnts/cntntsView.do?mi=130721&cntntsId=130721",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002282",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "교육중점: 건강·체험 교육, 미래·융합교육, 감성 톡톡 문화예술교육",
+     "url": "https://hwasun.jge.es.kr/common/nttEditorImgView.do?imgKey=f974974dba4da48356af16fa75d2f64c",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 4,
+     "evidence": "방과후: AI교실(코딩드론), 관악, 로봇·코딩, 바이올린, 야구, 티볼, 뉴스포츠, 늘봄교실",
+     "url": "https://hwasun.jge.es.kr/common/nttEditorImgView.do?imgKey=7fb6d326a9163f3e131a4783142b3528",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 1,
+     "evidence": "특색교육: 생각과 마음이 자라는 고전 읽기(SAGE SCHOOL) — 6년간 고전 36권, 읽기-질문-성장-표현, 온작품 읽기",
+     "url": "https://hwasun.jge.es.kr/hwasun_es/cm/cntnts/cntntsView.do?mi=86371&cntntsId=86371",
+     "kind": "html"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 3,
+     "evidence": "방과후: AI교실(코딩드론), 관악, 로봇·코딩, 바이올린, 야구, 티볼, 뉴스포츠, 늘봄교실",
+     "url": "https://hwasun.jge.es.kr/common/nttEditorImgView.do?imgKey=7fb6d326a9163f3e131a4783142b3528",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000363",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "중점교육활동: 독서토론교육, 생태 감성교육, 문화·예술, 스포츠. 특색교육: '힐링산촌체험' 프로그램을 통한 건강한 생태적 감성인 기르기",
+     "url": "https://omchen.jge.es.kr/common/nttEditorImgView.do?imgKey=4fb9e686251ac400efd601c9f01dadad",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 4,
+     "evidence": "중점교육활동: 독서토론교육, 생태 감성교육, 문화·예술, 스포츠. 특색교육: '힐링산촌체험' 프로그램을 통한 건강한 생태적 감성인 기르기",
+     "url": "https://omchen.jge.es.kr/common/nttEditorImgView.do?imgKey=4fb9e686251ac400efd601c9f01dadad",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "중점교육활동: 독서토론교육, 생태 감성교육, 문화·예술, 스포츠. 특색교육: '힐링산촌체험' 프로그램을 통한 건강한 생태적 감성인 기르기",
+     "url": "https://omchen.jge.es.kr/common/nttEditorImgView.do?imgKey=4fb9e686251ac400efd601c9f01dadad",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 1,
+     "evidence": "중점교육활동: 독서토론교육, 생태 감성교육, 문화·예술, 스포츠. 특색교육: '힐링산촌체험' 프로그램을 통한 건강한 생태적 감성인 기르기",
+     "url": "https://omchen.jge.es.kr/common/nttEditorImgView.do?imgKey=4fb9e686251ac400efd601c9f01dadad",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000416",
+   "status": "empty",
+   "checked_on": "2026-12-04",
+   "tags": []
+  },
+  {
+   "id": "si-S140000522",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 3,
+     "evidence": "특색교육 '시 쓰기로 바른 품성 가꾸기' — 시 쓰기·낭독, 마을학교 연계 작가에게 시 배우기, 학생 시집 만들기",
+     "url": "https://ipmyeon.jge.es.kr/images/web/immyeon_es/sub/img0205.png",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 3,
+     "evidence": "방과후과정: 돌봄컴퓨터, 돌봄뉴스포츠(1~2학년), 배드민턴, 공예, 방송댄스, 통기타",
+     "url": "https://ipmyeon.jge.es.kr/immyeon_es/cm/cntnts/cntntsView.do?mi=89776&cntntsId=89776",
+     "kind": "html"
+    },
+    {
+     "tag": "돌봄",
+     "score": 2,
+     "evidence": "방과후과정: 돌봄컴퓨터, 돌봄뉴스포츠(1~2학년), 배드민턴, 공예, 방송댄스, 통기타",
+     "url": "https://ipmyeon.jge.es.kr/immyeon_es/cm/cntnts/cntntsView.do?mi=89776&cntntsId=89776",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000519",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 3,
+     "evidence": "교육중점: 생태감성교육, 문화예술교육. 브랜드교육: 동그라미 합창",
+     "url": "https://osan7.jge.es.kr/common/nttEditorImgView.do?imgKey=f88238af453dc3bfd0f9114721994fbe",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 3,
+     "evidence": "특색교육 과제1: 초록오산초 만들기(학교 텃밭, 탄소 배출 감소). 과제2: 몸 튼튼! 마음 튼튼!(신체활동, 스포츠)",
+     "url": "https://osan7.jge.es.kr/osan7_es/cm/cntnts/cntntsView.do?mi=40107&cntntsId=40107",
+     "kind": "html"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 1,
+     "evidence": "특색교육 과제1: 초록오산초 만들기(학교 텃밭, 탄소 배출 감소). 과제2: 몸 튼튼! 마음 튼튼!(신체활동, 스포츠)",
+     "url": "https://osan7.jge.es.kr/osan7_es/cm/cntnts/cntntsView.do?mi=40107&cntntsId=40107",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000573",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 3,
+     "evidence": "독서인문교육, 문화예술교육(풍물, 학교 공연)",
+     "url": "https://daap.jge.es.kr/common/nttEditorImgView.do?imgKey=8188bc25f611c48fef3a0141eb3a3bf8",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 6,
+     "evidence": "특색교육활동: 섬진강 사계절을 담은 마을 사랑 / 책읽기를 통한 자기주도적 학습력 기르기(독서·토론·글쓰기)",
+     "url": "https://daap.jge.es.kr/images/web/daap_es/sub/img0202.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000703",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "전남형 미래선도학교: 에듀테크 활용, AI 기반 맞춤형 학습, 자전거 하이킹, 생태시민 육성",
+     "url": "https://noannam.jge.es.kr/noannam_es/cm/cntnts/cntntsView.do?mi=123525&cntntsId=123525",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000708",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "AI·SW",
+     "score": 5,
+     "evidence": "학교 특색 교육: 독서로 생각 쑥쑥(인문학 활동, 북 페스티벌, 글쓰기부), 코딩으로 미래 반짝(AI·SW 놀이터, 로봇코딩부, 애니메이션부)",
+     "url": "https://najudado.jge.es.kr/upload/najudado_es/cntntsFile/img_2e7av7f46=d3v9b=43vb5=bbv45=754fv6f1av6e9d_v5914.png",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 3,
+     "evidence": "학교 특색 교육: 독서로 생각 쑥쑥(인문학 활동, 북 페스티벌, 글쓰기부), 코딩으로 미래 반짝(AI·SW 놀이터, 로봇코딩부, 애니메이션부)",
+     "url": "https://najudado.jge.es.kr/upload/najudado_es/cntntsFile/img_2e7av7f46=d3v9b=43vb5=bbv45=754fv6f1av6e9d_v5914.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000711",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "독서인문교육(책으로 여는 아침), AI·정보교육 중심학교, 학생오케스트라, 학교스포츠클럽, 생태환경교육, 이중언어교육. 특색교육: D.A.S.I. 프로그램",
+     "url": "https://najudasi.jge.es.kr/common/nttEditorImgView.do?imgKey=552ef2521b352b1ab5dcd2fa04c2ff9c",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "독서인문교육(책으로 여는 아침), AI·정보교육 중심학교, 학생오케스트라, 학교스포츠클럽, 생태환경교육, 이중언어교육. 특색교육: D.A.S.I. 프로그램",
+     "url": "https://najudasi.jge.es.kr/common/nttEditorImgView.do?imgKey=552ef2521b352b1ab5dcd2fa04c2ff9c",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 1,
+     "evidence": "독서인문교육(책으로 여는 아침), AI·정보교육 중심학교, 학생오케스트라, 학교스포츠클럽, 생태환경교육, 이중언어교육. 특색교육: D.A.S.I. 프로그램",
+     "url": "https://najudasi.jge.es.kr/common/nttEditorImgView.do?imgKey=552ef2521b352b1ab5dcd2fa04c2ff9c",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "독서인문교육(책으로 여는 아침), AI·정보교육 중심학교, 학생오케스트라, 학교스포츠클럽, 생태환경교육, 이중언어교육. 특색교육: D.A.S.I. 프로그램",
+     "url": "https://najudasi.jge.es.kr/common/nttEditorImgView.do?imgKey=552ef2521b352b1ab5dcd2fa04c2ff9c",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 1,
+     "evidence": "독서인문교육(책으로 여는 아침), AI·정보교육 중심학교, 학생오케스트라, 학교스포츠클럽, 생태환경교육, 이중언어교육. 특색교육: D.A.S.I. 프로그램",
+     "url": "https://najudasi.jge.es.kr/common/nttEditorImgView.do?imgKey=552ef2521b352b1ab5dcd2fa04c2ff9c",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140000860",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "교육중점: 독서인문교육의 활성화, 기초체력 신장. 교육목표: 예술적 감수성과 재능을 키워가는 학생",
+     "url": "https://mokpoyeondong.jge.es.kr/mopoyeondong_es/cm/cntnts/cntntsView.do?mi=113441&cntntsId=113441",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001022",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": []
+  },
+  {
+   "id": "si-S140001053",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "교육중점: 자연과 함께 성장. 특색교육활동: 바다 놀이터 활동 — 바다 생태놀이, 바다 크리에이터, 바다 프로젝트",
+     "url": "https://hoecheon.jge.es.kr/upload/hoecheon_es/cntntsFile/img_275evea90=4ev88=47v15=b3v2a=2ee5v3547v6b33_v6389.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140003279",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 4,
+     "evidence": "방과후학교: 문화예술 중심 프로그램, 작은 음악회, 솔뫼달빛축제",
+     "url": "https://scsongsan.jge.es.kr/scsongsan_es/cm/cntnts/cntntsView.do?mi=133940&cntntsId=133940",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001241",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 3,
+     "evidence": "지역 연계 특성화 프로그램: 환경·해양·역사 주제탐구 체험학습, 초빙형 학습(영어캠프, 작가초청, 교육연극, 예술교육)",
+     "url": "https://gageodo.jge.es.kr/gageodo_es/cm/cntnts/cntntsView.do?mi=61226&cntntsId=61226",
+     "kind": "html"
+    },
+    {
+     "tag": "생태환경",
+     "score": 4,
+     "evidence": "교육중점: 인문·역사 소양과 생태·예술 감성, 생명과 공존의 환경·생태 체험과 건강교육",
+     "url": "https://gageodo.jge.es.kr/gageodo_es/cm/cntnts/cntntsView.do?mi=61223&cntntsId=61223",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001676",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "AI·SW",
+     "score": 7,
+     "evidence": "특색교육: AI 교육플랫폼 보충학습, 에듀테크 활용 수업, 학생 SW·AI교육 프로그램, 방학 중 SW·AI 캠프",
+     "url": "https://beaksu.jge.es.kr/beaksu/cm/cntnts/cntntsView.do?mi=43547&cntntsId=43547",
+     "kind": "html"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "교육중점: 독서인문교육, 체험중심교육, 건강교육, 글로벌교육. 특색 교육: 에듀테크 활용을 통한 문제해결력 기르기",
+     "url": "https://beaksu.jge.es.kr/common/nttEditorImgView.do?imgKey=bcea6c09a0040a2da390c53fa368e2fc",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001689",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "교육중점: 창의·융합교육, 건강·체험 교육, 진로·문화예술교육. 특색 교육: 나도 작가 & 나도 화가",
+     "url": "https://yeomsan.jge.es.kr/upload/yeomsan_es/cntntsFile/img_a4aava587=d4v21=46vef=87v83=924av88bev9ce1_v858.jpg",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001757",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 4,
+     "evidence": "특색교육: 음악으로 하나되어 꿈을 펼치는 독천 예술학교. 독천숲과 함께하는 자연사랑 실천",
+     "url": "https://dokcheon.jge.es.kr/images/web/dokcheon_es/sub/img0106.png",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "특색교육: 음악으로 하나되어 꿈을 펼치는 독천 예술학교. 독천숲과 함께하는 자연사랑 실천",
+     "url": "https://dokcheon.jge.es.kr/images/web/dokcheon_es/sub/img0106.png",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 2,
+     "evidence": "늘봄·방과후: 창의로봇, 우쿨렐레, 뮤지컬, 컴퓨터부, 뉴스포츠, 가야금, 오케스트라(3~6학년)",
+     "url": "https://dokcheon.jge.es.kr/dokcheon_es/cm/cntnts/cntntsView.do?mi=57544&cntntsId=57544",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001816",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "교육중점: 독서로 생각하는 힘, 도전활동, 문화·예술 감성. 특색교육: 독서하는 꿈나무, 꿈마을 가꾸기",
+     "url": "https://gogeum.jge.es.kr/common/nttEditorImgView.do?imgKey=6c0706bafc7ed95b84915cae2aed7b4c",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "교육중점: 독서로 생각하는 힘, 도전활동, 문화·예술 감성. 특색교육: 독서하는 꿈나무, 꿈마을 가꾸기",
+     "url": "https://gogeum.jge.es.kr/common/nttEditorImgView.do?imgKey=6c0706bafc7ed95b84915cae2aed7b4c",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001824",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 4,
+     "evidence": "군외 동행 프로젝트: 자연동행(수목원 가는 날, 동행텃밭), 예술동행(윈드 오케스트라, 피아노부, 오케스트라 캠프), 건강동행(학교 스포츠 클럽, 자전거 하이킹, 사계절 스포츠), 독서동행(사제동행 아침독서, 한 학기 한권읽기, AI 독서부)",
+     "url": "https://gunoe.jge.es.kr/common/nttEditorImgView.do?imgKey=c50427003720364a77b5b3e84b9874e5",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "군외 동행 프로젝트: 자연동행(수목원 가는 날, 동행텃밭), 예술동행(윈드 오케스트라, 피아노부, 오케스트라 캠프), 건강동행(학교 스포츠 클럽, 자전거 하이킹, 사계절 스포츠), 독서동행(사제동행 아침독서, 한 학기 한권읽기, AI 독서부)",
+     "url": "https://gunoe.jge.es.kr/common/nttEditorImgView.do?imgKey=c50427003720364a77b5b3e84b9874e5",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 3,
+     "evidence": "군외 동행 프로젝트: 자연동행(수목원 가는 날, 동행텃밭), 예술동행(윈드 오케스트라, 피아노부, 오케스트라 캠프), 건강동행(학교 스포츠 클럽, 자전거 하이킹, 사계절 스포츠), 독서동행(사제동행 아침독서, 한 학기 한권읽기, AI 독서부)",
+     "url": "https://gunoe.jge.es.kr/common/nttEditorImgView.do?imgKey=c50427003720364a77b5b3e84b9874e5",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 2,
+     "evidence": "군외 동행 프로젝트: 자연동행(수목원 가는 날, 동행텃밭), 예술동행(윈드 오케스트라, 피아노부, 오케스트라 캠프), 건강동행(학교 스포츠 클럽, 자전거 하이킹, 사계절 스포츠), 독서동행(사제동행 아침독서, 한 학기 한권읽기, AI 독서부)",
+     "url": "https://gunoe.jge.es.kr/common/nttEditorImgView.do?imgKey=c50427003720364a77b5b3e84b9874e5",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001855",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 3,
+     "evidence": "특색교육 2: 소안의 얼 계승 프로젝트(마을연계 교육과정) — 항일운동기념관 견학, 해양환경 보전, 플로깅, 명산 등반, 생태환경 보호",
+     "url": "https://soan.jge.es.kr/soan_es/cm/cntnts/cntntsView.do?mi=10205243&cntntsId=138442",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001849",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "추진: 지역 자연 환경 체험학습, 영어 의사소통, AI·SW교육, 과학 교육, 생각하는 책읽기, 문화예술 체험, 기초체력 향상. 특색교육: 내사랑 보길도",
+     "url": "https://bogildong.jge.es.kr/images/web/bogildong_es/sub/img0105.png",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 2,
+     "evidence": "추진: 지역 자연 환경 체험학습, 영어 의사소통, AI·SW교육, 과학 교육, 생각하는 책읽기, 문화예술 체험, 기초체력 향상. 특색교육: 내사랑 보길도",
+     "url": "https://bogildong.jge.es.kr/images/web/bogildong_es/sub/img0105.png",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 2,
+     "evidence": "추진: 지역 자연 환경 체험학습, 영어 의사소통, AI·SW교육, 과학 교육, 생각하는 책읽기, 문화예술 체험, 기초체력 향상. 특색교육: 내사랑 보길도",
+     "url": "https://bogildong.jge.es.kr/images/web/bogildong_es/sub/img0105.png",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 1,
+     "evidence": "추진: 지역 자연 환경 체험학습, 영어 의사소통, AI·SW교육, 과학 교육, 생각하는 책읽기, 문화예술 체험, 기초체력 향상. 특색교육: 내사랑 보길도",
+     "url": "https://bogildong.jge.es.kr/images/web/bogildong_es/sub/img0105.png",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 1,
+     "evidence": "추진: 지역 자연 환경 체험학습, 영어 의사소통, AI·SW교육, 과학 교육, 생각하는 책읽기, 문화예술 체험, 기초체력 향상. 특색교육: 내사랑 보길도",
+     "url": "https://bogildong.jge.es.kr/images/web/bogildong_es/sub/img0105.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140001968",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "실천과제: 독서·토론·글쓰기, 문화예술 방과후학교, 기초 체력·체육교육, 오감으로 자연을 느끼는 교육",
+     "url": "https://gwansannam.jge.es.kr/upload/gwansannam_es/cntntsFile/img_192cv3710=72v21=4fvec=82vfe=d62av7218vfb7d_v548.jpg",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 5,
+     "evidence": "특색교육활동: 꿈꾸는 작가 학교 — 글쓰기 워크숍, 그림책 완성, 작가와의 만남, 출판기념회",
+     "url": "https://gwansannam.jge.es.kr/common/nttEditorImgView.do?imgKey=127f34ac0e024550faeb8f73c8aec1bd",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 2,
+     "evidence": "실천과제: 독서·토론·글쓰기, 문화예술 방과후학교, 기초 체력·체육교육, 오감으로 자연을 느끼는 교육",
+     "url": "https://gwansannam.jge.es.kr/upload/gwansannam_es/cntntsFile/img_192cv3710=72v21=4fvec=82vfe=d62av7218vfb7d_v548.jpg",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002113",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 1,
+     "evidence": "특색교육: Together 프로젝트학습(월별) — 엄다 숲속 예술제, AI 리터러시, 여름·겨울 스포츠 체험",
+     "url": "https://eomda.jge.es.kr/eomda_es/cm/cntnts/cntntsView.do?mi=60639&cntntsId=60639",
+     "kind": "html"
+    },
+    {
+     "tag": "생태환경",
+     "score": 1,
+     "evidence": "특색교육: Together 프로젝트학습(월별) — 엄다 숲속 예술제, AI 리터러시, 여름·겨울 스포츠 체험",
+     "url": "https://eomda.jge.es.kr/eomda_es/cm/cntnts/cntntsView.do?mi=60639&cntntsId=60639",
+     "kind": "html"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 1,
+     "evidence": "특색교육: Together 프로젝트학습(월별) — 엄다 숲속 예술제, AI 리터러시, 여름·겨울 스포츠 체험",
+     "url": "https://eomda.jge.es.kr/eomda_es/cm/cntnts/cntntsView.do?mi=60639&cntntsId=60639",
+     "kind": "html"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 2,
+     "evidence": "특색교육: Together 프로젝트학습(월별) — 엄다 숲속 예술제, AI 리터러시, 여름·겨울 스포츠 체험",
+     "url": "https://eomda.jge.es.kr/eomda_es/cm/cntnts/cntntsView.do?mi=60639&cntntsId=60639",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002159",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 4,
+     "evidence": "특색교육: 계곡 개천龍 프로젝트 — 생태 텃밭 교육, 탄소중립 생활습관, 에코 프로젝트(생태전환교육), 세계시민교육, 국외체험학습",
+     "url": "https://geagog.jge.es.kr/geogog_e-wut/cf/fileDownload.do?fileKey=9e8ea912da21e9e16a2977915003420f",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "중점: 질문과 성찰하는 독서인문교육, 세계시민 육성, 학습자 중심 방과후학교",
+     "url": "https://geagog.jge.es.kr/geogog_e-wut/cf/fileDownload.do?fileKey=87ec669e93b60e7de7acf7643a0955bd",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002166",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "중점: 배움중심교육(독서인문교육, 기초학력 보장), 건강안전교육, 진로교육(문화예술교육 활성화)",
+     "url": "https://bugil.jge.es.kr/common/nttEditorImgView.do?imgKey=2622d22dc88b218b81ebc79c222a7991",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "중점: 배움중심교육(독서인문교육, 기초학력 보장), 건강안전교육, 진로교육(문화예술교육 활성화)",
+     "url": "https://bugil.jge.es.kr/common/nttEditorImgView.do?imgKey=2622d22dc88b218b81ebc79c222a7991",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002171",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "체육·건강",
+     "score": 2,
+     "evidence": "방과후학교: 미술, 뉴스포츠, 플룻, 방송댄스, 코딩, 바이올린, 난타, 배드민턴",
+     "url": "https://bukpyeong.jge.es.kr/bukpyeong_es/cm/cntnts/cntntsView.do?mi=49295&cntntsId=49295",
+     "kind": "html"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002204",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "실천: 문화예술 체험학습, 체험 중심 영어교육, 통합적 독서인문교육, AI·SW 교육. 특색교육: 그림책으로 잇는 WeStory",
+     "url": "https://wha.jge.es.kr/common/nttEditorImgView.do?imgKey=00b61b90c537ced9f052c2f583ccaf41",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 4,
+     "evidence": "학교특색교육: 책으로 읽고(독서 토론·글쓰기), 지역으로 배우고(지역 체험 프로젝트), AI로 잇다(AI 도구로 나만의 그림책 제작)",
+     "url": "https://wha.jge.es.kr/upload/wha_es/cntntsFile/img_6883v6682=75ved=42vf5=a5v0c=57e6vf75evb877_v9160.jpg",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 7,
+     "evidence": "학교특색교육: 책으로 읽고(독서 토론·글쓰기), 지역으로 배우고(지역 체험 프로젝트), AI로 잇다(AI 도구로 나만의 그림책 제작)",
+     "url": "https://wha.jge.es.kr/upload/wha_es/cntntsFile/img_6883v6682=75ved=42vf5=a5v0c=57e6vf75evb877_v9160.jpg",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002273",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "교육중점: 자연 사랑 프로그램, 생태환경 약속 실천, 문화예술·스포츠 동아리. 특색교육: 동면 1인 1악기, 동면 건강 걷기",
+     "url": "https://dongmyeon.jge.es.kr/images/web/dongmyeon_es/sub/img0201.png",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 3,
+     "evidence": "교육중점: 자연 사랑 프로그램, 생태환경 약속 실천, 문화예술·스포츠 동아리. 특색교육: 동면 1인 1악기, 동면 건강 걷기",
+     "url": "https://dongmyeon.jge.es.kr/images/web/dongmyeon_es/sub/img0201.png",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 1,
+     "evidence": "교육중점: 자연 사랑 프로그램, 생태환경 약속 실천, 문화예술·스포츠 동아리. 특색교육: 동면 1인 1악기, 동면 건강 걷기",
+     "url": "https://dongmyeon.jge.es.kr/images/web/dongmyeon_es/sub/img0201.png",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002288",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 2,
+     "evidence": "오락(五樂)학교: 예술 감성(버스킹, 지역 예술가 수업), 놀이&스포츠(골프, 전교생 수영, 스키캠프), 독서·인문(1인 1책 출간), AI&SW(로봇 코딩, AI 캠프), 오감체험. 전남형 농산어촌유학학교, 꼬마 농부 텃밭, 탄소 중립교육, 초등돌봄(1~5학년), 방학중 돌봄",
+     "url": "https://cheontae.jge.es.kr/common/nttEditorImgView.do?imgKey=6df5046aad27f49d05bbc3648b51d918",
+     "kind": "image"
+    },
+    {
+     "tag": "생태환경",
+     "score": 3,
+     "evidence": "오락(五樂)학교: 예술 감성(버스킹, 지역 예술가 수업), 놀이&스포츠(골프, 전교생 수영, 스키캠프), 독서·인문(1인 1책 출간), AI&SW(로봇 코딩, AI 캠프), 오감체험. 전남형 농산어촌유학학교, 꼬마 농부 텃밭, 탄소 중립교육, 초등돌봄(1~5학년), 방학중 돌봄",
+     "url": "https://cheontae.jge.es.kr/common/nttEditorImgView.do?imgKey=6df5046aad27f49d05bbc3648b51d918",
+     "kind": "image"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 5,
+     "evidence": "오락(五樂)학교: 예술 감성(버스킹, 지역 예술가 수업), 놀이&스포츠(골프, 전교생 수영, 스키캠프), 독서·인문(1인 1책 출간), AI&SW(로봇 코딩, AI 캠프), 오감체험. 전남형 농산어촌유학학교, 꼬마 농부 텃밭, 탄소 중립교육, 초등돌봄(1~5학년), 방학중 돌봄",
+     "url": "https://cheontae.jge.es.kr/common/nttEditorImgView.do?imgKey=6df5046aad27f49d05bbc3648b51d918",
+     "kind": "image"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 5,
+     "evidence": "학교 특색 교육: 도전! 계절 스포츠(수영, 스키), 키움! 감성 글쓰기(작가의 숲). 활동: 독서인문교육, 생태전환교육",
+     "url": "https://cheontae.jge.es.kr/common/nttEditorImgView.do?imgKey=7eeba05dc1b5eddeabd3d6b3fbe7650c",
+     "kind": "image"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 4,
+     "evidence": "학교 특색 교육: 도전! 계절 스포츠(수영, 스키), 키움! 감성 글쓰기(작가의 숲). 활동: 독서인문교육, 생태전환교육",
+     "url": "https://cheontae.jge.es.kr/common/nttEditorImgView.do?imgKey=7eeba05dc1b5eddeabd3d6b3fbe7650c",
+     "kind": "image"
+    },
+    {
+     "tag": "돌봄",
+     "score": 2,
+     "evidence": "오락(五樂)학교: 예술 감성(버스킹, 지역 예술가 수업), 놀이&스포츠(골프, 전교생 수영, 스키캠프), 독서·인문(1인 1책 출간), AI&SW(로봇 코딩, AI 캠프), 오감체험. 전남형 농산어촌유학학교, 꼬마 농부 텃밭, 탄소 중립교육, 초등돌봄(1~5학년), 방학중 돌봄",
+     "url": "https://cheontae.jge.es.kr/common/nttEditorImgView.do?imgKey=6df5046aad27f49d05bbc3648b51d918",
+     "kind": "image"
+    }
+   ]
+  },
+  {
+   "id": "si-S140002279",
+   "status": "ok",
+   "checked_on": "2026-12-04",
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 5,
+     "evidence": "특색교육활동: 3GO 활동 — 숲 해설사와 계절별 숲 체험, 텃밭, 백아노트 독서 기록·동시 쓰기",
+     "url": "https://asan.jge.es.kr/asan_es/cm/cntnts/cntntsView.do?mi=42219&cntntsId=42219",
+     "kind": "html"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 2,
+     "evidence": "특색교육활동: 3GO 활동 — 숲 해설사와 계절별 숲 체험, 텃밭, 백아노트 독서 기록·동시 쓰기",
+     "url": "https://asan.jge.es.kr/asan_es/cm/cntnts/cntntsView.do?mi=42219&cntntsId=42219",
+     "kind": "html"
+    }
+   ]
+  }
+ ]
+}

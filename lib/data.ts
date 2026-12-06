@@ -1,0 +1,84 @@
+import 'server-only';
+import { cache } from 'react';
+import { supabaseServer } from './supabase/server';
+import { POLICIES, SAMPLE_SCHOOLS } from './sample-data';
+import { REAL_SCHOOLS } from './real-schools';
+import { useSampleSchools } from './config';
+const DEMO_SCHOOLS = useSampleSchools ? SAMPLE_SCHOOLS : REAL_SCHOOLS;
+import type { AutoDraft, Policy, School, Submission } from './types';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+function mapRow(r: any): School {
+  const p = r.school_profiles || {};
+  const grades = (r.grade_stats || []).map((g: any) => ({ grade: g.grade, students: g.students })).sort((a: any, b: any) => a.grade - b.grade);
+  const school: School = {
+    id: r.id, slug: r.slug, name: r.name, region_sido: r.region_area, region_sigungu: r.region_sigungu, type: r.type,
+    lat: r.latitude, lng: r.longitude, website: r.website, official_phone: r.official_phone,
+    total_students: r.total_students, total_classes: r.total_classes, grades, data_as_of: r.data_as_of,
+    stats_source: r.stats_source, synced_at: r.synced_at,
+    tags: p.education_tags || [], intro: p.introduction || '', care: p.care, transport: p.transport,
+    consultation: p.consultation_guide, housing_note: p.housing_note, catchment: p.catchment_policy,
+    slogan: p.slogan, programs: p.programs || [], last_checked: r.last_checked,
+    verification_status: r.verification_status, source: r.source, school_edited_at: p.school_edited_at
+  };
+  // 학교가 고친 통계값: 화면에는 학교 값을 보여 주고 공개자료 값을 함께 남김
+  const overrides: School['overrides'] = {};
+  for (const o of r.school_stat_overrides || []) {
+    if (o.field === 'total_students' || o.field === 'total_classes') {
+      overrides[o.field as 'total_students'] = { public: school[o.field as 'total_students'], school: o.value };
+      (school as any)[o.field] = o.value;
+    } else if (o.field === 'grades') {
+      overrides.grades = { public: school.grades, school: o.value };
+      school.grades = o.value;
+    }
+  }
+  if (Object.keys(overrides).length) school.overrides = overrides;
+  return school;
+}
+
+const SELECT = '*, school_profiles(*), grade_stats(grade,students), school_stat_overrides(field,value)';
+
+export const getSchools = cache(async (): Promise<School[]> => {
+  const sb = await supabaseServer();
+  if (!sb) return DEMO_SCHOOLS;
+  const { data, error } = await sb.from('schools').select(SELECT).eq('is_published', true).order('name');
+  if (error) throw new Error('학교 목록을 불러오지 못했습니다: ' + error.message);
+  return (data || []).map(mapRow);
+});
+
+export const getSchool = cache(async (slug: string): Promise<School | null> => {
+  const sb = await supabaseServer();
+  if (!sb) return DEMO_SCHOOLS.find((s) => s.slug === slug) || null;
+  const { data, error } = await sb.from('schools').select(SELECT).eq('slug', slug).maybeSingle();
+  if (error) throw new Error(error.message);
+  return data ? mapRow(data) : null;
+});
+
+export const getPolicies = cache(async (): Promise<Policy[]> => {
+  const sb = await supabaseServer();
+  if (!sb) return POLICIES;
+  const { data, error } = await sb.from('policies').select('*').order('sort_order');
+  if (error) throw new Error('정책을 불러오지 못했습니다: ' + error.message);
+  return (data || []) as Policy[];
+});
+
+export function policiesFor(all: Policy[], s: Pick<School, 'region_sido' | 'region_sigungu'>) {
+  return all.filter((p) => p.area === '전역' || (p.area === s.region_sido && (!p.sigungu || p.sigungu === s.region_sigungu)));
+}
+
+export async function getMySubmissions(): Promise<Submission[]> {
+  const sb = await supabaseServer();
+  if (!sb) return [];
+  const { data } = await sb.from('school_submissions').select('*').order('created_at', { ascending: false });
+  return (data || []) as Submission[];
+}
+
+/** 학교 홈페이지 자동 초안. 공개 화면에는 published 만, 양식에는 draft 도 (RLS 가 걸러 줌) */
+export async function getAutoDraft(schoolId: string, opts: { publishedOnly?: boolean } = {}): Promise<AutoDraft | null> {
+  const sb = await supabaseServer();
+  if (!sb) return null;
+  let q = sb.from('school_auto_drafts').select('*').eq('school_id', schoolId);
+  q = opts.publishedOnly ? q.eq('status', 'published') : q.neq('status', 'hidden');
+  const { data } = await q.maybeSingle();
+  return (data as AutoDraft) || null;
+}

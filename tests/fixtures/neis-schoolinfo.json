@@ -1,0 +1,5 @@
+{"schoolInfo":[{"head":[{"list_total_count":3},{"RESULT":{"CODE":"INFO-000","MESSAGE":"정상 처리되었습니다."}}]},{"row":[
+{"ATPT_OFCDC_SC_CODE":"F10","SD_SCHUL_CODE":"9990001","SCHUL_NM":"테스트가람초등학교","ORG_RDNMA":"광주광역시 동구 예시로 1","ORG_TELNO":"062-000-0001","HMPG_ADRES":"https://example.org","FOND_SC_NM":"공립","JU_ORG_NM":"광주광역시동부교육지원청","LOAD_DTM":"20260901"},
+{"ATPT_OFCDC_SC_CODE":"Q10","SD_SCHUL_CODE":"9990002","SCHUL_NM":"테스트솔초등학교","ORG_RDNMA":"전라남도 담양군 예시면 2","ORG_TELNO":"061-000-0002","HMPG_ADRES":"","FOND_SC_NM":"공립","JU_ORG_NM":"전라남도담양교육지원청","LOAD_DTM":"20260901"},
+{"ATPT_OFCDC_SC_CODE":"Q10","SD_SCHUL_CODE":"9990003","SCHUL_NM":"테스트섬초등학교","ORG_RDNMA":"전남광주통합특별시 신안군 예시면 3","ORG_TELNO":"061-000-0003","HMPG_ADRES":"","FOND_SC_NM":"공립","JU_ORG_NM":"신안교육지원청","LOAD_DTM":"20260901"}
+]}]}

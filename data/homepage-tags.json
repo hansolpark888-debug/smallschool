@@ -1,0 +1,922 @@
+{
+ "meta": {
+  "method": "학교 홈페이지 공개 글 낱말 분석 (scripts/collect-homepages.mjs)",
+  "min_hits": 3,
+  "updated_at": "2026-12-02T09:09:15.396Z"
+ },
+ "schools": [
+  {
+   "id": "si-S050000434",
+   "name": "동곡초등학교",
+   "homepage": "http://donggok.gen.es.kr",
+   "status": "ok",
+   "collected_at": "2026-12-02T09:05:47.704Z",
+   "pages": [
+    {
+     "url": "https://donggok.jge.es.kr/main/main.php",
+     "title": "동곡초등학교"
+    },
+    {
+     "url": "https://donggok.jge.es.kr/sub/page.php?page_code=education_02",
+     "title": "동곡교육 > 특색교육"
+    },
+    {
+     "url": "https://donggok.jge.es.kr/sub/page.php?page_code=education_03",
+     "title": "동곡교육 > 광주광역시교육청지정 교육과정자율학교"
+    },
+    {
+     "url": "https://donggok.jge.es.kr/xboard/board.php?mode=view&number=21246&page=1&tbnum=4",
+     "title": "동곡교육 > 월중교육계획"
+    },
+    {
+     "url": "https://donggok.jge.es.kr/xboard/board.php?tbnum=3",
+     "title": "동곡교육 > 일일교육활동"
+    },
+    {
+     "url": "https://donggok.jge.es.kr/sub/page.php?page_code=afterschool_01",
+     "title": "늘봄학교 > 방과후·맞춤형 교육"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 32,
+     "evidence": "3) 문화·예술·체육 감성 키움 프로그램은 문화예술교육, 체육교육, 진로교육을 연계하여 운영한다.",
+     "url": "https://donggok.jge.es.kr/sub/page.php?page_code=education_02"
+    },
+    {
+     "tag": "생태환경",
+     "score": 20,
+     "evidence": "2) 생태·인문학 감성 키움 프로그램은 환경·생태교육과 독서교육을 연계하여 운영한다.",
+     "url": "https://donggok.jge.es.kr/sub/page.php?page_code=education_02"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 20,
+     "evidence": "2) 생태·인문학 감성 키움 프로그램은 환경·생태교육과 독서교육을 연계하여 운영한다.",
+     "url": "https://donggok.jge.es.kr/sub/page.php?page_code=education_02"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 17,
+     "evidence": "(2) 체육관련프로그램 : 배드민턴, 방송댄스, 뉴스포츠, 음악줄넘기",
+     "url": "https://donggok.jge.es.kr/sub/page.php?page_code=education_03"
+    },
+    {
+     "tag": "돌봄",
+     "score": 9,
+     "evidence": "2026학년도 겨울방학중 돌봄교실 참여를 희망하시는 가정에서는 작성하여 12월 4일까지 보내주시기 바랍니다.",
+     "url": "https://donggok.jge.es.kr/main/main.php"
+    },
+    {
+     "tag": "통학지원",
+     "score": 4,
+     "evidence": "- 2027학년도 통학버스 운행을 위한 학부모 의견 수렴(1~5학년 학부모, ~11.30.)",
+     "url": "https://donggok.jge.es.kr/main/main.php"
+    }
+   ],
+   "highlights": [
+    {
+     "text": "5) 교과와 창의적 체험활동을 연계하여 특색 있고 다양한 감성 체험 프로그램을 운영한다.",
+     "url": "https://donggok.jge.es.kr/sub/page.php?page_code=education_03"
+    }
+   ],
+   "error": "",
+   "site": "https://donggok.jge.es.kr"
+  },
+  {
+   "id": "si-S050000443",
+   "name": "본량초등학교",
+   "homepage": "http://ponryang.gen.es.kr/",
+   "status": "ok",
+   "collected_at": "2026-12-02T09:06:19.305Z",
+   "pages": [
+    {
+     "url": "https://ponryang.jge.es.kr/",
+     "title": "본량초등학교 홈페이지"
+    },
+    {
+     "url": "https://ponryang.jge.es.kr/page.php?id=10",
+     "title": "본량초등학교 홈페이지 - 특색교육"
+    },
+    {
+     "url": "https://ponryang.jge.es.kr/board.php?id=14",
+     "title": "로그인"
+    },
+    {
+     "url": "https://ponryang.jge.es.kr/c2zHome/?id=42&hno=766&mode=fv&page=1",
+     "title": "본량초등학교 - 등록대장"
+    },
+    {
+     "url": "https://ponryang.jge.es.kr/page.php?id=9",
+     "title": "본량초등학교 홈페이지 - 교육목표"
+    },
+    {
+     "url": "https://ponryang.jge.es.kr/page.php?id=51",
+     "title": "본량초등학교 홈페이지 - 부서소개"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "돌봄",
+     "score": 7,
+     "evidence": "<교육활동>1. 졸업사정위원회(10:30, 소예뜰)2. 파크볼 수업(5교시:1~4학년, 6교시: 5~6교시)3. 파크볼 교직원 연수(14:50~15:30, 운동장)4. 통학버스 관련 대상자 안전교육(15:40, 교장실)5. 방과후학교 ...",
+     "url": "https://ponryang.jge.es.kr/"
+    },
+    {
+     "tag": "생태환경",
+     "score": 5,
+     "evidence": "문화예술·체육·생태·환경교육",
+     "url": "https://ponryang.jge.es.kr/page.php?id=9"
+    },
+    {
+     "tag": "맞춤교육",
+     "score": 4,
+     "evidence": "2026학년도 겨울방학 중 방과후 및 맞춤형 프로그램 수강신청",
+     "url": "https://ponryang.jge.es.kr/"
+    }
+   ],
+   "highlights": [
+    {
+     "text": "행복 본량 학생중심 특색교육",
+     "url": "https://ponryang.jge.es.kr/page.php?id=10"
+    },
+    {
+     "text": "공동체가 함께 만든 슬로건을 브랜드화하여 인성교육의 정체성과 실천 의지를 결집",
+     "url": "https://ponryang.jge.es.kr/page.php?id=10"
+    },
+    {
+     "text": "나 단순한 홍보를 넘어 학생들이 일상에서 브랜드의 의미를 체험하고 실천할 수 있는 참여형 프로그램을 운영",
+     "url": "https://ponryang.jge.es.kr/page.php?id=10"
+    }
+   ],
+   "error": "",
+   "site": "https://ponryang.jge.es.kr"
+  },
+  {
+   "id": "si-S050000233",
+   "name": "광주중앙초등학교",
+   "homepage": "https://k-jungang.gen.es.kr",
+   "status": "ok",
+   "collected_at": "2026-12-02T09:07:39.960Z",
+   "pages": [
+    {
+     "url": "https://k-jungang.jge.es.kr/",
+     "title": "광주중앙초등학교 홈페이지"
+    },
+    {
+     "url": "https://k-jungang.jge.es.kr/page.php?id=8",
+     "title": "광주중앙초등학교 - 학교특색사업"
+    },
+    {
+     "url": "https://k-jungang.jge.es.kr/page.php?id=4",
+     "title": "광주중앙초등학교 - 교육목표"
+    },
+    {
+     "url": "https://k-jungang.jge.es.kr/page.php?id=5",
+     "title": "광주중앙초등학교 - 학교현황"
+    },
+    {
+     "url": "https://k-jungang.jge.es.kr/page.php?id=1",
+     "title": "광주중앙초등학교 - 교육가족인사말"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 32,
+     "evidence": "2) 국악과 공연 예술 활동을 통해 전통문화에 대한 이해를 높이고 문화적 자긍심을 형성하게 될 것이다.",
+     "url": "https://k-jungang.jge.es.kr/page.php?id=8"
+    },
+    {
+     "tag": "생태환경",
+     "score": 31,
+     "evidence": "2) 다양한 생태 체험 및 텃밭 활동을 통해 자연과 교감하며 자연에 대한 친밀감과 책임감을 갖게 될 것이다.",
+     "url": "https://k-jungang.jge.es.kr/page.php?id=8"
+    }
+   ],
+   "highlights": [
+    {
+     "text": "- 학년군별 특색 악기 연습(장구, 소금 등 국악기)",
+     "url": "https://k-jungang.jge.es.kr/page.php?id=8"
+    }
+   ],
+   "error": "",
+   "site": "https://k-jungang.jge.es.kr"
+  },
+  {
+   "id": "si-S050000480",
+   "name": "임곡초등학교",
+   "homepage": "https://k-imgok.gen.es.kr",
+   "status": "ok",
+   "collected_at": "2026-12-02T09:07:39.955Z",
+   "pages": [
+    {
+     "url": "https://k-imgok.jge.es.kr/",
+     "title": "임곡초등학교 홈페이지"
+    },
+    {
+     "url": "https://k-imgok.jge.es.kr/page.php?id=13",
+     "title": "임곡초등학교 - 교육목표 및 교육중점"
+    },
+    {
+     "url": "https://k-imgok.jge.es.kr/board.php?id=82",
+     "title": "임곡초등학교 - 교육과정"
+    },
+    {
+     "url": "https://k-imgok.jge.es.kr/page.php?id=14",
+     "title": "임곡초등학교 - 테마있는 교육활동"
+    },
+    {
+     "url": "https://k-imgok.jge.es.kr/board.php?id=16",
+     "title": "임곡초등학교 - 교육활동이모저모_갤러리"
+    },
+    {
+     "url": "https://k-imgok.jge.es.kr/board.php?id=49",
+     "title": "임곡초등학교 - 일일교육활동"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 31,
+     "evidence": "1) 맞춤형 문화예술교육을 통하여 문화예술 활동의 싹을 틔울수 있는 인적·물적 환경을 조성한다.",
+     "url": "https://k-imgok.jge.es.kr/page.php?id=14"
+    },
+    {
+     "tag": "맞춤교육",
+     "score": 6,
+     "evidence": "1) 맞춤형 문화예술교육을 통하여 문화예술 활동의 싹을 틔울수 있는 인적·물적 환경을 조성한다.",
+     "url": "https://k-imgok.jge.es.kr/page.php?id=14"
+    },
+    {
+     "tag": "돌봄",
+     "score": 6,
+     "evidence": "(제2026-134호) 2027학년도 늘봄학교 프로...",
+     "url": "https://k-imgok.jge.es.kr/"
+    },
+    {
+     "tag": "생태환경",
+     "score": 5,
+     "evidence": "3) 인성 역량 중심의 교육과정을 재구성하고 자연체험활동과 놀이교육 등을 통해 학생들의 흥미와 호기심을 유발하여 생명에 대한 존중, 인간에 대한 이해를 높일 수 있도록 한다.",
+     "url": "https://k-imgok.jge.es.kr/page.php?id=14"
+    }
+   ],
+   "highlights": [],
+   "error": "",
+   "site": "https://k-imgok.jge.es.kr"
+  },
+  {
+   "id": "si-S050000437",
+   "name": "무학초등학교",
+   "homepage": "http://moohak.gen.es.kr/",
+   "status": "ok",
+   "collected_at": "2026-12-02T09:07:39.956Z",
+   "pages": [
+    {
+     "url": "https://moohak.jge.es.kr/",
+     "title": "무학초등학교 홈페이지"
+    },
+    {
+     "url": "https://moohak.jge.es.kr/page.php?id=23",
+     "title": "무학초등학교 홈페이지 - 중점 교육활동"
+    },
+    {
+     "url": "https://moohak.jge.es.kr/page.php?id=24",
+     "title": "무학초등학교 홈페이지 - 학교특색교육"
+    },
+    {
+     "url": "https://moohak.jge.es.kr/board.php?id=26",
+     "title": "무학초등학교 홈페이지 - 학교"
+    },
+    {
+     "url": "https://moohak.jge.es.kr/board.php?id=31",
+     "title": "무학초등학교 홈페이지 - 일일교육활동"
+    },
+    {
+     "url": "https://moohak.jge.es.kr/c2zHome/?id=51&hno=1642&mode=fv&page=1",
+     "title": "무학초등학교 - 가정통신문"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 34,
+     "evidence": "자연과 함께하는 기후환경 생태교육 실시",
+     "url": "https://moohak.jge.es.kr/page.php?id=23"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 15,
+     "evidence": "AI·SW(코딩)교육 3~6학년 연간 68시간 이상 편성",
+     "url": "https://moohak.jge.es.kr/page.php?id=23"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 15,
+     "evidence": "다양한 독서교육을 통하여 독서를 생활화하고 인문학적 감수성을 신장시킨다.",
+     "url": "https://moohak.jge.es.kr/page.php?id=24"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 5,
+     "evidence": "테마가 있는 중간놀이 운영(전체놀이,학급놀이, 자유놀이, 자전거 놀이 등 신체활동 활성화)",
+     "url": "https://moohak.jge.es.kr/page.php?id=23"
+    },
+    {
+     "tag": "돌봄",
+     "score": 5,
+     "evidence": "[무학-2026-157] 2026학년도 겨울방학 중 초등돌봄교실 참여 신청 안내",
+     "url": "https://moohak.jge.es.kr/c2zHome/?id=51&hno=1642&mode=fv&page=1"
+    },
+    {
+     "tag": "맞춤교육",
+     "score": 3,
+     "evidence": "기초학력 보장 프로그램, 두드림 학교, 책임학년제, 대학생 멘토링 등",
+     "url": "https://moohak.jge.es.kr/page.php?id=23"
+    }
+   ],
+   "highlights": [
+    {
+     "text": "AI 중점학교 운영(2026~2027년)",
+     "url": "https://moohak.jge.es.kr/page.php?id=23"
+    },
+    {
+     "text": "무학 특색 교육활동 - 하나",
+     "url": "https://moohak.jge.es.kr/page.php?id=24"
+    }
+   ],
+   "error": "",
+   "site": "https://moohak.jge.es.kr"
+  },
+  {
+   "id": "si-S050000451",
+   "name": "삼도초등학교",
+   "homepage": "https://samdo.gen.es.kr",
+   "status": "ok",
+   "collected_at": "2026-12-02T09:07:39.951Z",
+   "pages": [
+    {
+     "url": "https://samdo.jge.es.kr/",
+     "title": "삼도초등학교 홈페이지"
+    },
+    {
+     "url": "https://samdo.jge.es.kr/page.php?id=18",
+     "title": "삼도초등학교 홈페이지 - 특색교육"
+    },
+    {
+     "url": "https://samdo.jge.es.kr/board.php?id=114",
+     "title": "삼도초등학교 홈페이지 - AI중점학교"
+    },
+    {
+     "url": "https://samdo.jge.es.kr/board.php?id=106",
+     "title": "삼도초등학교 홈페이지 - 교육과정 및 평가"
+    },
+    {
+     "url": "https://samdo.jge.es.kr/c2zHome/?id=48",
+     "title": "삼도초등학교 - 등록대장"
+    },
+    {
+     "url": "https://samdo.jge.es.kr/page.php?id=86",
+     "title": "삼도초등학교 홈페이지 - 환영인사"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 10,
+     "evidence": "*문화예술강사 협력 수업(국악, 2-6학년)",
+     "url": "https://samdo.jge.es.kr/"
+    },
+    {
+     "tag": "생태환경",
+     "score": 10,
+     "evidence": "⇒ 텃밭 가꾸기와 연계한 친환경 생태체험활동 활성화",
+     "url": "https://samdo.jge.es.kr/page.php?id=18"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 7,
+     "evidence": "- 학교 교육과정 연계 및 도서관 활용, 다양한 독서 프로그램을 통한 독서 습관 정착",
+     "url": "https://samdo.jge.es.kr/page.php?id=18"
+    },
+    {
+     "tag": "돌봄",
+     "score": 5,
+     "evidence": "[삼도-2026-203] 2027학년도 겨울방학 중 돌봄교실 참여 조사",
+     "url": "https://samdo.jge.es.kr/"
+    }
+   ],
+   "highlights": [
+    {
+     "text": "2023학년도 삼도초 학교특색교육활동 운영 계획",
+     "url": "https://samdo.jge.es.kr/board.php?id=106"
+    }
+   ],
+   "error": "",
+   "site": "https://samdo.jge.es.kr"
+  },
+  {
+   "id": "si-S050000216",
+   "name": "광주동초등학교",
+   "homepage": "https://dong.jge.es.kr",
+   "status": "ok",
+   "collected_at": "2026-12-02T09:08:08.478Z",
+   "pages": [
+    {
+     "url": "https://dong.jge.es.kr/",
+     "title": "광주동초등학교 홈페이지"
+    },
+    {
+     "url": "https://dong.jge.es.kr/page.php?id=12",
+     "title": "광주동초등학교 - 특색교육_살아숨쉬는 생동 프로젝트"
+    },
+    {
+     "url": "https://dong.jge.es.kr/page.php?id=15&sid=12",
+     "title": "광주동초등학교 - 충효분교 특색활동"
+    },
+    {
+     "url": "https://dong.jge.es.kr/board.php?id=18",
+     "title": "로그인"
+    },
+    {
+     "url": "https://dong.jge.es.kr/page.php?id=115",
+     "title": "광주동초등학교 - 혁신학교 기본철학"
+    },
+    {
+     "url": "https://dong.jge.es.kr/page.php?id=116",
+     "title": "광주동초등학교 - 혁신학교 추진 과제"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 11,
+     "evidence": "- 온작품읽기 수업을 통해 창의적 사고능력과 독서효능감이 향상될 것이다.",
+     "url": "https://dong.jge.es.kr/page.php?id=12"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 9,
+     "evidence": "- 사제동행 중간놀이 스포츠활동을 통해 건강한 체력과 배려하고 격려하는 창의인성을 함양할 것이다.",
+     "url": "https://dong.jge.es.kr/page.php?id=12"
+    },
+    {
+     "tag": "맞춤교육",
+     "score": 4,
+     "evidence": "교육 소외의 극복을 위해서 소외의 원인을 정확하게 진단하고 그에 따른 개별화된",
+     "url": "https://dong.jge.es.kr/page.php?id=115"
+    },
+    {
+     "tag": "돌봄",
+     "score": 4,
+     "evidence": "교육과정의 유연화와 개별화, 교육 소외 학생을 위한‘심리 치유’와‘돌봄’,",
+     "url": "https://dong.jge.es.kr/page.php?id=115"
+    },
+    {
+     "tag": "문화예술",
+     "score": 3,
+     "evidence": "문화예술동아리 활성화(무용, 사물놀이, 풍물판굿부, 사진부)",
+     "url": "https://dong.jge.es.kr/page.php?id=116"
+    },
+    {
+     "tag": "생태환경",
+     "score": 3,
+     "evidence": "지식의 학습과 기능적 숙달이 흥미를 기반으로 한 자기주도적 학습 활동의 자연적인 부산물인 교육",
+     "url": "https://dong.jge.es.kr/page.php?id=115"
+    }
+   ],
+   "highlights": [
+    {
+     "text": "14. 작은학교의 특성을 살린 특색교육",
+     "url": "https://dong.jge.es.kr/page.php?id=116"
+    }
+   ],
+   "error": "",
+   "site": "https://dong.jge.es.kr"
+  },
+  {
+   "id": "si-S050000218",
+   "name": "광주동초등학교충효분교장",
+   "homepage": "https://dong.jge.es.kr",
+   "status": "ok",
+   "collected_at": "2026-12-02T09:08:09.419Z",
+   "pages": [
+    {
+     "url": "https://dong.jge.es.kr/",
+     "title": "광주동초등학교 홈페이지"
+    },
+    {
+     "url": "https://dong.jge.es.kr/page.php?id=12",
+     "title": "광주동초등학교 - 특색교육_살아숨쉬는 생동 프로젝트"
+    },
+    {
+     "url": "https://dong.jge.es.kr/page.php?id=15&sid=12",
+     "title": "광주동초등학교 - 충효분교 특색활동"
+    },
+    {
+     "url": "https://dong.jge.es.kr/board.php?id=18",
+     "title": "로그인"
+    },
+    {
+     "url": "https://dong.jge.es.kr/page.php?id=115",
+     "title": "광주동초등학교 - 혁신학교 기본철학"
+    },
+    {
+     "url": "https://dong.jge.es.kr/page.php?id=116",
+     "title": "광주동초등학교 - 혁신학교 추진 과제"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 11,
+     "evidence": "- 온작품읽기 수업을 통해 창의적 사고능력과 독서효능감이 향상될 것이다.",
+     "url": "https://dong.jge.es.kr/page.php?id=12"
+    },
+    {
+     "tag": "체육·건강",
+     "score": 9,
+     "evidence": "- 사제동행 중간놀이 스포츠활동을 통해 건강한 체력과 배려하고 격려하는 창의인성을 함양할 것이다.",
+     "url": "https://dong.jge.es.kr/page.php?id=12"
+    },
+    {
+     "tag": "맞춤교육",
+     "score": 4,
+     "evidence": "교육 소외의 극복을 위해서 소외의 원인을 정확하게 진단하고 그에 따른 개별화된",
+     "url": "https://dong.jge.es.kr/page.php?id=115"
+    },
+    {
+     "tag": "돌봄",
+     "score": 4,
+     "evidence": "교육과정의 유연화와 개별화, 교육 소외 학생을 위한‘심리 치유’와‘돌봄’,",
+     "url": "https://dong.jge.es.kr/page.php?id=115"
+    },
+    {
+     "tag": "문화예술",
+     "score": 3,
+     "evidence": "문화예술동아리 활성화(무용, 사물놀이, 풍물판굿부, 사진부)",
+     "url": "https://dong.jge.es.kr/page.php?id=116"
+    },
+    {
+     "tag": "생태환경",
+     "score": 3,
+     "evidence": "지식의 학습과 기능적 숙달이 흥미를 기반으로 한 자기주도적 학습 활동의 자연적인 부산물인 교육",
+     "url": "https://dong.jge.es.kr/page.php?id=115"
+    }
+   ],
+   "highlights": [
+    {
+     "text": "14. 작은학교의 특성을 살린 특색교육",
+     "url": "https://dong.jge.es.kr/page.php?id=116"
+    }
+   ],
+   "error": "",
+   "site": "https://dong.jge.es.kr"
+  },
+  {
+   "id": "si-S050001440",
+   "name": "광주북초등학교",
+   "homepage": "http://gj-buk.gen.es.kr/",
+   "status": "ok",
+   "collected_at": "2026-12-02T09:08:09.765Z",
+   "pages": [
+    {
+     "url": "https://gj-buk.jge.es.kr/",
+     "title": "광주북초등학교 홈페이지"
+    },
+    {
+     "url": "https://gj-buk.jge.es.kr/board.php?id=4",
+     "title": "로그인"
+    },
+    {
+     "url": "https://gj-buk.jge.es.kr/page.php?id=20",
+     "title": "광주북초등학교 홈페이지 - 소개"
+    },
+    {
+     "url": "https://gj-buk.jge.es.kr/page.php?id=22",
+     "title": "광주북초등학교 홈페이지 - 부서소개"
+    },
+    {
+     "url": "https://gj-buk.jge.es.kr/page.php?id=25",
+     "title": "광주북초등학교 홈페이지 - 소개"
+    },
+    {
+     "url": "https://gj-buk.jge.es.kr/c2zHome/?id=48",
+     "title": "광주북초등학교 - 가정통신문등록대장"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "돌봄",
+     "score": 8,
+     "evidence": "광주북초등학교 방과후/맞춤형 교육 프로그램 및 시간을 확인해 주시기 바랍니다.",
+     "url": "https://gj-buk.jge.es.kr/page.php?id=22"
+    },
+    {
+     "tag": "맞춤교육",
+     "score": 3,
+     "evidence": "광주북초등학교 방과후/맞춤형 교육 프로그램 및 시간을 확인해 주시기 바랍니다.",
+     "url": "https://gj-buk.jge.es.kr/page.php?id=22"
+    }
+   ],
+   "highlights": [],
+   "error": "",
+   "site": "https://gj-buk.jge.es.kr"
+  },
+  {
+   "id": "si-S140000443",
+   "name": "두원초등학교",
+   "homepage": "http://duwon.es.kr/",
+   "status": "error",
+   "collected_at": "2026-12-02T09:08:38.683Z",
+   "pages": [],
+   "tags": [],
+   "highlights": [],
+   "error": "접속 실패 (응답 없음)"
+  },
+  {
+   "id": "si-S050000235",
+   "name": "광주지산초등학교",
+   "homepage": "http://k-jisan.gen.es.kr/",
+   "status": "ok",
+   "collected_at": "2026-12-02T09:08:21.503Z",
+   "pages": [
+    {
+     "url": "https://k-jisan.jge.es.kr/",
+     "title": "광주지산초등학교 홈페이지"
+    },
+    {
+     "url": "https://k-jisan.jge.es.kr/page.php?id=40",
+     "title": "광주지산초등학교 홈페이지 - 특색교육"
+    },
+    {
+     "url": "https://k-jisan.jge.es.kr/c2zHome/?id=11",
+     "title": "로그인"
+    },
+    {
+     "url": "https://k-jisan.jge.es.kr/board.php?id=30",
+     "title": "로그인"
+    },
+    {
+     "url": "https://k-jisan.jge.es.kr/page.php?id=45",
+     "title": "광주지산초등학교 홈페이지 - 소개"
+    },
+    {
+     "url": "https://k-jisan.jge.es.kr/board.php?id=46&sid=45",
+     "title": "광주지산초등학교 홈페이지 - 역점교육활동"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "독서·인문",
+     "score": 15,
+     "evidence": "삶과 연계한 온작품 읽기 활동, 가족과 함께 책 읽기",
+     "url": "https://k-jisan.jge.es.kr/page.php?id=40"
+    },
+    {
+     "tag": "문화예술",
+     "score": 10,
+     "evidence": "<늘책꿈> 1교 1독서교육 프로그램, 빛깔 있는 문화예술체육교육,",
+     "url": "https://k-jisan.jge.es.kr/page.php?id=45"
+    },
+    {
+     "tag": "생태환경",
+     "score": 9,
+     "evidence": "기후위기대응 환경교육 및 자원재활용교육",
+     "url": "https://k-jisan.jge.es.kr/page.php?id=40"
+    },
+    {
+     "tag": "돌봄",
+     "score": 4,
+     "evidence": "[광주지산-2026-155] 2026학년도 늘봄학교 (맞춤형·방과후) 교육프로그램 안내(2027년 1월~2월)",
+     "url": "https://k-jisan.jge.es.kr/"
+    }
+   ],
+   "highlights": [
+    {
+     "text": "학년별 특색을 담은 독서활동",
+     "url": "https://k-jisan.jge.es.kr/page.php?id=40"
+    }
+   ],
+   "error": "",
+   "site": "https://k-jisan.jge.es.kr"
+  },
+  {
+   "id": "si-S140000577",
+   "name": "세풍초등학교",
+   "homepage": "http://sepung.jge.es.kr",
+   "status": "error",
+   "collected_at": "2026-12-02T09:08:45.229Z",
+   "pages": [],
+   "tags": [],
+   "highlights": [],
+   "error": "접속 실패 (응답 없음)"
+  },
+  {
+   "id": "si-S140000956",
+   "name": "청계초등학교",
+   "homepage": "http://cheonggye.jge.es.kr",
+   "status": "error",
+   "collected_at": "2026-12-02T09:08:48.729Z",
+   "pages": [],
+   "tags": [],
+   "highlights": [],
+   "error": "접속 실패 (응답 없음)"
+  },
+  {
+   "id": "si-S140001403",
+   "name": "상암초등학교묘도분교장",
+   "homepage": "http://myodo.es.kr/",
+   "status": "error",
+   "collected_at": "2026-12-02T09:08:59.277Z",
+   "pages": [],
+   "tags": [],
+   "highlights": [],
+   "error": "접속 실패 (응답 없음)"
+  },
+  {
+   "id": "si-S140003453",
+   "name": "소라초등학교소라남분교장",
+   "homepage": "https://www.sola.es.kr",
+   "status": "error",
+   "collected_at": "2026-12-02T09:08:59.711Z",
+   "pages": [],
+   "tags": [],
+   "highlights": [],
+   "error": "접속 실패 (응답 없음)"
+  },
+  {
+   "id": "si-S140003455",
+   "name": "안일초등학교백야분교장",
+   "homepage": "https://ys-anil.es.kr",
+   "status": "error",
+   "collected_at": "2026-12-02T09:09:00.139Z",
+   "pages": [],
+   "tags": [],
+   "highlights": [],
+   "error": "접속 실패 (응답 없음)"
+  },
+  {
+   "id": "si-S140001668",
+   "name": "염산초등학교낙월분교장",
+   "homepage": "http://www.nakwol.es.kr",
+   "status": "error",
+   "collected_at": "2026-12-02T09:09:00.714Z",
+   "pages": [],
+   "tags": [],
+   "highlights": [],
+   "error": "접속 실패 (응답 없음)"
+  },
+  {
+   "id": "si-S050000254",
+   "name": "삼정초등학교",
+   "homepage": "http://k-samjung.gen.es.kr",
+   "status": "ok",
+   "collected_at": "2026-12-02T09:08:34.568Z",
+   "pages": [
+    {
+     "url": "https://k-samjung.jge.es.kr/main/main.php",
+     "title": "삼정초등학교"
+    },
+    {
+     "url": "https://k-samjung.jge.es.kr/xboard/board.php?tbnum=17",
+     "title": "페이지 이동"
+    },
+    {
+     "url": "https://k-samjung.jge.es.kr/sub/page.php?page_code=intro_01",
+     "title": "학교소개 > 삼정교육가족 인사"
+    },
+    {
+     "url": "https://k-samjung.jge.es.kr/sub/page.php?page_code=intro_03_01",
+     "title": "학교소개 > 학교연혁 > 주요 교육 활동 및 시설현황"
+    },
+    {
+     "url": "https://k-samjung.jge.es.kr/sub/page.php?page_code=education_12",
+     "title": "삼정교육 > 교육방향"
+    },
+    {
+     "url": "https://k-samjung.jge.es.kr/xboard/board.php?tbnum=41",
+     "title": "페이지 이동"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "문화예술",
+     "score": 7,
+     "evidence": "2022. 02. 21. 미술실, 도서실, 음악실 현대화 사업",
+     "url": "https://k-samjung.jge.es.kr/sub/page.php?page_code=intro_03_01"
+    }
+   ],
+   "highlights": [],
+   "error": "",
+   "site": "https://k-samjung.jge.es.kr"
+  },
+  {
+   "id": "si-S050000465",
+   "name": "송학초등학교",
+   "homepage": "http://songhak.gen.es.kr",
+   "status": "ok",
+   "collected_at": "2026-12-02T09:08:35.955Z",
+   "pages": [
+    {
+     "url": "https://songhak.jge.es.kr/",
+     "title": "송학초등학교 홈페이지"
+    },
+    {
+     "url": "https://songhak.jge.es.kr/board.php?id=9",
+     "title": "송학초등학교 홈페이지 - 공지사항"
+    },
+    {
+     "url": "https://songhak.jge.es.kr/page.php?id=12&sid=10",
+     "title": "송학초등학교 홈페이지 - 특색교육활동"
+    },
+    {
+     "url": "https://songhak.jge.es.kr/board.php?id=16",
+     "title": "송학초등학교 홈페이지 - 오늘의 교육활동"
+    },
+    {
+     "url": "https://songhak.jge.es.kr/c2zHome/?id=47&hno=1383&mode=fv&page=1",
+     "title": "송학초등학교 - 등록대장"
+    },
+    {
+     "url": "https://songhak.jge.es.kr/c2zHome/?id=47&hno=1382&mode=fv&page=1",
+     "title": "송학초등학교 - 등록대장"
+    }
+   ],
+   "tags": [
+    {
+     "tag": "생태환경",
+     "score": 33,
+     "evidence": "(생태 감성 능력 함양) 사제동행 텃밭 가꾸기를 통해 환경과 생태를 총체적으로 이해하고 자연 친화적인 태도를 형성하며, 학생 및 교직원의 생태 감성 역량을 함양한다.",
+     "url": "https://songhak.jge.es.kr/page.php?id=12&sid=10"
+    },
+    {
+     "tag": "AI·SW",
+     "score": 26,
+     "evidence": "(디지털 윤리 및 책임 의식 내면화) 인공지능(AI)과 디지털 기술 활용 과정에서 정보통신 윤리, 개인정보 보호, 저작권 준수 등 바른 디지털 시민 의식을 함양한다.",
+     "url": "https://songhak.jge.es.kr/page.php?id=12&sid=10"
+    },
+    {
+     "tag": "돌봄",
+     "score": 6,
+     "evidence": "[송학-2026-166] 2027년도 초등돌봄교실 어린이과일간식 지원 사업 참여 의견 조사",
+     "url": "https://songhak.jge.es.kr/c2zHome/?id=47&hno=1383&mode=fv&page=1"
+    },
+    {
+     "tag": "문화예술",
+     "score": 3,
+     "evidence": "9(수) 지역사회 연계 오케스트라 방문 공연(10:30~12:00, 노엘실버타운)",
+     "url": "https://songhak.jge.es.kr/"
+    },
+    {
+     "tag": "독서·인문",
+     "score": 3,
+     "evidence": "(비판적 사고를 갖춘 리터러시 역량 강화) 독서 교육과 연계하여 디지털 세상의 정보를 비판적으로 수용하고, 자신의 생각을 논리적으로 표현하는 인문학적 소양을 기른다.",
+     "url": "https://songhak.jge.es.kr/page.php?id=12&sid=10"
+    }
+   ],
+   "highlights": [
+    {
+     "text": "￭ (1교 1브랜드) '3GO 운동(고운 마음, 말, 인사)' 연계 사이버 폭력 예방 교육 및 캠페인 활동",
+     "url": "https://songhak.jge.es.kr/page.php?id=12&sid=10"
+    }
+   ],
+   "error": "",
+   "site": "https://songhak.jge.es.kr"
+  },
+  {
+   "id": "si-S140001392",
+   "name": "경호초등학교",
+   "homepage": "https://gyeongho.jge.es.kr",
+   "status": "error",
+   "collected_at": "2026-12-02T09:08:56.113Z",
+   "pages": [],
+   "tags": [],
+   "highlights": [],
+   "error": "접속 실패 (응답 없음)"
+  },
+  {
+   "id": "si-S140001968",
+   "name": "관산남초등학교",
+   "homepage": "https://gwansannam.jge.es.kr/",
+   "status": "error",
+   "collected_at": "2026-12-02T09:09:01.281Z",
+   "pages": [],
+   "tags": [],
+   "highlights": [],
+   "error": "접속 실패 (응답 없음)"
+  },
+  {
+   "id": "si-S140002124",
+   "name": "해보초등학교",
+   "homepage": "https://haebo.jge.es.kr/",
+   "status": "error",
+   "collected_at": "2026-12-02T09:09:04.786Z",
+   "pages": [],
+   "tags": [],
+   "highlights": [],
+   "error": "접속 실패 (응답 없음)"
+  }
+ ]
+}

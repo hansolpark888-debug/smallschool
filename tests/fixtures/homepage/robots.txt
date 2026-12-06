@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /private/
+Disallow: /board/write
+Crawl-delay: 1

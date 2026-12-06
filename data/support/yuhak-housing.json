@@ -1,0 +1,620 @@
+{
+ "meta": {
+  "source": "전남교육청 전남농산어촌유학 누리집 운영학교·생활공간 명단 + 뉴스 보도 (선생님 컴퓨터에서 2026-12-05 수집)",
+  "checked_on": "2026-12-05",
+  "region_policies": [
+   "신안군 만원주택: 자녀 가구·신혼부부 대상 월 1만원 임대",
+   "화순군 만원임대주택: 2026년 23세대 선정",
+   "전남형 만원주택: 진도·고흥·신안 등 보증금 없는 월 1만원 주택 추진",
+   "강진군 만원주택: 유학 가족체류형으로도 운영(보증금 100만원·월 1만원)",
+   "전남도 새뜰하우스: 농어촌 빈집을 고쳐 전입 가구에 임대(3인 이상 월 1만원)",
+   "담양군: 빈집을 고쳐 청년·신혼부부에 월 1만원 임대(2025 협약)",
+   "고흥군: 공공임대 500호 목표"
+  ]
+ },
+ "schools": [
+  {
+   "id": "si-S140000352",
+   "key": "geasan",
+   "name": "계산초",
+   "sigungu": "강진군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 1만원 주택 — 호동마을"
+  },
+  {
+   "id": "si-S140000356",
+   "key": "gj-doam",
+   "name": "도암초",
+   "sigungu": "강진군",
+   "yuhak": true,
+   "housing": false,
+   "info": "등록 주택 없음"
+  },
+  {
+   "id": "si-S140000359",
+   "key": "byeongyeong",
+   "name": "병영초",
+   "sigungu": "강진군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채·농가 홈스테이 1, 월 1~90만원, 월 1만원 주택, 군 추가지원"
+  },
+  {
+   "id": "si-S140000362",
+   "key": "sinjeon",
+   "name": "신전초",
+   "sigungu": "강진군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 1만원 주택, 군 추가지원 — 신전사랑채"
+  },
+  {
+   "id": "si-S140000360",
+   "key": "seongjeon",
+   "name": "성전초",
+   "sigungu": "강진군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채·농가 홈스테이 3, 월 1~80만원, 월 1만원 주택, 군 추가지원"
+  },
+  {
+   "id": "si-S140000364",
+   "key": "jakchoen",
+   "name": "작천초",
+   "sigungu": "강진군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 1만원 주택, 군 추가지원 · 보도: 빈집 리모델링·유학생 지원 논의(2022)"
+  },
+  {
+   "id": "si-S140000367",
+   "key": "chillyang",
+   "name": "칠량초",
+   "sigungu": "강진군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 3채, 월 1~100만원, 월 1만원 주택, 군 추가지원"
+  },
+  {
+   "id": "si-S140000363",
+   "key": "omchen",
+   "name": "옴천초",
+   "sigungu": "강진군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 25만원 — 영산마을(리모델링 중)"
+  },
+  {
+   "id": "si-S140000420",
+   "key": "gh-namyang",
+   "name": "남양초",
+   "sigungu": "고흥군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 월 30만원 · 보도: 유학마을 공공임대형 주택 6동, 2동 추가 예정"
+  },
+  {
+   "id": "si-S140000452",
+   "key": "yeongnam",
+   "name": "영남초",
+   "sigungu": "고흥군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 80만원 — 사포마을회"
+  },
+  {
+   "id": "si-S140000512",
+   "key": "gs-samgi",
+   "name": "삼기초",
+   "sigungu": "곡성군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 30만원 — 삼기권역 농촌유학센터 모듈러주택(4채)"
+  },
+  {
+   "id": "si-S140000523",
+   "key": "jukgok",
+   "name": "죽곡초",
+   "sigungu": "곡성군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 30만원 — 죽곡 삼태 유학마을"
+  },
+  {
+   "id": "si-S140000519",
+   "key": "osan7",
+   "name": "오산초",
+   "sigungu": "곡성군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 30만원 — 도담도담 유학마을 · 보도: 주민이 만든 유학마을"
+  },
+  {
+   "id": "si-S140000579",
+   "key": "orbuk",
+   "name": "옥룡북초",
+   "sigungu": "광양시",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 월 50~95만원 — 백운산마을학교 등"
+  },
+  {
+   "id": "si-S140000640",
+   "key": "ganmun",
+   "name": "간문초",
+   "sigungu": "구례군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 7채, 월 20~53만원 — 계산리유학타운 등"
+  },
+  {
+   "id": "si-S140000643",
+   "key": "gwangui",
+   "name": "광의초",
+   "sigungu": "구례군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 3채, 월 33~50만원, 군 추가지원(구례 가정당 40만원)"
+  },
+  {
+   "id": "si-S140000647",
+   "key": "muncheok",
+   "name": "문척초",
+   "sigungu": "구례군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 30만원 — 농촌유학타운"
+  },
+  {
+   "id": "si-S140000650",
+   "key": "gr-wonchon",
+   "name": "원촌초",
+   "sigungu": "구례군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 11채, 월 30~60만원"
+  },
+  {
+   "id": "si-S140000652",
+   "key": "gr-jungdong",
+   "name": "중동초",
+   "sigungu": "구례군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 8채, 월 30~60만원"
+  },
+  {
+   "id": "si-S140000653",
+   "key": "chengchen",
+   "name": "청천초",
+   "sigungu": "구례군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채(월세 없음, 공과금만) — 삭비관"
+  },
+  {
+   "id": "si-S140000654",
+   "key": "toji",
+   "name": "토지초",
+   "sigungu": "구례군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 6채, 월 30~50만원 — 강노을펜션, 유학타운"
+  },
+  {
+   "id": "si-S140000786",
+   "key": "dy-nammyeon",
+   "name": "가사문학초",
+   "sigungu": "담양군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 월 40만원"
+  },
+  {
+   "id": "si-S140000791",
+   "key": "manduk",
+   "name": "만덕초",
+   "sigungu": "담양군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 월 30~60만원, 군 추가지원"
+  },
+  {
+   "id": "si-S140000795",
+   "key": "bongsan6",
+   "name": "봉산초",
+   "sigungu": "담양군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 6채, 월 35~50만원, 군 추가지원"
+  },
+  {
+   "id": "si-S140000801",
+   "key": "wolsan",
+   "name": "월산초",
+   "sigungu": "담양군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 60만원, 군 추가지원"
+  },
+  {
+   "id": "si-S140000799",
+   "key": "yongmyeon",
+   "name": "용면초",
+   "sigungu": "담양군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 30~60만원 예정 — 모듈러주택"
+  },
+  {
+   "id": "si-S140000938",
+   "key": "mongtan",
+   "name": "몽탄초",
+   "sigungu": "무안군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 60만원"
+  },
+  {
+   "id": "si-S140001020",
+   "key": "deukryangnam",
+   "name": "득량남초",
+   "sigungu": "보성군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 3채, 월 30~40만원, 군 추가지원(보성군 30만원)"
+  },
+  {
+   "id": "si-S140001044",
+   "key": "yuleo",
+   "name": "율어초",
+   "sigungu": "보성군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 월 30만원"
+  },
+  {
+   "id": "si-S140001048",
+   "key": "joseongnam",
+   "name": "조성남초",
+   "sigungu": "보성군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 월 60~80만원(지원금 80~130만원)"
+  },
+  {
+   "id": "si-S140001038",
+   "key": "boknae",
+   "name": "복내초",
+   "sigungu": "보성군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 월 40~60만원"
+  },
+  {
+   "id": "si-S140001015",
+   "key": "gyeombaek",
+   "name": "겸백초",
+   "sigungu": "보성군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 30만원, 군 추가지원 — 모듈러 주택"
+  },
+  {
+   "id": "si-S140001022",
+   "key": "bsmundeok",
+   "name": "문덕초",
+   "sigungu": "보성군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 3채, 월 20~30만원, 군 추가지원 · 보도: 보성군이 관사·빈집 등 4곳을 고쳐 제공"
+  },
+  {
+   "id": "si-S140001108",
+   "key": "nagan",
+   "name": "낙안초",
+   "sigungu": "순천시",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채·농가 홈스테이 1, 월 30~70만원 — 순천유학마을"
+  },
+  {
+   "id": "si-S140001284",
+   "key": "imja",
+   "name": "임자초",
+   "sigungu": "신안군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 120만원(지원 60) — 협동조합"
+  },
+  {
+   "id": "si-S140001665",
+   "key": "gunnam",
+   "name": "군남초",
+   "sigungu": "영광군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 20만원 — 군남유학마을 · 보도: 4가족 13명 입주, 학생 7명 입학"
+  },
+  {
+   "id": "si-S140003499",
+   "key": "myjungang",
+   "name": "묘량중앙초",
+   "sigungu": "영광군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 3채, 월 30만원 — 묘량 유학마을"
+  },
+  {
+   "id": "si-S140001748",
+   "key": "geumjeong",
+   "name": "금정초",
+   "sigungu": "영암군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 5채, 월 50~60만원, 농촌유학센터 5채 2026년 12월 완공 예정"
+  },
+  {
+   "id": "si-S140001744",
+   "key": "gurim",
+   "name": "구림초",
+   "sigungu": "영암군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 월 30만원 — 모정마을 모정마루(영암군 가족체류시설)"
+  },
+  {
+   "id": "si-S140001753",
+   "key": "dopocho",
+   "name": "도포초",
+   "sigungu": "영암군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 65~70만원, 군 추가지원 — 황금들애 유학마을"
+  },
+  {
+   "id": "si-S140001853",
+   "key": "sangyong",
+   "name": "생영초",
+   "sigungu": "완도군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 70만원"
+  },
+  {
+   "id": "si-S140001860",
+   "key": "shinji",
+   "name": "신지초",
+   "sigungu": "완도군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 70만원, 군 추가지원(가구당 40만원)"
+  },
+  {
+   "id": "si-S140001930",
+   "key": "seosam",
+   "name": "서삼초",
+   "sigungu": "장성군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 6채, 월 50~80만원, 군 추가지원"
+  },
+  {
+   "id": "si-S140001977",
+   "key": "busan",
+   "name": "부산초",
+   "sigungu": "장흥군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 15만원 — 한옥"
+  },
+  {
+   "id": "si-S140001981",
+   "key": "yongsan",
+   "name": "용산초",
+   "sigungu": "장흥군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 관사(월세 없음)·단독주택 월 40만원"
+  },
+  {
+   "id": "si-S140001985",
+   "key": "jh-jangdong",
+   "name": "장동초",
+   "sigungu": "장흥군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 40만원 (2026 신청 불가 표기)"
+  },
+  {
+   "id": "si-S140001988",
+   "key": "jangpyungcho",
+   "name": "장평초",
+   "sigungu": "장흥군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 12만원 — 유학마을 · 보도: 폐교 임리초 부지에 10세대, 34명 입주"
+  },
+  {
+   "id": "si-S140001982",
+   "key": "yuchi",
+   "name": "유치초",
+   "sigungu": "장흥군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 월 85~100만원, 군 추가지원(장흥군 30만원) — 유치자연휴양림"
+  },
+  {
+   "id": "si-S140002029",
+   "key": "jdgs",
+   "name": "금성초",
+   "sigungu": "진도군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 월 60만원"
+  },
+  {
+   "id": "si-S140002027",
+   "key": "gunnaebuk",
+   "name": "군내북초",
+   "sigungu": "진도군",
+   "yuhak": true,
+   "housing": false,
+   "info": "농가 홈스테이 1, 학생당 월 80만원"
+  },
+  {
+   "id": "si-S140002125",
+   "key": "ddhyanggyo",
+   "name": "대동향교초",
+   "sigungu": "함평군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 3채, 월 50~70만원, 군 추가지원(함평 20만원)"
+  },
+  {
+   "id": "si-S140002109",
+   "key": "sbs",
+   "name": "손불서초",
+   "sigungu": "함평군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 4채, 월 30~50만원"
+  },
+  {
+   "id": "si-S140002113",
+   "key": "eomda",
+   "name": "엄다초",
+   "sigungu": "함평군",
+   "yuhak": true,
+   "housing": true,
+   "info": "함평군 유학타운(학교 10m, 모듈러) 조성 중"
+  },
+  {
+   "id": "si-S140002124",
+   "key": "haebo",
+   "name": "해보초",
+   "sigungu": "함평군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 월 60만원, 군 추가지원"
+  },
+  {
+   "id": "si-S140002112",
+   "key": "sing",
+   "name": "신광초",
+   "sigungu": "함평군",
+   "yuhak": true,
+   "housing": false,
+   "info": "등록 주택 없음"
+  },
+  {
+   "id": "si-S140002162",
+   "key": "hmasan",
+   "name": "마산초",
+   "sigungu": "해남군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 30~60만원 · 보도: 빈집 8곳을 전학 가구에 무상 임대(2024)"
+  },
+  {
+   "id": "si-S140002178",
+   "key": "hsamsan",
+   "name": "삼산초",
+   "sigungu": "해남군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채·농가 홈스테이 1, 월 70~80만원, 추가지원(서울시)"
+  },
+  {
+   "id": "si-S140002199",
+   "key": "hyeonsan",
+   "name": "현산초",
+   "sigungu": "해남군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채(해남군청 귀농귀촌팀 문의) · 보도: 해남 빈집 임대주택 대상 면"
+  },
+  {
+   "id": "si-S140002159",
+   "key": "geagog",
+   "name": "계곡초",
+   "sigungu": "해남군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 월 30~50만원 · 보도: 해남 빈집 임대주택 대상 면"
+  },
+  {
+   "id": "si-S140002166",
+   "key": "bugil",
+   "name": "북일초",
+   "sigungu": "해남군",
+   "yuhak": true,
+   "housing": true,
+   "info": "등록 주택 없음 · 보도: 2021년 북일면에서 시작한 빈집 임대(해남 전체 42가구·171명 전입)"
+  },
+  {
+   "id": "si-S140002291",
+   "key": "cped",
+   "name": "청풍초",
+   "sigungu": "화순군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 월 12~15만원"
+  },
+  {
+   "id": "si-S140002282",
+   "key": "hwasun",
+   "name": "화순초 이서분교장",
+   "sigungu": "화순군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 3채, 월 30~50만원"
+  },
+  {
+   "id": "si-S140002288",
+   "key": "cheontae",
+   "name": "천태초",
+   "sigungu": "화순군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 2채, 월 50~80만원"
+  },
+  {
+   "id": "si-S140002279",
+   "key": "asan",
+   "name": "아산초",
+   "sigungu": "화순군",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 4채, 월 45~50만원 · 보도: 전학 가정 무상주택 최대 9년(2019)"
+  },
+  {
+   "id": "si-S140000718",
+   "key": "munpyeong",
+   "name": "문평초",
+   "sigungu": "나주시",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 50만원"
+  },
+  {
+   "id": "si-S140000736",
+   "key": "njwanggok",
+   "name": "왕곡초",
+   "sigungu": "나주시",
+   "yuhak": true,
+   "housing": true,
+   "info": "가족체류형 1채, 월 20만원 — 나주시 귀농귀촌체험둥지"
+  },
+  {
+   "id": "si-S140003479",
+   "key": "heuksan",
+   "name": "흑산초 홍도분교",
+   "sigungu": "신안군",
+   "yuhak": false,
+   "housing": true,
+   "info": "입학·전학 가구에 숙소와 월 320만원 상당 일자리 연결, 햇빛아동수당 (2023, 흑산 본도·작은 섬 학교로 확대 계획)"
+  }
+ ]
+}

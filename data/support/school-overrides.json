@@ -1,0 +1,8 @@
+{
+ "meta": {"note": "학교(교사)가 직접 알려 준 값. 공개자료 값은 overrides.public 으로 함께 보관", "updated": "2026-12-06"},
+ "schools": [
+  {"id": "si-S050000233", "name": "광주중앙초등학교", "edited_at": "2026-12-06", "source": "학교 제공(교사 확인)",
+   "grades": [{"grade":1,"students":0},{"grade":2,"students":3},{"grade":3,"students":4},{"grade":4,"students":6},{"grade":5,"students":7},{"grade":6,"students":11}],
+   "note": "2027학년도 2학년 학급 개설 예정이에요."}
+ ]
+}

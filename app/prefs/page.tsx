@@ -1,0 +1,12 @@
+import PrefsView from '@/components/PrefsView';
+import { getPolicies, getSchools } from '@/lib/data';
+import { REGIONS, TAGS } from '@/lib/sample-data';
+import { SCHOOL_TYPES } from '@/lib/school-types';
+
+export const dynamic = 'force-dynamic';
+export const metadata = { title: '나의 조건' };
+
+export default async function PrefsPage() {
+  const [schools, policies] = await Promise.all([getSchools(), getPolicies()]);
+  return <><h1>나의 조건</h1><PrefsView schools={schools} policies={policies} regions={REGIONS} tags={TAGS} types={SCHOOL_TYPES} /></>;
+}

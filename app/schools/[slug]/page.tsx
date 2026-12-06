@@ -1,0 +1,111 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Dots from '@/components/Dots';
+import { notFound } from 'next/navigation';
+import { SchoolBadge } from '@/components/Badge';
+import CopyButton from '@/components/CopyButton';
+import FavButton from '@/components/FavButton';
+import AutoDraftView from '@/components/AutoDraftView';
+import { getAutoDraft, getPolicies, getSchool, policiesFor } from '@/lib/data';
+import { fmtDate, maskCount, perClass } from '@/lib/format';
+import TagBasis from '@/components/TagBasis';
+import ZoneMap from '@/components/ZoneMap';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const s = await getSchool((await params).slug);
+  if (!s) return { title: '학교를 찾을 수 없음' };
+  const desc = `${s.region_sigungu} ${s.type} · 학생 ${s.total_students ?? '—'}명 · ${s.tags.join(', ') || '학교알리미 공시'}${s.verification_status === 'sample' ? ' (가상 예시)' : ''}`;
+  return { title: s.name, description: s.slogan || desc, openGraph: { title: s.name, description: desc } };
+}
+
+export default async function SchoolPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const [s, all] = await Promise.all([getSchool(slug), getPolicies()]);
+  if (!s) notFound();
+  const pols = policiesFor(all, s);
+  // 학교가 직접 고친 적이 없을 때만 홈페이지 자동 초안을 기본값으로 보여 줌
+  const auto = !s.school_edited_at ? await getAutoDraft(s.id, { publishedOnly: true }) : null;
+  const ov = s.overrides || {};
+  const pc = perClass(s);
+  const isSample = s.verification_status === 'sample';
+  const ovNote = (f: 'total_students' | 'total_classes', unit: string) => ov[f] ? <span className="ov">학교 수정 · 공개자료 값 {String(ov[f]!.public ?? '—')}{unit}</span> : null;
+  return (
+    <>
+      <nav className="meta"><Link href="/schools">학교 찾기</Link> › {s.region_sigungu} › {s.name}</nav>
+      <header className="detail-head">
+        <div className="row"><SchoolBadge s={s} /><span className="meta">{s.region_sigungu} <span className="area">{s.region_sido}</span> · {s.type}</span></div>
+        <div className="card-head"><h1>{s.name}</h1><FavButton slug={s.slug} name={s.name} /></div>
+        {s.slogan ? <p className="slogan">{s.slogan}</p> : null}
+        {isSample ? <p className="meta warn-text">가상 예시 학교 · 연락처 연결 안 됨</p> : null}
+        {s.verification_status === 'school_submitted' ? <p className="meta">학교 제출 정보(관리자 승인)</p> : null}
+        <div className="row"><CopyButton text={`/schools/${s.slug}`} absolute label="공유 링크 복사" okMsg="학교 링크를 복사했습니다." /><Link className="btn ghost small" href={`/school/fix/${s.slug}`}>학교 담당자: 정보 고치기</Link></div>
+      </header>
+
+      {s.programs && s.programs.length ? (
+        <section className="section"><h2>대표 프로그램</h2>
+          <div className="programs">{s.programs.map((p, i) => <div className="program" key={i}><b>{p.title}</b><p>{p.desc}</p></div>)}</div>
+        </section>) : null}
+
+      <section className="section"><h2>학생·학급 현황</h2>
+        <div className="big-stats">
+          <div className="big-stat"><div className="n">{s.total_students ?? '—'}</div><div className="l">전체 학생(명)</div>{ovNote('total_students', '명')}</div>
+          <div className="big-stat"><div className="n">{s.total_classes ?? '—'}</div><div className="l">학급 수{pc != null ? ` · 학급당 평균 ${pc}명` : ''}</div>{ovNote('total_classes', '학급')}</div>
+        </div>
+        {s.grades.length ? (
+          <div className="grade-bars" role="list" aria-label="학년별 학생 수">
+            {s.grades.map((g) => (
+              <div className="grade-bar" role="listitem" key={g.grade}><span>{g.grade}학년</span><Dots n={g.students} label={`${g.grade}학년 ${maskCount(g.students)}`} /><span className="v">{maskCount(g.students)}</span></div>
+            ))}
+          </div>) : null}
+        {ov.grades ? <p className="ov">학년별 학생 수는 학교가 고친 값입니다.</p> : null}
+        {s.school_note ? <p className="school-note">{s.school_note}</p> : null}
+        <p className="meta">{s.stats_source || s.source}{s.synced_at ? ` (${fmtDate(s.synced_at)} 반영)` : ''} · 기준일 {fmtDate(s.data_as_of)}{s.school_edited_at ? ` · 학교 수정 ${fmtDate(s.school_edited_at)}` : ''} · 재학생 수(모집 인원 아님)</p>
+      </section>
+
+      {auto ? <AutoDraftView d={auto} /> : null}
+
+      <section className="section"><h2>교육 활동</h2>
+        {s.intro_title ? <p className="intro-title">{s.intro_title}</p> : null}
+        {s.intro ? s.intro.split(/\n\s*\n/).map((para, i) => <p className="intro" key={i}>{para.trim()}</p>) : null}
+        {s.tags.length ? <div className="tags">{s.tags.map((t) => <span className="tag" key={t}>{t}</span>)}</div> : null}
+        {s.activities?.length ? <div className="acts">{s.activities.map((a) => <Link className="act" key={a} href={`/schools?q=${encodeURIComponent(a)}`}>{a}</Link>)}</div> : null}
+        <TagBasis s={s} />
+        {s.intro
+          ? null
+          : <p className="meta"><b>확인 안 됨</b>: 학교 소개 없음.{s.homepage_collected_at ? (Object.values(s.tag_basis || {}).some((b) => /자동 (분석|판독)/.test(b)) ? '' : ' 홈페이지에서 근거 글을 찾지 못했습니다.') : (s.verification_status === 'verified_public' ? '' : '')}{s.website ? <> <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 직접 볼 수 있습니다.</> : null}</p>}
+        <div className="media-ph">사진·영상은 학교의 게시 동의와 학생 초상권 확인 후 게시합니다. 아직 등록된 사진이 없습니다.</div>
+      </section>
+
+      <section className="section"><h2>생활·통학 정보</h2>
+        <dl className="kv">
+          <dt>돌봄</dt><dd>{s.care || '확인 안 됨'}</dd>
+          <dt>통학</dt><dd>{s.transport || '확인 안 됨'}</dd>
+          <dt>학구(학교 구역)</dt><dd>{s.catchment || '관할 교육지원청 확인 필요'}{s.catchment_source ? <span className="meta dd-note">{s.catchment_source} · 정확한 배정은 교육지원청에 확인</span> : null}</dd>
+          {s.housing_note ? <><dt>주거</dt><dd>{s.housing_note}</dd></> : null}
+          {s.address ? <><dt>주소</dt><dd>{s.address}</dd></> : null}
+          <dt>홈페이지</dt><dd>{s.website ? <a href={s.website} target="_blank" rel="noopener noreferrer">{s.website}</a> : '등록되지 않음'}</dd>
+          {s.teachers != null ? <><dt>교사 수</dt><dd>{s.teachers}명 (공시 값)</dd></> : null}
+          <dt>마지막 확인일</dt><dd>{fmtDate(s.last_checked)}</dd>
+        </dl>
+        <ZoneMap id={s.id} name={s.name} url={s.schoolzone_url} />
+      </section>
+
+      <section className="section"><h2>{s.region_sigungu}로 전학·이사할 때 확인할 지원</h2>
+        {pols.length ? <ul className="pol-mini">{pols.map((p) => <li key={p.id}><Link href={`/support#policy-${p.id}`}>{p.title}</Link> <span className="meta">{p.category} · {p.year}</span></li>)}</ul> : <p className="meta">이 지역에 확인된 정책 정보가 아직 없습니다.</p>}
+        <p className="meta">신청 전 기관 공고 확인 · <Link href="/support">전체 보기</Link></p>
+      </section>
+
+      <section className="contact" aria-labelledby="contact-h"><h2 id="contact-h">방문·상담 문의</h2>
+        <p>{s.consultation || '학교 공식 전화로 문의해 주세요.'}</p>
+        <div><p className="meta">학교 공식 전화{isSample ? ' (가상 번호)' : ''}</p><p className="phone" id="phone">{s.official_phone || '등록되지 않음'}</p></div>
+        <div className="row">
+          {s.official_phone ? <CopyButton text={s.official_phone} label="번호 복사" okMsg="전화번호를 복사했습니다." /> : null}
+          {s.official_phone && !isSample ? <a className="btn small" href={`tel:${s.official_phone.replace(/[^0-9+]/g, '')}`}>전화 걸기</a> : null}
+        </div>
+        <p className="meta">온라인 상담은 아직 제공하지 않습니다.</p>
+      </section>
+    </>
+  );
+}
