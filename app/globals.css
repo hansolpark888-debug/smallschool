@@ -958,3 +958,6 @@ a { color: var(--navy); }
 #map-slot { position: relative; }
 .kmap .map-inset { fill: none; stroke: var(--navy); stroke-width: 1px; stroke-dasharray: 3 3; opacity: .5; }
 .kmap .pin circle { fill-opacity: .85; }
+/* 3D 불러오는 동안 옛 2D 그림 숨김(실패 시에만 .is-2d 로 보임) */
+.hero-stage:not(.is-2d) .hero-scene { visibility: hidden; }
+.hero-stage:not(.is-2d):not(.is-3d) { background: linear-gradient(#cfe0f7, #e6effc 60%); }

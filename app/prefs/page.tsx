@@ -1,7 +1,8 @@
 import { toLite } from '@/lib/lite';
 import PrefsView from '@/components/PrefsView';
 import { getPolicies, getSchools } from '@/lib/data';
-import { REGIONS, TAGS } from '@/lib/sample-data';
+import { TAGS } from '@/lib/sample-data';
+import { AREAS as REGIONS } from '@/lib/regions';
 import { SCHOOL_TYPES } from '@/lib/school-types';
 
 export const dynamic = 'force-dynamic';

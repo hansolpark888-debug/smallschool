@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { areaOfSigungu } from '@/lib/format';
-import { isJeonnamGwangju, sidoLabel } from '@/lib/regions';
+import { groupOf, isJeonnamGwangju, sidoLabel, REGIONS as REGIONS_RAW } from '@/lib/regions';
 import { CLASS_SIZES, matchPrefs, type Prefs } from '@/lib/match';
 import type { Policy, School } from '@/lib/types';
 import { K, lsGet, lsRemove, lsSet } from './local';
@@ -19,8 +19,10 @@ export default function PrefsView({ schools, policies, regions, tags, types }: {
   const sgList = p.area ? regions[p.area] || [] : [];
   const results = saved ? schools.map((s) => ({ s, hits: matchPrefs(s, saved) || [] })).filter((x) => x.hits.length).sort((a, b) => b.hits.length - a.hits.length) : [];
   const polArea = saved ? saved.area || areaOfSigungu(regions, saved.sigungu) : '';
+  // 전남광주를 고르면 광주권·전남권 정책 모두
   const pols = saved ? policies.filter((pp) => {
-    if (polArea && pp.area !== '전역' && pp.area !== polArea) return false;
+    if (polArea && pp.area !== '전역' && groupOf(pp.area) !== groupOf(polArea)) return false;
+    if (saved.sigungu && isJeonnamGwangju(polArea) && pp.area !== '전역' && !pp.sigungu && !(REGIONS_RAW[pp.area] || []).includes(saved.sigungu)) return false;
     if (polArea && pp.area === '전역' && !isJeonnamGwangju(polArea)) return false;
     if (saved.sigungu && pp.sigungu && pp.sigungu !== saved.sigungu) return false;
     if (saved.relocation === '이사 없이 통학' && pp.category === '농산어촌유학') return false;

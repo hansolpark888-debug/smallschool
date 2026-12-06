@@ -46,7 +46,7 @@ try {
     await page.goto(BASE + '/schools');
     await page.waitForSelector('#result-count');
     ok((await page.textContent('#result-count')).includes('10곳'), '전체 수');
-    await page.selectOption('#f-area', '전남권');   // 전국판: 시·도를 먼저 고름
+    await page.selectOption('#f-area', '전남광주');   // 전국판: 시·도를 먼저 고름(광주·전남은 '전남광주' 하나)
     await page.selectOption('#f-sigungu', '구례군');
     await page.waitForFunction(() => document.querySelector('#result-count')?.textContent?.includes('1곳'));
   });
