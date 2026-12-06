@@ -1,18 +1,24 @@
 // 실제 학교: 학교알리미(schoolinfo.go.kr) 공개용 데이터에서 학생 60명 이하 초등학교만 고른 목록.
-// 만들기: node scripts/import-schoolinfo.mjs ... --out data/real-schools.json  (README "실제 학교 자료" 참고)
-// 분야(tags)는 scripts/enrich-schoolinfo.mjs 가 근거(tag_basis)와 함께 붙입니다. 소개·통학은 자료에 없어 비워 둡니다(화면에 "확인 안 됨").
+//  - data/real-schools.json: 전남·광주 272곳. 소개글·특색교육·학구 해설까지 정리 (scripts/import-schoolinfo.mjs + enrich-schoolinfo.mjs)
+//  - data/national-schools.json: 그 밖의 전국 1,459곳. 공시 기본 정보(학생 수·연락처·위치·돌봄·동아리·자율학교)만 (scripts/import-national.mjs)
+// 소개·통학 등 자료에 없는 칸은 비워 두고 화면에서 '아직 정리 전'으로 보입니다. 꾸며 넣지 않습니다.
 import raw from '@/data/real-schools.json';
+import natRaw from '@/data/national-schools.json';
 import type { School } from './types';
 
-type RawSchool = Omit<School, 'intro' | 'care' | 'transport' | 'consultation'> & { intro: string; care: string; transport: string; consultation: string };
-const data = raw as unknown as { meta: { year: string; downloaded: string; max_students: number; source: string; count: number; tag_counts?: Record<string, number>; enriched?: { homepage: { read: number; tried: number } | null } }; schools: RawSchool[] };
+type RawSchool = Omit<School, 'intro' | 'care' | 'transport' | 'consultation' | 'catchment'> & { intro: string; care: string; transport: string; consultation: string; catchment: string };
+type Meta = { year: string; downloaded: string; max_students: number; source: string; count: number; tag_counts?: Record<string, number>; enriched?: { homepage: { read: number; tried: number } | null } };
+const data = raw as unknown as { meta: Meta; schools: RawSchool[] };
+const nat = natRaw as unknown as { meta: Meta; schools: RawSchool[] };
 
-export const REAL_META = data.meta;
-export const REAL_SCHOOLS: School[] = data.schools.map((s) => ({
+export const REAL_META = { ...data.meta, count: data.schools.length + nat.schools.length, jn_count: data.schools.length, national_downloaded: nat.meta.downloaded };
+const fix = (s: RawSchool): School => ({
   ...s,
   intro: s.intro || null,
   care: s.care || null,
   transport: s.transport || null,
-  consultation: s.consultation || null
-}));
+  consultation: s.consultation || null,
+  catchment: s.catchment || null
+});
+export const REAL_SCHOOLS: School[] = [...data.schools.map(fix), ...nat.schools.map(fix)];
 export const REAL_SCHOOL_TYPES = ['읍·면 지역', '동 지역'];

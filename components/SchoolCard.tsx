@@ -3,6 +3,7 @@ import { fmtDate, perClass } from '@/lib/format';
 import type { School } from '@/lib/types';
 import { SchoolBadge } from './Badge';
 import FavButton from './FavButton';
+import { sidoLabel } from '@/lib/regions';
 
 export default function SchoolCard({ s, hits }: { s: School; hits?: string[] | null }) {
   const pc = perClass(s);
@@ -10,7 +11,7 @@ export default function SchoolCard({ s, hits }: { s: School; hits?: string[] | n
     <article className="card">
       <div className="card-head">
         <div className="stack" style={{ gap: 4 }}>
-          <div className="row" style={{ gap: 6 }}><SchoolBadge s={s} /><span className="meta">{s.region_sigungu} <span className="area">{s.region_sido}</span> · {s.type}</span></div>
+          <div className="row" style={{ gap: 6 }}><SchoolBadge s={s} /><span className="meta">{s.region_sigungu} <span className="area">{sidoLabel(s.region_sido)}</span> · {s.type}</span></div>
           <Link className="card-title" href={`/schools/${s.slug}`}>{s.name}</Link>
           {s.slogan ? <span className="meta">{s.slogan}</span> : null}
         </div>

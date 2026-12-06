@@ -5,3 +5,4 @@ node_modules
 public/pdf.worker.min.mjs
 data/public-schools.json
 /data/public-schools.json
+tsconfig.tsbuildinfo

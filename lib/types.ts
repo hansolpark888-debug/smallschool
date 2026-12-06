@@ -9,7 +9,7 @@ export interface School {
   public_id?: string;    // 앱 안 기본 자료의 학교 번호(학구 그림 등에 씀). 데이터베이스 연결 시 id 는 DB uuid
   slug: string;          // 공유 주소 /schools/<slug>
   name: string;
-  region_sido: string;   // 권역: 광주권 | 전남권
+  region_sido: string;   // 시도: 광주권 | 전남권 | 서울 | 부산 … | 제주 (lib/regions.ts)
   region_sigungu: string;
   type: string;
   lat: number | null;
@@ -41,6 +41,7 @@ export interface School {
   overrides?: Partial<Record<'total_students' | 'total_classes' | 'grades', StatOverride>>;
   school_edited_at?: string | null;
   address?: string | null;   // 학교알리미 학교기본정보 도로명 주소
+  office?: string | null;    // 관할 교육지원청 (전국판 기본 자료)
   teachers?: number | null;  // 학교알리미 공시 교사 수
   tag_basis?: Record<string, string>;   // 분야별 근거 (공시 값 또는 홈페이지 자동 분석 초안)
   facts?: { label: string; value: string; source: string }[];  // 공시 숫자 사실

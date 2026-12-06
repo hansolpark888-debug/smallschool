@@ -6,6 +6,7 @@ import type { School } from '@/lib/types';
 import { SchoolBadge } from './Badge';
 import { K, lsGet } from './local';
 import SchoolCard from './SchoolCard';
+import { sidoLabel } from '@/lib/regions';
 
 export default function FavoritesView({ schools, policyCount }: { schools: School[]; policyCount: Record<string, number> }) {
   const [favs, setFavs] = useState<string[] | null>(null);
@@ -20,7 +21,7 @@ export default function FavoritesView({ schools, policyCount }: { schools: Schoo
   if (!mine.length) return <div className="empty"><p>하트를 누른 학교가 여기 모입니다.</p><Link className="btn" href="/schools">학교 찾기</Link></div>;
   const sel = picks.map((p) => mine.find((s) => s.slug === p)).filter(Boolean) as School[];
   const rows: [string, (s: School) => React.ReactNode][] = [
-    ['지역', (s) => `${s.region_sigungu} (${s.region_sido})`], ['유형', (s) => s.type], ['정보 상태', (s) => <SchoolBadge s={s} />],
+    ['지역', (s) => `${s.region_sigungu} (${sidoLabel(s.region_sido)})`], ['유형', (s) => s.type], ['정보 상태', (s) => <SchoolBadge s={s} />],
     ['전체 학생', (s) => `${s.total_students ?? '—'}명`], ['학급 수', (s) => s.total_classes ?? '—'],
     ['학급당 평균', (s) => { const p = perClass(s); return p != null ? `${p}명` : '—'; }], ['교육 분야', (s) => s.tags.join(', ')],
     ['돌봄', (s) => s.care || '—'], ['통학', (s) => s.transport || '—'], ['관련 지원정책', (s) => `${policyCount[s.slug] || 0}건`], ['기준일', (s) => fmtDate(s.data_as_of)]

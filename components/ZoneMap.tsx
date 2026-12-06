@@ -6,14 +6,17 @@ import { useEffect, useState } from 'react';
 type Zone = { d: string; b: [number, number, number, number] };
 type Info = { own: string[]; lim: string[]; jn: string[]; pt: [number, number] };
 type Data = { zones: Record<string, Zone>; schools: Record<string, Info> };
-let cache: Promise<Data> | null = null;
+// 전남·광주는 /zone-shapes.json, 그 밖의 시도는 /zones/<시도>.json (scripts/build-hakgu-national.py)
+const FILE: Record<string, string> = { 서울: 'seoul', 부산: 'busan', 대구: 'daegu', 인천: 'incheon', 대전: 'daejeon', 울산: 'ulsan', 세종: 'sejong', 경기: 'gyeonggi', 강원: 'gangwon', 충북: 'chungbuk', 충남: 'chungnam', 전북: 'jeonbuk', 경북: 'gyeongbuk', 경남: 'gyeongnam', 제주: 'jeju' };
+const cache: Record<string, Promise<Data>> = {};
 
-export default function ZoneMap({ id, name, url }: { id: string; name: string; url?: string }) {
+export default function ZoneMap({ id, name, url, sido = '' }: { id: string; name: string; url?: string; sido?: string }) {
   const [data, setData] = useState<Data | null>(null);
   useEffect(() => {
-    cache = cache || fetch('/zone-shapes.json').then((r) => r.json());
-    cache.then(setData).catch(() => setData(null));
-  }, []);
+    const f = FILE[sido] ? `/zones/${FILE[sido]}.json` : '/zone-shapes.json';
+    cache[f] = cache[f] || fetch(f).then((r) => r.json());
+    cache[f].then(setData).catch(() => { delete cache[f]; setData(null); });
+  }, [sido]);
   const info = data?.schools[id];
   if (!data || !info) return null;
   const b = [info.pt[0], info.pt[1], info.pt[0], info.pt[1]];

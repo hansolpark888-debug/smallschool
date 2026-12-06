@@ -4,39 +4,8 @@ import type { School, Policy } from "./types";
 
 export const REGION_NAME = "전남광주통합특별시";
 export { TAG_GROUPS, TAGS } from './tags.ts';
-export const REGIONS: Record<string, string[]> = {
-  "광주권": [
-    "동구",
-    "서구",
-    "남구",
-    "북구",
-    "광산구"
-  ],
-  "전남권": [
-    "목포시",
-    "여수시",
-    "순천시",
-    "나주시",
-    "광양시",
-    "담양군",
-    "곡성군",
-    "구례군",
-    "고흥군",
-    "보성군",
-    "화순군",
-    "장흥군",
-    "강진군",
-    "해남군",
-    "영암군",
-    "무안군",
-    "함평군",
-    "영광군",
-    "장성군",
-    "완도군",
-    "진도군",
-    "신안군"
-  ]
-};
+// 지역 목록은 전국판(lib/regions.ts)으로 옮김 (2026-12-06)
+export { REGIONS } from './regions';
 export const SCHOOL_TYPES = ["도심 소규모","농산어촌","도서(섬)"];
 export const SYNC_INFO = {
   "schedule": "매년 3월·9월 (학교알리미 공시 반영 후)",
