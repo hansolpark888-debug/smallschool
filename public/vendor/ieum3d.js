@@ -107,7 +107,7 @@ function startIeum3D(canvas, THREE, opts) {
   // 글자 스타일 3가지: brand(흰 글자·노란 옆면), toy(크림·파스텔 말랑), sign(남색 간판 + 금빛 글자, 표어는 현수막)
   const STYLES = {
     brand: { n: ['#ffffff', '#f5b400'], e: ['#ffd23f', '#e06a00'], bevel: 0.022, bt: 0.14, seg: 3, rough: 0.3, emi: 0.12 },
-    toy: { n: ['#fff1d2', '#86a9ff'], e: ['#ff9a7a', '#e2557a'], bevel: 0.055, bt: 0.32, seg: 6, rough: 0.85, emi: 0.06, bounce: true },
+    toy: { n: ['#fff6e3', '#1f3f97'], e: ['#fff6e3', '#1f3f97'], bevel: 0.05, bt: 0.3, seg: 6, rough: 0.8, emi: 0.08, bounce: true },
     sign: { n: ['#ffd96a', '#a8740a'], e: ['#ffffff', '#c9d6f5'], bevel: 0.02, bt: 0.18, seg: 3, rough: 0.28, emi: 0.22, metal: 0.35 },
   };
   function textMesh(parts, size, depth, st) {
@@ -144,6 +144,7 @@ function startIeum3D(canvas, THREE, opts) {
   function clearWords() { ['title', 'slogan'].forEach((key) => { const g = words[key]; if (!g) return; scene.remove(g); g.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); words[key] = null; }); }
   function buildWords(name) {
     const st = STYLES[name] || STYLES.brand; clearWords(); words.style = name;
+    if (name === 'none') { words.cloth = null; return; }
     const TITLE = [['작은학교 ', false], ['이음', true]], SLOGAN = [['작아도 ', false], ['오지게', true], [' 크는 학교', false]];
     if (name === 'sign') {
       const title = textMesh(TITLE, 1.05, 0.3, st), W = title.userData.width + 1.0, H = 1.65;
@@ -159,12 +160,13 @@ function startIeum3D(canvas, THREE, opts) {
       return;
     }
     words.cloth = null;
-    const title = textMesh(TITLE, 1.35, 0.5, st);
-    const tg = grp(); tg.position.set(0, 0.16, 8.3); title.rotation.x = -0.42; tg.add(title); words.title = tg;
-    const slogan = textMesh(SLOGAN, 0.92, 0.34, st);
-    const sg = grp(); sg.position.set(0, -0.2, 13.6); slogan.rotation.x = -0.22; sg.add(slogan); words.slogan = sg;
+    // 한 덩어리 표지: 위 큰 '작은학교 이음', 아래 작은 표어. 가운데 맞춤, 같은 기울기
+    const lock = grp(); lock.position.set(0, 0.05, 8.55); lock.rotation.x = -0.32;
+    const title = textMesh(TITLE, 1.3, 0.46, st); title.position.y = 0.95; lock.add(title);
+    const slogan = textMesh(SLOGAN, 0.6, 0.3, { ...st, bounce: false }); slogan.position.y = 0.12; lock.add(slogan);
+    words.title = lock; words.slogan = null;
   }
-  buildWords((typeof opts === 'object' && opts && opts.textStyle) || 'toy');
+  buildWords((typeof opts === 'object' && opts && opts.textStyle) || 'none');
 
   // 카메라 구도
   const V = (x, y, z) => new T.Vector3(x, y, z);
@@ -174,8 +176,8 @@ function startIeum3D(canvas, THREE, opts) {
     () => { const side = V(-st.busDir.z, 0, st.busDir.x); return [st.busP.clone().addScaledVector(st.busDir, -4.2).addScaledVector(side, 2.6).add(V(0, 2.1, 0)), st.busP.clone().addScaledVector(st.busDir, 2).add(V(0, 0.5, 0))]; }, // 버스 따라가기
     (t) => [V(2.6 + Math.sin(t * 0.3) * 0.6, 4.7, 4.6), V(0, 3.4, 0.9)],                                                // 지붕 위 고양이
     () => { const out = st.duckP.clone().setY(0).normalize(); return [st.duckP.clone().addScaledVector(out, 3.2).add(V(0, 0.8, 0)), st.duckP.clone().addScaledVector(out, -1.5).add(V(0, 0.6, 0))]; }, // 바다 오리
-    (t) => [V(Math.sin(t * 0.1) * 2, 17, 24), V(0, 0, 5.5)],                                   // 하늘에서 (글자가 읽히게 북쪽이 위)
-    (t) => [V(Math.sin(t * 0.25) * 2, 7.4, 22), V(0, 0.4, 9.6)],                                                    // 이름 보기 (마지막)
+    (t) => [V(Math.sin(t * 0.1) * 2, 17, 20), V(0, 0, 1.5)],                                   // 하늘에서 (글자가 읽히게 북쪽이 위)
+    (t) => [V(2.2 + Math.sin(t * 0.25) * 1.4, 2.0, 8.2), V(0, 1.5, 0)],                                                    // 학교 앞
   ];
 
   // 동물 소리 (2026-12-06): 모두 브라우저에서 직접 합성(녹음 파일 없음). 기본 꺼짐, 오른쪽 위 버튼으로 켜기.
@@ -252,7 +254,7 @@ function startIeum3D(canvas, THREE, opts) {
     clouds.forEach((c) => { const q = c.userData.a + t * 0.02; c.position.set(Math.cos(q) * 15, c.userData.h, Math.sin(q) * 15); });
     if (words.cloth) { const pa = words.cloth.geometry.attributes.position, base = words.cloth.userData.base; for (let i = 0; i < pa.count; i++) pa.array[i * 3 + 2] = base[i * 3 + 2] + Math.sin(t * 2.2 + base[i * 3] * 1.3) * 0.05; pa.needsUpdate = true; }
     else if (words.slogan) { words.slogan.position.y = -0.2 + Math.sin(t * 1.4) * 0.06; words.slogan.rotation.z = Math.sin(t * 0.9) * 0.02; }
-    [words.title, words.slogan].forEach((g) => { const tm = g && g.children.find((c) => c.userData && c.userData.bounce); if (tm) tm.userData.chars.forEach((m, i) => { m.position.y = Math.max(0, Math.sin(t * 3 - i * 0.55)) * 0.18; }); });
+    [words.title, words.slogan].forEach((g) => { const tm = g && g.children.find((c) => c.userData && c.userData.bounce); if (tm) tm.userData.chars.forEach((m, i) => { m.position.y = Math.max(0, Math.sin(t * 2.4 - i * 0.45)) * 0.07; }); });
     trees.forEach((tr, i) => { tr.rotation.z = Math.sin(t * 1.3 + i) * 0.03; });
     // 카메라
     const n = shots.length; let k = Math.floor(t / SHOT), local = t - k * SHOT;
@@ -261,10 +263,14 @@ function startIeum3D(canvas, THREE, opts) {
     if (local > SHOT - BLEND) { const [p2, t2] = shots[(k + 1) % n](t); const w = ease((local - (SHOT - BLEND)) / BLEND); p1.lerp(p2, w); t1.lerp(t2, w); }
     canvas.dataset.shot = String((local > SHOT - BLEND / 2 ? k + 1 : k) % n);
     const curShot = +canvas.dataset.shot; if (curShot !== lastShot) { lastShot = curShot; playFor(curShot); }
-    cp.copy(p1); ct.copy(t1); cam.position.copy(cp); cam.lookAt(ct);
+    // 세로로 긴 화면이면 카메라를 뒤로 물려 장면이 다 들어오게
+    const fit = cam.aspect < 1.45 ? Math.pow(1.45 / cam.aspect, 0.85) : 1;
+    cp.copy(p1).sub(t1).multiplyScalar(fit).add(t1); ct.copy(t1); cam.position.copy(cp); cam.lookAt(ct);
   }
 
-  function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  const lift = (opts && opts.lift) || 0; // 글자를 얹는 아래쪽을 비우려고 장면을 위로 올림 (0~0.5)
+  function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h;
+    if (lift) cam.setViewOffset(w, h * (1 + lift), 0, h * lift, w, h); else cam.clearViewOffset(); cam.updateProjectionMatrix(); }
   const ro = new ResizeObserver(resize); ro.observe(canvas); resize();
   const slow = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; // 사용자 요청: 움직임 줄이기에서도 천천히 움직임
   const speed = slow ? 0.6 : 1;

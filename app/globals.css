@@ -894,3 +894,12 @@ a { color: var(--navy); }
 .hero-stage .hero-3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .6s ease; }
 .hero-stage.is-3d .hero-3d { opacity: 1; }
 .hero-stage.is-3d .hero-scene { visibility: hidden; transition: visibility 0s .6s; }
+
+/* ===== v10 3D 장면 위에 로고·슬로건 (2026-12-06, 사용자 "3D 글자 빼고 이걸로"): 세로 장면 + 아래 남색 그라데이션 ===== */
+.hero-stage.hero-tall { aspect-ratio: 4 / 5; container-type: inline-size; }
+.hero-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(16, 32, 84, .92) 0%, rgba(16, 32, 84, .6) 30%, rgba(16, 32, 84, 0) 58%); }
+.hero-copy { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0 18px 20px; color: #fff; }
+.hero-lock { display: flex; align-items: center; gap: 8px; margin: 0; font-family: "Gothic A1", var(--font-display); font-weight: 800; font-size: .9375rem; letter-spacing: -.02em; color: #fff; }
+.hero-copy h1 { margin: 10px 0 0; padding: 0; color: #fff; font-family: "Gothic A1", var(--font-display); font-weight: 900; font-size: clamp(1.2rem, 8.4cqw, 2.4rem); line-height: 1.15; letter-spacing: -.045em; white-space: nowrap; text-shadow: 0 2px 14px rgba(0, 0, 0, .25); }
+.hero-copy h1 em { color: #ffd23f; background: none; font-style: normal; }
+.hero-sub { margin: 6px 0 0; font-size: .875rem; color: rgba(255, 255, 255, .82); }

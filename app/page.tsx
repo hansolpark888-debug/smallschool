@@ -26,8 +26,13 @@ export default async function Home() {
   return (
     <>
       <section className="hero"><div className="hero-card hero-navy">
-        <HeroArt />
-        <div className="hero-head"><p className="eyebrow">전남광주 작은학교 탐색</p><h1>작아도 <em>오지게</em> 크는 학교</h1></div>
+        <HeroArt>
+          <div className="hero-copy">
+            <p className="hero-lock"><svg viewBox="6 0 68 76" width="22" height="25" aria-hidden="true"><g fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M18 34V72h44V34" stroke="#fff" strokeWidth="8" /><circle cx="40" cy="45" r="8" fill="#ffd23f" /><path d="M26 72c0-11 6-17 14-17s14 6 14 17z" fill="#ffd23f" /><path d="M10 37 40 15l30 22" stroke="#fff" strokeWidth="9" /></g></svg>작은학교 이음</p>
+            <h1>작아도 <em>오지게</em> 크는 학교</h1>
+            <p className="hero-sub">전남광주 작은학교를 한눈에 찾아보세요</p>
+          </div>
+        </HeroArt>
         <dl className="hero-stats">
           <div><dt>작은 초등학교</dt><dd>{schools.length}<small>곳</small></dd></div>
           <div><dt>학생</dt><dd>{total.toLocaleString('ko-KR')}<small>명</small></dd></div>
