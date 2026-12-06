@@ -58,7 +58,22 @@ function startIeum3D(canvas, THREE, opts) {
   function sign(mat, w, h, x, y, z, parent) {
     [1, -1].forEach((sd) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), mat); m.position.set(x, y, z * sd); if (sd < 0) m.rotation.y = Math.PI; parent.add(m); });
   }
-  sign(label('\uc791\uc740\ud559\uad50', 0.7, 0.4, '#ffd45c', '#ffffff', 0.5), 0.7, 0.4, 0.35, 0, 0.017, flagPivot);
+  function logoMat(w, h) {
+    const cv = document.createElement('canvas'); cv.width = 448; cv.height = Math.round(448 * h / w);
+    const g = cv.getContext('2d'), tex = new T.CanvasTexture(cv);
+    if ('colorSpace' in tex && T.SRGBColorSpace) tex.colorSpace = T.SRGBColorSpace;
+    g.fillStyle = '#ffd45c'; g.fillRect(0, 0, cv.width, cv.height);
+    const sc = cv.height * 0.8 / 56; g.translate(cv.width / 2 - 32 * sc, cv.height / 2 - 28 * sc); g.scale(sc, sc);
+    g.lineWidth = 6; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = '#1b3a8c'; g.beginPath(); g.moveTo(6, 24); g.lineTo(32, 6); g.lineTo(58, 24); g.stroke();
+    g.strokeStyle = '#ffffff'; g.beginPath(); g.arc(24, 38, 11, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = '#1b3a8c'; g.beginPath(); g.arc(40, 38, 11, 0, Math.PI * 2); g.stroke();
+    return new T.MeshLambertMaterial({ map: tex });
+  }
+  sign(logoMat(0.7, 0.4), 0.7, 0.4, 0.35, 0, 0.017, flagPivot);
+  { // 학교 정면 이름판 (남색 판, 흰 글씨)
+    const plate = new T.Mesh(new T.PlaneGeometry(1.15, 0.3), label('\uc791\uc740\ud559\uad50', 1.15, 0.3, '#1b3a8c', '#ffffff', 0.6)); plate.position.set(0, 1.64, 1.153); school.add(plate);
+  }
 
   // 집·나무
   function house(a, r, roofMat) { const g = grp(); g.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); g.rotation.y = -a + Math.PI / 2;
@@ -74,6 +89,7 @@ function startIeum3D(canvas, THREE, opts) {
   add(box(1.22, 0.24, 0.76), C.navy, -0.05, 0.72, 0, bus);
   add(box(0.04, 0.24, 0.6), C.navy, 0.76, 0.72, 0, bus);
   sign(label('\uc791\uc740\ud559\uad50 \uc774\uc74c', 1.12, 0.2, '#1b3a8c', '#ffffff', 0.62), 1.12, 0.2, -0.04, 0.47, 0.372, bus);
+  { const back = new T.Mesh(new T.PlaneGeometry(0.62, 0.2), label('\uc791\uc740\ud559\uad50 \uc774\uc74c', 0.62, 0.2, '#1b3a8c', '#ffffff', 0.5)); back.position.set(-0.752, 0.6, 0); back.rotation.y = -Math.PI / 2; bus.add(back); }
   const wheels = [[-0.48, 0.38], [0.48, 0.38], [-0.48, -0.38], [0.48, -0.38]].map(([x, z]) => { const w = add(new T.CylinderGeometry(0.17, 0.17, 0.1, 10), C.dark, x, 0.19, z, bus); w.rotation.x = Math.PI / 2; return w; });
 
   // 강아지 (버스를 따라 달림)
@@ -86,18 +102,21 @@ function startIeum3D(canvas, THREE, opts) {
   const dogLegs = [[-0.18, 0.09], [0.18, 0.09], [-0.18, -0.09], [0.18, -0.09]].map(([x, z]) => { const p = grp(dogBody); p.position.set(x, 0.26, z); add(box(0.07, 0.24, 0.07), C.brown2, 0, -0.12, 0, p); return p; });
   // 아이들: 강아지 뒤로 버스를 따라 뛰는 3명, 학교에서 걸어 나오는 2명 (사용자 요청 2026-12-06)
   const skin = M('#f6d2b0'), hair = M('#3a2a20');
-  function kid(shirt, bag) {
+  function kid(shirt, bag, girl) {
     const k = grp(), body = grp(k);
     add(box(0.2, 0.22, 0.14), shirt, 0, 0.36, 0, body);
     add(box(0.17, 0.17, 0.17), skin, 0, 0.56, 0, body);
     add(box(0.18, 0.06, 0.18), hair, 0, 0.66, 0, body);
+    if (girl) { add(box(0.07, 0.3, 0.19), hair, -0.09, 0.52, 0, body); [-0.095, 0.095].forEach((z) => add(box(0.12, 0.2, 0.03), hair, -0.02, 0.53, z, body)); }
     add(box(0.07, 0.15, 0.14), bag, -0.13, 0.38, 0, body);
     const legs = [-0.05, 0.05].map((z) => { const p = grp(body); p.position.set(0, 0.25, z); add(box(0.07, 0.2, 0.07), C.navy, 0, -0.1, 0, p); return p; });
     const arms = [-0.13, 0.13].map((z) => { const p = grp(body); p.position.set(0, 0.45, z); add(box(0.05, 0.18, 0.05), skin, 0, -0.09, 0, p); return p; });
     return { k, legs, arms };
   }
-  const runners = [[M('#ff8a65'), C.yellow], [M('#7fb2ff'), C.navy], [C.tree2, C.yellow]].map(([a, b]) => kid(a, b));
-  const walkers = [[C.yellow, C.navy], [M('#ff8a65'), C.yellow]].map(([a, b]) => kid(a, b));
+  const runners = [[M('#ff8a65'), C.yellow, 0], [M('#f7a8c4'), C.navy, 1], [C.tree2, C.yellow, 0]].map(([a, b, g]) => kid(a, b, g));
+  const walkers = [[C.yellow, C.navy, 0], [M('#c8a8f0'), C.yellow, 1]].map(([a, b, g]) => kid(a, b, g));
+  const shoreKids = [[M('#f7a8c4'), C.yellow, 1], [M('#7fb2ff'), C.navy, 0]].map(([a, b, g]) => { const k = kid(a, b, g); k.k.children[0].position.y = -0.25; k.legs.forEach((l) => { l.rotation.z = Math.PI / 2; }); return k; });
+  let shoreCycle = -1, shoreQ = 0;
 
   // 지붕 위 고양이
   const cat = grp(school); cat.position.set(0, 3.05, 0.95);
@@ -284,6 +303,14 @@ function startIeum3D(canvas, THREE, opts) {
       r.legs.forEach((l, j) => { l.rotation.z = Math.sin(t * 13 + i + j * Math.PI) * 0.8; });
       r.arms.forEach((l, j) => { l.rotation.z = Math.sin(t * 13 + i + (j + 1) * Math.PI) * 0.9; });
     });
+    { // 물가에 앉아 오리를 보며 손 흔드는 아이 2명: 오리 구도(4번째, 33초 주기 16.5~22초)에 맞춰 자리를 잡음(버스·고양이 구도 때 옮김)
+      const cyc = Math.floor(t / 33), local = t - cyc * 33;
+      if (shoreCycle !== cyc && local > 6 && local < 16) { shoreCycle = cyc; shoreQ = -(cyc * 33 + 19.25) * 0.06 + 0.08; }
+      if (shoreCycle < 0) { shoreCycle = cyc; shoreQ = -(cyc * 33 + 19.25) * 0.06 + 0.08; }
+      shoreKids.forEach((k, i) => { const q = shoreQ + (i ? 0.05 : -0.05), r = 10.62;
+        k.k.position.set(Math.cos(q) * r, -0.1, Math.sin(q) * r); k.k.rotation.y = Math.atan2(-Math.sin(q), Math.cos(q));
+        k.arms[1].rotation.z = -2.5 + Math.sin(t * 8 + i * 1.7) * 0.45; k.arms[0].rotation.z = 0.3; });
+    }
     { const per = 16, u = (t % per) / per, out = u < 0.5, q = out ? u * 2 : (1 - u) * 2, ease = q * q * (3 - 2 * q), zz = 1.3 + ease * 2.6;
       walkers.forEach((w, i) => {
         const x = i ? 0.2 : -0.2;
