@@ -8,6 +8,7 @@ import { isDemoMode, useSampleSchools } from '@/lib/config';
 import { REAL_META } from '@/lib/real-schools';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { alternates: { canonical: '/' } };
 
 // 첫 화면(휴대폰 한 화면)은 입구 두 개, 아래로 내리면 숫자·지역·분야·정책·둘러볼 학교 (사용자 요청 2026-12-06)
 export default async function Home() {

@@ -1,9 +1,14 @@
 import type { NextConfig } from 'next';
+import { ALT_HOSTS, CANONICAL_HOST } from './lib/config';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   // 교육과정 텍스트(최대 수십만 자)를 서버 액션으로 보낼 수 있게 여유를 둡니다.
   experimental: { serverActions: { bodySizeLimit: '4mb' } },
+  // 대표 주소 하나로: 작은학교이음.kr·작은학교.kr(www 없음)·vercel.app 으로 들어오면 www.작은학교.kr 같은 화면으로 영구 이동
+  async redirects() {
+    return ALT_HOSTS.map((host) => ({ source: '/:path*', has: [{ type: 'host' as const, value: host }], destination: `https://${CANONICAL_HOST}/:path*`, permanent: true }));
+  },
   async headers() {
     return [{
       source: '/(.*)',

@@ -8,7 +8,7 @@ import { getSessionUser } from '@/lib/supabase/server';
 export const dynamic = 'force-dynamic';
 // 교육과정 AI 요약이 1분 넘게 걸릴 수 있어 서버 처리 시간을 넉넉히 둡니다.
 export const maxDuration = 120;
-export const metadata = { title: '학교 정보 등록' };
+export const metadata = { title: '학교 정보 등록', robots: { index: false, follow: false } };
 
 export default async function RegisterPage() {
   const { user } = await getSessionUser();

@@ -12,15 +12,20 @@ import TagBasis from '@/components/TagBasis';
 import ZoneMap from '@/components/ZoneMap';
 import SchoolComments from '@/components/SchoolComments';
 import { isDemoMode } from '@/lib/config';
-import { DETAILED_SIDO, groupOf, sidoLabel } from '@/lib/regions';
+import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
+import ShareBox from '@/components/ShareBox';
+import { absUrl, areaPath, jsonLdString, schoolDescription, schoolJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = await getSchool((await params).slug);
-  if (!s) return { title: '학교를 찾을 수 없음' };
-  const desc = `${s.region_sigungu} ${s.type} · 학생 ${s.total_students ?? '—'}명 · ${s.tags.join(', ') || '학교알리미 공시'}${s.verification_status === 'sample' ? ' (가상 예시)' : ''}`;
-  return { title: s.name, description: s.slogan || desc, openGraph: { title: s.name, description: desc, images: [{ url: '/og-v3.jpg', width: 1200, height: 630 }] } };
+  if (!s) return { title: '학교를 찾을 수 없음', robots: { index: false } };
+  const isSample = s.verification_status === 'sample';
+  const title = `${s.name} (${sidoLabel(s.region_sido)} ${s.region_sigungu})`;
+  const description = schoolDescription(s) + (isSample ? ' (가상 예시)' : '');
+  const url = `/schools/${s.slug}`;
+  return { title, description, alternates: { canonical: url }, robots: isSample ? { index: false } : undefined, openGraph: { title: s.name, description, url, images: [{ url: '/og-v3.jpg', width: 1200, height: 630 }] } };
 }
 
 export default async function SchoolPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,16 +42,19 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
   // 데이터베이스 모드에서 아직 데이터베이스에 없는 학교(앱 안 기본 자료만)는 댓글·고치기를 열지 않음
   const inDb = isDemoMode || !s.id.startsWith('si-');
   const ovNote = (f: 'total_students' | 'total_classes', unit: string) => ov[f] ? <span className="ov">학교 수정 · 공개자료 값 {String(ov[f]!.public ?? '—')}{unit}</span> : null;
+  const ld = schoolJsonLd(s);
   return (
     <>
-      <nav className="meta"><Link href="/schools">학교 찾기</Link> › <Link href={`/schools?area=${encodeURIComponent(groupOf(s.region_sido))}`}>{sidoLabel(s.region_sido)}</Link> › <Link href={`/schools?area=${encodeURIComponent(groupOf(s.region_sido))}&sigungu=${encodeURIComponent(s.region_sigungu)}`}>{s.region_sigungu}</Link> › {s.name}</nav>
+      {ld ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(ld) }} /> : null}
+      <nav className="meta"><Link href="/schools">학교 찾기</Link> › <Link href={areaPath(s.region_sido)}>{sidoLabel(s.region_sido)}</Link> › <Link href={`${areaPath(s.region_sido)}#sg-${encodeURIComponent(s.region_sigungu)}`}>{s.region_sigungu}</Link> › {s.name}</nav>
       <header className="detail-head">
         <div className="row"><SchoolBadge s={s} /><span className="meta">{s.region_sigungu} <span className="area">{sidoLabel(s.region_sido)}</span> · {s.type}</span></div>
         <div className="card-head"><h1>{s.name}</h1><FavButton slug={s.slug} name={s.name} /></div>
         {s.slogan ? <p className="slogan">{s.slogan}</p> : null}
         {isSample ? <p className="meta warn-text">가상 예시 학교 · 연락처 연결 안 됨</p> : null}
         {s.verification_status === 'school_submitted' ? <p className="meta">학교 제출 정보(관리자 승인)</p> : null}
-        <div className="row"><CopyButton text={`/schools/${s.slug}`} absolute label="공유 링크 복사" okMsg="학교 링크를 복사했습니다." />{inDb ? <Link className="btn ghost small" href={`/school/fix/${s.slug}`}>학교 담당자: 정보 고치기</Link> : null}</div>
+        {isSample ? null : <ShareBox name={s.name} url={absUrl(`/schools/${s.slug}`)} />}
+        {inDb ? <div className="row"><Link className="btn ghost small" href={`/school/fix/${s.slug}`}>학교 담당자: 정보 고치기</Link></div> : null}
       </header>
 
       {s.programs && s.programs.length ? (

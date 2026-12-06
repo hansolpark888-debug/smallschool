@@ -4,7 +4,7 @@ import { getMySubmissions } from '@/lib/data';
 import { getSessionUser } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: '학교 담당자' };
+export const metadata = { title: '학교 담당자', description: '작은학교 담당자가 학교 소개·특색교육·학생 수를 직접 등록하고 고칠 수 있어요.', alternates: { canonical: '/school' } };
 
 const LABEL: Record<string, [string, string]> = { pending: ['승인 대기', 'pending'], needs_changes: ['수정 요청됨', 'sample'], approved: ['승인됨(공개 중)', 'verified'], rejected: ['반려', 'danger'] };
 

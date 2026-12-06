@@ -6,7 +6,7 @@ import { getSessionUser } from '@/lib/supabase/server';
 import type { AutoDraft, SchoolPayload, Submission } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: '관리자 검토' };
+export const metadata = { title: '관리자 검토', robots: { index: false, follow: false } };
 
 const STATUS: Record<string, string> = { pending: '승인 대기', needs_changes: '수정 요청됨', approved: '승인됨', rejected: '반려' };
 const FIELDS: [keyof SchoolPayload, string][] = [
