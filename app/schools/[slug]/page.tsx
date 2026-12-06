@@ -10,6 +10,7 @@ import { getAutoDraft, getPolicies, getSchool, policiesFor } from '@/lib/data';
 import { fmtDate, maskCount, perClass } from '@/lib/format';
 import TagBasis from '@/components/TagBasis';
 import ZoneMap from '@/components/ZoneMap';
+import SchoolComments from '@/components/SchoolComments';
 
 export const dynamic = 'force-dynamic';
 
@@ -96,6 +97,8 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         {pols.length ? <ul className="pol-mini">{pols.map((p) => <li key={p.id}><Link href={`/support#policy-${p.id}`}>{p.title}</Link> <span className="meta">{p.category} · {p.year}</span></li>)}</ul> : <p className="meta">이 지역에 확인된 정책 정보가 아직 없습니다.</p>}
         <p className="meta">신청 전 기관 공고 확인 · <Link href="/support">전체 보기</Link></p>
       </section>
+
+      <SchoolComments schoolId={s.id} />
 
       <section className="contact" aria-labelledby="contact-h"><h2 id="contact-h">방문·상담 문의</h2>
         <p>{s.consultation || '학교 공식 전화로 문의해 주세요.'}</p>
