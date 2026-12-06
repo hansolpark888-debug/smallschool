@@ -29,7 +29,6 @@ export default async function Home() {
         <HeroArt>
           <div className="hero-copy">
             <p className="hero-area"><b>{schools.some((x) => !['광주권', '전남권'].includes(x.region_sido)) ? '전국' : '전남광주'}</b> 작은학교 {schools.length.toLocaleString('ko-KR')}곳</p>
-            <p className="hero-lock"><svg viewBox="0 0 64 56" width="24" height="21" aria-hidden="true"><path d="M6 24 32 6l26 18" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /><circle cx="24" cy="38" r="11" fill="none" stroke="#ffc933" strokeWidth="6" /><circle cx="40" cy="38" r="11" fill="none" stroke="#fff" strokeWidth="6" /></svg>작은학교 이음</p>
             <h1>작아서 <em>더 크게</em> 자라는 학교</h1>
             <p className="hero-sub">작은학교를 찾는 가족과<br />아이를 기다리는 학교를 잇습니다</p>
           </div>
