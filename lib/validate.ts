@@ -4,7 +4,7 @@ import { TAGS } from './sample-data';
 /** 학교 등록·고치기 양식 검증 (브라우저와 서버가 같은 규칙을 씀) */
 export const PayloadSchema = z.object({
   name: z.string().trim().min(2, '학교명을 입력해 주세요.').max(40),
-  region_sido: z.string().min(1, '권역을 선택해 주세요.'),
+  region_sido: z.string().min(1, '시·도를 선택해 주세요.'),
   region_sigungu: z.string().min(1, '시·군·구를 선택해 주세요.'),
   type: z.string().min(1, '학교 유형을 선택해 주세요.'),
   official_phone: z.string().trim()

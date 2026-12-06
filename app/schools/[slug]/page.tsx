@@ -11,6 +11,8 @@ import { fmtDate, maskCount, perClass } from '@/lib/format';
 import TagBasis from '@/components/TagBasis';
 import ZoneMap from '@/components/ZoneMap';
 import SchoolComments from '@/components/SchoolComments';
+import { isDemoMode } from '@/lib/config';
+import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,17 +33,20 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
   const ov = s.overrides || {};
   const pc = perClass(s);
   const isSample = s.verification_status === 'sample';
+  const detailed = DETAILED_SIDO.includes(s.region_sido) || !!s.intro;
+  // 데이터베이스 모드에서 아직 데이터베이스에 없는 학교(앱 안 기본 자료만)는 댓글·고치기를 열지 않음
+  const inDb = isDemoMode || !s.id.startsWith('si-');
   const ovNote = (f: 'total_students' | 'total_classes', unit: string) => ov[f] ? <span className="ov">학교 수정 · 공개자료 값 {String(ov[f]!.public ?? '—')}{unit}</span> : null;
   return (
     <>
-      <nav className="meta"><Link href="/schools">학교 찾기</Link> › {s.region_sigungu} › {s.name}</nav>
+      <nav className="meta"><Link href="/schools">학교 찾기</Link> › <Link href={`/schools?area=${encodeURIComponent(s.region_sido)}`}>{sidoLabel(s.region_sido)}</Link> › <Link href={`/schools?area=${encodeURIComponent(s.region_sido)}&sigungu=${encodeURIComponent(s.region_sigungu)}`}>{s.region_sigungu}</Link> › {s.name}</nav>
       <header className="detail-head">
-        <div className="row"><SchoolBadge s={s} /><span className="meta">{s.region_sigungu} <span className="area">{s.region_sido}</span> · {s.type}</span></div>
+        <div className="row"><SchoolBadge s={s} /><span className="meta">{s.region_sigungu} <span className="area">{sidoLabel(s.region_sido)}</span> · {s.type}</span></div>
         <div className="card-head"><h1>{s.name}</h1><FavButton slug={s.slug} name={s.name} /></div>
         {s.slogan ? <p className="slogan">{s.slogan}</p> : null}
         {isSample ? <p className="meta warn-text">가상 예시 학교 · 연락처 연결 안 됨</p> : null}
         {s.verification_status === 'school_submitted' ? <p className="meta">학교 제출 정보(관리자 승인)</p> : null}
-        <div className="row"><CopyButton text={`/schools/${s.slug}`} absolute label="공유 링크 복사" okMsg="학교 링크를 복사했습니다." /><Link className="btn ghost small" href={`/school/fix/${s.slug}`}>학교 담당자: 정보 고치기</Link></div>
+        <div className="row"><CopyButton text={`/schools/${s.slug}`} absolute label="공유 링크 복사" okMsg="학교 링크를 복사했습니다." />{inDb ? <Link className="btn ghost small" href={`/school/fix/${s.slug}`}>학교 담당자: 정보 고치기</Link> : null}</div>
       </header>
 
       {s.programs && s.programs.length ? (
@@ -75,6 +80,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         <TagBasis s={s} />
         {s.intro
           ? null
+          : !detailed ? <p className="meta">{sidoLabel(s.region_sido)} 지역 학교 소개와 특색교육은 차례로 정리하고 있어요. 지금은 학교알리미 공시 정보를 보여 드려요.{s.website ? <> 자세한 교육 활동은 <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 볼 수 있어요.</> : null}</p>
           : <p className="meta"><b>확인 안 됨</b>: 학교 소개 없음.{s.homepage_collected_at ? (Object.values(s.tag_basis || {}).some((b) => /자동 (분석|판독)/.test(b)) ? '' : ' 홈페이지에서 근거 글을 찾지 못했습니다.') : (s.verification_status === 'verified_public' ? '' : '')}{s.website ? <> <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 직접 볼 수 있습니다.</> : null}</p>}
       </section>
 
@@ -82,22 +88,22 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         <dl className="kv">
           <dt>돌봄</dt><dd>{s.care || '학교에 문의해 주세요'}</dd>
           <dt>통학</dt><dd>{s.transport || '학교에 문의해 주세요'}</dd>
-          <dt>학구(학교 구역)</dt><dd>{s.catchment || '관할 교육지원청 확인 필요'}{s.catchment_basis ? <span className="meta dd-note">근거: <a href={s.catchment_basis.url} target="_blank" rel="noopener">{s.catchment_basis.office} 「{s.catchment_basis.title}」({s.catchment_basis.date})</a> · 정확한 배정은 교육지원청에 확인</span> : s.catchment_source ? <span className="meta dd-note">{s.catchment_source} · 정확한 배정은 교육지원청에 확인</span> : null}</dd>
+          <dt>학구(학교 구역)</dt><dd>{s.catchment || (s.office ? `학구와 전입 요건은 ${s.office}에 확인해 주세요.` : '관할 교육지원청 확인 필요')}{s.catchment_basis ? <span className="meta dd-note">근거: <a href={s.catchment_basis.url} target="_blank" rel="noopener">{s.catchment_basis.office} 「{s.catchment_basis.title}」({s.catchment_basis.date})</a> · 정확한 배정은 교육지원청에 확인</span> : s.catchment_source ? <span className="meta dd-note">{s.catchment_source} · 정확한 배정은 교육지원청에 확인</span> : null}</dd>
           {s.housing_note ? <><dt>주거</dt><dd>{s.housing_note}</dd></> : null}
           {s.address ? <><dt>주소</dt><dd>{s.address}</dd></> : null}
           <dt>홈페이지</dt><dd>{s.website ? <a href={s.website} target="_blank" rel="noopener noreferrer">{s.website}</a> : '등록되지 않음'}</dd>
           {s.teachers != null ? <><dt>교사 수</dt><dd>{s.teachers}명 (공시 값)</dd></> : null}
           <dt>마지막 확인일</dt><dd>{fmtDate(s.last_checked)}</dd>
         </dl>
-        <ZoneMap id={s.public_id || s.id} name={s.name} url={s.schoolzone_url} />
+        <ZoneMap id={s.public_id || s.id} name={s.name} url={s.schoolzone_url} sido={s.region_sido} />
       </section>
 
       <section className="section"><h2>{s.region_sigungu}로 전학·이사할 때 확인할 지원</h2>
-        {pols.length ? <ul className="pol-mini">{pols.map((p) => <li key={p.id}><Link href={`/support#policy-${p.id}`}>{p.title}</Link> <span className="meta">{p.category} · {p.year}</span></li>)}</ul> : <p className="meta">이 지역에 확인된 정책 정보가 아직 없습니다.</p>}
+        {!detailed && !pols.length ? <p className="meta">{sidoLabel(s.region_sido)} 지역 전학·정주 지원 정책은 아직 정리 전이에요. 시·군청과 교육청 누리집의 공고를 확인해 주세요.</p> : pols.length ? <ul className="pol-mini">{pols.map((p) => <li key={p.id}><Link href={`/support#policy-${p.id}`}>{p.title}</Link> <span className="meta">{p.category} · {p.year}</span></li>)}</ul> : <p className="meta">이 지역에 확인된 정책 정보가 아직 없습니다.</p>}
         <p className="meta">신청 전 기관 공고 확인 · <Link href="/support">전체 보기</Link></p>
       </section>
 
-      <SchoolComments schoolId={s.id} />
+      {inDb ? <SchoolComments schoolId={s.id} /> : null}
 
       <section className="contact" aria-labelledby="contact-h"><h2 id="contact-h">방문·상담 문의</h2>
         <p>{s.consultation || '학교 공식 전화로 문의해 주세요.'}</p>

@@ -2,7 +2,8 @@ import Link from 'next/link';
 import SchoolCard from '@/components/SchoolCard';
 import HeroArt from '@/components/HeroArt';
 import { getPolicies, getSchools } from '@/lib/data';
-import { REGIONS, TAG_GROUPS } from '@/lib/sample-data';
+import { TAG_GROUPS } from '@/lib/sample-data';
+import { REGIONS, sidoLabel } from '@/lib/regions';
 import { isDemoMode, useSampleSchools } from '@/lib/config';
 import { REAL_META } from '@/lib/real-schools';
 
@@ -20,7 +21,7 @@ export default async function Home() {
   if (pin) recent.splice(Math.floor(Math.random() * (recent.length + 1)), 0, pin);
   const counts: Record<string, number> = {};
   const tagCounts: Record<string, number> = {};
-  schools.forEach((s) => { counts[s.region_sigungu] = (counts[s.region_sigungu] || 0) + 1; s.tags.forEach((t) => { tagCounts[t] = (tagCounts[t] || 0) + 1; }); });
+  schools.forEach((s) => { const k = s.region_sido + '|' + s.region_sigungu; counts[k] = (counts[k] || 0) + 1; counts[s.region_sido] = (counts[s.region_sido] || 0) + 1; s.tags.forEach((t) => { tagCounts[t] = (tagCounts[t] || 0) + 1; }); });
   const total = schools.reduce((a, s) => a + (s.total_students || 0), 0);
   return (
     <>
@@ -43,17 +44,17 @@ export default async function Home() {
         <dl className="hero-stats home-stats">
           <div><dt>작은 초등학교</dt><dd>{schools.length}<small>곳</small></dd></div>
           <div><dt>학생</dt><dd>{total.toLocaleString('ko-KR')}<small>명</small></dd></div>
-          <div><dt>지원 정책</dt><dd>{policies.length}<small>건</small></dd></div>
+          <div><dt>지원 정책<small> 전남·광주</small></dt><dd>{policies.length}<small>건</small></dd></div>
         </dl>
         <p className="meta">{isDemoMode && useSampleSchools ? '가상 예시' : `학교알리미 ${REAL_META.year} 공시 · 학생 ${REAL_META.max_students}명 이하`}</p>
       </section>
       <section className="section"><h2>지역으로 찾기</h2>
-        <div className="area-list">{Object.keys(REGIONS).map((a) => {
-          const n = REGIONS[a].reduce((m, sg) => m + (counts[sg] || 0), 0);
+        <div className="area-list">{Object.keys(REGIONS).filter((a) => counts[a]).map((a) => {
+          const sgs = REGIONS[a].filter((sg) => counts[a + '|' + sg]);
           return (
             <details className="area" key={a}>
-              <summary><b>{a}</b><span className="meta">{REGIONS[a].length}개 {a === '광주권' ? '구' : '시·군'} · 학교 {n}곳</span></summary>
-              <div className="chips">{REGIONS[a].map((sg) => <Link key={sg} className={'chip' + (counts[sg] ? '' : ' chip-dim')} href={`/schools?sigungu=${encodeURIComponent(sg)}`}>{sg}{counts[sg] ? <span className="chip-n">{counts[sg]}</span> : null}</Link>)}</div>
+              <summary><b>{sidoLabel(a)}</b><span className="meta">학교 {counts[a]}곳{sgs.length > 1 ? ` · ${sgs.length}개 시·군·구` : ''}</span></summary>
+              <div className="chips"><Link className="chip" href={`/schools?area=${encodeURIComponent(a)}`}>{sidoLabel(a)} 전체<span className="chip-n">{counts[a]}</span></Link>{sgs.map((sg) => <Link key={sg} className="chip" href={`/schools?area=${encodeURIComponent(a)}&sigungu=${encodeURIComponent(sg)}`}>{sg}<span className="chip-n">{counts[a + '|' + sg]}</span></Link>)}</div>
             </details>
           );
         })}</div>
@@ -62,7 +63,7 @@ export default async function Home() {
         <details className="area"><summary><b>분야 고르기</b><span className="meta">예술·자연·몸·디지털 등</span></summary><div className="tag-groups">{TAG_GROUPS.map((g) => <div className="tag-group" key={g.name}><span className="tg-name">{g.name}</span>
           <div className="chips">{g.tags.filter((t) => tagCounts[t]).map((t) => <Link key={t} className={'chip' + (tagCounts[t] ? '' : ' chip-dim')} href={`/schools?tag=${encodeURIComponent(t)}`}>{t}{tagCounts[t] ? <span className="chip-n">{tagCounts[t]}</span> : null}</Link>)}</div></div>)}</div></details>
       </section>
-      <Link className="support-cta" href="/support"><span><b>전학·정주 지원 정책 {policies.length}건</b><br /><span className="meta">농산어촌유학 체류비, 시·군 전입 지원 · 출처와 확인일 표시</span></span><span aria-hidden="true">›</span></Link>
+      <Link className="support-cta" href="/support"><span><b>전학·정주 지원 정책 {policies.length}건</b> <span className="meta">전남·광주</span><br /><span className="meta">농산어촌유학 체류비, 시·군 전입 지원 · 출처와 확인일 표시</span></span><span aria-hidden="true">›</span></Link>
       <section className="section">
         <div className="toolbar"><h2>둘러볼 학교</h2><Link href="/schools">전체 보기</Link></div>
         <div className="list">{recent.map((s) => <SchoolCard key={s.slug} s={s} />)}</div>

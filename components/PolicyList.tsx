@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { areaOfSigungu, fmtDate } from '@/lib/format';
+import { sidoLabel } from '@/lib/regions';
 import type { Policy } from '@/lib/types';
 import { PolicyBadge } from './Badge';
 
@@ -29,7 +30,7 @@ export default function PolicyList({ policies, regions }: { policies: Policy[]; 
   return (
     <>
       <form id="pol-form" className="filters" onSubmit={(e) => e.preventDefault()}>
-        <div><label htmlFor="pf-area">권역</label><select id="pf-area" value={area} onChange={(e) => { setArea(e.target.value); setSg(''); }}><option value="">전체</option>{Object.keys(regions).map((a) => <option key={a}>{a}</option>)}</select></div>
+        <div><label htmlFor="pf-area">지역</label><select id="pf-area" value={area} onChange={(e) => { setArea(e.target.value); setSg(''); }}><option value="">전체</option>{Object.keys(regions).map((a) => <option key={a} value={a}>{sidoLabel(a)}</option>)}</select></div>
         <div><label htmlFor="pf-sg">시·군·구</label><select id="pf-sg" value={sg} onChange={(e) => setSg(e.target.value)}><option value="">전체</option>{sgList.map((s) => <option key={s}>{s}</option>)}</select></div>
         <div><label htmlFor="pf-cat">분류</label><select id="pf-cat" value={cat} onChange={(e) => setCat(e.target.value)}><option value="">전체 분류</option>{CATS.map((c) => <option key={c}>{c}</option>)}</select></div>
       </form>
@@ -37,7 +38,7 @@ export default function PolicyList({ policies, regions }: { policies: Policy[]; 
       <div className="stack">
         {list.length === 0 ? <div className="empty"><p>조건에 맞는 정책이 없습니다.</p></div> : list.map((p) => (
           <article className="policy" id={`policy-${p.id}`} key={p.id}>
-            <div className="row" style={{ gap: 6 }}><span className="badge cat">{p.category}</span><PolicyBadge status={p.status} /><span className="meta">{p.area === '전역' ? '전남광주 전역' : p.area + (p.sigungu ? ' · ' + p.sigungu : '')} · {p.year}</span></div>
+            <div className="row" style={{ gap: 6 }}><span className="badge cat">{p.category}</span><PolicyBadge status={p.status} /><span className="meta">{p.area === '전역' ? '전남광주 전역' : sidoLabel(p.area) + (p.sigungu ? ' · ' + p.sigungu : '')} · {p.year}</span></div>
             <h2>{p.title}</h2>
             <dl className="kv"><dt>주관</dt><dd>{p.agency}</dd><dt>대상</dt><dd>{p.target}</dd></dl>
             <p>{p.summary}</p>

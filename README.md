@@ -143,6 +143,22 @@
 - 데모 모드(데이터베이스 연결 전)도 이 실제 학교로 보입니다. 시험용 가상 학교로 보려면 `IEUM_DEMO_DATA=sample`.
 - DB 기준일(data_as_of)은 공시 연도의 4월 1일로 저장합니다. 정확한 공시 기준 시점은 학교알리미 공시항목 안내로 한 번 더 확인하세요.
 
+## 5-2. 전국판 (2026-12-06)
+
+전교생 60명 이하 초등학교 **전국 1,731곳**을 엽니다. 전남·광주 272곳은 소개글·특색교육·학구 해설·지원 정책까지, 그 밖의 1,459곳은 학교알리미 공시 기본 정보(학생 수·학년별·연락처·위치·돌봄·동아리·자율학교)와 학구도만 있습니다. 비어 있는 칸은 꾸며 넣지 않고 "차례로 정리하고 있어요"로 보입니다.
+
+| 파일 | 내용 | 만드는 방법 |
+|---|---|---|
+| `data/national-schools.json` | 전남·광주 밖 1,459곳 | `scripts/import-national.mjs` (학교알리미 openData.do, LCTNSCCODE=09, APITYPE 09·0·59·56·67) |
+| `data/hakgu/national-zones.json`, `public/zones/<시도>.json` | 학구 문장·학구도 그림 | `scripts/build-hakgu-national.py` (학구도 공공데이터 2026.9, 1,453곳 연결) |
+| `public/kr-map.json` | 전국 시도·시군구 경계 | `scripts/build-kr-map.py` (통계청 행정동 경계 2025.1, vuski/admdongkor) |
+| `lib/kr-regions.json`, `lib/regions.ts` | 시도→시군구 목록, 화면 이름(광주권→광주) | 지도·학교 자료에서 생성 |
+| `supabase/seed-national-schools.sql` | 데이터베이스에 1,459곳 학교 줄 추가(댓글·정보 고치기용) | `scripts/make-national-seed.mjs` |
+
+- 시도 값: 광주·전남은 원래대로 `광주권`·`전남권`, 나머지는 `서울`·`부산`…`제주` 짧은 이름. 지원 정책 '전역'은 전남·광주 학교에만 붙습니다.
+- 데이터베이스를 쓰는 사이트에서는 **`supabase/seed-national-schools.sql` 을 SQL Editor 에 한 번 붙여 넣고 Run** 해야 다른 지역 학교에도 댓글·정보 고치기가 열립니다(그 전에는 이 두 기능만 숨김). 앞쪽에 0006(시도 값 허용)이 함께 들어 있고, 여러 번 실행해도 괜찮습니다.
+- 다시 만들기 순서: import-national → build-hakgu-national → import-national --hakgu → make-national-seed.
+
 ## 6. 개인정보 원칙
 
 - 로그인 이메일 외에 이름·휴대전화를 받지 않습니다. 작성자는 직위만 받습니다. 휴대전화 번호는 양식에서 거부합니다.

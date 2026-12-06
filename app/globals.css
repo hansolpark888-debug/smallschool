@@ -942,3 +942,19 @@ a { color: var(--navy); }
 .brand-mark.mk-a circle { fill: none; }
 :root[data-theme="dark"] .brand-mark.mk-a path, :root[data-theme="dark"] .brand-mark.mk-a circle + circle { stroke: #c9dbf6; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-mark.mk-a path, :root:not([data-theme="light"]) .brand-mark.mk-a circle + circle { stroke: #c9dbf6; } }
+
+/* ===== 전국판 지도 (KrMap, 2026-12-06) ===== */
+.kmap .map-rg { stroke-width: .8px; }
+.kmap .map-rg.pick { cursor: pointer; }
+.kmap .map-rg.pick:hover { fill: color-mix(in srgb, var(--sky) 60%, var(--surface)); }
+.kmap .map-rg.dim { fill: color-mix(in srgb, var(--surface) 55%, var(--sky)); stroke: var(--sky-line); }
+.kmap .map-rg.sg { fill: var(--surface); }
+.kmap .map-rg.on { fill: color-mix(in srgb, var(--yellow) 45%, var(--surface)); stroke: var(--navy); stroke-width: 1.4px; }
+.kmap .pin circle { stroke-width: .8px; transition: transform .15s; transform-box: fill-box; transform-origin: center; }
+.kmap .pin:hover circle, .kmap .pin:focus circle { transform: scale(1.7); }
+.kmap .map-name { paint-order: stroke; }
+.map-back { position: absolute; left: 8px; top: 8px; }
+.more-row { display: flex; justify-content: center; margin: 12px 0 4px; }
+#map-slot { position: relative; }
+.kmap .map-inset { fill: none; stroke: var(--navy); stroke-width: 1px; stroke-dasharray: 3 3; opacity: .5; }
+.kmap .pin circle { fill-opacity: .85; }

@@ -4,6 +4,7 @@ import { supabaseServer } from './supabase/server';
 import { POLICIES, SAMPLE_SCHOOLS } from './sample-data';
 import { REAL_SCHOOLS } from './real-schools';
 import { useSampleSchools } from './config';
+import { isJeonnamGwangju } from './regions';
 const DEMO_SCHOOLS = useSampleSchools ? SAMPLE_SCHOOLS : REAL_SCHOOLS;
 import type { AutoDraft, Policy, School, Submission } from './types';
 
@@ -86,7 +87,13 @@ export const getSchools = cache(async (): Promise<School[]> => {
   if (!sb) return DEMO_SCHOOLS;
   const { data, error } = await sb.from('schools').select(SELECT).eq('is_published', true).order('name');
   if (error) { console.error('[ieum] 학교 목록 DB 오류, 앱 안 자료로 대신 보여 줌:', error.message); return DEMO_SCHOOLS; }
-  return (data || []).map(mapRow);
+  // 앱 안 기본 자료(전국 1,731곳)를 바탕으로, 데이터베이스에 있는 학교(승인된 수정·새로 등록한 학교)만 덮거나 더함.
+  // 그래서 데이터베이스에 전국 학교를 다 넣지 않아도 됩니다(서버는 꼭 필요한 곳에만, 사용자 원칙).
+  const rows = (data || []) as any[];
+  const bySlug = new Map(rows.map((r) => [r.slug, r]));
+  const merged = REAL_SCHOOLS.map((b) => (bySlug.has(b.slug) ? mergeWithBase(b, bySlug.get(b.slug)) : b));
+  const extra = rows.filter((r) => !BASE_BY_SLUG.has(r.slug)).map(mapRowOnly);
+  return [...merged, ...extra];
 });
 
 export const getSchool = cache(async (slug: string): Promise<School | null> => {
@@ -94,7 +101,7 @@ export const getSchool = cache(async (slug: string): Promise<School | null> => {
   if (!sb) return DEMO_SCHOOLS.find((s) => s.slug === slug) || null;
   const { data, error } = await sb.from('schools').select(SELECT).eq('slug', slug).maybeSingle();
   if (error) { console.error('[ieum] 학교 DB 오류, 앱 안 자료로 대신 보여 줌:', error.message); return DEMO_SCHOOLS.find((s) => s.slug === slug) || null; }
-  return data ? mapRow(data) : null;
+  return data ? mapRow(data) : BASE_BY_SLUG.get(slug) || null;
 });
 
 export const getPolicies = cache(async (): Promise<Policy[]> => {
@@ -106,7 +113,8 @@ export const getPolicies = cache(async (): Promise<Policy[]> => {
 });
 
 export function policiesFor(all: Policy[], s: Pick<School, 'region_sido' | 'region_sigungu'>) {
-  return all.filter((p) => p.area === '전역' || (p.area === s.region_sido && (!p.sigungu || p.sigungu === s.region_sigungu)));
+  // '전역'은 전남광주 전역 정책이라 광주·전남 학교에만 붙임
+  return all.filter((p) => (p.area === '전역' && isJeonnamGwangju(s.region_sido)) || (p.area === s.region_sido && (!p.sigungu || p.sigungu === s.region_sigungu)));
 }
 
 export async function getMySubmissions(): Promise<Submission[]> {

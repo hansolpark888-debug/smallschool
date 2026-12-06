@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { areaOfSigungu } from '@/lib/format';
+import { isJeonnamGwangju, sidoLabel } from '@/lib/regions';
 import { CLASS_SIZES, matchPrefs, type Prefs } from '@/lib/match';
 import type { Policy, School } from '@/lib/types';
 import { K, lsGet, lsRemove, lsSet } from './local';
@@ -15,11 +16,12 @@ export default function PrefsView({ schools, policies, regions, tags, types }: {
   const [saved, setSaved] = useState<Prefs | null>(null);
   useEffect(() => { const s = lsGet<Prefs | null>(K.prefs, null); setSaved(s); if (s) setP({ ...EMPTY, ...s }); }, []);
   const set = (x: Partial<Prefs>) => setP({ ...p, ...x });
-  const sgList = p.area ? regions[p.area] || [] : Object.values(regions).flat();
+  const sgList = p.area ? regions[p.area] || [] : [];
   const results = saved ? schools.map((s) => ({ s, hits: matchPrefs(s, saved) || [] })).filter((x) => x.hits.length).sort((a, b) => b.hits.length - a.hits.length) : [];
   const polArea = saved ? saved.area || areaOfSigungu(regions, saved.sigungu) : '';
   const pols = saved ? policies.filter((pp) => {
     if (polArea && pp.area !== '전역' && pp.area !== polArea) return false;
+    if (polArea && pp.area === '전역' && !isJeonnamGwangju(polArea)) return false;
     if (saved.sigungu && pp.sigungu && pp.sigungu !== saved.sigungu) return false;
     if (saved.relocation === '이사 없이 통학' && pp.category === '농산어촌유학') return false;
     return true;
@@ -32,7 +34,7 @@ export default function PrefsView({ schools, policies, regions, tags, types }: {
       <p className="meta">이 기기에만 저장됩니다.</p>
       <form className="stack" id="prefs-form" onSubmit={(e) => { e.preventDefault(); const v = { ...p, saved_at: new Date().toISOString() }; lsSet(K.prefs, v); setSaved(v); toast('조건을 이 브라우저에 저장했습니다.'); setTimeout(() => document.getElementById('p-results')?.scrollIntoView({ behavior: 'smooth' }), 50); }}>
         <div className="grid-2">
-          {sel('p-area', '희망 권역', p.area, [['', '상관없음'], ...Object.keys(regions).map((a) => [a, a] as [string, string])], (v) => set({ area: v, sigungu: '' }))}
+          {sel('p-area', '희망 시·도', p.area, [['', '상관없음'], ...Object.keys(regions).map((a) => [a, sidoLabel(a)] as [string, string])], (v) => set({ area: v, sigungu: '' }))}
           {sel('p-sg', '희망 시·군·구', p.sigungu, [['', '상관없음'], ...sgList.map((s) => [s, s] as [string, string])], (v) => set({ sigungu: v }))}
           {sel('p-type', '학교 유형', p.type, [['', '상관없음'], ...types.map((t) => [t, t] as [string, string])], (v) => set({ type: v }))}
           {sel('p-size', '희망 학급 규모', p.class_size, CLASS_SIZES.map((c) => [c.v, c.l] as [string, string]), (v) => set({ class_size: v }))}

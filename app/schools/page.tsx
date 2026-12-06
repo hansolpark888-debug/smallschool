@@ -1,7 +1,9 @@
 import { Suspense } from 'react';
 import SchoolFinder from '@/components/SchoolFinder';
 import { getSchools } from '@/lib/data';
-import { REGIONS, TAGS } from '@/lib/sample-data';
+import { TAGS } from '@/lib/sample-data';
+import { REGIONS } from '@/lib/regions';
+import { toLite } from '@/lib/lite';
 import { SCHOOL_TYPES } from '@/lib/school-types';
 import { isDemoMode, useSampleSchools } from '@/lib/config';
 import { REAL_META } from '@/lib/real-schools';
@@ -17,7 +19,7 @@ export default async function SchoolsPage() {
   return (
     <>
       <Suspense fallback={<p className="meta">불러오는 중…</p>}>
-        <SchoolFinder schools={schools} regions={REGIONS} tags={TAGS} types={SCHOOL_TYPES} stats={stats} />
+        <SchoolFinder schools={schools.map((s) => toLite(s))} regions={REGIONS} tags={TAGS} types={SCHOOL_TYPES} stats={stats} />
       </Suspense>
     </>
   );
