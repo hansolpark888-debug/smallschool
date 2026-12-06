@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               ? (useSampleSchools
                 ? <>데모 모드 · 학교는 모두 <b>가상 예시</b></>
                 : <>데모 모드 · 학교알리미 {REAL_META.year} 공시 기준</>)
-              : <>시범 운영 · <b>가상 예시</b> 배지는 실제 학교 아님</>}
+              : <>시범 운영 · 학교알리미 {REAL_META.year} 공시 기준</>}
           </div>
         </div>
         <main id="view" className="wrap" tabIndex={-1}>{children}</main>
