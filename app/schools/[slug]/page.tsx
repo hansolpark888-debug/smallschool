@@ -15,6 +15,7 @@ import { isDemoMode } from '@/lib/config';
 import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
 import ShareBox from '@/components/ShareBox';
 import YouTube from '@/components/YouTube';
+import VisitPing from '@/components/VisitPing';
 import { absUrl, areaPath, jsonLdString, schoolDescription, schoolJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -46,6 +47,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
   const ld = schoolJsonLd(s);
   return (
     <>
+      {isSample ? null : <VisitPing slug={s.slug} />}
       {ld ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(ld) }} /> : null}
       <nav className="meta"><Link href="/schools">학교 찾기</Link> › <Link href={areaPath(s.region_sido)}>{sidoLabel(s.region_sido)}</Link> › <Link href={`${areaPath(s.region_sido)}#sg-${encodeURIComponent(s.region_sigungu)}`}>{s.region_sigungu}</Link> › {s.name}</nav>
       <header className="detail-head">
