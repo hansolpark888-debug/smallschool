@@ -1,5 +1,5 @@
 -- 작은학교 이음 데이터베이스 한 번에 만들기 (Supabase SQL Editor 에 통째로 붙여 넣고 Run)
--- 순서: 0001 표·권한 → 0002 자동 초안 → 0003 학교 유형 → 지원정책 → 실제 학교 272곳
+-- 순서: 0001 표·권한 → 0002 자동 초안 → 0003 학교 유형 → 0004 사이트 접근 권한 → 지원정책 → 실제 학교 272곳
 
 -- ===== supabase/migrations/0001_init.sql =====
 -- 작은학교 이음 v0.3 — Supabase(PostgreSQL) 초기 스키마
@@ -359,6 +359,14 @@ create policy "관리자 기록 쓰기" on audit_logs for insert with check (has
 alter table schools drop constraint if exists schools_type_check;
 alter table schools add constraint schools_type_check
   check (type in ('도심 소규모', '농산어촌', '도서(섬)', '읍·면 지역', '동 지역'));
+
+-- ===== supabase/migrations/0004_grants.sql =====
+-- 새 Supabase 프로젝트는 SQL 로 만든 표에 사이트(anon/authenticated) 권한을 자동으로 주지 않을 수 있음 (2026-12-06 실제 배포에서 permission denied 확인).
+-- 누가 무엇을 읽고 쓸지는 모든 표에 켜 둔 RLS 규칙이 정하므로, 여기서는 문만 열어 둠.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to anon, authenticated;
+grant usage on all sequences in schema public to anon, authenticated;
+grant execute on all functions in schema public to anon, authenticated;
 
 -- ===== supabase/seed-policies.sql =====
 -- 자동 생성(scripts/make-seed.mjs). 실제 지원정책 9건. 몇 번 실행해도 같은 결과가 되도록 덮어씁니다.
