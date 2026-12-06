@@ -961,3 +961,8 @@ a { color: var(--navy); }
 /* 3D 불러오는 동안 옛 2D 그림 숨김(실패 시에만 .is-2d 로 보임) */
 .hero-stage:not(.is-2d) .hero-scene { visibility: hidden; }
 .hero-stage:not(.is-2d):not(.is-3d) { background: linear-gradient(#cfe0f7, #e6effc 60%); }
+
+/* 개인정보 처리방침 (법적으로 눈에 잘 띄게) */
+.foot-privacy { font-weight: 700; }
+.privacy table.compare { min-width: 600px; }
+.privacy table.compare td:first-child { min-width: 7em; word-break: keep-all; }

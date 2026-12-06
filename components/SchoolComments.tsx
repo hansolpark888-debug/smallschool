@@ -76,7 +76,7 @@ export default function SchoolComments({ schoolId }: { schoolId: string }) {
         <div className="field"><label htmlFor="cm-body">내용</label><textarea id="cm-body" maxLength={300} value={body} onChange={(e) => setBody(e.target.value)} placeholder="이 학교의 좋은 점을 알려 주세요" /></div>
         <div className="row"><button className="btn small" type="submit" disabled={busy}>{busy ? '올리는 중…' : '올리기'}</button></div>
         {msg ? <p className="meta" role="status">{msg}</p> : null}
-        <p className="meta">아이 이름·연락처는 쓰지 마세요. 거친 말이나 부정적인 글은 올라가지 않고, 관리자가 지울 수 있어요.</p>
+        <p className="meta">아이 이름·연락처는 쓰지 마세요. 거친 말이나 부정적인 글은 올라가지 않고, 관리자가 지울 수 있어요. 삭제 요청은 <a href="mailto:azage@naver.com?subject=%5B%EC%9E%91%EC%9D%80%ED%95%99%EA%B5%90%20%EC%9D%B4%EC%9D%8C%5D%20%EC%9D%91%EC%9B%90%20%ED%95%9C%EB%A7%88%EB%94%94%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">메일</a>로 알려 주세요. <a href="/privacy">개인정보 처리방침</a></p>
       </form>
     </section>
   );
