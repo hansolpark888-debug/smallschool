@@ -25,7 +25,7 @@ export default async function FixPage({ params }: { params: Promise<{ slug: stri
   return (
     <>
       <h1>{s.name} 정보 고치기</h1>
-      <p>기본 통계는 학교알리미·나이스 공개자료로 연 2회 자동 반영됩니다. 학교는 그 값을 고치거나 소개·대표 프로그램을 꾸밀 수 있습니다. 고친 내용은 관리자 검토 후 공개됩니다.</p>
+      <p>기본 통계는 학교알리미 공개자료에서 가져옵니다. 학교는 그 값을 고치거나 소개·대표 프로그램을 꾸밀 수 있습니다. 고친 내용은 관리자 검토 후 공개됩니다.</p>
       <SchoolForm initial={schoolToPayload(s)} mode="fix" targetSchoolId={s.id} publicHint={hint} regions={REGIONS} tags={TAGS} types={SCHOOL_TYPES} canSubmit={!reason} cannotSubmitReason={reason} autoDraft={autoDraft} demoHomepage={isDemoMode} />
     </>
   );

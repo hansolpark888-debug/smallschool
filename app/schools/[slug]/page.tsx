@@ -76,13 +76,12 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         {s.intro
           ? null
           : <p className="meta"><b>확인 안 됨</b>: 학교 소개 없음.{s.homepage_collected_at ? (Object.values(s.tag_basis || {}).some((b) => /자동 (분석|판독)/.test(b)) ? '' : ' 홈페이지에서 근거 글을 찾지 못했습니다.') : (s.verification_status === 'verified_public' ? '' : '')}{s.website ? <> <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 직접 볼 수 있습니다.</> : null}</p>}
-        <div className="media-ph">사진·영상은 학교의 게시 동의와 학생 초상권 확인 후 게시합니다. 아직 등록된 사진이 없습니다.</div>
       </section>
 
       <section className="section"><h2>생활·통학 정보</h2>
         <dl className="kv">
-          <dt>돌봄</dt><dd>{s.care || '확인 안 됨'}</dd>
-          <dt>통학</dt><dd>{s.transport || '확인 안 됨'}</dd>
+          <dt>돌봄</dt><dd>{s.care || '학교에 문의해 주세요'}</dd>
+          <dt>통학</dt><dd>{s.transport || '학교에 문의해 주세요'}</dd>
           <dt>학구(학교 구역)</dt><dd>{s.catchment || '관할 교육지원청 확인 필요'}{s.catchment_basis ? <span className="meta dd-note">근거: <a href={s.catchment_basis.url} target="_blank" rel="noopener">{s.catchment_basis.office} 「{s.catchment_basis.title}」({s.catchment_basis.date})</a> · 정확한 배정은 교육지원청에 확인</span> : s.catchment_source ? <span className="meta dd-note">{s.catchment_source} · 정확한 배정은 교육지원청에 확인</span> : null}</dd>
           {s.housing_note ? <><dt>주거</dt><dd>{s.housing_note}</dd></> : null}
           {s.address ? <><dt>주소</dt><dd>{s.address}</dd></> : null}
@@ -107,7 +106,6 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
           {s.official_phone ? <CopyButton text={s.official_phone} label="번호 복사" okMsg="전화번호를 복사했습니다." /> : null}
           {s.official_phone && !isSample ? <a className="btn small" href={`tel:${s.official_phone.replace(/[^0-9+]/g, '')}`}>전화 걸기</a> : null}
         </div>
-        <p className="meta">온라인 상담은 아직 제공하지 않습니다.</p>
       </section>
     </>
   );

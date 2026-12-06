@@ -65,7 +65,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   return (
     <>
       <h1>관리자 검토</h1>
-      <p>학교가 제출한 등록·고치기 내용을 확인합니다. 승인 전에 <b>학교 대표 번호로 제출 사실을 확인</b>해 주세요. 시범 단계에서는 담당자 자동 인증이 없습니다.</p>
+      <p>학교가 제출한 등록·고치기 내용을 확인합니다. 승인 전에 <b>학교 대표 번호로 제출 사실을 확인</b>해 주세요. 담당자 자동 인증은 없습니다.</p>
       <nav className="admin-tabs" aria-label="상태">
         {[['open', '처리할 것'], ['approved', '승인됨'], ['rejected', '반려']].map(([k, l]) => (
           <Link key={k} className={`btn small ${status === k ? '' : 'ghost'}`} href={`/admin?status=${k}`} aria-current={status === k ? 'page' : undefined}>{l}</Link>))}
