@@ -906,3 +906,20 @@ a { color: var(--navy); }
 
 /* v11 (2026-12-06): 슬로건 "작아도 오지게 키우는 학교"로 한 글자 늘어 크기 조정 */
 .hero-copy h1 { font-size: clamp(1.1rem, 7.6cqw, 2.3rem); }
+
+/* v11 이음 다리: 가족과 학교 두 입구 (2026-12-06 반영: 첫 화면은 입구 두 개만) */
+.bridge { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-inline: 0; }
+.bridge-side { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 14px 12px; background: #ffffff; border-radius: 14px; color: #1b3a8c; text-decoration: none; min-height: 44px; }
+.bridge-side:last-child { align-items: flex-end; text-align: right; }
+.bridge-who { margin-top: 4px; font-size: .75rem; font-weight: 700; color: #5a6b94; }
+.bridge-side b { font-family: "Gothic A1", var(--font-display); font-weight: 800; font-size: clamp(.95rem, 4.3vw, 1.15rem); line-height: 1.3; letter-spacing: -.03em; }
+.bridge-go { margin-top: 6px; display: inline-block; padding: 6px 10px; border-radius: 999px; background: #ffd45c; color: #1b3a8c; font-size: .8125rem; font-weight: 800; }
+.bridge-side:hover .bridge-go, .bridge-side:focus-visible .bridge-go { background: #ffc933; }
+.bridge-knot { position: absolute; left: 50%; top: 30px; width: 40px; height: 26px; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.bridge-knot i { width: 22px; height: 22px; border-radius: 50%; border: 4px solid #ffd45c; background: transparent; box-shadow: 0 0 0 3px #1b3a8c; }
+.bridge-knot i + i { margin-left: -9px; border-color: #ffffff; }
+@media (min-width: 700px) { .hero-stage.hero-tall { aspect-ratio: 16 / 10; } }
+.hero-min { padding-top: 4px; }
+.hero-min .hero-card.hero-navy { gap: 10px; padding-bottom: 10px; }
+.hero-min .hero-stage.hero-tall { aspect-ratio: auto; height: clamp(250px, calc(100svh - 430px), 520px); }
+.find-stats { margin: -4px 0 8px; }

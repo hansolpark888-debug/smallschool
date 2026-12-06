@@ -31,6 +31,10 @@ try {
     ok(await page.getByText('데모', { exact: false }).first().isVisible(), '데모 안내 없음');
     ok((await page.locator('nav.tabbar a, .tabbar a').count()) === 5, '탭 수');
   });
+  await check('홈: 입구 두 개(학교 찾기 /schools, 학교 홍보 /school)', async () => {
+    ok((await page.locator('.bridge-side[href="/schools"]').count()) === 1, '학교 찾기 입구');
+    ok((await page.locator('.bridge-side[href="/school"]').count()) === 1, '학교 홍보 입구');
+  });
   await check('휴대폰 폭 가로 스크롤 없음 (홈·학교·정책)', async () => {
     for (const p of ['/', '/schools', '/support']) {
       await page.goto(BASE + p);

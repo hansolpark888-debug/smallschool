@@ -18,7 +18,7 @@ const SIZE = [
 interface F { q: string; area: string; sigungu: string; type: string; size: string; tags: string[]; view: 'list' | 'map' }
 const empty: F = { q: '', area: '', sigungu: '', type: '', size: '', tags: [], view: 'map' };
 
-export default function SchoolFinder({ schools, regions, tags, types }: { schools: School[]; regions: Record<string, string[]>; tags: readonly string[]; types: string[] }) {
+export default function SchoolFinder({ schools, regions, tags, types, stats }: { schools: School[]; regions: Record<string, string[]>; tags: readonly string[]; types: string[]; stats?: string }) {
   const params = useSearchParams();
   const [f, setF] = useState<F>(empty);
   const [prefs, setPrefs] = useState<Prefs | null>(null);
@@ -61,6 +61,7 @@ export default function SchoolFinder({ schools, regions, tags, types }: { school
           <button type="button" data-view="list" aria-pressed={f.view !== 'map'} onClick={() => update({ view: 'list' })}>목록</button>
         </div>
       </div>
+      {stats ? <p className="meta find-stats">{stats}</p> : null}
       {f.view === 'map' && list.length ? <div id="map-slot"><MapDemo schools={list} favs={favs} sel={f.sigungu} /></div> : null}
       <form id="filter-form" className="stack" role="search" style={{ gap: 10 }} onSubmit={(e) => e.preventDefault()}>
         <div className="search">
