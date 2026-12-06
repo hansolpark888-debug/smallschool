@@ -11,7 +11,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 4::int), (2, 5::int), (3, 4::int), (4, 4::int), (5, 6::int), (6, 13::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요.' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -24,7 +24,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 0::int), (2, 10::int), (3, 6::int), (4, 4::int), (5, 7::int), (6, 5::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요.' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -37,7 +37,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 2::int), (2, 4::int), (3, 3::int), (4, 5::int), (5, 2::int), (6, 5::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요.' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -50,7 +50,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 5::int), (2, 2::int), (3, 3::int), (4, 1::int), (5, 4::int), (6, 5::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요.' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -63,7 +63,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 0::int), (2, 3::int), (3, 4::int), (4, 6::int), (5, 7::int), (6, 11::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요.' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -76,7 +76,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 1::int), (2, 4::int), (3, 2::int), (4, 6::int), (5, 4::int), (6, 7::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '가사문학초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역). 이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요.' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '가사문학초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역). 광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -102,7 +102,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 4::int), (2, 7::int), (3, 5::int), (4, 5::int), (5, 8::int), (6, 9::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요.' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -115,7 +115,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 4::int), (2, 2::int), (3, 4::int), (4, 9::int), (5, 4::int), (6, 11::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요.' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -3053,7 +3053,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 5::int), (2, 2::int), (3, 8::int), (4, 7::int), (5, 3::int), (6, 6::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 10.4km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 10.4km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -3066,7 +3066,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 4::int), (2, 5::int), (3, 6::int), (4, 0::int), (5, 8::int), (6, 3::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 1.9km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 1.9km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -3079,7 +3079,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 2::int), (2, 5::int), (3, 2::int), (4, 3::int), (5, 2::int), (6, 7::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 14.3km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 14.3km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -3092,7 +3092,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 6::int), (2, 3::int), (3, 5::int), (4, 5::int), (5, 4::int), (6, 2::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 11.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 11.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -3105,7 +3105,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 0::int), (2, 0::int), (3, 2::int), (4, 0::int), (5, 3::int), (6, 2::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 10.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 10.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -3118,7 +3118,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 3::int), (2, 6::int), (3, 6::int), (4, 5::int), (5, 4::int), (6, 6::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 5.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 5.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -3131,7 +3131,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 6::int), (2, 9::int), (3, 5::int), (4, 10::int), (5, 8::int), (6, 11::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 16.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 16.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -3144,7 +3144,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 1::int), (2, 5::int), (3, 7::int), (4, 3::int), (5, 6::int), (6, 8::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 5.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 5.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (
@@ -3157,7 +3157,7 @@ with ins as (
   select ins.id, v.grade, v.students from ins, (values (1, 9::int), (2, 5::int), (3, 8::int), (4, 11::int), (5, 7::int), (6, 7::int)) as v(grade, students)
   on conflict (school_id, grade) do update set students = excluded.students
 )
-insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 15.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).' from ins
+insert into school_profiles (school_id, catchment_policy) select ins.id, '함평초(여기서 약 15.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.' from ins
 on conflict (school_id) do nothing;
 
 with ins as (

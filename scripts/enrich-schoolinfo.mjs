@@ -120,7 +120,7 @@ export function enrich(data, { care, clubs, special, homepage, image, specialTag
     // 학교 소개글: 특색교육·활동·유학/주거·보도 자료를 엮어 쓴 글 (--intros). 학교가 고쳐 쓸 수 있음.
     if (IN.has(s.id)) { const x = IN.get(s.id); s.intro = x.intro; if (x.title) s.intro_title = x.title; else delete s.intro_title; }
     // 학구: 한국교육시설안전원 학구도 공공데이터(--hakgu, data/hakgu/school-zones.json)
-    if (HK.has(s.id)) { const h = HK.get(s.id); s.catchment = h.catchment; s.catchment_source = "학구도 공공데이터 2026.9 기준"; if (h.schoolzone_url) s.schoolzone_url = h.schoolzone_url; else delete s.schoolzone_url; }
+    if (HK.has(s.id)) { const h = HK.get(s.id); s.catchment = h.catchment; s.catchment_source = "학구도 공공데이터 2026.9 기준"; if (h.schoolzone_url) s.schoolzone_url = h.schoolzone_url; else delete s.schoolzone_url; if (h.notice) s.catchment_basis = h.notice; else delete s.catchment_basis; }
     // 학교가 직접 알려 준 학생 수(--overrides). 공개자료 값은 s.overrides.*.public 으로 남김
     if (OV.has(s.id)) {
       const o = OV.get(s.id), pub = s.overrides || {};

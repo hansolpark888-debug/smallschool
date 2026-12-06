@@ -82,7 +82,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         <dl className="kv">
           <dt>돌봄</dt><dd>{s.care || '확인 안 됨'}</dd>
           <dt>통학</dt><dd>{s.transport || '확인 안 됨'}</dd>
-          <dt>학구(학교 구역)</dt><dd>{s.catchment || '관할 교육지원청 확인 필요'}{s.catchment_source ? <span className="meta dd-note">{s.catchment_source} · 정확한 배정은 교육지원청에 확인</span> : null}</dd>
+          <dt>학구(학교 구역)</dt><dd>{s.catchment || '관할 교육지원청 확인 필요'}{s.catchment_basis ? <span className="meta dd-note">근거: <a href={s.catchment_basis.url} target="_blank" rel="noopener">{s.catchment_basis.office} 「{s.catchment_basis.title}」({s.catchment_basis.date})</a> · 정확한 배정은 교육지원청에 확인</span> : s.catchment_source ? <span className="meta dd-note">{s.catchment_source} · 정확한 배정은 교육지원청에 확인</span> : null}</dd>
           {s.housing_note ? <><dt>주거</dt><dd>{s.housing_note}</dd></> : null}
           {s.address ? <><dt>주소</dt><dd>{s.address}</dd></> : null}
           <dt>홈페이지</dt><dd>{s.website ? <a href={s.website} target="_blank" rel="noopener noreferrer">{s.website}</a> : '등록되지 않음'}</dd>

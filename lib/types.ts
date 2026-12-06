@@ -30,6 +30,7 @@ export interface School {
   catchment: string | null;
   catchment_source?: string; // 학구 정보 출처(공공데이터 기준일)
   school_note?: string; // 학교가 알려 준 짧은 안내(예: 학급 개설 예정)
+  catchment_basis?: { office: string; title: string; date: string; url: string }; // 근거 통학구역 고시
   schoolzone_url?: string; // 학구도 안내서비스의 이 학교 화면 주소
   slogan?: string | null;
   programs?: Program[];

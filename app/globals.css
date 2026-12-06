@@ -876,3 +876,4 @@ a { color: var(--navy); }
 .site-foot .maker-links a.btn:not(.ghost) { color: var(--yellow-ink, #1a1400); }
 
 .school-note { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--surface-2, #f3f6fb); color: var(--fg); font-weight: 700; font-size: .875rem; }
+.dd-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

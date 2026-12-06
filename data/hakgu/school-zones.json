@@ -4,7 +4,8 @@
   "note": "제한적 공동통학구역: 큰 학교 통학구역에 사는 학생이 주소 이전 없이 작은 학교로 갈 수 있는 구역(일방은 한 방향만)",
   "catchment_note": "학구도 공공데이터 2026.9 기준 · 정확한 배정은 교육지원청에 확인",
   "schoolzone_links": "학구도 안내서비스 학교별 주소: 선생님 컴퓨터에서 schoolzone.emac.kr 전남 학교 목록의 학교 번호를 홈페이지 주소로 짝지음(2026-12-06), 없는 학교는 첫 화면",
-  "distance_note": "거리는 큰 학교와 이 학교 사이 직선거리(선생님 컴퓨터 계산, device-school-hakgu-full.json)"
+  "distance_note": "거리는 큰 학교와 이 학교 사이 직선거리(선생님 컴퓨터 계산, device-school-hakgu-full.json)",
+  "notice": "근거 고시: 선생님 컴퓨터에서 22개 교육지원청 「초등학교 통학구역 고시」 원문 확인(2026-12-06), gosi-clauses.json·official-basis.md. 광주는 제한적 공동학구·자율학구 고시 못 찾음."
  },
  "schools": [
   {
@@ -16,7 +17,7 @@
    ],
    "joint": [],
    "limited": [],
-   "catchment": "이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요."
+   "catchment": "광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요."
   },
   {
    "id": "si-S050000451",
@@ -27,7 +28,7 @@
    ],
    "joint": [],
    "limited": [],
-   "catchment": "이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요."
+   "catchment": "광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요."
   },
   {
    "id": "si-S050000480",
@@ -38,7 +39,7 @@
    ],
    "joint": [],
    "limited": [],
-   "catchment": "이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요."
+   "catchment": "광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요."
   },
   {
    "id": "si-S050000437",
@@ -49,7 +50,7 @@
    ],
    "joint": [],
    "limited": [],
-   "catchment": "이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요."
+   "catchment": "광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요."
   },
   {
    "id": "si-S050000233",
@@ -60,7 +61,7 @@
    ],
    "joint": [],
    "limited": [],
-   "catchment": "이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요."
+   "catchment": "광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요."
   },
   {
    "id": "si-S050000218",
@@ -80,7 +81,7 @@
     }
    ],
    "limited": [],
-   "catchment": "가사문학초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역). 이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요."
+   "catchment": "가사문학초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역). 광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요."
   },
   {
    "id": "si-S050001440",
@@ -102,7 +103,7 @@
    ],
    "joint": [],
    "limited": [],
-   "catchment": "이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요."
+   "catchment": "광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요."
   },
   {
    "id": "si-S050000465",
@@ -113,7 +114,7 @@
    ],
    "joint": [],
    "limited": [],
-   "catchment": "이사 없이 전학 올 수 있는 학교(공식 명칭: 작은학교 자율학구)인지는 확인 중이에요."
+   "catchment": "광주의 학교 구역 고시에는 이사 없이 전학 오는 제도가 따로 적혀 있지 않아요. 이 학교가 작은학교 자율학구(공식 명칭)인지는 교육지원청에 물어보세요."
   },
   {
    "id": "si-S140000348",
@@ -147,7 +148,13 @@
    ],
    "catchment": "강진중앙초(여기서 약 1km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6689",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6689&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6689&schoolClass=SICATC1002",
+   "notice": {
+    "office": "강진교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.10.27",
+    "url": "https://gjed.jge.go.kr/gjed/na/ntt/selectNttInfo.do?mi=15150&bbsId=15150&nttSn=1801267207"
+   }
   },
   {
    "id": "si-S140000352",
@@ -181,7 +188,13 @@
    ],
    "catchment": "강진중앙초(여기서 약 2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6696",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6696&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6696&schoolClass=SICATC1002",
+   "notice": {
+    "office": "강진교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.10.27",
+    "url": "https://gjed.jge.go.kr/gjed/na/ntt/selectNttInfo.do?mi=15150&bbsId=15150&nttSn=1801267207"
+   }
   },
   {
    "id": "si-S140000353",
@@ -215,7 +228,13 @@
    ],
    "catchment": "강진중앙초(여기서 약 4.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6697",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6697&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6697&schoolClass=SICATC1002",
+   "notice": {
+    "office": "강진교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.10.27",
+    "url": "https://gjed.jge.go.kr/gjed/na/ntt/selectNttInfo.do?mi=15150&bbsId=15150&nttSn=1801267207"
+   }
   },
   {
    "id": "si-S140000354",
@@ -249,7 +268,13 @@
    ],
    "catchment": "강진중앙초(여기서 약 16.3km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6699",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6699&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6699&schoolClass=SICATC1002",
+   "notice": {
+    "office": "강진교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.10.27",
+    "url": "https://gjed.jge.go.kr/gjed/na/ntt/selectNttInfo.do?mi=15150&bbsId=15150&nttSn=1801267207"
+   }
   },
   {
    "id": "si-S140000356",
@@ -283,7 +308,13 @@
    ],
    "catchment": "강진중앙초(여기서 약 10.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6700",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6700&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6700&schoolClass=SICATC1002",
+   "notice": {
+    "office": "강진교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.10.27",
+    "url": "https://gjed.jge.go.kr/gjed/na/ntt/selectNttInfo.do?mi=15150&bbsId=15150&nttSn=1801267207"
+   }
   },
   {
    "id": "si-S140000358",
@@ -349,7 +380,13 @@
    ],
    "catchment": "강진중앙초(여기서 약 9.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6694",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6694&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6694&schoolClass=SICATC1002",
+   "notice": {
+    "office": "강진교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.10.27",
+    "url": "https://gjed.jge.go.kr/gjed/na/ntt/selectNttInfo.do?mi=15150&bbsId=15150&nttSn=1801267207"
+   }
   },
   {
    "id": "si-S140000360",
@@ -383,7 +420,13 @@
    ],
    "catchment": "강진중앙초(여기서 약 8.3km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6692",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6692&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6692&schoolClass=SICATC1002",
+   "notice": {
+    "office": "강진교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.10.27",
+    "url": "https://gjed.jge.go.kr/gjed/na/ntt/selectNttInfo.do?mi=15150&bbsId=15150&nttSn=1801267207"
+   }
   },
   {
    "id": "si-S140000362",
@@ -417,7 +460,13 @@
    ],
    "catchment": "강진중앙초(여기서 약 16.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6701",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6701&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6701&schoolClass=SICATC1002",
+   "notice": {
+    "office": "강진교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.10.27",
+    "url": "https://gjed.jge.go.kr/gjed/na/ntt/selectNttInfo.do?mi=15150&bbsId=15150&nttSn=1801267207"
+   }
   },
   {
    "id": "si-S140000363",
@@ -451,7 +500,13 @@
    ],
    "catchment": "강진중앙초(여기서 약 12.3km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6695",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6695&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6695&schoolClass=SICATC1002",
+   "notice": {
+    "office": "강진교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.10.27",
+    "url": "https://gjed.jge.go.kr/gjed/na/ntt/selectNttInfo.do?mi=15150&bbsId=15150&nttSn=1801267207"
+   }
   },
   {
    "id": "si-S140000364",
@@ -485,7 +540,13 @@
    ],
    "catchment": "강진중앙초(여기서 약 7.4km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6693",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6693&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6693&schoolClass=SICATC1002",
+   "notice": {
+    "office": "강진교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.10.27",
+    "url": "https://gjed.jge.go.kr/gjed/na/ntt/selectNttInfo.do?mi=15150&bbsId=15150&nttSn=1801267207"
+   }
   },
   {
    "id": "si-S140000367",
@@ -519,7 +580,13 @@
    ],
    "catchment": "강진중앙초(여기서 약 7.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6698",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6698&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6698&schoolClass=SICATC1002",
+   "notice": {
+    "office": "강진교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.10.27",
+    "url": "https://gjed.jge.go.kr/gjed/na/ntt/selectNttInfo.do?mi=15150&bbsId=15150&nttSn=1801267207"
+   }
   },
   {
    "id": "si-S140000410",
@@ -551,7 +618,13 @@
    ],
    "catchment": "고흥동초(여기서 약 10km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6615",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6615&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6615&schoolClass=SICATC1002",
+   "notice": {
+    "office": "고흥교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.13",
+    "url": "https://ghed.jge.go.kr/ghed/na/ntt/selectNttInfo.do?mi=13682&bbsId=13682&nttSn=1801290279"
+   }
   },
   {
    "id": "si-S140000416",
@@ -564,7 +637,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6629",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6629&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6629&schoolClass=SICATC1002",
+   "notice": {
+    "office": "고흥교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.13",
+    "url": "https://ghed.jge.go.kr/ghed/na/ntt/selectNttInfo.do?mi=13682&bbsId=13682&nttSn=1801290279"
+   }
   },
   {
    "id": "si-S140000420",
@@ -605,7 +684,13 @@
    ],
    "catchment": "고흥동초(여기서 약 14.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 동강초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6616",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6616&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6616&schoolClass=SICATC1002",
+   "notice": {
+    "office": "고흥교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.13",
+    "url": "https://ghed.jge.go.kr/ghed/na/ntt/selectNttInfo.do?mi=13682&bbsId=13682&nttSn=1801290279"
+   }
   },
   {
    "id": "si-S140003684",
@@ -618,7 +703,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6613",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6613&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6613&schoolClass=SICATC1002",
+   "notice": {
+    "office": "고흥교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.13",
+    "url": "https://ghed.jge.go.kr/ghed/na/ntt/selectNttInfo.do?mi=13682&bbsId=13682&nttSn=1801290279"
+   }
   },
   {
    "id": "si-S140000430",
@@ -672,7 +763,13 @@
    ],
    "catchment": "고흥동초(여기서 약 11.6km)·녹동초(여기서 약 5.1km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6624",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6624&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6624&schoolClass=SICATC1002",
+   "notice": {
+    "office": "고흥교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.13",
+    "url": "https://ghed.jge.go.kr/ghed/na/ntt/selectNttInfo.do?mi=13682&bbsId=13682&nttSn=1801290279"
+   }
   },
   {
    "id": "si-S140000435",
@@ -704,7 +801,13 @@
    ],
    "catchment": "고흥동초(여기서 약 11.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6621",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6621&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6621&schoolClass=SICATC1002",
+   "notice": {
+    "office": "고흥교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.13",
+    "url": "https://ghed.jge.go.kr/ghed/na/ntt/selectNttInfo.do?mi=13682&bbsId=13682&nttSn=1801290279"
+   }
   },
   {
    "id": "si-S140000439",
@@ -734,7 +837,13 @@
    "limited": [],
    "catchment": "남양초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역). 벌교중앙초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6617",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6617&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6617&schoolClass=SICATC1002",
+   "notice": {
+    "office": "고흥교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.13",
+    "url": "https://ghed.jge.go.kr/ghed/na/ntt/selectNttInfo.do?mi=13682&bbsId=13682&nttSn=1801290279"
+   }
   },
   {
    "id": "si-S140000443",
@@ -777,7 +886,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6630",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6630&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6630&schoolClass=SICATC1002",
+   "notice": {
+    "office": "고흥교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.13",
+    "url": "https://ghed.jge.go.kr/ghed/na/ntt/selectNttInfo.do?mi=13682&bbsId=13682&nttSn=1801290279"
+   }
   },
   {
    "id": "si-S140000446",
@@ -790,7 +905,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6625",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6625&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6625&schoolClass=SICATC1002",
+   "notice": {
+    "office": "고흥교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.13",
+    "url": "https://ghed.jge.go.kr/ghed/na/ntt/selectNttInfo.do?mi=13682&bbsId=13682&nttSn=1801290279"
+   }
   },
   {
    "id": "si-S140000452",
@@ -854,7 +975,13 @@
    ],
    "catchment": "고흥동초(여기서 약 9.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6614",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6614&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6614&schoolClass=SICATC1002",
+   "notice": {
+    "office": "고흥교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.13",
+    "url": "https://ghed.jge.go.kr/ghed/na/ntt/selectNttInfo.do?mi=13682&bbsId=13682&nttSn=1801290279"
+   }
   },
   {
    "id": "si-S140000457",
@@ -886,7 +1013,13 @@
    ],
    "catchment": "고흥동초(여기서 약 6.4km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6620",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6620&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6620&schoolClass=SICATC1002",
+   "notice": {
+    "office": "고흥교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.13",
+    "url": "https://ghed.jge.go.kr/ghed/na/ntt/selectNttInfo.do?mi=13682&bbsId=13682&nttSn=1801290279"
+   }
   },
   {
    "id": "si-S140000459",
@@ -929,7 +1062,13 @@
    ],
    "catchment": "고흥동초(여기서 약 10.3km)·녹동초(여기서 약 9.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6622",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6622&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6622&schoolClass=SICATC1002",
+   "notice": {
+    "office": "고흥교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.13",
+    "url": "https://ghed.jge.go.kr/ghed/na/ntt/selectNttInfo.do?mi=13682&bbsId=13682&nttSn=1801290279"
+   }
   },
   {
    "id": "si-S140000461",
@@ -972,7 +1111,13 @@
    ],
    "catchment": "고흥동초(여기서 약 5.7km)·녹동초(여기서 약 10.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6623",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6623&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6623&schoolClass=SICATC1002",
+   "notice": {
+    "office": "고흥교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.13",
+    "url": "https://ghed.jge.go.kr/ghed/na/ntt/selectNttInfo.do?mi=13682&bbsId=13682&nttSn=1801290279"
+   }
   },
   {
    "id": "si-S140000507",
@@ -1005,7 +1150,13 @@
    ],
    "catchment": "곡성중앙초삼기초고달초에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 곡성중앙초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6594",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6594&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6594&schoolClass=SICATC1002",
+   "notice": {
+    "office": "곡성교육지원청",
+    "title": "2025학년도 초등학교 통학구역 고시",
+    "date": "2024.11.06",
+    "url": "https://gsed.jge.go.kr/gsed/na/ntt/selectNttInfo.do?mi=13022&bbsId=13022&nttSn=1800400151"
+   }
   },
   {
    "id": "si-S140000512",
@@ -1048,7 +1199,13 @@
    ],
    "catchment": "곡성중앙초삼기초고달초·옥과초삼기초오산초에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 옥과초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6597",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6597&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6597&schoolClass=SICATC1002",
+   "notice": {
+    "office": "곡성교육지원청",
+    "title": "2025학년도 초등학교 통학구역 고시",
+    "date": "2024.11.06",
+    "url": "https://gsed.jge.go.kr/gsed/na/ntt/selectNttInfo.do?mi=13022&bbsId=13022&nttSn=1800400151"
+   }
   },
   {
    "id": "si-S140000514",
@@ -1070,7 +1227,13 @@
    "limited": [],
    "catchment": "죽곡초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6596",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6596&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6596&schoolClass=SICATC1002",
+   "notice": {
+    "office": "곡성교육지원청",
+    "title": "2025학년도 초등학교 통학구역 고시",
+    "date": "2024.11.06",
+    "url": "https://gsed.jge.go.kr/gsed/na/ntt/selectNttInfo.do?mi=13022&bbsId=13022&nttSn=1800400151"
+   }
   },
   {
    "id": "si-S140000519",
@@ -1103,7 +1266,13 @@
    ],
    "catchment": "옥과초삼기초오산초에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 옥과초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6599",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6599&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6599&schoolClass=SICATC1002",
+   "notice": {
+    "office": "곡성교육지원청",
+    "title": "2025학년도 초등학교 통학구역 고시",
+    "date": "2024.11.06",
+    "url": "https://gsed.jge.go.kr/gsed/na/ntt/selectNttInfo.do?mi=13022&bbsId=13022&nttSn=1800400151"
+   }
   },
   {
    "id": "si-S140000522",
@@ -1116,7 +1285,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6600",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6600&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6600&schoolClass=SICATC1002",
+   "notice": {
+    "office": "곡성교육지원청",
+    "title": "2025학년도 초등학교 통학구역 고시",
+    "date": "2024.11.06",
+    "url": "https://gsed.jge.go.kr/gsed/na/ntt/selectNttInfo.do?mi=13022&bbsId=13022&nttSn=1800400151"
+   }
   },
   {
    "id": "si-S140000523",
@@ -1146,7 +1321,13 @@
    "limited": [],
    "catchment": "곡성중앙초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역). 석곡초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6595",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6595&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6595&schoolClass=SICATC1002",
+   "notice": {
+    "office": "곡성교육지원청",
+    "title": "2025학년도 초등학교 통학구역 고시",
+    "date": "2024.11.06",
+    "url": "https://gsed.jge.go.kr/gsed/na/ntt/selectNttInfo.do?mi=13022&bbsId=13022&nttSn=1800400151"
+   }
   },
   {
    "id": "si-S140000562",
@@ -1464,7 +1645,13 @@
    ],
    "catchment": "광양마동초·광양칠성초·광양용강초 등 16개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6567",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6567&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6567&schoolClass=SICATC1002",
+   "notice": {
+    "office": "광양교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 공고",
+    "date": "2026.11.24",
+    "url": "https://gyed.jge.go.kr/gyed/na/ntt/selectNttInfo.do?mi=12382&bbsId=12382&nttSn=1801301487"
+   }
   },
   {
    "id": "si-S140000564",
@@ -1495,7 +1682,13 @@
    ],
    "catchment": "광양북초에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6565",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6565&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6565&schoolClass=SICATC1002",
+   "notice": {
+    "office": "광양교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 공고",
+    "date": "2026.11.24",
+    "url": "https://gyed.jge.go.kr/gyed/na/ntt/selectNttInfo.do?mi=12382&bbsId=12382&nttSn=1801301487"
+   }
   },
   {
    "id": "si-S140000573",
@@ -1813,7 +2006,13 @@
    ],
    "catchment": "광양중진초·광양마동초·광양칠성초 등 16개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6576",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6576&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6576&schoolClass=SICATC1002",
+   "notice": {
+    "office": "광양교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 공고",
+    "date": "2026.11.24",
+    "url": "https://gyed.jge.go.kr/gyed/na/ntt/selectNttInfo.do?mi=12382&bbsId=12382&nttSn=1801301487"
+   }
   },
   {
    "id": "si-S140000574",
@@ -2131,7 +2330,13 @@
    ],
    "catchment": "광양중진초·광양마동초·광양칠성초 등 16개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6569",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6569&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6569&schoolClass=SICATC1002",
+   "notice": {
+    "office": "광양교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 공고",
+    "date": "2026.11.24",
+    "url": "https://gyed.jge.go.kr/gyed/na/ntt/selectNttInfo.do?mi=12382&bbsId=12382&nttSn=1801301487"
+   }
   },
   {
    "id": "si-S140000577",
@@ -2456,7 +2661,13 @@
    ],
    "catchment": "광양마동초·광양칠성초·광양용강초 등 16개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 해룡초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6564",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6564&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6564&schoolClass=SICATC1002",
+   "notice": {
+    "office": "광양교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 공고",
+    "date": "2026.11.24",
+    "url": "https://gyed.jge.go.kr/gyed/na/ntt/selectNttInfo.do?mi=12382&bbsId=12382&nttSn=1801301487"
+   }
   },
   {
    "id": "si-S140000578",
@@ -2774,7 +2985,13 @@
    ],
    "catchment": "광양중진초·광양마동초·광양칠성초 등 16개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6572",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6572&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6572&schoolClass=SICATC1002",
+   "notice": {
+    "office": "광양교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 공고",
+    "date": "2026.11.24",
+    "url": "https://gyed.jge.go.kr/gyed/na/ntt/selectNttInfo.do?mi=12382&bbsId=12382&nttSn=1801301487"
+   }
   },
   {
    "id": "si-S140000579",
@@ -3092,7 +3309,13 @@
    ],
    "catchment": "광양중진초·광양마동초·광양칠성초 등 16개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6570",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6570&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6570&schoolClass=SICATC1002",
+   "notice": {
+    "office": "광양교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 공고",
+    "date": "2026.11.24",
+    "url": "https://gyed.jge.go.kr/gyed/na/ntt/selectNttInfo.do?mi=12382&bbsId=12382&nttSn=1801301487"
+   }
   },
   {
    "id": "si-S140000582",
@@ -3410,7 +3633,13 @@
    ],
    "catchment": "광양중진초·광양마동초·광양칠성초 등 16개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6573",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6573&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6573&schoolClass=SICATC1002",
+   "notice": {
+    "office": "광양교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 공고",
+    "date": "2026.11.24",
+    "url": "https://gyed.jge.go.kr/gyed/na/ntt/selectNttInfo.do?mi=12382&bbsId=12382&nttSn=1801301487"
+   }
   },
   {
    "id": "si-S140000590",
@@ -3726,7 +3955,13 @@
      "from": "광양중진초"
     }
    ],
-   "catchment": "광양마동초·광양칠성초·광양용강초 등 16개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역)."
+   "catchment": "광양마동초·광양칠성초·광양용강초 등 16개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
+   "notice": {
+    "office": "광양교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 공고",
+    "date": "2026.11.24",
+    "url": "https://gyed.jge.go.kr/gyed/na/ntt/selectNttInfo.do?mi=12382&bbsId=12382&nttSn=1801301487"
+   }
   },
   {
    "id": "si-S140000591",
@@ -4044,7 +4279,13 @@
    ],
    "catchment": "광양마동초·광양칠성초·광양용강초 등 16개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6558",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6558&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6558&schoolClass=SICATC1002",
+   "notice": {
+    "office": "광양교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 공고",
+    "date": "2026.11.24",
+    "url": "https://gyed.jge.go.kr/gyed/na/ntt/selectNttInfo.do?mi=12382&bbsId=12382&nttSn=1801301487"
+   }
   },
   {
    "id": "si-S140000640",
@@ -4057,7 +4298,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6610",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6610&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6610&schoolClass=SICATC1002",
+   "notice": {
+    "office": "구례교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정·고시",
+    "date": "2025.11.28",
+    "url": "https://kred.jge.go.kr/kred/na/ntt/selectNttInfo.do?mi=13331&bbsId=13331&nttSn=1800870711"
+   }
   },
   {
    "id": "si-S140000643",
@@ -4070,7 +4317,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6607",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6607&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6607&schoolClass=SICATC1002",
+   "notice": {
+    "office": "구례교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정·고시",
+    "date": "2025.11.28",
+    "url": "https://kred.jge.go.kr/kred/na/ntt/selectNttInfo.do?mi=13331&bbsId=13331&nttSn=1800870711"
+   }
   },
   {
    "id": "si-S140000647",
@@ -4083,7 +4336,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6603",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6603&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6603&schoolClass=SICATC1002",
+   "notice": {
+    "office": "구례교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정·고시",
+    "date": "2025.11.28",
+    "url": "https://kred.jge.go.kr/kred/na/ntt/selectNttInfo.do?mi=13331&bbsId=13331&nttSn=1800870711"
+   }
   },
   {
    "id": "si-S140000649",
@@ -4096,7 +4355,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6604",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6604&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6604&schoolClass=SICATC1002",
+   "notice": {
+    "office": "구례교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정·고시",
+    "date": "2025.11.28",
+    "url": "https://kred.jge.go.kr/kred/na/ntt/selectNttInfo.do?mi=13331&bbsId=13331&nttSn=1800870711"
+   }
   },
   {
    "id": "si-S140000650",
@@ -4109,7 +4374,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6606",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6606&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6606&schoolClass=SICATC1002",
+   "notice": {
+    "office": "구례교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정·고시",
+    "date": "2025.11.28",
+    "url": "https://kred.jge.go.kr/kred/na/ntt/selectNttInfo.do?mi=13331&bbsId=13331&nttSn=1800870711"
+   }
   },
   {
    "id": "si-S140000652",
@@ -4122,7 +4393,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6605",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6605&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6605&schoolClass=SICATC1002",
+   "notice": {
+    "office": "구례교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정·고시",
+    "date": "2025.11.28",
+    "url": "https://kred.jge.go.kr/kred/na/ntt/selectNttInfo.do?mi=13331&bbsId=13331&nttSn=1800870711"
+   }
   },
   {
    "id": "si-S140000653",
@@ -4135,7 +4412,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6608",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6608&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6608&schoolClass=SICATC1002",
+   "notice": {
+    "office": "구례교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정·고시",
+    "date": "2025.11.28",
+    "url": "https://kred.jge.go.kr/kred/na/ntt/selectNttInfo.do?mi=13331&bbsId=13331&nttSn=1800870711"
+   }
   },
   {
    "id": "si-S140000654",
@@ -4148,7 +4431,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6609",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6609&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6609&schoolClass=SICATC1002",
+   "notice": {
+    "office": "구례교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정·고시",
+    "date": "2025.11.28",
+    "url": "https://kred.jge.go.kr/kred/na/ntt/selectNttInfo.do?mi=13331&bbsId=13331&nttSn=1800870711"
+   }
   },
   {
    "id": "si-S140000690",
@@ -4356,7 +4645,13 @@
    ],
    "catchment": "남평초·나주초·나주중앙초 등 8개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6542",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6542&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6542&schoolClass=SICATC1002",
+   "notice": {
+    "office": "나주교육지원청",
+    "title": "2027학년도 전남광주통합특별시나주교육지원청 초등학교 통학구역 고시",
+    "date": "2026.11.20",
+    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=12012&bbsId=12012&nttSn=1801299327"
+   }
   },
   {
    "id": "si-S140000695",
@@ -4726,7 +5021,13 @@
    ],
    "catchment": "남평초·나주초·나주중앙초 등 8개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6533",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6533&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6533&schoolClass=SICATC1002",
+   "notice": {
+    "office": "나주교육지원청",
+    "title": "2027학년도 전남광주통합특별시나주교육지원청 초등학교 통학구역 고시",
+    "date": "2026.11.20",
+    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=12012&bbsId=12012&nttSn=1801299327"
+   }
   },
   {
    "id": "si-S140000708",
@@ -4934,7 +5235,13 @@
    ],
    "catchment": "남평초·나주초·나주중앙초 등 8개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6538",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6538&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6538&schoolClass=SICATC1002",
+   "notice": {
+    "office": "나주교육지원청",
+    "title": "2027학년도 전남광주통합특별시나주교육지원청 초등학교 통학구역 고시",
+    "date": "2026.11.20",
+    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=12012&bbsId=12012&nttSn=1801299327"
+   }
   },
   {
    "id": "si-S140000711",
@@ -5142,7 +5449,13 @@
    ],
    "catchment": "남평초·나주초·나주중앙초 등 8개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6545",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6545&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6545&schoolClass=SICATC1002",
+   "notice": {
+    "office": "나주교육지원청",
+    "title": "2027학년도 전남광주통합특별시나주교육지원청 초등학교 통학구역 고시",
+    "date": "2026.11.20",
+    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=12012&bbsId=12012&nttSn=1801299327"
+   }
   },
   {
    "id": "si-S140000715",
@@ -5350,7 +5663,13 @@
    ],
    "catchment": "남평초·나주초·나주중앙초 등 8개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6543",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6543&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6543&schoolClass=SICATC1002",
+   "notice": {
+    "office": "나주교육지원청",
+    "title": "2027학년도 전남광주통합특별시나주교육지원청 초등학교 통학구역 고시",
+    "date": "2026.11.20",
+    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=12012&bbsId=12012&nttSn=1801299327"
+   }
   },
   {
    "id": "si-S140000718",
@@ -5558,7 +5877,13 @@
    ],
    "catchment": "남평초·나주초·나주중앙초 등 8개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6546",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6546&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6546&schoolClass=SICATC1002",
+   "notice": {
+    "office": "나주교육지원청",
+    "title": "2027학년도 전남광주통합특별시나주교육지원청 초등학교 통학구역 고시",
+    "date": "2026.11.20",
+    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=12012&bbsId=12012&nttSn=1801299327"
+   }
   },
   {
    "id": "si-S140000719",
@@ -5775,7 +6100,13 @@
    ],
    "catchment": "남평초·나주초·나주중앙초 등 8개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 신북초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6544",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6544&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6544&schoolClass=SICATC1002",
+   "notice": {
+    "office": "나주교육지원청",
+    "title": "2027학년도 전남광주통합특별시나주교육지원청 초등학교 통학구역 고시",
+    "date": "2026.11.20",
+    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=12012&bbsId=12012&nttSn=1801299327"
+   }
   },
   {
    "id": "si-S140000722",
@@ -5992,7 +6323,13 @@
    ],
    "catchment": "남평초·나주초·나주중앙초 등 8개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 세지초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6537",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6537&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6537&schoolClass=SICATC1002",
+   "notice": {
+    "office": "나주교육지원청",
+    "title": "2027학년도 전남광주통합특별시나주교육지원청 초등학교 통학구역 고시",
+    "date": "2026.11.20",
+    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=12012&bbsId=12012&nttSn=1801299327"
+   }
   },
   {
    "id": "si-S140000731",
@@ -6209,7 +6546,13 @@
    ],
    "catchment": "남평초·나주초·나주중앙초 등 8개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 봉황초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6539",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6539&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6539&schoolClass=SICATC1002",
+   "notice": {
+    "office": "나주교육지원청",
+    "title": "2027학년도 전남광주통합특별시나주교육지원청 초등학교 통학구역 고시",
+    "date": "2026.11.20",
+    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=12012&bbsId=12012&nttSn=1801299327"
+   }
   },
   {
    "id": "si-S140000732",
@@ -6417,7 +6760,13 @@
    ],
    "catchment": "남평초·나주초·나주중앙초 등 8개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6540",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6540&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6540&schoolClass=SICATC1002",
+   "notice": {
+    "office": "나주교육지원청",
+    "title": "2027학년도 전남광주통합특별시나주교육지원청 초등학교 통학구역 고시",
+    "date": "2026.11.20",
+    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=12012&bbsId=12012&nttSn=1801299327"
+   }
   },
   {
    "id": "si-S140000736",
@@ -6625,7 +6974,13 @@
    ],
    "catchment": "남평초·나주초·나주중앙초 등 8개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6541",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6541&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6541&schoolClass=SICATC1002",
+   "notice": {
+    "office": "나주교육지원청",
+    "title": "2027학년도 전남광주통합특별시나주교육지원청 초등학교 통학구역 고시",
+    "date": "2026.11.20",
+    "url": "https://njed.jge.go.kr/njed/na/ntt/selectNttInfo.do?mi=12012&bbsId=12012&nttSn=1801299327"
+   }
   },
   {
    "id": "si-S140000786",
@@ -6663,7 +7018,13 @@
    ],
    "catchment": "담양남초(여기서 약 16km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 광주동초충효분교와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6587",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6587&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6587&schoolClass=SICATC1002",
+   "notice": {
+    "office": "담양교육지원청",
+    "title": "2025학년도 초등학교 통학구역 확정 고시",
+    "date": "2024.10.22",
+    "url": "https://dyed.jge.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12737&bbsId=12737&nttSn=1800375907"
+   }
   },
   {
    "id": "si-S140000783",
@@ -6727,7 +7088,13 @@
    ],
    "catchment": "담양동초(여기서 약 4.6km)·담양남초(여기서 약 4.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6581",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6581&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6581&schoolClass=SICATC1002",
+   "notice": {
+    "office": "담양교육지원청",
+    "title": "2025학년도 초등학교 통학구역 확정 고시",
+    "date": "2024.10.22",
+    "url": "https://dyed.jge.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12737&bbsId=12737&nttSn=1800375907"
+   }
   },
   {
    "id": "si-S140000790",
@@ -6778,7 +7145,13 @@
    ],
    "catchment": "담양동초(여기서 약 2.3km)·담양남초(여기서 약 2.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6578",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6578&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6578&schoolClass=SICATC1002",
+   "notice": {
+    "office": "담양교육지원청",
+    "title": "2025학년도 초등학교 통학구역 확정 고시",
+    "date": "2024.10.22",
+    "url": "https://dyed.jge.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12737&bbsId=12737&nttSn=1800375907"
+   }
   },
   {
    "id": "si-S140000791",
@@ -6807,7 +7180,13 @@
    ],
    "catchment": "담양남초(여기서 약 8.9km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6589",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6589&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6589&schoolClass=SICATC1002",
+   "notice": {
+    "office": "담양교육지원청",
+    "title": "2025학년도 초등학교 통학구역 확정 고시",
+    "date": "2024.10.22",
+    "url": "https://dyed.jge.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12737&bbsId=12737&nttSn=1800375907"
+   }
   },
   {
    "id": "si-S140000793",
@@ -6858,7 +7237,13 @@
    ],
    "catchment": "담양동초(여기서 약 6.2km)·담양남초(여기서 약 5.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6584",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6584&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6584&schoolClass=SICATC1002",
+   "notice": {
+    "office": "담양교육지원청",
+    "title": "2025학년도 초등학교 통학구역 확정 고시",
+    "date": "2024.10.22",
+    "url": "https://dyed.jge.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12737&bbsId=12737&nttSn=1800375907"
+   }
   },
   {
    "id": "si-S140000795",
@@ -6871,7 +7256,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6585",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6585&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6585&schoolClass=SICATC1002",
+   "notice": {
+    "office": "담양교육지원청",
+    "title": "2025학년도 초등학교 통학구역 확정 고시",
+    "date": "2024.10.22",
+    "url": "https://dyed.jge.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12737&bbsId=12737&nttSn=1800375907"
+   }
   },
   {
    "id": "si-S140000799",
@@ -6913,7 +7304,13 @@
    ],
    "catchment": "담양동초(여기서 약 4.8km)·담양남초(여기서 약 5.1km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6582",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6582&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6582&schoolClass=SICATC1002",
+   "notice": {
+    "office": "담양교육지원청",
+    "title": "2025학년도 초등학교 통학구역 확정 고시",
+    "date": "2024.10.22",
+    "url": "https://dyed.jge.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12737&bbsId=12737&nttSn=1800375907"
+   }
   },
   {
    "id": "si-S140000801",
@@ -6955,7 +7352,13 @@
    ],
    "catchment": "담양동초(여기서 약 3.7km)·담양남초(여기서 약 4.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6583",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6583&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6583&schoolClass=SICATC1002",
+   "notice": {
+    "office": "담양교육지원청",
+    "title": "2025학년도 초등학교 통학구역 확정 고시",
+    "date": "2024.10.22",
+    "url": "https://dyed.jge.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12737&bbsId=12737&nttSn=1800375907"
+   }
   },
   {
    "id": "si-S140000803",
@@ -6968,7 +7371,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6588",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6588&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6588&schoolClass=SICATC1002",
+   "notice": {
+    "office": "담양교육지원청",
+    "title": "2025학년도 초등학교 통학구역 확정 고시",
+    "date": "2024.10.22",
+    "url": "https://dyed.jge.go.kr/dyed/na/ntt/selectNttInfo.do?mi=12737&bbsId=12737&nttSn=1800375907"
+   }
   },
   {
    "id": "si-S140000846",
@@ -7162,7 +7571,13 @@
    ],
    "catchment": "목포이로초·목포서부초·목포백련초 등 9개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6381",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6381&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6381&schoolClass=SICATC1002",
+   "notice": {
+    "office": "목포교육지원청",
+    "title": "2027학년도 초등학교 통학구역 결정·고시",
+    "date": "2026.10.12",
+    "url": "https://mped.jge.go.kr/mped/na/ntt/selectNttInfo.do?mi=10379&bbsId=10379&nttSn=1801248211"
+   }
   },
   {
    "id": "si-S140000854",
@@ -7356,7 +7771,13 @@
    ],
    "catchment": "목포용해초·목포이로초·목포서부초 등 9개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6394",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6394&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6394&schoolClass=SICATC1002",
+   "notice": {
+    "office": "목포교육지원청",
+    "title": "2027학년도 초등학교 통학구역 결정·고시",
+    "date": "2026.10.12",
+    "url": "https://mped.jge.go.kr/mped/na/ntt/selectNttInfo.do?mi=10379&bbsId=10379&nttSn=1801248211"
+   }
   },
   {
    "id": "si-S140000864",
@@ -7550,7 +7971,13 @@
    ],
    "catchment": "목포이로초·목포서부초·목포백련초 등 9개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6380",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6380&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6380&schoolClass=SICATC1002",
+   "notice": {
+    "office": "목포교육지원청",
+    "title": "2027학년도 초등학교 통학구역 결정·고시",
+    "date": "2026.10.12",
+    "url": "https://mped.jge.go.kr/mped/na/ntt/selectNttInfo.do?mi=10379&bbsId=10379&nttSn=1801248211"
+   }
   },
   {
    "id": "si-S140000869",
@@ -7744,7 +8171,13 @@
    ],
    "catchment": "목포이로초·목포서부초·목포백련초 등 9개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6382",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6382&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6382&schoolClass=SICATC1002",
+   "notice": {
+    "office": "목포교육지원청",
+    "title": "2027학년도 초등학교 통학구역 결정·고시",
+    "date": "2026.10.12",
+    "url": "https://mped.jge.go.kr/mped/na/ntt/selectNttInfo.do?mi=10379&bbsId=10379&nttSn=1801248211"
+   }
   },
   {
    "id": "si-S140000934",
@@ -7772,7 +8205,13 @@
    ],
    "catchment": "무안초(여기서 약 8.1km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6762",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6762&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6762&schoolClass=SICATC1002",
+   "notice": {
+    "office": "무안교육지원청",
+    "title": "2027학년도 전라남도무안교육지원청 초등학교 통학구역 결정·고시",
+    "date": "2026.11.17",
+    "url": "https://maed.jge.go.kr/maed/na/ntt/selectNttInfo.do?mi=15796&bbsId=15796&nttSn=1801295349"
+   }
   },
   {
    "id": "si-S140000938",
@@ -7895,7 +8334,13 @@
    ],
    "catchment": "무안초·무안사랑초·무안희망초 등 7개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 일로초·일로동초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6752",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6752&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6752&schoolClass=SICATC1002",
+   "notice": {
+    "office": "무안교육지원청",
+    "title": "2027학년도 전라남도무안교육지원청 초등학교 통학구역 결정·고시",
+    "date": "2026.11.17",
+    "url": "https://maed.jge.go.kr/maed/na/ntt/selectNttInfo.do?mi=15796&bbsId=15796&nttSn=1801295349"
+   }
   },
   {
    "id": "si-S140000942",
@@ -7994,7 +8439,13 @@
    ],
    "catchment": "무안사랑초·무안희망초·남악초 등 6개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6754",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6754&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6754&schoolClass=SICATC1002",
+   "notice": {
+    "office": "무안교육지원청",
+    "title": "2027학년도 전라남도무안교육지원청 초등학교 통학구역 결정·고시",
+    "date": "2026.11.17",
+    "url": "https://maed.jge.go.kr/maed/na/ntt/selectNttInfo.do?mi=15796&bbsId=15796&nttSn=1801295349"
+   }
   },
   {
    "id": "si-S140000946",
@@ -8007,7 +8458,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6763",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6763&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6763&schoolClass=SICATC1002",
+   "notice": {
+    "office": "무안교육지원청",
+    "title": "2027학년도 전라남도무안교육지원청 초등학교 통학구역 결정·고시",
+    "date": "2026.11.17",
+    "url": "https://maed.jge.go.kr/maed/na/ntt/selectNttInfo.do?mi=15796&bbsId=15796&nttSn=1801295349"
+   }
   },
   {
    "id": "si-S140000948",
@@ -8116,7 +8573,13 @@
    ],
    "catchment": "무안사랑초·무안희망초·남악초 등 6개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 일로초·몽탄초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6749",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6749&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6749&schoolClass=SICATC1002",
+   "notice": {
+    "office": "무안교육지원청",
+    "title": "2027학년도 전라남도무안교육지원청 초등학교 통학구역 결정·고시",
+    "date": "2026.11.17",
+    "url": "https://maed.jge.go.kr/maed/na/ntt/selectNttInfo.do?mi=15796&bbsId=15796&nttSn=1801295349"
+   }
   },
   {
    "id": "si-S140003272",
@@ -8170,7 +8633,13 @@
    ],
    "catchment": "무안사랑초·무안희망초·무안행복초에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6750",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6750&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6750&schoolClass=SICATC1002",
+   "notice": {
+    "office": "무안교육지원청",
+    "title": "2027학년도 전라남도무안교육지원청 초등학교 통학구역 결정·고시",
+    "date": "2026.11.17",
+    "url": "https://maed.jge.go.kr/maed/na/ntt/selectNttInfo.do?mi=15796&bbsId=15796&nttSn=1801295349"
+   }
   },
   {
    "id": "si-S140000953",
@@ -8269,7 +8738,13 @@
    ],
    "catchment": "무안사랑초·무안희망초·남악초 등 6개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6759",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6759&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6759&schoolClass=SICATC1002",
+   "notice": {
+    "office": "무안교육지원청",
+    "title": "2027학년도 전라남도무안교육지원청 초등학교 통학구역 결정·고시",
+    "date": "2026.11.17",
+    "url": "https://maed.jge.go.kr/maed/na/ntt/selectNttInfo.do?mi=15796&bbsId=15796&nttSn=1801295349"
+   }
   },
   {
    "id": "si-S140000954",
@@ -8297,7 +8772,13 @@
    ],
    "catchment": "무안초(여기서 약 4.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6758",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6758&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6758&schoolClass=SICATC1002",
+   "notice": {
+    "office": "무안교육지원청",
+    "title": "2027학년도 전라남도무안교육지원청 초등학교 통학구역 결정·고시",
+    "date": "2026.11.17",
+    "url": "https://maed.jge.go.kr/maed/na/ntt/selectNttInfo.do?mi=15796&bbsId=15796&nttSn=1801295349"
+   }
   },
   {
    "id": "si-S140000958",
@@ -8325,7 +8806,13 @@
    ],
    "catchment": "무안초(여기서 약 19.4km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6764",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6764&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6764&schoolClass=SICATC1002",
+   "notice": {
+    "office": "무안교육지원청",
+    "title": "2027학년도 전라남도무안교육지원청 초등학교 통학구역 결정·고시",
+    "date": "2026.11.17",
+    "url": "https://maed.jge.go.kr/maed/na/ntt/selectNttInfo.do?mi=15796&bbsId=15796&nttSn=1801295349"
+   }
   },
   {
    "id": "si-S140000963",
@@ -8338,7 +8825,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6765",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6765&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6765&schoolClass=SICATC1002",
+   "notice": {
+    "office": "무안교육지원청",
+    "title": "2027학년도 전라남도무안교육지원청 초등학교 통학구역 결정·고시",
+    "date": "2026.11.17",
+    "url": "https://maed.jge.go.kr/maed/na/ntt/selectNttInfo.do?mi=15796&bbsId=15796&nttSn=1801295349"
+   }
   },
   {
    "id": "si-S140000966",
@@ -8366,7 +8859,13 @@
    ],
    "catchment": "무안초(여기서 약 13km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6761",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6761&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6761&schoolClass=SICATC1002",
+   "notice": {
+    "office": "무안교육지원청",
+    "title": "2027학년도 전라남도무안교육지원청 초등학교 통학구역 결정·고시",
+    "date": "2026.11.17",
+    "url": "https://maed.jge.go.kr/maed/na/ntt/selectNttInfo.do?mi=15796&bbsId=15796&nttSn=1801295349"
+   }
   },
   {
    "id": "si-S140000967",
@@ -8394,7 +8893,13 @@
    ],
    "catchment": "무안초(여기서 약 6.5km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6760",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6760&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6760&schoolClass=SICATC1002",
+   "notice": {
+    "office": "무안교육지원청",
+    "title": "2027학년도 전라남도무안교육지원청 초등학교 통학구역 결정·고시",
+    "date": "2026.11.17",
+    "url": "https://maed.jge.go.kr/maed/na/ntt/selectNttInfo.do?mi=15796&bbsId=15796&nttSn=1801295349"
+   }
   },
   {
    "id": "si-S140001015",
@@ -8407,7 +8912,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6646",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6646&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6646&schoolClass=SICATC1002",
+   "notice": {
+    "office": "보성교육지원청",
+    "title": "2025학년도 보성군 초등학교 통학구역 확정 및 고시",
+    "date": "2024.11.29",
+    "url": "https://bsed.jge.go.kr/bsed/na/ntt/selectNttInfo.do?mi=14021&bbsId=14021&nttSn=1800430067"
+   }
   },
   {
    "id": "si-S140001017",
@@ -8430,7 +8941,13 @@
    "limited": [],
    "catchment": "벌교중앙초·벌교초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6638",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6638&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6638&schoolClass=SICATC1002",
+   "notice": {
+    "office": "보성교육지원청",
+    "title": "2025학년도 보성군 초등학교 통학구역 확정 및 고시",
+    "date": "2024.11.29",
+    "url": "https://bsed.jge.go.kr/bsed/na/ntt/selectNttInfo.do?mi=14021&bbsId=14021&nttSn=1800430067"
+   }
   },
   {
    "id": "si-S140001018",
@@ -8452,7 +8969,13 @@
    "limited": [],
    "catchment": "보성남초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6654",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6654&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6654&schoolClass=SICATC1002",
+   "notice": {
+    "office": "보성교육지원청",
+    "title": "2025학년도 보성군 초등학교 통학구역 확정 및 고시",
+    "date": "2024.11.29",
+    "url": "https://bsed.jge.go.kr/bsed/na/ntt/selectNttInfo.do?mi=14021&bbsId=14021&nttSn=1800430067"
+   }
   },
   {
    "id": "si-S140001020",
@@ -8465,7 +8988,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6652",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6652&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6652&schoolClass=SICATC1002",
+   "notice": {
+    "office": "보성교육지원청",
+    "title": "2025학년도 보성군 초등학교 통학구역 확정 및 고시",
+    "date": "2024.11.29",
+    "url": "https://bsed.jge.go.kr/bsed/na/ntt/selectNttInfo.do?mi=14021&bbsId=14021&nttSn=1800430067"
+   }
   },
   {
    "id": "si-S140001022",
@@ -8478,7 +9007,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6644",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6644&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6644&schoolClass=SICATC1002",
+   "notice": {
+    "office": "보성교육지원청",
+    "title": "2025학년도 보성군 초등학교 통학구역 확정 및 고시",
+    "date": "2024.11.29",
+    "url": "https://bsed.jge.go.kr/bsed/na/ntt/selectNttInfo.do?mi=14021&bbsId=14021&nttSn=1800430067"
+   }
   },
   {
    "id": "si-S140001024",
@@ -8491,7 +9026,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6642",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6642&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6642&schoolClass=SICATC1002",
+   "notice": {
+    "office": "보성교육지원청",
+    "title": "2025학년도 보성군 초등학교 통학구역 확정 및 고시",
+    "date": "2024.11.29",
+    "url": "https://bsed.jge.go.kr/bsed/na/ntt/selectNttInfo.do?mi=14021&bbsId=14021&nttSn=1800430067"
+   }
   },
   {
    "id": "si-S140001030",
@@ -8522,7 +9063,13 @@
    "limited": [],
    "catchment": "동강초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역). 낙성초·벌교초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6640",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6640&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6640&schoolClass=SICATC1002",
+   "notice": {
+    "office": "보성교육지원청",
+    "title": "2025학년도 보성군 초등학교 통학구역 확정 및 고시",
+    "date": "2024.11.29",
+    "url": "https://bsed.jge.go.kr/bsed/na/ntt/selectNttInfo.do?mi=14021&bbsId=14021&nttSn=1800430067"
+   }
   },
   {
    "id": "si-S140001038",
@@ -8535,7 +9082,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6643",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6643&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6643&schoolClass=SICATC1002",
+   "notice": {
+    "office": "보성교육지원청",
+    "title": "2025학년도 보성군 초등학교 통학구역 확정 및 고시",
+    "date": "2024.11.29",
+    "url": "https://bsed.jge.go.kr/bsed/na/ntt/selectNttInfo.do?mi=14021&bbsId=14021&nttSn=1800430067"
+   }
   },
   {
    "id": "si-S140001041",
@@ -8548,7 +9101,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6653",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6653&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6653&schoolClass=SICATC1002",
+   "notice": {
+    "office": "보성교육지원청",
+    "title": "2025학년도 보성군 초등학교 통학구역 확정 및 고시",
+    "date": "2024.11.29",
+    "url": "https://bsed.jge.go.kr/bsed/na/ntt/selectNttInfo.do?mi=14021&bbsId=14021&nttSn=1800430067"
+   }
   },
   {
    "id": "si-S140001044",
@@ -8561,7 +9120,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6645",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6645&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6645&schoolClass=SICATC1002",
+   "notice": {
+    "office": "보성교육지원청",
+    "title": "2025학년도 보성군 초등학교 통학구역 확정 및 고시",
+    "date": "2024.11.29",
+    "url": "https://bsed.jge.go.kr/bsed/na/ntt/selectNttInfo.do?mi=14021&bbsId=14021&nttSn=1800430067"
+   }
   },
   {
    "id": "si-S140001048",
@@ -8574,7 +9139,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6650",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6650&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6650&schoolClass=SICATC1002",
+   "notice": {
+    "office": "보성교육지원청",
+    "title": "2025학년도 보성군 초등학교 통학구역 확정 및 고시",
+    "date": "2024.11.29",
+    "url": "https://bsed.jge.go.kr/bsed/na/ntt/selectNttInfo.do?mi=14021&bbsId=14021&nttSn=1800430067"
+   }
   },
   {
    "id": "si-S140001050",
@@ -8587,7 +9158,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6651",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6651&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6651&schoolClass=SICATC1002",
+   "notice": {
+    "office": "보성교육지원청",
+    "title": "2025학년도 보성군 초등학교 통학구역 확정 및 고시",
+    "date": "2024.11.29",
+    "url": "https://bsed.jge.go.kr/bsed/na/ntt/selectNttInfo.do?mi=14021&bbsId=14021&nttSn=1800430067"
+   }
   },
   {
    "id": "si-S140001053",
@@ -8600,7 +9177,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6647",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6647&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6647&schoolClass=SICATC1002",
+   "notice": {
+    "office": "보성교육지원청",
+    "title": "2025학년도 보성군 초등학교 통학구역 확정 및 고시",
+    "date": "2024.11.29",
+    "url": "https://bsed.jge.go.kr/bsed/na/ntt/selectNttInfo.do?mi=14021&bbsId=14021&nttSn=1800430067"
+   }
   },
   {
    "id": "si-S140001108",
@@ -9094,7 +9677,13 @@
    ],
    "catchment": "순천북초·순천중앙초·순천조례초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6520",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6520&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6520&schoolClass=SICATC1002",
+   "notice": {
+    "office": "순천교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.23",
+    "url": "https://sced.jge.go.kr/sced/na/ntt/selectNttInfo.do?mi=11520&bbsId=11520&nttSn=1801299746"
+   }
   },
   {
    "id": "si-S140001113",
@@ -9597,7 +10186,13 @@
    ],
    "catchment": "순천북초·순천중앙초·순천조례초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 상사초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6519",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6519&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6519&schoolClass=SICATC1002",
+   "notice": {
+    "office": "순천교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.23",
+    "url": "https://sced.jge.go.kr/sced/na/ntt/selectNttInfo.do?mi=11520&bbsId=11520&nttSn=1801299746"
+   }
   },
   {
    "id": "si-S140001117",
@@ -10100,7 +10695,13 @@
    ],
    "catchment": "순천중앙초·순천조례초·순천성동초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 별량초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6517",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6517&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6517&schoolClass=SICATC1002",
+   "notice": {
+    "office": "순천교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.23",
+    "url": "https://sced.jge.go.kr/sced/na/ntt/selectNttInfo.do?mi=11520&bbsId=11520&nttSn=1801299746"
+   }
   },
   {
    "id": "si-S140001145",
@@ -10594,7 +11195,13 @@
    ],
    "catchment": "순천중앙초·순천조례초·순천성동초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6508",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6508&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6508&schoolClass=SICATC1002",
+   "notice": {
+    "office": "순천교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.23",
+    "url": "https://sced.jge.go.kr/sced/na/ntt/selectNttInfo.do?mi=11520&bbsId=11520&nttSn=1801299746"
+   }
   },
   {
    "id": "si-S140001148",
@@ -11088,7 +11695,13 @@
    ],
    "catchment": "순천북초·순천중앙초·순천조례초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6521",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6521&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6521&schoolClass=SICATC1002",
+   "notice": {
+    "office": "순천교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.23",
+    "url": "https://sced.jge.go.kr/sced/na/ntt/selectNttInfo.do?mi=11520&bbsId=11520&nttSn=1801299746"
+   }
   },
   {
    "id": "si-S140001120",
@@ -12074,7 +12687,13 @@
    ],
    "catchment": "순천중앙초·순천조례초·순천성동초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6511",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6511&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6511&schoolClass=SICATC1002",
+   "notice": {
+    "office": "순천교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.23",
+    "url": "https://sced.jge.go.kr/sced/na/ntt/selectNttInfo.do?mi=11520&bbsId=11520&nttSn=1801299746"
+   }
   },
   {
    "id": "si-S140001151",
@@ -12568,7 +13187,13 @@
    ],
    "catchment": "순천중앙초·순천조례초·순천성동초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6512",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6512&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6512&schoolClass=SICATC1002",
+   "notice": {
+    "office": "순천교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.23",
+    "url": "https://sced.jge.go.kr/sced/na/ntt/selectNttInfo.do?mi=11520&bbsId=11520&nttSn=1801299746"
+   }
   },
   {
    "id": "si-S140001153",
@@ -13062,7 +13687,13 @@
    ],
    "catchment": "순천중앙초·순천조례초·순천성동초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6513",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6513&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6513&schoolClass=SICATC1002",
+   "notice": {
+    "office": "순천교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.23",
+    "url": "https://sced.jge.go.kr/sced/na/ntt/selectNttInfo.do?mi=11520&bbsId=11520&nttSn=1801299746"
+   }
   },
   {
    "id": "si-S140001157",
@@ -13565,7 +14196,13 @@
    ],
    "catchment": "순천중앙초·순천조례초·순천성동초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 세풍초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6515",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6515&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6515&schoolClass=SICATC1002",
+   "notice": {
+    "office": "순천교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.23",
+    "url": "https://sced.jge.go.kr/sced/na/ntt/selectNttInfo.do?mi=11520&bbsId=11520&nttSn=1801299746"
+   }
   },
   {
    "id": "si-S140001162",
@@ -14059,7 +14696,13 @@
    ],
    "catchment": "순천중앙초·순천조례초·순천성동초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6510",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6510&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6510&schoolClass=SICATC1002",
+   "notice": {
+    "office": "순천교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.23",
+    "url": "https://sced.jge.go.kr/sced/na/ntt/selectNttInfo.do?mi=11520&bbsId=11520&nttSn=1801299746"
+   }
   },
   {
    "id": "si-S140001241",
@@ -14072,7 +14715,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6872",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6872&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6872&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001248",
@@ -14085,7 +14734,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6871",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6871&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6871&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001251",
@@ -14098,7 +14753,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6869",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6869&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6869&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001253",
@@ -14111,7 +14772,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6870",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6870&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6870&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001257",
@@ -14124,7 +14791,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6876",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6876&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6876&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001263",
@@ -14137,7 +14810,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6865",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6865&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6865&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001271",
@@ -14150,7 +14829,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6867",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6867&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6867&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001274",
@@ -14163,7 +14848,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6861",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6861&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6861&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001276",
@@ -14176,7 +14867,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6859",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6859&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6859&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001277",
@@ -14189,7 +14886,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6860",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6860&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6860&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001282",
@@ -14202,7 +14905,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6864",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6864&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6864&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001284",
@@ -14215,7 +14924,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6863",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6863&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6863&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001288",
@@ -14228,7 +14943,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6868",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6868&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6868&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001291",
@@ -14241,7 +14962,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6874",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6874&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6874&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001295",
@@ -14265,7 +14992,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6866",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6866&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6866&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001314",
@@ -14278,7 +15011,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6875",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6875&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6875&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140001317",
@@ -14304,7 +15043,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6873",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6873&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6873&schoolClass=SICATC1002",
+   "notice": {
+    "office": "신안교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.17",
+    "url": "https://saed.jge.go.kr/saed/na/ntt/selectNttInfo.do?mi=17760&bbsId=17760&nttSn=1801294124"
+   }
   },
   {
    "id": "si-S140003479",
@@ -14993,7 +15738,13 @@
    ],
    "catchment": "여수한려초·여수부영초·도원초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "30428",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=30428&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=30428&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140001392",
@@ -15669,7 +16420,13 @@
    ],
    "catchment": "여수한려초·여수부영초·도원초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "30571",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=30571&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=30571&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140001395",
@@ -16345,7 +17102,13 @@
    ],
    "catchment": "여수한려초·여수부영초·여수종고초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6453",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6453&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6453&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140001399",
@@ -17021,7 +17784,13 @@
    ],
    "catchment": "여수한려초·여수부영초·도원초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6447",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6447&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6447&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140003461",
@@ -18373,7 +19142,13 @@
    ],
    "catchment": "여수한려초·여수부영초·도원초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6445",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6445&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6445&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140001407",
@@ -19049,7 +19824,13 @@
    ],
    "catchment": "여수한려초·여수부영초·도원초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6448",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6448&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6448&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140001408",
@@ -19725,7 +20506,13 @@
    ],
    "catchment": "여수한려초·여수부영초·도원초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6439",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6439&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6439&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140001403",
@@ -21751,7 +22538,13 @@
    ],
    "catchment": "여수한려초·여수부영초·여수종고초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6452",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6452&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6452&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140003453",
@@ -23101,7 +23894,13 @@
    ],
    "catchment": "여수한려초·여수부영초·여수종고초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6456",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6456&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6456&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140001421",
@@ -24453,7 +25252,13 @@
    ],
    "catchment": "여수부영초·여수종고초·쌍봉초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6463",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6463&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6463&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140004140",
@@ -25129,7 +25934,13 @@
    ],
    "catchment": "여수부영초·여수종고초·쌍봉초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6465",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6465&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6465&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140001429",
@@ -25805,7 +26616,13 @@
    ],
    "catchment": "여수한려초·여수부영초·도원초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6416",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6416&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6416&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140001434",
@@ -26481,7 +27298,13 @@
    ],
    "catchment": "여수한려초·여수부영초·도원초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6418",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6418&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6418&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140001436",
@@ -26494,7 +27317,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6423",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6423&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6423&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140001462",
@@ -27170,7 +27999,13 @@
    ],
    "catchment": "여수한려초·여수부영초·여수종고초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6454",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6454&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6454&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140001463",
@@ -27846,7 +28681,13 @@
    ],
    "catchment": "여수부영초·여수종고초·쌍봉초 등 22개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6464",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6464&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6464&schoolClass=SICATC1002",
+   "notice": {
+    "office": "여수교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.27",
+    "url": "https://ysed.jge.go.kr/ysed/na/ntt/selectNttInfo.do?mi=10861&bbsId=10861&nttSn=1801307875"
+   }
   },
   {
    "id": "si-S140001665",
@@ -27894,7 +28735,13 @@
    ],
    "catchment": "영광중앙초(여기서 약 6.5km)·영광초(여기서 약 6.9km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6792",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6792&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6792&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영광교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정 고시",
+    "date": "2025.11.25",
+    "url": "https://yged.jge.go.kr/yged/na/ntt/selectNttInfo.do?mi=16475&bbsId=16475&nttSn=1800864230"
+   }
   },
   {
    "id": "si-S140001667",
@@ -27942,7 +28789,13 @@
    ],
    "catchment": "영광중앙초(여기서 약 3.6km)·영광초(여기서 약 4.1km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6791",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6791&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6791&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영광교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정 고시",
+    "date": "2025.11.25",
+    "url": "https://yged.jge.go.kr/yged/na/ntt/selectNttInfo.do?mi=16475&bbsId=16475&nttSn=1800864230"
+   }
   },
   {
    "id": "si-S140001670",
@@ -27999,7 +28852,13 @@
    ],
    "catchment": "영광중앙초(여기서 약 7.4km)·영광초(여기서 약 6.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 대산초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6788",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6788&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6788&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영광교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정 고시",
+    "date": "2025.11.25",
+    "url": "https://yged.jge.go.kr/yged/na/ntt/selectNttInfo.do?mi=16475&bbsId=16475&nttSn=1800864230"
+   }
   },
   {
    "id": "si-S140001676",
@@ -28054,7 +28913,13 @@
    ],
    "catchment": "영광중앙초(여기서 약 10km)·영광초(여기서 약 10.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 백수초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6785",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6785&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6785&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영광교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정 고시",
+    "date": "2025.11.25",
+    "url": "https://yged.jge.go.kr/yged/na/ntt/selectNttInfo.do?mi=16475&bbsId=16475&nttSn=1800864230"
+   }
   },
   {
    "id": "si-S140001678",
@@ -28130,7 +28995,13 @@
    "limited": [],
    "catchment": "영광초·영광중앙초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6795",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6795&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6795&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영광교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정 고시",
+    "date": "2025.11.25",
+    "url": "https://yged.jge.go.kr/yged/na/ntt/selectNttInfo.do?mi=16475&bbsId=16475&nttSn=1800864230"
+   }
   },
   {
    "id": "si-S140001685",
@@ -28178,7 +29049,13 @@
    ],
    "catchment": "영광중앙초(여기서 약 7.5km)·영광초(여기서 약 7.5km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6790",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6790&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6790&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영광교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정 고시",
+    "date": "2025.11.25",
+    "url": "https://yged.jge.go.kr/yged/na/ntt/selectNttInfo.do?mi=16475&bbsId=16475&nttSn=1800864230"
+   }
   },
   {
    "id": "si-S140001689",
@@ -28226,7 +29103,13 @@
    ],
    "catchment": "영광중앙초(여기서 약 14.2km)·영광초(여기서 약 14.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6793",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6793&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6793&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영광교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정 고시",
+    "date": "2025.11.25",
+    "url": "https://yged.jge.go.kr/yged/na/ntt/selectNttInfo.do?mi=16475&bbsId=16475&nttSn=1800864230"
+   }
   },
   {
    "id": "si-S140001668",
@@ -28285,7 +29168,13 @@
    ],
    "catchment": "영광중앙초(여기서 약 16.6km)·영광초(여기서 약 16.9km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6783",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6783&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6783&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영광교육지원청",
+    "title": "2026학년도 초등학교 통학구역 결정 고시",
+    "date": "2025.11.25",
+    "url": "https://yged.jge.go.kr/yged/na/ntt/selectNttInfo.do?mi=16475&bbsId=16475&nttSn=1800864230"
+   }
   },
   {
    "id": "si-S140001744",
@@ -28318,7 +29207,13 @@
    ],
    "catchment": "영암초(여기서 약 6.3km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6740",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6740&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6740&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영암교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.09.21",
+    "url": "https://yaed.jge.go.kr/yaed/na/ntt/selectNttInfo.do?mi=18047&bbsId=18047&nttSn=1801223321"
+   }
   },
   {
    "id": "si-S140001748",
@@ -28351,7 +29246,13 @@
    ],
    "catchment": "영암초(여기서 약 9.3km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6745",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6745&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6745&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영암교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.09.21",
+    "url": "https://yaed.jge.go.kr/yaed/na/ntt/selectNttInfo.do?mi=18047&bbsId=18047&nttSn=1801223321"
+   }
   },
   {
    "id": "si-S140001752",
@@ -28384,7 +29285,13 @@
    ],
    "catchment": "영암초(여기서 약 2.9km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6737",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6737&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6737&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영암교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.09.21",
+    "url": "https://yaed.jge.go.kr/yaed/na/ntt/selectNttInfo.do?mi=18047&bbsId=18047&nttSn=1801223321"
+   }
   },
   {
    "id": "si-S140001753",
@@ -28426,7 +29333,13 @@
    ],
    "catchment": "영암초(여기서 약 6.5km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 시종초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6738",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6738&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6738&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영암교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.09.21",
+    "url": "https://yaed.jge.go.kr/yaed/na/ntt/selectNttInfo.do?mi=18047&bbsId=18047&nttSn=1801223321"
+   }
   },
   {
    "id": "si-S140001757",
@@ -28511,7 +29424,13 @@
    ],
    "catchment": "대불초·삼호서초·삼호중앙초 등 4개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 장천초·학산초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6743",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6743&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6743&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영암교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.09.21",
+    "url": "https://yaed.jge.go.kr/yaed/na/ntt/selectNttInfo.do?mi=18047&bbsId=18047&nttSn=1801223321"
+   }
   },
   {
    "id": "si-S140001760",
@@ -28586,7 +29505,13 @@
    ],
    "catchment": "대불초·삼호서초·삼호중앙초 등 4개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6744",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6744&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6744&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영암교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.09.21",
+    "url": "https://yaed.jge.go.kr/yaed/na/ntt/selectNttInfo.do?mi=18047&bbsId=18047&nttSn=1801223321"
+   }
   },
   {
    "id": "si-S140001763",
@@ -28661,7 +29586,13 @@
    ],
    "catchment": "대불초·삼호서초·삼호중앙초 등 4개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6731",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6731&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6731&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영암교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.09.21",
+    "url": "https://yaed.jge.go.kr/yaed/na/ntt/selectNttInfo.do?mi=18047&bbsId=18047&nttSn=1801223321"
+   }
   },
   {
    "id": "si-S140001765",
@@ -28703,7 +29634,13 @@
    ],
    "catchment": "영암초(여기서 약 10.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 도포초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6739",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6739&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6739&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영암교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.09.21",
+    "url": "https://yaed.jge.go.kr/yaed/na/ntt/selectNttInfo.do?mi=18047&bbsId=18047&nttSn=1801223321"
+   }
   },
   {
    "id": "si-S140001769",
@@ -28745,7 +29682,13 @@
    ],
    "catchment": "영암초(여기서 약 10.5km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 반남초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6736",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6736&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6736&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영암교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.09.21",
+    "url": "https://yaed.jge.go.kr/yaed/na/ntt/selectNttInfo.do?mi=18047&bbsId=18047&nttSn=1801223321"
+   }
   },
   {
    "id": "si-S140001773",
@@ -28810,7 +29753,13 @@
    ],
    "catchment": "대불초(여기서 약 5.6km)·삼호서초(여기서 약 2.6km)·삼호중앙초(여기서 약 6.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6733",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6733&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6733&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영암교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.09.21",
+    "url": "https://yaed.jge.go.kr/yaed/na/ntt/selectNttInfo.do?mi=18047&bbsId=18047&nttSn=1801223321"
+   }
   },
   {
    "id": "si-S140001775",
@@ -28893,7 +29842,13 @@
      "from": "영암초"
     }
    ],
-   "catchment": "대불초·삼호서초·삼호중앙초 등 4개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 학산초·독천초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역)."
+   "catchment": "대불초·삼호서초·삼호중앙초 등 4개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 학산초·독천초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
+   "notice": {
+    "office": "영암교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.09.21",
+    "url": "https://yaed.jge.go.kr/yaed/na/ntt/selectNttInfo.do?mi=18047&bbsId=18047&nttSn=1801223321"
+   }
   },
   {
    "id": "si-S140001777",
@@ -28978,7 +29933,13 @@
    ],
    "catchment": "대불초·삼호서초·삼호중앙초 등 4개 학교에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 장천초·독천초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6742",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6742&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6742&schoolClass=SICATC1002",
+   "notice": {
+    "office": "영암교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.09.21",
+    "url": "https://yaed.jge.go.kr/yaed/na/ntt/selectNttInfo.do?mi=18047&bbsId=18047&nttSn=1801223321"
+   }
   },
   {
    "id": "si-S140001824",
@@ -29013,7 +29974,13 @@
    "limited": [],
    "catchment": "청해초·완도중앙초·화흥초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역). 청해초·완도중앙초·화흥초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6817",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6817&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6817&schoolClass=SICATC1002",
+   "notice": {
+    "office": "완도교육지원청",
+    "title": "2027학년도 전남광주통합특별시완도교육지원청 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.10.15",
+    "url": "https://wded.jge.go.kr/wded/na/ntt/selectNttInfo.do?mi=17141&bbsId=17141&nttSn=1801252922"
+   }
   },
   {
    "id": "si-S140001829",
@@ -29026,7 +29993,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6833",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6833&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6833&schoolClass=SICATC1002",
+   "notice": {
+    "office": "완도교육지원청",
+    "title": "2027학년도 전남광주통합특별시완도교육지원청 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.10.15",
+    "url": "https://wded.jge.go.kr/wded/na/ntt/selectNttInfo.do?mi=17141&bbsId=17141&nttSn=1801252922"
+   }
   },
   {
    "id": "si-S140001832",
@@ -29039,7 +30012,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6832",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6832&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6832&schoolClass=SICATC1002",
+   "notice": {
+    "office": "완도교육지원청",
+    "title": "2027학년도 전남광주통합특별시완도교육지원청 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.10.15",
+    "url": "https://wded.jge.go.kr/wded/na/ntt/selectNttInfo.do?mi=17141&bbsId=17141&nttSn=1801252922"
+   }
   },
   {
    "id": "si-S140001840",
@@ -29065,7 +30044,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6823",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6823&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6823&schoolClass=SICATC1002",
+   "notice": {
+    "office": "완도교육지원청",
+    "title": "2027학년도 전남광주통합특별시완도교육지원청 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.10.15",
+    "url": "https://wded.jge.go.kr/wded/na/ntt/selectNttInfo.do?mi=17141&bbsId=17141&nttSn=1801252922"
+   }
   },
   {
    "id": "si-S140001844",
@@ -29087,7 +30072,13 @@
    "limited": [],
    "catchment": "노화초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6822",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6822&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6822&schoolClass=SICATC1002",
+   "notice": {
+    "office": "완도교육지원청",
+    "title": "2027학년도 전남광주통합특별시완도교육지원청 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.10.15",
+    "url": "https://wded.jge.go.kr/wded/na/ntt/selectNttInfo.do?mi=17141&bbsId=17141&nttSn=1801252922"
+   }
   },
   {
    "id": "si-S140001849",
@@ -29100,7 +30091,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6825",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6825&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6825&schoolClass=SICATC1002",
+   "notice": {
+    "office": "완도교육지원청",
+    "title": "2027학년도 전남광주통합특별시완도교육지원청 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.10.15",
+    "url": "https://wded.jge.go.kr/wded/na/ntt/selectNttInfo.do?mi=17141&bbsId=17141&nttSn=1801252922"
+   }
   },
   {
    "id": "si-S140001853",
@@ -29113,7 +30110,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6834",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6834&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6834&schoolClass=SICATC1002",
+   "notice": {
+    "office": "완도교육지원청",
+    "title": "2027학년도 전남광주통합특별시완도교육지원청 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.10.15",
+    "url": "https://wded.jge.go.kr/wded/na/ntt/selectNttInfo.do?mi=17141&bbsId=17141&nttSn=1801252922"
+   }
   },
   {
    "id": "si-S140001859",
@@ -29126,7 +30129,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6827",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6827&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6827&schoolClass=SICATC1002",
+   "notice": {
+    "office": "완도교육지원청",
+    "title": "2027학년도 전남광주통합특별시완도교육지원청 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.10.15",
+    "url": "https://wded.jge.go.kr/wded/na/ntt/selectNttInfo.do?mi=17141&bbsId=17141&nttSn=1801252922"
+   }
   },
   {
    "id": "si-S140001860",
@@ -29139,7 +30148,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6828",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6828&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6828&schoolClass=SICATC1002",
+   "notice": {
+    "office": "완도교육지원청",
+    "title": "2027학년도 전남광주통합특별시완도교육지원청 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.10.15",
+    "url": "https://wded.jge.go.kr/wded/na/ntt/selectNttInfo.do?mi=17141&bbsId=17141&nttSn=1801252922"
+   }
   },
   {
    "id": "si-S140001863",
@@ -29152,7 +30167,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6830",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6830&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6830&schoolClass=SICATC1002",
+   "notice": {
+    "office": "완도교육지원청",
+    "title": "2027학년도 전남광주통합특별시완도교육지원청 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.10.15",
+    "url": "https://wded.jge.go.kr/wded/na/ntt/selectNttInfo.do?mi=17141&bbsId=17141&nttSn=1801252922"
+   }
   },
   {
    "id": "si-S140001874",
@@ -29165,7 +30186,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6819",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6819&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6819&schoolClass=SICATC1002",
+   "notice": {
+    "office": "완도교육지원청",
+    "title": "2027학년도 전남광주통합특별시완도교육지원청 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.10.15",
+    "url": "https://wded.jge.go.kr/wded/na/ntt/selectNttInfo.do?mi=17141&bbsId=17141&nttSn=1801252922"
+   }
   },
   {
    "id": "si-S140003955",
@@ -29211,7 +30238,13 @@
    "limited": [],
    "catchment": "군외초·완도중앙초·화흥초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역). 군외초·완도중앙초·화흥초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6816",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6816&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6816&schoolClass=SICATC1002",
+   "notice": {
+    "office": "완도교육지원청",
+    "title": "2027학년도 전남광주통합특별시완도교육지원청 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.10.15",
+    "url": "https://wded.jge.go.kr/wded/na/ntt/selectNttInfo.do?mi=17141&bbsId=17141&nttSn=1801252922"
+   }
   },
   {
    "id": "si-S140001882",
@@ -29246,7 +30279,13 @@
    "limited": [],
    "catchment": "청해초·군외초·완도중앙초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역). 청해초·군외초·완도중앙초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6815",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6815&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6815&schoolClass=SICATC1002",
+   "notice": {
+    "office": "완도교육지원청",
+    "title": "2027학년도 전남광주통합특별시완도교육지원청 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.10.15",
+    "url": "https://wded.jge.go.kr/wded/na/ntt/selectNttInfo.do?mi=17141&bbsId=17141&nttSn=1801252922"
+   }
   },
   {
    "id": "si-S140001921",
@@ -29282,7 +30321,13 @@
    ],
    "catchment": "사창초(여기서 약 6.6km)·장성중앙초(여기서 약 5.3km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6807",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6807&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6807&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장성교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.12",
+    "url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttInfo.do?mi=16821&bbsId=16821&nttSn=1801287991"
+   }
   },
   {
    "id": "si-S140001922",
@@ -29318,7 +30363,13 @@
    ],
    "catchment": "장성중앙초(여기서 약 15.1km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 북일초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6805",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6805&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6805&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장성교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.12",
+    "url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttInfo.do?mi=16821&bbsId=16821&nttSn=1801287991"
+   }
   },
   {
    "id": "si-S140001924",
@@ -29354,7 +30405,13 @@
    ],
    "catchment": "장성중앙초(여기서 약 9.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 북이초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6804",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6804&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6804&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장성교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.12",
+    "url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttInfo.do?mi=16821&bbsId=16821&nttSn=1801287991"
+   }
   },
   {
    "id": "si-S140001925",
@@ -29367,7 +30424,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6810",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6810&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6810&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장성교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.12",
+    "url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttInfo.do?mi=16821&bbsId=16821&nttSn=1801287991"
+   }
   },
   {
    "id": "si-S140001929",
@@ -29380,7 +30443,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6809",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6809&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6809&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장성교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.12",
+    "url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttInfo.do?mi=16821&bbsId=16821&nttSn=1801287991"
+   }
   },
   {
    "id": "si-S140001930",
@@ -29407,7 +30476,13 @@
    ],
    "catchment": "장성중앙초(여기서 약 4.3km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6803",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6803&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6803&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장성교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.12",
+    "url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttInfo.do?mi=16821&bbsId=16821&nttSn=1801287991"
+   }
   },
   {
    "id": "si-S140001931",
@@ -29434,7 +30509,13 @@
    ],
    "catchment": "장성중앙초(여기서 약 14.9km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6806",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6806&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6806&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장성교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정 고시",
+    "date": "2026.11.12",
+    "url": "https://jsed.jge.go.kr/jsed/na/ntt/selectNttInfo.do?mi=16821&bbsId=16821&nttSn=1801287991"
+   }
   },
   {
    "id": "si-S140001968",
@@ -29477,7 +30558,13 @@
    ],
    "catchment": "장흥초(여기서 약 18km)·대덕초(여기서 약 6.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6677",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6677&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6677&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장흥교육지원청",
+    "title": "2027학년도 장흥군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.20",
+    "url": "https://jhed.jge.go.kr/jhed/na/ntt/selectNttInfo.do?mi=14640&bbsId=14640&nttSn=1801298092"
+   }
   },
   {
    "id": "si-S140001970",
@@ -29518,7 +30605,13 @@
    ],
    "catchment": "장흥초(여기서 약 13.9km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 용산초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6678",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6678&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6678&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장흥교육지원청",
+    "title": "2027학년도 장흥군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.20",
+    "url": "https://jhed.jge.go.kr/jhed/na/ntt/selectNttInfo.do?mi=14640&bbsId=14640&nttSn=1801298092"
+   }
   },
   {
    "id": "si-S140001974",
@@ -29541,7 +30634,13 @@
    ],
    "catchment": "대덕초(여기서 약 0km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6679",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6679&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6679&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장흥교육지원청",
+    "title": "2027학년도 장흥군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.20",
+    "url": "https://jhed.jge.go.kr/jhed/na/ntt/selectNttInfo.do?mi=14640&bbsId=14640&nttSn=1801298092"
+   }
   },
   {
    "id": "si-S140001975",
@@ -29566,7 +30665,13 @@
    ],
    "catchment": "대덕초(여기서 약 7.4km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6688",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6688&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6688&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장흥교육지원청",
+    "title": "2027학년도 장흥군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.20",
+    "url": "https://jhed.jge.go.kr/jhed/na/ntt/selectNttInfo.do?mi=14640&bbsId=14640&nttSn=1801298092"
+   }
   },
   {
    "id": "si-S140001977",
@@ -29598,7 +30703,13 @@
    ],
    "catchment": "장흥초(여기서 약 4.4km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6680",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6680&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6680&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장흥교육지원청",
+    "title": "2027학년도 장흥군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.20",
+    "url": "https://jhed.jge.go.kr/jhed/na/ntt/selectNttInfo.do?mi=14640&bbsId=14640&nttSn=1801298092"
+   }
   },
   {
    "id": "si-S140001980",
@@ -29630,7 +30741,13 @@
    ],
    "catchment": "장흥초(여기서 약 7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6684",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6684&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6684&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장흥교육지원청",
+    "title": "2027학년도 장흥군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.20",
+    "url": "https://jhed.jge.go.kr/jhed/na/ntt/selectNttInfo.do?mi=14640&bbsId=14640&nttSn=1801298092"
+   }
   },
   {
    "id": "si-S140001981",
@@ -29671,7 +30788,13 @@
    ],
    "catchment": "장흥초(여기서 약 7.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 관산초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6686",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6686&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6686&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장흥교육지원청",
+    "title": "2027학년도 장흥군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.20",
+    "url": "https://jhed.jge.go.kr/jhed/na/ntt/selectNttInfo.do?mi=14640&bbsId=14640&nttSn=1801298092"
+   }
   },
   {
    "id": "si-S140001982",
@@ -29703,7 +30826,13 @@
    ],
    "catchment": "장흥초(여기서 약 14.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6681",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6681&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6681&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장흥교육지원청",
+    "title": "2027학년도 장흥군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.20",
+    "url": "https://jhed.jge.go.kr/jhed/na/ntt/selectNttInfo.do?mi=14640&bbsId=14640&nttSn=1801298092"
+   }
   },
   {
    "id": "si-S140001985",
@@ -29735,7 +30864,13 @@
    ],
    "catchment": "장흥초(여기서 약 10.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6682",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6682&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6682&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장흥교육지원청",
+    "title": "2027학년도 장흥군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.20",
+    "url": "https://jhed.jge.go.kr/jhed/na/ntt/selectNttInfo.do?mi=14640&bbsId=14640&nttSn=1801298092"
+   }
   },
   {
    "id": "si-S140001988",
@@ -29767,7 +30902,13 @@
    ],
    "catchment": "장흥초(여기서 약 11.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6683",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6683&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6683&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장흥교육지원청",
+    "title": "2027학년도 장흥군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.20",
+    "url": "https://jhed.jge.go.kr/jhed/na/ntt/selectNttInfo.do?mi=14640&bbsId=14640&nttSn=1801298092"
+   }
   },
   {
    "id": "si-S140001991",
@@ -29799,7 +30940,13 @@
    ],
    "catchment": "장흥초(여기서 약 2.5km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6675",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6675&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6675&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장흥교육지원청",
+    "title": "2027학년도 장흥군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.20",
+    "url": "https://jhed.jge.go.kr/jhed/na/ntt/selectNttInfo.do?mi=14640&bbsId=14640&nttSn=1801298092"
+   }
   },
   {
    "id": "si-S140001993",
@@ -29831,7 +30978,13 @@
    ],
    "catchment": "장흥초(여기서 약 1km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6676",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6676&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6676&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장흥교육지원청",
+    "title": "2027학년도 장흥군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.20",
+    "url": "https://jhed.jge.go.kr/jhed/na/ntt/selectNttInfo.do?mi=14640&bbsId=14640&nttSn=1801298092"
+   }
   },
   {
    "id": "si-S140001995",
@@ -29856,7 +31009,13 @@
    ],
    "catchment": "대덕초(여기서 약 4.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6687",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6687&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6687&schoolClass=SICATC1002",
+   "notice": {
+    "office": "장흥교육지원청",
+    "title": "2027학년도 장흥군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.20",
+    "url": "https://jhed.jge.go.kr/jhed/na/ntt/selectNttInfo.do?mi=14640&bbsId=14640&nttSn=1801298092"
+   }
   },
   {
    "id": "si-S140002022",
@@ -29886,7 +31045,13 @@
    ],
    "catchment": "진도초(여기서 약 5.3km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6840",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6840&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6840&schoolClass=SICATC1002",
+   "notice": {
+    "office": "진도교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.05",
+    "url": "https://jded.jge.go.kr/jded/na/ntt/selectNttInfo.do?mi=17487&bbsId=17487&nttSn=1801280000"
+   }
   },
   {
    "id": "si-S140002027",
@@ -29916,7 +31081,13 @@
    ],
    "catchment": "진도초(여기서 약 8.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6846",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6846&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6846&schoolClass=SICATC1002",
+   "notice": {
+    "office": "진도교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.05",
+    "url": "https://jded.jge.go.kr/jded/na/ntt/selectNttInfo.do?mi=17487&bbsId=17487&nttSn=1801280000"
+   }
   },
   {
    "id": "si-S140002029",
@@ -29955,7 +31126,13 @@
    ],
    "catchment": "진도초(여기서 약 6.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6842",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6842&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6842&schoolClass=SICATC1002",
+   "notice": {
+    "office": "진도교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.05",
+    "url": "https://jded.jge.go.kr/jded/na/ntt/selectNttInfo.do?mi=17487&bbsId=17487&nttSn=1801280000"
+   }
   },
   {
    "id": "si-S140002036",
@@ -29985,7 +31162,13 @@
    ],
    "catchment": "진도초(여기서 약 11.3km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6844",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6844&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6844&schoolClass=SICATC1002",
+   "notice": {
+    "office": "진도교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.05",
+    "url": "https://jded.jge.go.kr/jded/na/ntt/selectNttInfo.do?mi=17487&bbsId=17487&nttSn=1801280000"
+   }
   },
   {
    "id": "si-S140002040",
@@ -30024,7 +31207,13 @@
    ],
    "catchment": "진도초(여기서 약 7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 의신초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6841",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6841&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6841&schoolClass=SICATC1002",
+   "notice": {
+    "office": "진도교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.05",
+    "url": "https://jded.jge.go.kr/jded/na/ntt/selectNttInfo.do?mi=17487&bbsId=17487&nttSn=1801280000"
+   }
   },
   {
    "id": "si-S140002045",
@@ -30084,7 +31273,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6843",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6843&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6843&schoolClass=SICATC1002",
+   "notice": {
+    "office": "진도교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.05",
+    "url": "https://jded.jge.go.kr/jded/na/ntt/selectNttInfo.do?mi=17487&bbsId=17487&nttSn=1801280000"
+   }
   },
   {
    "id": "si-S140002050",
@@ -30097,7 +31292,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6849",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6849&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6849&schoolClass=SICATC1002",
+   "notice": {
+    "office": "진도교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.05",
+    "url": "https://jded.jge.go.kr/jded/na/ntt/selectNttInfo.do?mi=17487&bbsId=17487&nttSn=1801280000"
+   }
   },
   {
    "id": "si-S140003490",
@@ -30138,7 +31339,13 @@
    ],
    "catchment": "진도초(여기서 약 11.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6845",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6845&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6845&schoolClass=SICATC1002",
+   "notice": {
+    "office": "진도교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.05",
+    "url": "https://jded.jge.go.kr/jded/na/ntt/selectNttInfo.do?mi=17487&bbsId=17487&nttSn=1801280000"
+   }
   },
   {
    "id": "si-S140002066",
@@ -30177,7 +31384,13 @@
    ],
    "catchment": "진도초(여기서 약 2.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6839",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6839&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6839&schoolClass=SICATC1002",
+   "notice": {
+    "office": "진도교육지원청",
+    "title": "2027학년도 초등학교 통학구역 확정ㆍ고시",
+    "date": "2026.11.05",
+    "url": "https://jded.jge.go.kr/jded/na/ntt/selectNttInfo.do?mi=17487&bbsId=17487&nttSn=1801280000"
+   }
   },
   {
    "id": "si-S140003492",
@@ -30212,7 +31425,13 @@
    "limited": [],
    "catchment": "함평초와 학교 구역을 함께 써서, 그 동네에 살면 두 학교 중 골라 다닐 수 있어요(공식 명칭: 공동통학구역).",
    "schoolzone_id": "6768",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6768&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6768&schoolClass=SICATC1002",
+   "notice": {
+    "office": "함평교육지원청",
+    "title": "2027학년도 함평군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.05",
+    "url": "https://hped.jge.go.kr/hped/na/ntt/selectNttInfo.do?mi=16149&bbsId=16149&nttSn=1801281824"
+   }
   },
   {
    "id": "si-S140002103",
@@ -30241,9 +31460,15 @@
      "from": "함평초"
     }
    ],
-   "catchment": "함평초(여기서 약 10.4km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
+   "catchment": "함평초(여기서 약 10.4km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.",
    "schoolzone_id": "6776",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6776&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6776&schoolClass=SICATC1002",
+   "notice": {
+    "office": "함평교육지원청",
+    "title": "2027학년도 함평군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.05",
+    "url": "https://hped.jge.go.kr/hped/na/ntt/selectNttInfo.do?mi=16149&bbsId=16149&nttSn=1801281824"
+   }
   },
   {
    "id": "si-S140002125",
@@ -30272,9 +31497,15 @@
      "from": "함평초"
     }
    ],
-   "catchment": "함평초(여기서 약 1.9km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
+   "catchment": "함평초(여기서 약 1.9km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.",
    "schoolzone_id": "6772",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6772&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6772&schoolClass=SICATC1002",
+   "notice": {
+    "office": "함평교육지원청",
+    "title": "2027학년도 함평군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.05",
+    "url": "https://hped.jge.go.kr/hped/na/ntt/selectNttInfo.do?mi=16149&bbsId=16149&nttSn=1801281824"
+   }
   },
   {
    "id": "si-S140002109",
@@ -30303,9 +31534,15 @@
      "from": "함평초"
     }
    ],
-   "catchment": "함평초(여기서 약 14.3km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
+   "catchment": "함평초(여기서 약 14.3km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.",
    "schoolzone_id": "6774",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6774&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6774&schoolClass=SICATC1002",
+   "notice": {
+    "office": "함평교육지원청",
+    "title": "2027학년도 함평군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.05",
+    "url": "https://hped.jge.go.kr/hped/na/ntt/selectNttInfo.do?mi=16149&bbsId=16149&nttSn=1801281824"
+   }
   },
   {
    "id": "si-S140002110",
@@ -30334,9 +31571,15 @@
      "from": "함평초"
     }
    ],
-   "catchment": "함평초(여기서 약 11.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
+   "catchment": "함평초(여기서 약 11.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.",
    "schoolzone_id": "6773",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6773&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6773&schoolClass=SICATC1002",
+   "notice": {
+    "office": "함평교육지원청",
+    "title": "2027학년도 함평군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.05",
+    "url": "https://hped.jge.go.kr/hped/na/ntt/selectNttInfo.do?mi=16149&bbsId=16149&nttSn=1801281824"
+   }
   },
   {
    "id": "si-S140002112",
@@ -30365,9 +31608,15 @@
      "from": "함평초"
     }
    ],
-   "catchment": "함평초(여기서 약 10.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
+   "catchment": "함평초(여기서 약 10.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.",
    "schoolzone_id": "6775",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6775&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6775&schoolClass=SICATC1002",
+   "notice": {
+    "office": "함평교육지원청",
+    "title": "2027학년도 함평군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.05",
+    "url": "https://hped.jge.go.kr/hped/na/ntt/selectNttInfo.do?mi=16149&bbsId=16149&nttSn=1801281824"
+   }
   },
   {
    "id": "si-S140002113",
@@ -30396,9 +31645,15 @@
      "from": "함평초"
     }
    ],
-   "catchment": "함평초(여기서 약 5.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
+   "catchment": "함평초(여기서 약 5.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.",
    "schoolzone_id": "6771",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6771&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6771&schoolClass=SICATC1002",
+   "notice": {
+    "office": "함평교육지원청",
+    "title": "2027학년도 함평군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.05",
+    "url": "https://hped.jge.go.kr/hped/na/ntt/selectNttInfo.do?mi=16149&bbsId=16149&nttSn=1801281824"
+   }
   },
   {
    "id": "si-S140002116",
@@ -30427,9 +31682,15 @@
      "from": "함평초"
     }
    ],
-   "catchment": "함평초(여기서 약 16.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
+   "catchment": "함평초(여기서 약 16.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.",
    "schoolzone_id": "6778",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6778&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6778&schoolClass=SICATC1002",
+   "notice": {
+    "office": "함평교육지원청",
+    "title": "2027학년도 함평군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.05",
+    "url": "https://hped.jge.go.kr/hped/na/ntt/selectNttInfo.do?mi=16149&bbsId=16149&nttSn=1801281824"
+   }
   },
   {
    "id": "si-S140002117",
@@ -30458,9 +31719,15 @@
      "from": "함평초"
     }
    ],
-   "catchment": "함평초(여기서 약 5.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
+   "catchment": "함평초(여기서 약 5.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.",
    "schoolzone_id": "6770",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6770&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6770&schoolClass=SICATC1002",
+   "notice": {
+    "office": "함평교육지원청",
+    "title": "2027학년도 함평군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.05",
+    "url": "https://hped.jge.go.kr/hped/na/ntt/selectNttInfo.do?mi=16149&bbsId=16149&nttSn=1801281824"
+   }
   },
   {
    "id": "si-S140002124",
@@ -30489,9 +31756,15 @@
      "from": "함평초"
     }
    ],
-   "catchment": "함평초(여기서 약 15.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
+   "catchment": "함평초(여기서 약 15.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역). 함평은 통학차 노선을 맞춰 주고, 통학차가 없으면 같은 방향 아이가 2명 이상일 때 에듀택시를 지원해요.",
    "schoolzone_id": "6777",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6777&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6777&schoolClass=SICATC1002",
+   "notice": {
+    "office": "함평교육지원청",
+    "title": "2027학년도 함평군 초등학교 통학구역 확정 고시",
+    "date": "2026.11.05",
+    "url": "https://hped.jge.go.kr/hped/na/ntt/selectNttInfo.do?mi=16149&bbsId=16149&nttSn=1801281824"
+   }
   },
   {
    "id": "si-S140002159",
@@ -30551,7 +31824,13 @@
    ],
    "catchment": "해남서초(여기서 약 9.8km)·해남동초(여기서 약 9.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6708",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6708&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6708&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002162",
@@ -30687,7 +31966,13 @@
    ],
    "catchment": "해남동초(여기서 약 6.2km)·해남서초(여기서 약 5.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6709",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6709&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6709&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002166",
@@ -30747,7 +32032,13 @@
    ],
    "catchment": "해남서초(여기서 약 13.8km)·해남동초(여기서 약 13.1km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6724",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6724&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6724&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002171",
@@ -30807,7 +32098,13 @@
    ],
    "catchment": "해남서초(여기서 약 18.6km)·해남동초(여기서 약 18.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6723",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6723&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6723&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002173",
@@ -30867,7 +32164,13 @@
    ],
    "catchment": "해남서초(여기서 약 20.6km)·해남동초(여기서 약 21.4km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6711",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6711&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6711&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002175",
@@ -30927,7 +32230,13 @@
    ],
    "catchment": "해남서초(여기서 약 15.9km)·해남동초(여기서 약 16.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6710",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6710&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6710&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002178",
@@ -30996,7 +32305,13 @@
    ],
    "catchment": "해남서초(여기서 약 6.4km)·해남동초(여기서 약 6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6706",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6706&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6706&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140003463",
@@ -31056,7 +32371,13 @@
    ],
    "catchment": "해남동초(여기서 약 20.5km)·해남서초(여기서 약 20.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6727",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6727&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6727&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002183",
@@ -31069,7 +32390,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6721",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6721&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6721&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002185",
@@ -31082,7 +32409,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6722",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6722&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6722&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002189",
@@ -31152,7 +32485,13 @@
    ],
    "catchment": "해남서초(여기서 약 4.9km)·해남동초(여기서 약 4.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6707",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6707&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6707&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002190",
@@ -31165,7 +32504,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6714",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6714&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6714&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002199",
@@ -31225,7 +32570,13 @@
    ],
    "catchment": "해남서초(여기서 약 13.3km)·해남동초(여기서 약 13.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6719",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6719&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6719&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002203",
@@ -31285,7 +32636,13 @@
    ],
    "catchment": "해남서초(여기서 약 11.6km)·해남동초(여기서 약 11.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6717",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6717&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6717&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002204",
@@ -31298,7 +32655,13 @@
    "limited": [],
    "catchment": "이 학교 구역 안에 살아야 다닐 수 있어요. 이사 없이 전학 오는 제도(공동통학구역)는 학구도 자료에 없어요.",
    "schoolzone_id": "6716",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6716&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6716&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002211",
@@ -31358,7 +32721,13 @@
    ],
    "catchment": "해남서초(여기서 약 15.4km)·해남동초(여기서 약 16.1km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6712",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6712&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6712&schoolClass=SICATC1002",
+   "notice": {
+    "office": "해남교육지원청",
+    "title": "[고시] 2027학년도 초등학교 통학구역 확정고시",
+    "date": "2026.11.24",
+    "url": "https://hned.jge.go.kr/hned/na/ntt/selectNttInfo.do?mi=15449&bbsId=15449&nttSn=1801301504"
+   }
   },
   {
    "id": "si-S140002270",
@@ -31435,7 +32804,13 @@
    ],
    "catchment": "화순초(여기서 약 9km)·화순만연초(여기서 약 8.9km)·화순제일초(여기서 약 8.4km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6660",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6660&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6660&schoolClass=SICATC1002",
+   "notice": {
+    "office": "화순교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.27",
+    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14332&bbsId=14332&nttSn=1801307568"
+   }
   },
   {
    "id": "si-S140002271",
@@ -31512,7 +32887,13 @@
    ],
    "catchment": "화순초(여기서 약 10.9km)·화순만연초(여기서 약 11.1km)·화순제일초(여기서 약 10.7km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6662",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6662&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6662&schoolClass=SICATC1002",
+   "notice": {
+    "office": "화순교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.27",
+    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14332&bbsId=14332&nttSn=1801307568"
+   }
   },
   {
    "id": "si-S140002272",
@@ -31589,7 +32970,13 @@
    ],
    "catchment": "화순초(여기서 약 9km)·화순만연초(여기서 약 9.5km)·화순제일초(여기서 약 9.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6661",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6661&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6661&schoolClass=SICATC1002",
+   "notice": {
+    "office": "화순교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.27",
+    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14332&bbsId=14332&nttSn=1801307568"
+   }
   },
   {
    "id": "si-S140002273",
@@ -31666,7 +33053,13 @@
    ],
    "catchment": "화순제일초(여기서 약 5.1km)·화순초(여기서 약 6.5km)·화순만연초(여기서 약 5.5km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6670",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6670&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6670&schoolClass=SICATC1002",
+   "notice": {
+    "office": "화순교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.27",
+    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14332&bbsId=14332&nttSn=1801307568"
+   }
   },
   {
    "id": "si-S140002274",
@@ -31743,7 +33136,13 @@
    ],
    "catchment": "화순초(여기서 약 13.1km)·화순만연초(여기서 약 12.2km)·화순제일초(여기서 약 12.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6666",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6666&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6666&schoolClass=SICATC1002",
+   "notice": {
+    "office": "화순교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.27",
+    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14332&bbsId=14332&nttSn=1801307568"
+   }
   },
   {
    "id": "si-S140002277",
@@ -31820,7 +33219,13 @@
    ],
    "catchment": "화순초(여기서 약 11.8km)·화순만연초(여기서 약 10.7km)·화순제일초(여기서 약 10.4km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6665",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6665&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6665&schoolClass=SICATC1002",
+   "notice": {
+    "office": "화순교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.27",
+    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14332&bbsId=14332&nttSn=1801307568"
+   }
   },
   {
    "id": "si-S140002279",
@@ -31897,7 +33302,13 @@
    ],
    "catchment": "화순제일초(여기서 약 17.8km)·화순초(여기서 약 17.8km)·화순만연초(여기서 약 17.4km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6671",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6671&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6671&schoolClass=SICATC1002",
+   "notice": {
+    "office": "화순교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.27",
+    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14332&bbsId=14332&nttSn=1801307568"
+   }
   },
   {
    "id": "si-S140002285",
@@ -31974,7 +33385,13 @@
    ],
    "catchment": "화순초(여기서 약 20.2km)·화순만연초(여기서 약 19.8km)·화순제일초(여기서 약 19.2km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6668",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6668&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6668&schoolClass=SICATC1002",
+   "notice": {
+    "office": "화순교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.27",
+    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14332&bbsId=14332&nttSn=1801307568"
+   }
   },
   {
    "id": "si-S140002288",
@@ -32051,7 +33468,13 @@
    ],
    "catchment": "화순초(여기서 약 15.7km)·화순만연초(여기서 약 15.9km)·화순제일초(여기서 약 15.4km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6663",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6663&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6663&schoolClass=SICATC1002",
+   "notice": {
+    "office": "화순교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.27",
+    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14332&bbsId=14332&nttSn=1801307568"
+   }
   },
   {
    "id": "si-S140002291",
@@ -32128,7 +33551,13 @@
    ],
    "catchment": "화순제일초(여기서 약 20.2km)·화순초(여기서 약 21.2km)·화순만연초(여기서 약 20.8km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6669",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6669&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6669&schoolClass=SICATC1002",
+   "notice": {
+    "office": "화순교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.27",
+    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14332&bbsId=14332&nttSn=1801307568"
+   }
   },
   {
    "id": "si-S140002293",
@@ -32205,7 +33634,13 @@
    ],
    "catchment": "화순초(여기서 약 9.8km)·화순만연초(여기서 약 9.2km)·화순제일초(여기서 약 8.6km)에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6667",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6667&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6667&schoolClass=SICATC1002",
+   "notice": {
+    "office": "화순교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.27",
+    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14332&bbsId=14332&nttSn=1801307568"
+   }
   },
   {
    "id": "si-S140002282",
@@ -32282,7 +33717,13 @@
    ],
    "catchment": "화순제일초·화순초·화순만연초에 다니게 되는 동네에 살아도, 이사하지 않고 이 학교로 전학 올 수 있어요(공식 명칭: 제한적 공동통학구역).",
    "schoolzone_id": "6673",
-   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6673&schoolClass=SICATC1002"
+   "schoolzone_url": "https://schoolzone.emac.kr/gis/gis.do?schoolId=6673&schoolClass=SICATC1002",
+   "notice": {
+    "office": "화순교육지원청",
+    "title": "2027학년도 초등학교 통학구역 고시",
+    "date": "2026.11.27",
+    "url": "https://hsed.jge.go.kr/hsed/na/ntt/selectNttInfo.do?mi=14332&bbsId=14332&nttSn=1801307568"
+   }
   }
  ]
 }
