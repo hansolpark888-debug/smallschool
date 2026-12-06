@@ -887,3 +887,10 @@ a { color: var(--navy); }
   .hero-scene .hs-cloud { animation: hs-cloud 30s linear infinite !important; }
   .hero-scene .hs-flag { animation: hs-flag 2.4s ease-in-out infinite !important; }
 }
+
+/* ===== v9 3D 첫 화면 (2026-12-06, 사용자 "3D로 다양한 구도, 동물 등장"): 3D 가 켜지면 SVG 장면 대신 canvas ===== */
+.hero-stage { position: relative; border-radius: 12px; overflow: hidden; background: #dcebff; aspect-ratio: 338 / 230; }
+.hero-stage .hero-scene { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+.hero-stage .hero-3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .6s ease; }
+.hero-stage.is-3d .hero-3d { opacity: 1; }
+.hero-stage.is-3d .hero-scene { visibility: hidden; transition: visibility 0s .6s; }
