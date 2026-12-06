@@ -1,5 +1,5 @@
 import { isDemoMode } from '@/lib/config';
-export const metadata = { title: '이 서비스에 대해' };
+export const metadata = { title: '이 서비스에 대해', alternates: { canonical: '/about' } };
 export default function About() {
   return (
     <div className="prose">

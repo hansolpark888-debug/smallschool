@@ -6,7 +6,7 @@ import { AREAS as REGIONS } from '@/lib/regions';
 import { SCHOOL_TYPES } from '@/lib/school-types';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: '나의 조건' };
+export const metadata = { title: '나의 조건', robots: { index: false, follow: true } };
 
 export default async function PrefsPage() {
   const [schools, policies] = await Promise.all([getSchools(), getPolicies()]);

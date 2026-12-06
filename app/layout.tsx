@@ -11,7 +11,12 @@ export const metadata: Metadata = {
   title: { default: '작은학교 이음', template: '%s · 작은학교 이음' },
   description: '전국 작은학교(전교생 60명 이하 초등학교)를 찾고, 전학·정주 지원정책을 확인하고, 학교 공식 연락처로 상담을 문의하는 안내 서비스',
   openGraph: { siteName: '작은학교 이음', locale: 'ko_KR', type: 'website', images: [{ url: '/og-v3.jpg', width: 1200, height: 630, alt: '작은학교 이음 · 우리 아이에게 맞는 작은학교 찾기' }] },
-  twitter: { card: 'summary_large_image', images: ['/og-v3.jpg'] }
+  twitter: { card: 'summary_large_image', images: ['/og-v3.jpg'] },
+  // 네이버 서치어드바이저·구글 서치 콘솔 소유 확인 값(Vercel 환경변수에 넣으면 <meta> 로 나감)
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NAVER_SITE_VERIFICATION ? { 'naver-site-verification': process.env.NAVER_SITE_VERIFICATION } : undefined
+  }
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f3f5f7' }, { media: '(prefers-color-scheme: dark)', color: '#0b1118' }] };
 

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export const metadata = { title: '개인정보 처리방침' };
+export const metadata = { title: '개인정보 처리방침', alternates: { canonical: '/privacy' } };
 
 // 처리방침을 바꾸면 아래 날짜와 '바뀐 내용'을 함께 고칩니다.
 const EFFECTIVE = '2026년 12월 6일';

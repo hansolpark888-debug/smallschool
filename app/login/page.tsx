@@ -1,7 +1,7 @@
 import LoginForm from '@/components/LoginForm';
 import { isDemoMode, SITE_URL } from '@/lib/config';
 
-export const metadata = { title: '로그인' };
+export const metadata = { title: '로그인', robots: { index: false, follow: true } };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const sp = await searchParams;

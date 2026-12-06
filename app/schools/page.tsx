@@ -7,9 +7,12 @@ import { toLite } from '@/lib/lite';
 import { SCHOOL_TYPES } from '@/lib/school-types';
 import { isDemoMode, useSampleSchools } from '@/lib/config';
 import { REAL_META } from '@/lib/real-schools';
+import Link from 'next/link';
+import { areaPath } from '@/lib/seo';
+import { groupOf } from '@/lib/regions';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: '학교 찾기' };
+export const metadata = { title: '학교 찾기', description: '전국 전교생 60명 이하 작은 초등학교를 지역·관심 분야·지도로 찾아보세요.', alternates: { canonical: '/schools' } };
 
 export default async function SchoolsPage() {
   const schools = await getSchools();
@@ -21,6 +24,7 @@ export default async function SchoolsPage() {
       <Suspense fallback={<p className="meta">불러오는 중…</p>}>
         <SchoolFinder schools={schools.map((s) => toLite(s))} regions={AREAS} tags={TAGS} types={SCHOOL_TYPES} stats={stats} />
       </Suspense>
+      <nav className="section meta" aria-label="시·도별 학교 목록">시·도별 목록: {Object.keys(AREAS).filter((a) => schools.some((s) => groupOf(s.region_sido) === a)).map((a, i) => <span key={a}>{i ? ' · ' : ''}<Link href={areaPath(a)}>{a}</Link></span>)}</nav>
     </>
   );
 }

@@ -21,6 +21,7 @@
     "mammoth": "1.12.3",
     "next": "15.5.29",
     "pdfjs-dist": "6.4.299",
+    "qrcode": "1.5.4",
     "react": "19.2.9",
     "react-dom": "19.2.9",
     "server-only": "^0.0.1",
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@types/node": "22.20.7",
+    "@types/qrcode": "1.5.6",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.7",
     "typescript": "5.9.3"

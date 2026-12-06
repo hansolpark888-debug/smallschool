@@ -998,3 +998,15 @@ a { color: var(--navy); }
 .kmap .me-core { fill: #2b7cff; stroke: #fff; stroke-width: 2px; }
 @keyframes me-pulse { 0%, 100% { transform: scale(.8); opacity: .9; } 50% { transform: scale(1.15); opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { .kmap .me-halo { animation: none; } }
+
+/* 시·도별 학교 목록 (/regions/…) */
+.region-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--line); }
+.region-list li { padding: 11px 14px; border-top: 1px solid var(--line); }
+.region-list li:first-child { border-top: 0; }
+.region-list a { font-weight: 600; }
+
+/* 학교 공유·QR */
+.share-box { display: flex; flex-direction: column; gap: 10px; }
+.qr-panel { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 12px; background: var(--surface); border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--line); }
+.qr-panel img { border-radius: 8px; background: #fff; }
+.qr-panel .stack { flex: 1; min-width: 180px; gap: 8px; }
