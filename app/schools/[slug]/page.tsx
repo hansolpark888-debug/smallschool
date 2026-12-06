@@ -89,7 +89,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
           {s.teachers != null ? <><dt>교사 수</dt><dd>{s.teachers}명 (공시 값)</dd></> : null}
           <dt>마지막 확인일</dt><dd>{fmtDate(s.last_checked)}</dd>
         </dl>
-        <ZoneMap id={s.id} name={s.name} url={s.schoolzone_url} />
+        <ZoneMap id={s.public_id || s.id} name={s.name} url={s.schoolzone_url} />
       </section>
 
       <section className="section"><h2>{s.region_sigungu}로 전학·이사할 때 확인할 지원</h2>

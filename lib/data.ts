@@ -8,7 +8,50 @@ const DEMO_SCHOOLS = useSampleSchools ? SAMPLE_SCHOOLS : REAL_SCHOOLS;
 import type { AutoDraft, Policy, School, Submission } from './types';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+// 앱 안의 기본 자료(소개글·분야·학구 등). 데이터베이스를 연결해도 이 자료를 바탕으로 쓰고,
+// 학교가 고쳐서 관리자가 승인한 내용(school_profiles.school_edited_at 있음)과 학교가 고친 통계만 위에 덮어씁니다.
+const BASE_BY_SLUG = new Map(REAL_SCHOOLS.map((s) => [s.slug, s]));
+const has = (v: unknown) => (Array.isArray(v) ? v.length > 0 : v !== null && v !== undefined && v !== '');
+
 function mapRow(r: any): School {
+  const base = BASE_BY_SLUG.get(r.slug);
+  return base ? mergeWithBase(base, r) : mapRowOnly(r);
+}
+
+function mergeWithBase(base: School, r: any): School {
+  const p = r.school_profiles || {};
+  const s: School = { ...base, id: r.id, public_id: base.id, verification_status: r.verification_status || base.verification_status };
+  if (p.school_edited_at) {
+    s.school_edited_at = p.school_edited_at;
+    if (has(p.introduction) && p.introduction !== base.intro) { s.intro = p.introduction; s.intro_title = undefined; }
+    if (has(p.education_tags)) s.tags = p.education_tags;
+    if (has(p.care)) s.care = p.care;
+    if (has(p.transport)) s.transport = p.transport;
+    if (has(p.consultation_guide)) s.consultation = p.consultation_guide;
+    if (has(p.housing_note)) s.housing_note = p.housing_note;
+    if (has(p.catchment_policy) && p.catchment_policy !== base.catchment) s.catchment = p.catchment_policy;
+    if (has(p.slogan)) s.slogan = p.slogan;
+    if (has(p.programs)) s.programs = p.programs;
+  }
+  if (has(r.official_phone)) s.official_phone = r.official_phone;
+  if (has(r.website)) s.website = r.website;
+  const overrides: School['overrides'] = { ...(base.overrides || {}) };
+  let changed = false;
+  for (const o of r.school_stat_overrides || []) {
+    if (o.field === 'total_students' || o.field === 'total_classes') {
+      const f = o.field as 'total_students' | 'total_classes';
+      overrides[f] = { public: base.overrides?.[f]?.public ?? base[f], school: o.value };
+      (s as any)[f] = o.value; changed = true;
+    } else if (o.field === 'grades') {
+      overrides.grades = { public: base.overrides?.grades?.public ?? base.grades, school: o.value };
+      s.grades = o.value; changed = true;
+    }
+  }
+  if (changed || base.overrides) s.overrides = overrides;
+  return s;
+}
+
+function mapRowOnly(r: any): School {
   const p = r.school_profiles || {};
   const grades = (r.grade_stats || []).map((g: any) => ({ grade: g.grade, students: g.students })).sort((a: any, b: any) => a.grade - b.grade);
   const school: School = {

@@ -6,6 +6,7 @@ export interface StatOverride<T = unknown> { public: T; school: T }
 
 export interface School {
   id: string;            // DB uuid 또는 데모 id
+  public_id?: string;    // 앱 안 기본 자료의 학교 번호(학구 그림 등에 씀). 데이터베이스 연결 시 id 는 DB uuid
   slug: string;          // 공유 주소 /schools/<slug>
   name: string;
   region_sido: string;   // 권역: 광주권 | 전남권
