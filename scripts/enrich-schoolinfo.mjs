@@ -75,7 +75,7 @@ export function enrich(data, { care, clubs, special, homepage, image, specialTag
     if (p && p.SLCTL_SCHUL_YN === '○') facts.push({ label: '자율학교', value: '지정·운영', source: src });
     if (s.total_students && s.total_classes) {
       const avg = s.total_students / s.total_classes;
-      if (avg <= 10) { tags.add('소인수학급'); basis['소인수학급'] = `${src}: 학생 ${s.total_students}명 ÷ ${s.total_classes}학급 = 학급당 평균 ${Math.round(avg * 10) / 10}명`; }
+      if (false && avg <= 10) { /* 2026-12-06 사용자: 작은학교는 모두 소인수학급이라 분야에서 뺌 */ tags.add('소인수학급'); basis['소인수학급'] = `${src}: 학생 ${s.total_students}명 ÷ ${s.total_classes}학급 = 학급당 평균 ${Math.round(avg * 10) / 10}명`; }
     }
     const sp = SP.get(s.id);
     if (sp) {

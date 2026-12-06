@@ -89,7 +89,6 @@ export const SAMPLE_SCHOOLS: School[] = [
     "tags": [
       "미술·공예",
       "숲·생태",
-      "소인수학급",
       "돌봄"
     ],
     "intro": "도심 한가운데 있는 작은 학교라는 설정의 가상 예시입니다. 인근 문화시설과 연계한 예술 수업, 학교 숲 가꾸기 활동을 운영한다고 가정했습니다.",
@@ -217,7 +216,6 @@ export const SAMPLE_SCHOOLS: School[] = [
     "tags": [
       "코딩·로봇",
       "숲·생태",
-      "소인수학급",
       "통학지원"
     ],
     "intro": "광주 외곽 농촌 지역의 작은 학교라는 설정의 가상 예시입니다. 코딩 동아리와 논 생태 수업을 가정했습니다.",
@@ -276,7 +274,6 @@ export const SAMPLE_SCHOOLS: School[] = [
     "synced_at": "2026-09-15",
     "tags": [
       "숲·생태",
-      "소인수학급",
       "기초학력·맞춤",
       "통학지원",
       "농산어촌유학"
@@ -343,7 +340,6 @@ export const SAMPLE_SCHOOLS: School[] = [
     "tags": [
       "숲·생태",
       "미술·공예",
-      "소인수학급",
       "농산어촌유학"
     ],
     "intro": "천문 관측 동아리와 마을 음악회를 운영한다는 설정의 가상 예시입니다.",
@@ -402,7 +398,6 @@ export const SAMPLE_SCHOOLS: School[] = [
     "synced_at": "2026-09-15",
     "tags": [
       "숲·생태",
-      "소인수학급",
       "주거지원",
       "기초학력·맞춤",
       "농산어촌유학"
@@ -463,7 +458,6 @@ export const SAMPLE_SCHOOLS: School[] = [
     "synced_at": "2026-09-15",
     "tags": [
       "코딩·로봇",
-      "소인수학급",
       "기초학력·맞춤",
       "통학지원",
       "농산어촌유학"
@@ -583,7 +577,6 @@ export const SAMPLE_SCHOOLS: School[] = [
     "synced_at": "2026-09-15",
     "tags": [
       "숲·생태",
-      "소인수학급",
       "기초학력·맞춤",
       "주거지원"
     ],
@@ -643,7 +636,6 @@ export const SAMPLE_SCHOOLS: School[] = [
     "synced_at": "2026-09-15",
     "tags": [
       "숲·생태",
-      "소인수학급",
       "미술·공예"
     ],
     "intro": "바다 생물 탐구와 섬 마을 기록 영상 수업을 한다는 설정의 가상 예시입니다.",
