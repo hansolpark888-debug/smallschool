@@ -1,5 +1,5 @@
 /* 작은학교 이음 3D 첫 화면 장면 (2026-12-06). window.THREE(vendor-three.js) 필요. 원본: /mnt/project-files/brand/3d/scene.js */
-function startIeum3D(canvas, THREE) {
+function startIeum3D(canvas, THREE, opts) {
   const T = THREE;
   let renderer;
   try { renderer = new T.WebGLRenderer({ canvas, antialias: true }); } catch (e) { return null; }
@@ -46,7 +46,7 @@ function startIeum3D(canvas, THREE) {
     const rg = new T.ExtrudeGeometry(s, { depth: 1.3, bevelEnabled: false }); rg.translate(0, 0, -0.65); add(rg, roofMat, 0, 0.9, 0, g); add(box(0.3, 0.3, 0.05), C.yellow, 0.3, 0.5, 0.56, g); return g; }
   house(2.4, 8.2, C.navy); house(3.3, 8.4, C.coral); house(0.9, 8.3, C.navy);
   function tree(x, z, s = 1, m = C.tree) { const g = grp(); g.position.set(x, 0, z); g.scale.setScalar(s); add(new T.CylinderGeometry(0.08, 0.11, 0.6, 6), C.trunk, 0, 0.3, 0, g); add(new T.IcosahedronGeometry(0.55, 0), m, 0, 0.95, 0, g); return g; }
-  const trees = [[4.2, -1.8, 1], [3.4, 2.6, 0.9, C.tree2], [-3.8, -2.6, 1.1], [-3.7, -0.3, 0.8, C.tree2], [7.6, 4.3, 1.2], [-7.9, -3.4, 1.1, C.tree2], [6.8, -5.4, 1], [-1.5, -8.4, 1.2], [9.1, -1.2, 1, C.tree2], [-8.6, 2.6, 0.9], [16.6, -9.2, 1.3]].map((t) => tree(...t));
+  const trees = [[4.2, -1.8, 1], [3.9, 3.4, 0.9, C.tree2], [-3.8, -2.6, 1.1], [-3.7, -0.3, 0.8, C.tree2], [7.6, 4.3, 1.2], [-7.9, -3.4, 1.1, C.tree2], [6.8, -5.4, 1], [-1.5, -8.4, 1.2], [9.1, -1.2, 1, C.tree2], [-8.6, 2.6, 0.9], [16.6, -9.2, 1.3]].map((t) => tree(...t));
 
   // 통학버스
   const bus = grp();
@@ -104,11 +104,17 @@ function startIeum3D(canvas, THREE) {
     holes.forEach((h) => { const host = shapes.filter((o) => inside(h.pts[0], o.q.pts)).sort((m, n) => Math.abs(m.q.area) - Math.abs(n.q.area))[0]; if (host) { const hp = new T.Path(); hp.curves = h.p.curves; host.sh.holes.push(hp); } });
     return shapes.map((o) => o.sh);
   }
-  function textMesh(parts, size, depth) {
-    const k = size / GLYPHS.unitsPerEm, g = new T.Group(); let x = 0;
-    const meshes = [];
-    parts.forEach(([str, front, side]) => {
-      const shapes = [];
+  // 글자 스타일 3가지: brand(흰 글자·노란 옆면), toy(크림·파스텔 말랑), sign(남색 간판 + 금빛 글자, 표어는 현수막)
+  const STYLES = {
+    brand: { n: ['#ffffff', '#f5b400'], e: ['#ffd23f', '#e06a00'], bevel: 0.022, bt: 0.14, seg: 3, rough: 0.3, emi: 0.12 },
+    toy: { n: ['#fff1d2', '#86a9ff'], e: ['#ff9a7a', '#e2557a'], bevel: 0.055, bt: 0.32, seg: 6, rough: 0.85, emi: 0.06, bounce: true },
+    sign: { n: ['#ffd96a', '#a8740a'], e: ['#ffffff', '#c9d6f5'], bevel: 0.02, bt: 0.18, seg: 3, rough: 0.28, emi: 0.22, metal: 0.35 },
+  };
+  function textMesh(parts, size, depth, st) {
+    const k = size / GLYPHS.unitsPerEm, g = new T.Group(); let x = 0; const chars = [];
+    parts.forEach(([str, emph]) => {
+      const [front, side] = emph ? st.e : st.n;
+      const mats = [new T.MeshStandardMaterial({ color: front, roughness: st.rough, metalness: st.metal || 0.04, emissive: front, emissiveIntensity: st.emi }), new T.MeshStandardMaterial({ color: side, roughness: Math.min(1, st.rough + 0.2), metalness: st.metal || 0 })];
       for (const ch of str) {
         if (ch === ' ') { x += 300 * k; continue; }
         const gl = GLYPHS.glyphs[ch]; if (!gl) continue;
@@ -116,23 +122,49 @@ function startIeum3D(canvas, THREE) {
         for (let i = 0; i < o.length;) { const c = o[i++], n = () => +o[i++];
           if (c === 'm') sp.moveTo(x + n() * k, n() * k);
           else if (c === 'l') sp.lineTo(x + n() * k, n() * k);
-          else if (c === 'q') { const a = x + n() * k, b = n() * k, cx = x + n() * k, cy = n() * k; sp.quadraticCurveTo(a, b, cx, cy); }
-          else if (c === 'b') { const a = x + n() * k, b = n() * k, c2 = x + n() * k, d = n() * k, e = x + n() * k, f = n() * k; sp.bezierCurveTo(a, b, c2, d, e, f); } }
-        shapes.push(...glyphShapes(sp)); x += gl.a * k;
+          else if (c === 'q') { const a1 = x + n() * k, b1 = n() * k, cx = x + n() * k, cy = n() * k; sp.quadraticCurveTo(a1, b1, cx, cy); }
+          else if (c === 'b') { const a1 = x + n() * k, b1 = n() * k, c2 = x + n() * k, d = n() * k, e = x + n() * k, f = n() * k; sp.bezierCurveTo(a1, b1, c2, d, e, f); } }
+        const geo = new T.ExtrudeGeometry(glyphShapes(sp), { depth, curveSegments: 6, bevelEnabled: true, bevelThickness: depth * st.bt, bevelSize: size * st.bevel, bevelSegments: st.seg });
+        const m = new T.Mesh(geo, mats); m.castShadow = true; m.receiveShadow = true; g.add(m); chars.push(m); x += gl.a * k;
       }
-      const geo = new T.ExtrudeGeometry(shapes, { depth, curveSegments: 5, bevelEnabled: true, bevelThickness: depth * 0.12, bevelSize: size * 0.018, bevelSegments: 3 });
-      const mats = [new T.MeshStandardMaterial({ color: front, roughness: 0.35, metalness: 0.05, emissive: front, emissiveIntensity: 0.18 }), new T.MeshStandardMaterial({ color: side, roughness: 0.6 })];
-      const m = new T.Mesh(geo, mats); m.castShadow = true; m.receiveShadow = true; g.add(m); meshes.push(m);
     });
-    meshes.forEach((m) => { m.position.x = -x / 2; m.position.z = -depth / 2; });
+    chars.forEach((m) => { m.position.x = -x / 2; m.position.z = -depth / 2; });
+    g.userData = { chars, width: x, bounce: st.bounce };
     return g;
   }
-  const words = { title: null, slogan: null };
-  const NAVY = ['#2c56c9', '#0f1f55'], YEL = ['#ffd23f', '#cc8600'];
-  const title = textMesh([['작은학교 ', ...NAVY], ['이음', ...YEL]], 1.35, 0.5);
-  const tg = grp(); tg.position.set(0, 0.16, 8.3); title.rotation.x = -0.42; tg.add(title); words.title = tg;
-  const slogan = textMesh([['작아도 ', ...NAVY], ['오지게', ...YEL], [' 크는 학교', ...NAVY]], 0.92, 0.34);
-  const sg = grp(); sg.position.set(0, -0.2, 13.6); slogan.rotation.x = -0.22; sg.add(slogan); words.slogan = sg;
+  function bannerTexture(parts, w, h, bg) {
+    const cv = document.createElement('canvas'); cv.width = 2048; cv.height = Math.round(2048 * h / w); const cx = cv.getContext('2d');
+    cx.fillStyle = bg; cx.fillRect(0, 0, cv.width, cv.height); cx.strokeStyle = '#ffd23f'; cx.lineWidth = 18; cx.strokeRect(24, 24, cv.width - 48, cv.height - 48);
+    const fs = Math.round(cv.height * 0.56); cx.font = '900 ' + fs + 'px "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'; cx.textBaseline = 'middle';
+    const tw = parts.reduce((m, p) => m + cx.measureText(p[0]).width, 0); let x = (cv.width - tw) / 2;
+    parts.forEach(([str, col]) => { cx.fillStyle = col; cx.fillText(str, x, cv.height / 2 + fs * 0.06); x += cx.measureText(str).width; });
+    const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+  }
+  const words = { title: null, slogan: null, style: '' };
+  function clearWords() { ['title', 'slogan'].forEach((key) => { const g = words[key]; if (!g) return; scene.remove(g); g.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); words[key] = null; }); }
+  function buildWords(name) {
+    const st = STYLES[name] || STYLES.brand; clearWords(); words.style = name;
+    const TITLE = [['작은학교 ', false], ['이음', true]], SLOGAN = [['작아도 ', false], ['오지게', true], [' 크는 학교', false]];
+    if (name === 'sign') {
+      const title = textMesh(TITLE, 1.05, 0.3, st), W = title.userData.width + 1.0, H = 1.65;
+      const tg = grp(); tg.position.set(0, 0, 8.6); tg.rotation.x = -0.12;
+      add(box(W + 0.16, H + 0.16, 0.22), C.white, 0, 0.55 + H / 2, -0.03, tg);
+      add(box(W, H, 0.26), C.navy, 0, 0.55 + H / 2, 0, tg);
+      [-W / 2 + 0.5, W / 2 - 0.5].forEach((px) => add(new T.CylinderGeometry(0.09, 0.11, 0.7, 8), C.trunk, px, 0.3, -0.05, tg));
+      title.position.set(0, 0.55 + H / 2 - 0.42, 0.14); tg.add(title); words.title = tg;
+      const bw = 6.0, bh = 0.95, sg = grp(); sg.position.set(0, 0, 2.6);
+      [-bw / 2 - 0.08, bw / 2 + 0.08].forEach((px) => add(new T.CylinderGeometry(0.05, 0.06, 2.4, 8), C.dark, px, 1.2, 0, sg));
+      const cloth = add(new T.PlaneGeometry(bw, bh, 24, 1), new T.MeshLambertMaterial({ map: bannerTexture([['작아도 ', '#ffffff'], ['오지게', '#ffd23f'], [' 크는 학교', '#ffffff']], bw, bh, '#1b3a8c'), side: T.DoubleSide }), 0, 1.95, 0, sg);
+      cloth.userData.base = cloth.geometry.attributes.position.array.slice(); words.slogan = sg; words.cloth = cloth;
+      return;
+    }
+    words.cloth = null;
+    const title = textMesh(TITLE, 1.35, 0.5, st);
+    const tg = grp(); tg.position.set(0, 0.16, 8.3); title.rotation.x = -0.42; tg.add(title); words.title = tg;
+    const slogan = textMesh(SLOGAN, 0.92, 0.34, st);
+    const sg = grp(); sg.position.set(0, -0.2, 13.6); slogan.rotation.x = -0.22; sg.add(slogan); words.slogan = sg;
+  }
+  buildWords((typeof opts === 'object' && opts && opts.textStyle) || 'toy');
 
   // 카메라 구도
   const V = (x, y, z) => new T.Vector3(x, y, z);
@@ -161,6 +193,23 @@ function startIeum3D(canvas, THREE) {
       [1.0, 1.15, 1.32].forEach((d) => tone('sine', t0 + d, 0.09, (f, t) => { f.setValueAtTime(2700, t); f.linearRampToValueAtTime(3300, t + 0.09); }, 0.12)); },
     bird(t0) { [0, 0.16, 0.3].forEach((d) => tone('sine', t0 + d, 0.1, (f, t) => { f.setValueAtTime(3200, t); f.exponentialRampToValueAtTime(4400, t + 0.06); f.exponentialRampToValueAtTime(3600, t + 0.1); }, 0.07)); },
   };
+
+  // 잔잔한 오르골 멜로디 (직접 작곡·합성, 3/4박자 8마디 반복). 소리를 켰을 때만, 아주 작게.
+  const SONG = { bpm: 92, mel: [['E5', 1], ['G5', 1], ['C6', 1], ['B5', 1], ['G5', 1], ['E5', 1], ['F5', 1], ['A5', 1], ['D6', 1], ['C6', 3], ['A5', 1], ['F5', 1], ['D5', 1], ['G5', 1], ['E5', 1], ['C5', 1], ['D5', 1], ['G5', 1], ['B5', 1], ['C6', 2], [null, 1]],
+    bass: ['C4', 'G3', 'F3', 'C4', 'F3', 'C4', 'G3', 'C4'] };
+  const hz = (nm) => { const i = { C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 }[nm[0]]; return 440 * Math.pow(2, (i + (+nm[1] - 4) * 12) / 12); };
+  function boxNote(t0, f, peak, dur) { const c = snd.ctx; [[1, 'sine', 1], [2, 'sine', 0.35], [1, 'triangle', 0.25]].forEach(([m, type, v]) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f * m; o.connect(g); g.connect(snd.music);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(peak * v, t0 + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); o.start(t0); o.stop(t0 + dur + 0.05); }); }
+  function startMusic() {
+    const c = snd.ctx; if (snd.music) return;
+    snd.music = c.createGain(); snd.music.gain.value = 0.28; const d = c.createDelay(1), fb = c.createGain(); d.delayTime.value = 0.32; fb.gain.value = 0.25;
+    snd.music.connect(snd.out); snd.music.connect(d); d.connect(fb); fb.connect(d); d.connect(snd.out);
+    const beat = 60 / SONG.bpm; let next = c.currentTime + 0.3, mi = 0, bar = 0, beatInBar = 0;
+    snd.timer = setInterval(() => { if (c.state !== 'running') return; while (next < c.currentTime + 0.6) {
+      const [nm, len] = SONG.mel[mi]; if (beatInBar === 0) boxNote(next, hz(SONG.bass[bar % 8]), 0.16, beat * 3);
+      if (nm) boxNote(next, hz(nm), 0.22, Math.max(1.1, len * beat * 1.4));
+      next += len * beat; beatInBar += len; while (beatInBar >= 3) { beatInBar -= 3; bar++; } mi = (mi + 1) % SONG.mel.length; } }, 150);
+  }
   const SHOT_SOUND = { 1: 'dog', 2: 'cat', 3: 'duck', 4: 'bird' };
   function playFor(shot) { if (!snd.on || !snd.ctx || !visible || document.hidden) return; const name = SHOT_SOUND[shot]; if (name) SOUNDS[name](snd.ctx.currentTime + 0.9); }
   function soundButton() {
@@ -169,16 +218,16 @@ function startIeum3D(canvas, THREE) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'ieum-snd';
     b.style.cssText = 'position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#1b3a8c;display:grid;place-items:center;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(23,33,63,.18)';
     const icon = (on) => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>' + (on ? '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M17 9l5 6M22 9l-5 6"/>') + '</svg>';
-    const paint = () => { b.innerHTML = icon(snd.on); b.setAttribute('aria-pressed', String(snd.on)); b.setAttribute('aria-label', snd.on ? '동물 소리 끄기' : '동물 소리 켜기'); };
+    const paint = () => { b.innerHTML = icon(snd.on); b.setAttribute('aria-pressed', String(snd.on)); b.setAttribute('aria-label', snd.on ? '소리 끄기' : '소리 켜기 (동물 소리·잔잔한 음악)'); };
     b.addEventListener('click', () => {
       snd.on = !snd.on;
       if (snd.on && !snd.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { snd.on = false; paint(); return; } snd.ctx = new AC(); snd.out = snd.ctx.createGain(); snd.out.gain.value = 0.18; snd.out.connect(snd.ctx.destination); }
-      if (snd.ctx) { if (snd.on) snd.ctx.resume(); else snd.ctx.suspend(); }
+      if (snd.ctx) { if (snd.on) { snd.ctx.resume(); startMusic(); } else snd.ctx.suspend(); }
       paint(); if (snd.on) playFor(lastShot);
     });
     paint(); host.appendChild(b); snd.btn = b;
   }
-  let lastShot = -1;
+  let lastShot = -1, lockShot = null;
   const SHOT = 5.5, BLEND = 1.6;
   const ease = (x) => x * x * (3 - 2 * x);
   const cp = V(0, 0, 0), ct = V(0, 0, 0);
@@ -201,10 +250,13 @@ function startIeum3D(canvas, THREE) {
     const ra = t * 0.5; rabbit.position.set(-2.2 + Math.cos(ra) * 0.9, Math.abs(Math.sin(t * 5)) * 0.4, 3.3 + Math.sin(ra) * 0.5); rabbit.rotation.y = Math.atan2(-0.5 * Math.cos(ra), -0.9 * Math.sin(ra));
     birds.forEach((b) => { const i = b.userData.i, q = t * 0.25 + i * 0.5; b.position.set(Math.cos(q) * (7 + i * 0.8), 6 + Math.sin(t + i) * 0.4, Math.sin(q) * (7 + i * 0.8)); b.rotation.y = -q; const f = Math.sin(t * 10 + i) * 0.7; b.userData.wl.rotation.x = f; b.userData.wr.rotation.x = -f; });
     clouds.forEach((c) => { const q = c.userData.a + t * 0.02; c.position.set(Math.cos(q) * 15, c.userData.h, Math.sin(q) * 15); });
-    if (words.slogan) { words.slogan.position.y = -0.2 + Math.sin(t * 1.4) * 0.06; words.slogan.rotation.z = Math.sin(t * 0.9) * 0.02; }
+    if (words.cloth) { const pa = words.cloth.geometry.attributes.position, base = words.cloth.userData.base; for (let i = 0; i < pa.count; i++) pa.array[i * 3 + 2] = base[i * 3 + 2] + Math.sin(t * 2.2 + base[i * 3] * 1.3) * 0.05; pa.needsUpdate = true; }
+    else if (words.slogan) { words.slogan.position.y = -0.2 + Math.sin(t * 1.4) * 0.06; words.slogan.rotation.z = Math.sin(t * 0.9) * 0.02; }
+    [words.title, words.slogan].forEach((g) => { const tm = g && g.children.find((c) => c.userData && c.userData.bounce); if (tm) tm.userData.chars.forEach((m, i) => { m.position.y = Math.max(0, Math.sin(t * 3 - i * 0.55)) * 0.18; }); });
     trees.forEach((tr, i) => { tr.rotation.z = Math.sin(t * 1.3 + i) * 0.03; });
     // 카메라
-    const n = shots.length, k = Math.floor(t / SHOT), local = t - k * SHOT;
+    const n = shots.length; let k = Math.floor(t / SHOT), local = t - k * SHOT;
+    if (lockShot !== null) { k = lockShot; local = 0; }
     const [p1, t1] = shots[k % n](t);
     if (local > SHOT - BLEND) { const [p2, t2] = shots[(k + 1) % n](t); const w = ease((local - (SHOT - BLEND)) / BLEND); p1.lerp(p2, w); t1.lerp(t2, w); }
     canvas.dataset.shot = String((local > SHOT - BLEND / 2 ? k + 1 : k) % n);
@@ -221,7 +273,7 @@ function startIeum3D(canvas, THREE) {
   function frame(now) { if (stopped) return; const dt = Math.min(0.05, (now - last) / 1000); last = now; if (visible && !document.hidden) { time += dt * speed; update(time); renderer.render(scene, cam); } raf = requestAnimationFrame(frame); }
   update(time); renderer.render(scene, cam); raf = requestAnimationFrame(frame);
   soundButton();
-  return { setTime: (s) => { time = s; update(time); renderer.render(scene, cam); }, stop: () => { stopped = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); renderer.dispose(); if (snd.btn) snd.btn.remove(); if (snd.ctx) snd.ctx.close(); } };
+  return { setTime: (s) => { time = s; update(time); renderer.render(scene, cam); }, setTextStyle: (nm) => { buildWords(nm); update(time); renderer.render(scene, cam); }, lockShot: (k) => { lockShot = k; }, stop: () => { stopped = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); renderer.dispose(); if (snd.btn) snd.btn.remove(); if (snd.timer) clearInterval(snd.timer); if (snd.ctx) snd.ctx.close(); } };
 }
 
 window.startIeum3D = startIeum3D;
