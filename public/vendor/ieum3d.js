@@ -145,6 +145,40 @@ function startIeum3D(canvas, THREE) {
     (t) => [V(Math.sin(t * 0.1) * 2, 17, 24), V(0, 0, 5.5)],                                   // 하늘에서 (글자가 읽히게 북쪽이 위)
     (t) => [V(Math.sin(t * 0.25) * 2, 7.4, 22), V(0, 0.4, 9.6)],                                                    // 이름 보기 (마지막)
   ];
+
+  // 동물 소리 (2026-12-06): 모두 브라우저에서 직접 합성(녹음 파일 없음). 기본 꺼짐, 오른쪽 위 버튼으로 켜기.
+  const snd = { ctx: null, out: null, on: false, btn: null };
+  function sndEnv(g, t0, a, peak, dur) { g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + a); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); }
+  function tone(type, t0, dur, f, peak, filt) { const c = snd.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; f(o.frequency, t0); let node = o;
+    if (filt) { const b = c.createBiquadFilter(); b.type = filt.type || 'bandpass'; b.Q.value = filt.q || 4; filt.f(b.frequency, t0); o.connect(b); node = b; }
+    node.connect(g); g.connect(snd.out); sndEnv(g, t0, Math.min(0.04, dur / 4), peak, dur); o.start(t0); o.stop(t0 + dur + 0.05); }
+  function noise(t0, dur, freq, peak) { const c = snd.ctx, len = Math.ceil(c.sampleRate * dur), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const src = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); src.buffer = buf; b.type = 'bandpass'; b.frequency.value = freq; b.Q.value = 1.2; src.connect(b); b.connect(g); g.connect(snd.out); sndEnv(g, t0, 0.005, peak, dur); src.start(t0); }
+  const SOUNDS = {
+    dog(t0) { [0, 0.28].forEach((d) => { tone('square', t0 + d, 0.16, (f, t) => { f.setValueAtTime(330, t); f.exponentialRampToValueAtTime(170, t + 0.14); }, 0.35, { f: (q, t) => { q.setValueAtTime(900, t); }, q: 2 }); noise(t0 + d, 0.09, 1400, 0.25); }); },
+    cat(t0) { tone('sawtooth', t0, 0.8, (f, t) => { f.setValueAtTime(430, t); f.linearRampToValueAtTime(720, t + 0.28); f.linearRampToValueAtTime(390, t + 0.8); }, 0.3, { f: (q, t) => { q.setValueAtTime(800, t); q.linearRampToValueAtTime(1600, t + 0.3); q.linearRampToValueAtTime(900, t + 0.8); }, q: 5 }); },
+    duck(t0) { [0, 0.34, 0.62].forEach((d) => tone('sawtooth', t0 + d, 0.17, (f, t) => { f.setValueAtTime(260, t); f.linearRampToValueAtTime(210, t + 0.17); }, 0.32, { f: (q, t) => { q.setValueAtTime(1150, t); }, q: 7 }));
+      [1.0, 1.15, 1.32].forEach((d) => tone('sine', t0 + d, 0.09, (f, t) => { f.setValueAtTime(2700, t); f.linearRampToValueAtTime(3300, t + 0.09); }, 0.12)); },
+    bird(t0) { [0, 0.16, 0.3].forEach((d) => tone('sine', t0 + d, 0.1, (f, t) => { f.setValueAtTime(3200, t); f.exponentialRampToValueAtTime(4400, t + 0.06); f.exponentialRampToValueAtTime(3600, t + 0.1); }, 0.07)); },
+  };
+  const SHOT_SOUND = { 1: 'dog', 2: 'cat', 3: 'duck', 4: 'bird' };
+  function playFor(shot) { if (!snd.on || !snd.ctx || !visible || document.hidden) return; const name = SHOT_SOUND[shot]; if (name) SOUNDS[name](snd.ctx.currentTime + 0.9); }
+  function soundButton() {
+    const host = canvas.parentNode; if (!host || host.querySelector('.ieum-snd')) return;
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ieum-snd';
+    b.style.cssText = 'position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#1b3a8c;display:grid;place-items:center;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(23,33,63,.18)';
+    const icon = (on) => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>' + (on ? '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M17 9l5 6M22 9l-5 6"/>') + '</svg>';
+    const paint = () => { b.innerHTML = icon(snd.on); b.setAttribute('aria-pressed', String(snd.on)); b.setAttribute('aria-label', snd.on ? '동물 소리 끄기' : '동물 소리 켜기'); };
+    b.addEventListener('click', () => {
+      snd.on = !snd.on;
+      if (snd.on && !snd.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { snd.on = false; paint(); return; } snd.ctx = new AC(); snd.out = snd.ctx.createGain(); snd.out.gain.value = 0.18; snd.out.connect(snd.ctx.destination); }
+      if (snd.ctx) { if (snd.on) snd.ctx.resume(); else snd.ctx.suspend(); }
+      paint(); if (snd.on) playFor(lastShot);
+    });
+    paint(); host.appendChild(b); snd.btn = b;
+  }
+  let lastShot = -1;
   const SHOT = 5.5, BLEND = 1.6;
   const ease = (x) => x * x * (3 - 2 * x);
   const cp = V(0, 0, 0), ct = V(0, 0, 0);
@@ -174,6 +208,7 @@ function startIeum3D(canvas, THREE) {
     const [p1, t1] = shots[k % n](t);
     if (local > SHOT - BLEND) { const [p2, t2] = shots[(k + 1) % n](t); const w = ease((local - (SHOT - BLEND)) / BLEND); p1.lerp(p2, w); t1.lerp(t2, w); }
     canvas.dataset.shot = String((local > SHOT - BLEND / 2 ? k + 1 : k) % n);
+    const curShot = +canvas.dataset.shot; if (curShot !== lastShot) { lastShot = curShot; playFor(curShot); }
     cp.copy(p1); ct.copy(t1); cam.position.copy(cp); cam.lookAt(ct);
   }
 
@@ -185,7 +220,8 @@ function startIeum3D(canvas, THREE) {
   const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; }); io.observe(canvas);
   function frame(now) { if (stopped) return; const dt = Math.min(0.05, (now - last) / 1000); last = now; if (visible && !document.hidden) { time += dt * speed; update(time); renderer.render(scene, cam); } raf = requestAnimationFrame(frame); }
   update(time); renderer.render(scene, cam); raf = requestAnimationFrame(frame);
-  return { setTime: (s) => { time = s; update(time); renderer.render(scene, cam); }, stop: () => { stopped = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); renderer.dispose(); } };
+  soundButton();
+  return { setTime: (s) => { time = s; update(time); renderer.render(scene, cam); }, stop: () => { stopped = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); renderer.dispose(); if (snd.btn) snd.btn.remove(); if (snd.ctx) snd.ctx.close(); } };
 }
 
 window.startIeum3D = startIeum3D;
