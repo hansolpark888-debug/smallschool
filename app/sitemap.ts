@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getSchools } from '@/lib/data';
 import { absUrl, areaPath } from '@/lib/seo';
 import { groupOf } from '@/lib/regions';
+import { LISTS } from '@/lib/lists';
 
 // 검색엔진용 사이트맵: 공개 화면 + 시·도별 목록 + 학교 상세
 
@@ -13,6 +14,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: absUrl('/'), changeFrequency: 'daily', priority: 1 },
     { url: absUrl('/schools'), changeFrequency: 'weekly', priority: 0.9 },
+    { url: absUrl('/news'), changeFrequency: 'daily', priority: 0.8 },
+    { url: absUrl('/stats'), changeFrequency: 'monthly', priority: 0.7 },
+    ...LISTS.map((l) => ({ url: absUrl(`/lists/${l.slug}`), changeFrequency: 'monthly' as const, priority: 0.7 })),
     { url: absUrl('/support'), changeFrequency: 'monthly', priority: 0.7 },
     { url: absUrl('/about'), changeFrequency: 'yearly', priority: 0.3 },
     { url: absUrl('/privacy'), changeFrequency: 'yearly', priority: 0.1 },

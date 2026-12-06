@@ -1063,3 +1063,11 @@ a { color: var(--navy); }
 /* 학교 홍보 자료 */
 .promo-img { display: block; width: 100%; max-width: 480px; height: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 6px 0 10px; }
 .code { white-space: pre-wrap; word-break: break-all; font-size: .75rem; background: var(--surface-2); padding: 12px; border-radius: var(--radius-s); }
+
+/* 통계 막대 */
+.bars { display: flex; flex-direction: column; gap: 8px; }
+.bar-row { display: grid; grid-template-columns: 5.5em 1fr auto; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-size: .875rem; }
+.bar { height: 12px; background: var(--surface-2); border-radius: 6px; overflow: hidden; display: block; }
+.bar i { display: block; height: 100%; background: #1b3a8c; border-radius: 6px; }
+.bar-v { color: var(--fg-2); white-space: nowrap; }
+a.bar-row:hover .bar i { background: #ffc933; }
