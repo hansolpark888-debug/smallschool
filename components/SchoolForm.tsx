@@ -194,6 +194,11 @@ export default function SchoolForm(props: Props) {
             <button type="button" className="btn ghost small" id="r-prog-add" disabled={d.programs.length >= 5} onClick={() => set({ programs: [...d.programs, { title: '', desc: '' }] })}>프로그램 추가</button>{err('programs')}
           </div>
         </fieldset>
+        <fieldset><legend>대표 홍보영상 (선택)</legend>
+          <p className="meta">유튜브 주소 하나만 받아요. 영상·사진 파일은 올리지 않습니다. 학교가 공개하고 공유할 권한이 있는 영상만 넣어 주세요. 학생 얼굴이 나오면 보호자 동의를 확인해 주세요.</p>
+          {text('youtube_title', '영상 제목', { maxLength: 60, placeholder: '예: 우리 학교를 소개합니다' })}
+          {text('youtube_url', '유튜브 주소', { type: 'url', placeholder: 'https://youtu.be/…', hint: '지우고 제출하면 영상이 내려갑니다. 승인되면 학교 화면과 소식에 올라가요.' })}
+        </fieldset>
         <fieldset><legend>생활·상담 안내</legend>
           {area('care', '돌봄·방과후')}
           {area('transport', '통학', '통학버스, 대중교통 등')}

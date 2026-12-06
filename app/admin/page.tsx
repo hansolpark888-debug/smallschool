@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import AutoDraftAdmin from '@/components/AutoDraftAdmin';
 import ReviewPanel from '@/components/ReviewPanel';
+import NewsAdmin from '@/components/NewsAdmin';
 import { getSessionUser } from '@/lib/supabase/server';
 import type { AutoDraft, SchoolPayload, Submission } from '@/lib/types';
 
@@ -13,7 +14,7 @@ const FIELDS: [keyof SchoolPayload, string][] = [
   ['name', '학교명'], ['region_sido', '권역'], ['region_sigungu', '시·군·구'], ['type', '유형'], ['official_phone', '대표 번호'], ['website', '홈페이지'],
   ['total_students', '전체 학생'], ['total_classes', '학급 수'], ['grades', '학년별 학생'], ['data_as_of', '기준일'], ['tags', '교육 분야'],
   ['slogan', '한 줄 소개'], ['intro', '학교 소개'], ['programs', '대표 프로그램'], ['care', '돌봄'], ['transport', '통학'], ['catchment', '학구·전입'],
-  ['consultation', '상담 방법'], ['submitter_role', '작성자 직위']
+  ['consultation', '상담 방법'], ['youtube_title', '영상 제목'], ['youtube_url', '유튜브 주소'], ['submitter_role', '작성자 직위']
 ];
 
 function show(v: unknown): string {
@@ -37,6 +38,7 @@ function currentAsPayload(r: any): Partial<Record<keyof SchoolPayload, unknown>>
     total_students: ov.total_students ?? r.total_students, total_classes: ov.total_classes ?? r.total_classes, grades, data_as_of: r.data_as_of,
     tags: p.education_tags, slogan: p.slogan, intro: p.introduction, programs: p.programs, care: p.care, transport: p.transport,
     catchment: p.catchment_policy, consultation: p.consultation_guide, submitter_role: null,
+    youtube_url: r.youtube_id ? `https://youtu.be/${r.youtube_id}` : null, youtube_title: r.youtube_title,
     _public: { total_students: r.total_students, total_classes: r.total_classes, grades: pubGrades }
   } as any;
 }
@@ -60,6 +62,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const { data: webSchools } = await sb.from('schools').select('id, name, website, school_profiles(school_edited_at)').not('website', 'is', null).order('name');
   const { data: drafts } = await sb.from('school_auto_drafts').select('*');
   const draftBy = new Map(((drafts || []) as AutoDraft[]).map((d) => [d.school_id, d]));
+  const { data: newsRows } = await sb.from('school_news').select('id, kind, title, is_public, created_at, school_id, schools(name, youtube_id)').order('created_at', { ascending: false }).limit(30);
   const { data: logs } = await sb.from('audit_logs').select('id, action, target_table, target_id, at').order('at', { ascending: false }).limit(20);
 
   return (
@@ -94,6 +97,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           </section>
         );
       }) : <p className="meta">해당하는 제출이 없습니다.</p>}
+      <section className="section" id="news"><h2>학교 소식·영상</h2>
+        <p className="meta">학교 수정을 승인하면 소식과 2주 무료 홍보(선한 광고)가 저절로 생깁니다. 신고가 들어온 소식은 숨기고, 영상은 내릴 수 있어요.</p>
+        {newsRows?.length ? <ul className="plain-list">{(newsRows as any[]).map((n) => <NewsAdmin key={n.id} n={{ id: n.id, title: n.title, kind: n.kind, is_public: n.is_public, created_at: n.created_at, school_id: n.school_id, school: n.schools?.name || '', hasVideo: !!n.schools?.youtube_id }} />)}</ul> : <p className="meta">아직 소식이 없습니다. (소식 표가 없으면 supabase/migrations/0007_news.sql 을 먼저 실행해 주세요.)</p>}
+      </section>
       <section className="section" id="auto"><h2>학교 홈페이지 자동 초안</h2>
         <p className="meta">학교 홈페이지의 공개 페이지(학교소개·특색교육·교육활동 등)만 읽어 소개 초안을 만듭니다. robots.txt 가 막은 곳은 열지 않고, 학교당 최대 6쪽을 1초 이상 간격으로 읽습니다. 원문은 저장하지 않고 출처 주소와 수집일만 남깁니다. 공개 전에 내용과 홈페이지 이용약관을 확인해 주세요. 공개하면 학교가 직접 고친 적 없는 학교에만 &quot;자동 작성 초안&quot; 표시와 함께 보입니다.</p>
         {(webSchools || []).length ? (webSchools || []).map((w: any) => (

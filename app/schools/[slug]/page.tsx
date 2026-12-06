@@ -14,6 +14,7 @@ import SchoolComments from '@/components/SchoolComments';
 import { isDemoMode } from '@/lib/config';
 import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
 import ShareBox from '@/components/ShareBox';
+import YouTube from '@/components/YouTube';
 import { absUrl, areaPath, jsonLdString, schoolDescription, schoolJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -60,6 +61,12 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
       {s.programs && s.programs.length ? (
         <section className="section"><h2>대표 프로그램</h2>
           <div className="programs">{s.programs.map((p, i) => <div className="program" key={i}><b>{p.title}</b><p>{p.desc}</p></div>)}</div>
+        </section>) : null}
+
+      {s.youtube_id ? (
+        <section className="section"><h2>학교 영상</h2>
+          <YouTube id={s.youtube_id} title={s.youtube_title || `${s.name} 홍보영상`} />
+          <p className="meta">학교가 등록한 유튜브 영상이에요. 문제가 있는 영상은 <a href={`mailto:azage@naver.com?subject=${encodeURIComponent(`[작은학교 이음] 영상 신고: ${s.name}`)}`}>메일로 알려 주세요</a>. 확인 후 내립니다.</p>
         </section>) : null}
 
       <section className="section"><h2>학생·학급 현황</h2>
