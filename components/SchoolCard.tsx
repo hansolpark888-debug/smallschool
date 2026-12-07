@@ -26,7 +26,7 @@ export default function SchoolCard({ s, hits, km }: { s: School; hits?: string[]
       <div className="tags">{s.tags.map((t) => <span className="tag" key={t}>{t}</span>)}</div>
       {s.special_programs?.length ? <p className="special-line"><b>특색</b>{s.special_programs[0].title}</p> : null}
       {hits ? <p className="match">{hits.length ? '나의 조건과 맞는 항목: ' + hits.join(', ') : '나의 조건과 맞는 항목 없음'}</p> : null}
-      <p className="meta">기준일 {fmtDate(s.data_as_of)} · {s.source}{s.school_edited_at ? ' · 학교 수정 반영' : ''}</p>
+      {s.school_edited_at ? <p className="meta">학교가 고친 정보 반영</p> : null}
     </article>
   );
 }

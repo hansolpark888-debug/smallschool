@@ -25,7 +25,7 @@ export default async function StatsPage() {
   return (
     <>
       <h1>전국 작은학교 통계</h1>
-      <p className="meta">전교생 {REAL_META.max_students}명 이하 초등학교(분교 포함) · 학교알리미 {REAL_META.year} 공시 · 학교가 고친 학생 수가 있으면 그 값을 씀</p>
+      <p className="meta">전교생 {REAL_META.max_students}명 이하 초등학교(분교 포함) · {REAL_META.year}년 기준</p>
       <dl className="hero-stats home-stats">
         <div><dt>작은 초등학교</dt><dd>{all.length.toLocaleString('ko-KR')}<small>곳</small></dd></div>
         <div><dt>학생</dt><dd>{total.toLocaleString('ko-KR')}<small>명</small></dd></div>

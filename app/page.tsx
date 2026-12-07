@@ -59,7 +59,7 @@ export default async function Home() {
           <div><dt>학생</dt><dd>{total.toLocaleString('ko-KR')}<small>명</small></dd></div>
           <div><dt>지원 정책<small> 전국</small></dt><dd>{policies.length}<small>건</small></dd></div>
         </dl>
-        <p className="meta">{isDemoMode && useSampleSchools ? '가상 예시' : `학교알리미 ${REAL_META.year} 공시 · 학생 ${REAL_META.max_students}명 이하`}</p>
+        <p className="meta">{isDemoMode && useSampleSchools ? '가상 예시' : `전교생 ${REAL_META.max_students}명 이하`}</p>
       </section>
       <section className="section"><h2>지역으로 찾기</h2>
         <div className="area-list">{Object.keys(AREAS).filter((a) => counts[a]).map((a) => {
