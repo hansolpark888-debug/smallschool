@@ -1164,3 +1164,12 @@ a.bar-row:hover .bar i { background: #ffc933; }
 /* 학교 응원 점수(SchoolCheer): 응원 한마디 자리 (2026-12-07) */
 .cheer-score { font-size: 1.05rem; margin: 0; }
 .cheer-score strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+
+/* v-plate (2026-12-07): 상단 로고 = 남색 이름표 (두 고리 + '작은학교 이음' 글자까지 그림) */
+.brand.brand { gap: 0; line-height: 0; border-radius: 999px; }
+.brand-plate { display: block; height: 36px; width: auto; }
+.brand-plate .bp-bg { fill: #1b3a8c; }
+.brand-plate .bp-gap { stroke: #1b3a8c; }
+:root[data-theme="dark"] .brand-plate .bp-bg { fill: #2b55c4; }
+:root[data-theme="dark"] .brand-plate .bp-gap { stroke: #2b55c4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-plate .bp-bg { fill: #2b55c4; } :root:not([data-theme="light"]) .brand-plate .bp-gap { stroke: #2b55c4; } }
