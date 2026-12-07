@@ -134,6 +134,15 @@ export function enrich(data, { care, clubs, special, homepage, image, specialTag
       }
       s.overrides = pub; s.school_edited_at = o.edited_at;
       if (o.note) s.school_note = o.note; else delete s.school_note;
+      // 학교가 알려 준 특색교육: 자동 분석 분야·특색 대신 씀(공시 돌봄은 유지)
+      if (o.tags) {
+        const keep = tags.has('돌봄') ? { '돌봄': basis['돌봄'] } : {};
+        tags.clear(); for (const k of Object.keys(basis)) delete basis[k];
+        for (const t of o.tags) { tags.add(t.tag); basis[t.tag] = `${o.source}: "${t.evidence}" (${o.edited_at} 확인)`; }
+        for (const [k, v] of Object.entries(keep)) { tags.add(k); basis[k] = v; }
+      }
+      if (o.special_programs) { s.special_programs = o.special_programs; delete s.auto_highlights; }
+      if (o.activities) s.activities = o.activities;
     }
     s.tags = [...tags];
     s.tag_basis = basis;
