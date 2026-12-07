@@ -120,9 +120,37 @@ export const getPolicies = cache(async (): Promise<Policy[]> => {
   return [...POLICIES, ...((data || []) as Policy[]).filter((p) => !ids.has(p.id))];
 });
 
-export function policiesFor(all: Policy[], s: Pick<School, 'region_sido' | 'region_sigungu'>) {
-  // '전역'은 전남광주 전역 정책이라 광주·전남 학교에만 붙임. '전국' 공통 제도는 학교마다 해당 여부가 달라 학교 화면에는 붙이지 않고 정책 화면에서 보여 줌
-  return all.filter((p) => (p.area === '전역' && isJeonnamGwangju(s.region_sido)) || (p.area === s.region_sido && (!p.sigungu || p.sigungu === s.region_sigungu)));
+export type PolicyFit = 'school' | 'region' | 'check' | 'not';
+export interface PolicyMatch { policy: Policy; fit: PolicyFit; note: string }
+
+/** 학교 하나에 대한 정책 해당 여부.
+ *  school = 공식 명단 등에 이 학교가 있음 / region = 이 지역에 사는 가족이면 받을 수 있음(조건은 정책마다)
+ *  check = 학교 명단이 있지만 다 확인하지 못함(이 학교는 명단에 안 보임) / not = 명단·대상 시군에 없음 */
+export function policyMatches(all: Policy[], s: Pick<School, 'id' | 'region_sido' | 'region_sigungu'>): PolicyMatch[] {
+  const key = `${s.region_sido}|${s.region_sigungu}`;
+  const out: PolicyMatch[] = [];
+  for (const p of all) {
+    // '전국' 공통 제도는 대상 시·군 명단(sigungu_list)이 있을 때만 그 시·군 학교에 붙임
+    const inArea = p.area === '전국'
+      ? false
+      : (p.area === '전역' && isJeonnamGwangju(s.region_sido)) || (p.area === s.region_sido && (!p.sigungu || p.sigungu === s.region_sigungu));
+    if (p.sigungu_list) {
+      if (p.sigungu_list.includes(key)) out.push({ policy: p, fit: 'region', note: '' });
+      else if (inArea) out.push({ policy: p, fit: 'not', note: `대상 시·군에 ${s.region_sigungu}이 없어요` });
+      continue;
+    }
+    if (!inArea) continue;
+    if (p.schools) {
+      if (s.id in p.schools) out.push({ policy: p, fit: 'school', note: p.schools[s.id] });
+      else out.push({ policy: p, fit: p.school_list?.complete ? 'not' : 'check', note: p.school_list?.label || '' });
+    } else out.push({ policy: p, fit: 'region', note: '' });
+  }
+  return out;
+}
+
+/** 이 학교에 해당하거나 확인해 볼 만한 정책 (명단 밖 'not' 제외) */
+export function policiesFor(all: Policy[], s: Pick<School, 'id' | 'region_sido' | 'region_sigungu'>) {
+  return policyMatches(all, s).filter((m) => m.fit !== 'not').map((m) => m.policy);
 }
 
 export async function getMySubmissions(): Promise<Submission[]> {
