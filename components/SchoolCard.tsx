@@ -5,13 +5,15 @@ import { SchoolBadge } from './Badge';
 import FavButton from './FavButton';
 import { sidoLabel } from '@/lib/regions';
 import { fmtKm } from '@/lib/geo';
+import SchoolArt from './SchoolArt';
 
 export default function SchoolCard({ s, hits, km }: { s: School; hits?: string[] | null; km?: number }) {
   const pc = perClass(s);
   return (
     <article className="card">
       <div className="card-head">
-        <div className="stack" style={{ gap: 4 }}>
+        <SchoolArt s={s} variant="thumb" />
+        <div className="stack" style={{ gap: 4, flex: 1, minWidth: 0 }}>
           <div className="row" style={{ gap: 6 }}><SchoolBadge s={s} /><span className="meta">{s.region_sigungu} <span className="area">{sidoLabel(s.region_sido)}</span> · {s.type}</span></div>
           <Link className="card-title" href={`/schools/${s.slug}`}>{s.name}</Link>
           {km != null ? <span className="km">내 위치에서 약 {fmtKm(km)} <span className="meta">(직선거리)</span></span> : null}

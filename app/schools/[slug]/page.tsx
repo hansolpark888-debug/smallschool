@@ -14,6 +14,7 @@ import SchoolComments from '@/components/SchoolComments';
 import { isDemoMode } from '@/lib/config';
 import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
 import ShareBox from '@/components/ShareBox';
+import SchoolArt from '@/components/SchoolArt';
 import { absUrl, areaPath, jsonLdString, schoolDescription, schoolJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -51,6 +52,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         <div className="row"><SchoolBadge s={s} /><span className="meta">{s.region_sigungu} <span className="area">{sidoLabel(s.region_sido)}</span> · {s.type}</span></div>
         <div className="card-head"><h1>{s.name}</h1><FavButton slug={s.slug} name={s.name} /></div>
         {s.slogan ? <p className="slogan">{s.slogan}</p> : null}
+        <SchoolArt s={s} variant="hero" />
         {isSample ? <p className="meta warn-text">가상 예시 학교 · 연락처 연결 안 됨</p> : null}
         {s.verification_status === 'school_submitted' ? <p className="meta">학교 제출 정보(관리자 승인)</p> : null}
         {isSample ? null : <ShareBox name={s.name} url={absUrl(`/schools/${s.slug}`)} />}
