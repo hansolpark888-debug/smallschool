@@ -12,7 +12,7 @@ const GAMES: Record<string, { max: number; rate: number }> = {
   bak: { max: 40000, rate: 1 }, // 운동회 박 터뜨리기 /games/bak (잘한 판 2,000~3,000점)
   star: { max: 20000, rate: 1 }, // 별빛 잇기 /games/star (보통 판 2,000~3,000점, 아주 잘하면 5,000~7,000)
 };
-const CHEER_MAX = 6000; // 한 판으로 너무 많이 쌓이지 않게 (DB 한도 40000 보다 작게)
+const CHEER_MAX = 10000; // 한 판으로 너무 많이 쌓이지 않게 (DB 한도 40000 보다 작게)
 type Row = { key: string; plays: number; score: number };
 const SCHOOLS = new Map((LIST as [string, string, string, string][]).map(([slug, name, sido, sg]) => [slug, { name, sido, sg }]));
 const SIDOS = SIDO_ORDER.map((s) => (s === '광주권' || s === '전남권' ? JN : s));
