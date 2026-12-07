@@ -3,12 +3,16 @@ import { SIDO_ORDER, JN } from '@/lib/regions';
 import LIST from '@/data/game-schools.json';
 
 // 작은학교 게임 공용 순위 (2026-12-07): 이번 주 지역 대항전·학교 응원. 모든 게임 점수를 그대로 합산, 합계만 저장(이름·IP 저장 안 함).
-// 새 게임을 붙일 때: 아래 GAMES 에 '게임 이름: 한 판 최고 점수(이보다 크면 안 받음)'를 넣고, 게임 끝 화면에서 public/games/board.js 를 씁니다.
-const GAMES: Record<string, number> = {
-  bus: 40000, // 통학버스 /game
-  hop: 60000, // 폴짝 등굣길 /games/hop (끝없이 이어지는 판, 연속 딱 점수가 커져서 넉넉히)
-  bak: 40000, // 운동회 박 터뜨리기 /games/bak
+// 새 게임을 붙일 때: 아래 GAMES 에 '게임 이름: { max: 한 판 최고 점수(이보다 크면 안 받음), rate: 응원 점수 배율 }'을 넣고,
+// public/games/board.js 의 RATE 에도 같은 배율을 적은 뒤, 게임 끝 화면에서 board.js 를 씁니다.
+// 응원 점수 = 게임 점수 × rate (한 판에 CHEER_MAX 까지). 게임마다 점수 크기가 달라서, 잘한 한 판이 어느 게임이든 비슷하게(약 2,000~3,000) 쌓이도록 맞춤.
+const GAMES: Record<string, { max: number; rate: number }> = {
+  bus: { max: 40000, rate: 1 }, // 통학버스 /game (60초, 잘한 판 2,000~3,000점)
+  hop: { max: 60000, rate: 2 }, // 폴짝 등굣길 /games/hop (끝없는 판, 잘한 판 1,000~1,500점)
+  bak: { max: 40000, rate: 1 }, // 운동회 박 터뜨리기 /games/bak (잘한 판 2,000~3,000점)
+  star: { max: 20000, rate: 2 }, // 별빛 잇기 /games/star (잘한 판 1,000~1,500점)
 };
+const CHEER_MAX = 6000; // 한 판으로 너무 많이 쌓이지 않게 (DB 한도 40000 보다 작게)
 type Row = { key: string; plays: number; score: number };
 const SCHOOLS = new Map((LIST as [string, string, string, string][]).map(([slug, name, sido, sg]) => [slug, { name, sido, sg }]));
 const SIDOS = SIDO_ORDER.map((s) => (s === '광주권' || s === '전남권' ? JN : s));
@@ -39,18 +43,19 @@ export async function POST(req: Request) {
   let body: { game?: unknown; score?: unknown; sido?: unknown; school?: unknown } = {};
   try { body = JSON.parse(await req.text()); } catch { return Response.json({ ok: false, why: 'bad' }, { status: 400 }); }
   const game = typeof body.game === 'string' ? body.game : 'bus';
-  const max = GAMES[game];
+  const g = GAMES[game];
   const score = typeof body.score === 'number' && Number.isInteger(body.score) ? body.score : -1;
   const sido = typeof body.sido === 'string' && SIDOS.includes(body.sido) ? body.sido : '';
   const school = typeof body.school === 'string' && SCHOOLS.has(body.school) ? body.school : null;
-  if (!max || score < 0 || score > max || !sido) return Response.json({ ok: false, why: 'bad' }, { status: 400 });
+  if (!g || score < 0 || score > g.max || !sido) return Response.json({ ok: false, why: 'bad' }, { status: 400 });
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'x';
   const now = Date.now(), last = recent.get(ip) || 0;
   if (now - last < 12000) return Response.json({ ok: false, why: 'fast' }, { status: 429 });
   recent.set(ip, now); if (recent.size > 5000) recent.clear();
   const sb = await supabaseServer();
   if (!sb) return Response.json({ ok: false, why: 'off' }, { status: 503 });
-  const { data, error } = await sb.rpc('submit_game', { p_score: score, p_sido: sido, p_slug: school });
+  const cheer = Math.min(CHEER_MAX, Math.round(score * g.rate));
+  const { data, error } = await sb.rpc('submit_game', { p_score: cheer, p_sido: sido, p_slug: school });
   if (error) return Response.json({ ok: false, why: 'off' }, { status: 503 });
-  return Response.json({ ok: data === 'ok', why: data, added: score });
+  return Response.json({ ok: data === 'ok', why: data, added: cheer });
 }
