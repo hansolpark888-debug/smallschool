@@ -48,6 +48,7 @@ export interface School {
   support_note?: string; // 농산어촌유학 생활공간·주거지원 요약(교육청 명단·보도)
   activities?: string[]; // 홈페이지에서 찾은 활동 낱말(승마·요트·오케스트라 등)
   intro_title?: string; // 소개글 한 줄 제목
+  intro_source?: string; // 소개글 근거 설명
   special_programs?: { title: string; detail?: string; url: string; kind: 'image' | 'html' }[]; // 홈페이지 특색교육(자동 추출)
   auto_highlights?: { text: string; url: string }[];           // 홈페이지에서 자동 추출한 특색 문장
   homepage_collected_at?: string | null;
@@ -56,6 +57,7 @@ export interface School {
   youtube_title?: string | null;
   promotion_until?: string | null; // 선한 광고 종료 시각
   last_verified_at?: string | null;
+  art?: 'city' | 'town' | 'village' | 'mountain' | 'fishing' | 'island' | 'common'; // 목록용: 학교 유형 그림 종류(lib/school-art.ts)
 }
 
 export interface PolicySource { title: string; publisher: string; date: string; url: string }

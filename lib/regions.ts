@@ -12,9 +12,11 @@ export const isJeonnamGwangju = (s: string) => s === JN || JN_PARTS.includes(s);
 /** 화면용 묶음: 광주권·전남권 → 전남광주 */
 export const groupOf = (s: string) => (JN_PARTS.includes(s) ? JN : s);
 /** 화면용 지역 목록(전남광주 하나로, 광주 구 다음 전남 시군) */
-export const AREAS: Record<string, string[]> = Object.fromEntries(
-  Object.entries(R).flatMap(([k, v]) => (k === '광주권' ? [[JN, [...v, ...R['전남권']]]] : k === '전남권' ? [] : [[k, v]]))
-);
+// 순서: 서울 다음 2번째가 전남광주(전남광주통합특별시, 사용자 요청 2026-12-06), 나머지는 행정 순서
+export const AREAS: Record<string, string[]> = Object.fromEntries([
+  ['서울', R['서울']], [JN, [...R['광주권'], ...R['전남권']]],
+  ...Object.entries(R).filter(([k]) => !['서울', '광주권', '전남권'].includes(k))
+]);
 export const SIDO_ORDER = Object.keys(AREAS);
 /** 화면 이름: 광주권·전남권도 '전남광주' */
 export const sidoLabel = (s: string) => groupOf(s);

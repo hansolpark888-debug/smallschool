@@ -1,11 +1,12 @@
-// lib/sample-data.ts → supabase/seed-policies.sql, supabase/seed-sample-schools.sql
+// data/policies.json·lib/sample-data.ts → supabase/seed-policies.sql, supabase/seed-sample-schools.sql
 // 실행: npm run seed:sql   (Node 22.18 이상: TypeScript 파일을 바로 읽습니다)
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync as readText } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { POLICIES, SAMPLE_SCHOOLS } = await import(pathToFileURL(path.join(root, 'lib/sample-data.ts')).href);
+const { SAMPLE_SCHOOLS } = await import(pathToFileURL(path.join(root, 'lib/sample-data.ts')).href);
+const POLICIES = JSON.parse(readText(path.join(root, 'data/policies.json'), 'utf8'));
 
 const q = (v) => (v === null || v === undefined || v === '' ? 'null' : `'${String(v).replace(/'/g, "''")}'`);
 const n = (v) => (v === null || v === undefined || v === '' ? 'null' : Number(v));
