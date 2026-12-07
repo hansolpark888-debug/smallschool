@@ -9,8 +9,7 @@
 (() => {
   if (window.IeumBoard) return;
   // 응원 점수 배율: app/api/game/route.ts 의 GAMES rate 와 같아야 함 (서버가 최종 계산). 잘한 한 판이 어느 게임이든 비슷하게 쌓이도록.
-  const RATE = { bus: 1, hop: 2, bak: 1, star: 2 }, CHEER_MAX = 6000;
-  const NAMES = { bus: '통학버스', hop: '폴짝 등굣길', bak: '박 터뜨리기', star: '별빛 잇기' };
+  const RATE = { bus: 1, hop: 2, bak: 1, star: 1 }, CHEER_MAX = 10000;
   const cheerOf = (game, score) => Math.min(CHEER_MAX, Math.round(score * (RATE[game] || 1)));
   const SIDOS = ['서울', '전남광주', '부산', '대구', '인천', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '경북', '경남', '제주'];
   const CSS = `
@@ -20,6 +19,11 @@
 .ib-fld{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:700;font-size:14px;color:#4a5578}
 .ib-fld span{flex:none;width:76px}
 .ib-fld select,.ib-fld input{flex:1;min-width:0;font-weight:700;font-size:16px;font-family:inherit;padding:10px;border-radius:12px;border:2px solid #dcebff;background:#fff;color:#1b3a8c;min-height:44px}
+.ib [hidden]{display:none!important}
+.ib-sch{background:#fff8de;border-radius:14px;padding:10px 12px;margin-top:10px;display:flex;align-items:center;gap:8px;font-size:14px;color:#4a5578;font-weight:700}
+.ib-sch b{flex:1;min-width:0;color:#1b3a8c;font-size:16px;font-weight:900;line-height:1.25}
+.ib-sch b small{display:block;font-size:12px;color:#6a7493;font-weight:700}
+.ib-sch button{flex:none;border:0;background:none;color:#4a5578;font-weight:700;font-size:13px;font-family:inherit;text-decoration:underline;cursor:pointer;padding:8px 2px;min-height:44px}
 .ib-give{display:block;width:100%;border:0;border-radius:18px;background:#ffd45c;color:#1b3a8c;font-weight:900;font-size:18px;font-family:inherit;padding:16px;margin-top:12px;box-shadow:0 5px 0 #d9a520;cursor:pointer}
 .ib-give:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a520}
 .ib-give[disabled]{opacity:.6}
@@ -54,15 +58,16 @@
       <h2>이번 주 다 같이 겨루기</h2>
       <p class="ib-sub">통학버스·폴짝 등굣길·박 터뜨리기·별빛 잇기, 네 게임 점수가 모두 응원 점수로 모여요</p>
       <label class="ib-fld"><span>우리 지역</span><select aria-label="우리 지역"><option value="">고르기</option>${SIDOS.map((s) => `<option>${s}</option>`).join('')}</select></label>
-      <label class="ib-fld"><span>응원할 학교</span><input list="${uid}" autocomplete="off" placeholder="학교 이름을 적어 보세요"></label>
+      <div class="ib-sch" hidden><span>응원할 학교</span><b></b><button type="button">다른 학교</button></div>
+      <label class="ib-fld ib-schin"><span>응원할 학교</span><input list="${uid}" autocomplete="off" spellcheck="false" placeholder="학교 이름 적기 (안 적어도 돼요)"></label>
       <datalist id="${uid}"></datalist>
       <button class="ib-give" type="button">내 점수 보태기</button>
       <div class="ib-msg" aria-live="polite"></div>
       <div class="ib-tabs"><button class="on" data-t="r" type="button">지역 대항전</button><button data-t="s" type="button">학교 응원 순위</button></div>
       <ul class="ib-rank"><li><span>순위를 불러오는 중…</span></li></ul>
-      <p class="ib-note">이번 주(월요일부터) 네 게임에서 보탠 응원 점수의 합계예요. 게임마다 점수 크기가 달라서 폴짝·별빛은 2배로 쳐요(한 판 최대 6,000점). 이름, 연락처, 기기 정보는 저장하지 않아요.</p></div>`;
+      <p class="ib-note">이번 주(월요일부터) 네 게임에서 보탠 응원 점수의 합계예요. 게임마다 점수 크기가 달라서 폴짝은 2배로 쳐요(한 판 최대 10,000점). 이름, 연락처, 기기 정보는 저장하지 않아요.</p></div>`;
     const q = (s) => root.querySelector(s);
-    const sel = q('select'), inp = q('input'), give = q('.ib-give'), msg = q('.ib-msg'), rank = q('.ib-rank'), dl = q('datalist');
+    const sel = q('select'), inp = q('input'), sch = q('.ib-sch'), schIn = q('.ib-schin'), give = q('.ib-give'), msg = q('.ib-msg'), rank = q('.ib-rank'), dl = q('datalist');
     const S = { score: 0, gave: false, tab: 'r', data: null };
     const picked = () => { const v = inp.value.trim(); if (!v) return null; if (byLabel.has(v)) return byLabel.get(v); const hit = (list || []).filter((r) => r[1] === v || r[1].replace(/등학교$/, '') === v.replace(/등학교$/, '')); return hit.length === 1 ? hit[0][0] : undefined; };
     async function load() {
@@ -94,14 +99,21 @@
         else { give.disabled = false; msg.textContent = j.why === 'fast' ? '조금 있다가 다시 눌러 주세요.' : '지금은 보탤 수 없어요. 잠시 뒤 다시 해 주세요.'; } }
       catch (e) { give.disabled = false; msg.textContent = '연결이 안 돼요. 잠시 뒤 다시 해 주세요.'; }
     });
-    sel.addEventListener('change', load); inp.addEventListener('change', load);
+    // 응원할 학교: 오늘 게임의 학교(또는 학교 화면에서 고른 학교)를 고정 글로 보여 주고, '다른 학교'를 눌러야 입력칸이 열림
+    function showSchool() {
+      const id = picked(), row = id && (list || []).find((r) => r[0] === id);
+      if (row) { sch.querySelector('b').innerHTML = `${esc(row[1])}<small>${esc(row[2])} ${esc(row[3])}</small>`; sch.hidden = false; schIn.hidden = true; }
+      else { sch.hidden = true; schIn.hidden = false; }
+    }
+    sch.querySelector('button').addEventListener('click', () => { inp.value = ''; sch.hidden = true; schIn.hidden = false; inp.focus(); load(); });
+    sel.addEventListener('change', load); inp.addEventListener('change', () => { if (picked()) showSchool(); load(); });
     root.querySelectorAll('.ib-tabs button').forEach((b) => b.addEventListener('click', () => { S.tab = b.dataset.t; render(); }));
     return {
       show(score, school) {
-        S.score = Math.max(0, Math.round(score || 0)); S.gave = false; msg.textContent = ''; give.disabled = false; const c = cheerOf(game, S.score); give.textContent = `응원 점수 ${n(c)}점 보태기`; msg.textContent = c !== S.score ? `${NAMES[game] || '이 게임'} ${n(S.score)}점 → 응원 점수 ${n(c)}점` : '';
+        S.score = Math.max(0, Math.round(score || 0)); S.gave = false; msg.textContent = ''; give.disabled = false; const c = cheerOf(game, S.score); give.textContent = `응원 점수 ${n(c)}점 보태기`; 
         const saved = ls('ieum-game-sido') || ls('ieum-bus-sido'); if (saved && SIDOS.includes(saved)) sel.value = saved;
         if (school && school.name) inp.value = `${school.name} · ${sidoOf(school.sido)} ${school.sg}`;
-        loadList().then(() => { const c = cheerRow(); if (c) inp.value = label(c); if (!dl.children.length) dl.innerHTML = list.map((r) => `<option value="${esc(label(r))}"></option>`).join(''); load(); });
+        loadList().then(() => { const c = cheerRow(); if (c) inp.value = label(c); if (!dl.children.length) dl.innerHTML = list.map((r) => `<option value="${esc(label(r))}"></option>`).join(''); showSchool(); load(); });
       },
     };
   }
