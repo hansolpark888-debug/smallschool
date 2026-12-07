@@ -1121,8 +1121,6 @@ a.bar-row:hover .bar i { background: #ffc933; }
 
 
 /* 게임 탭(하단 메뉴 6칸)·게임 모음 화면 /games (2026-12-07) */
-.tabbar { grid-template-columns: repeat(6, 1fr); }
-.tabbar::before { width: calc((100% - 8px) / 6); }
 .games-page h1 { margin: 4px 0 6px; }
 .games-sub { color: var(--fg-2, #4a5578); margin: 0 0 16px; }
 .games-list { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }

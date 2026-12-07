@@ -4,7 +4,7 @@ import Dots from '@/components/Dots';
 import { notFound } from 'next/navigation';
 import { SchoolBadge } from '@/components/Badge';
 import CopyButton from '@/components/CopyButton';
-import SchoolCheer from '@/components/SchoolCheer';
+import { SchoolSummary, TransferSteps, AskList, StickyActions } from '@/components/SchoolGuide';
 import FavButton from '@/components/FavButton';
 import AutoDraftView from '@/components/AutoDraftView';
 import { getAutoDraft, getPolicies, getSchool, policyMatches } from '@/lib/data';
@@ -58,9 +58,21 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         {s.slogan ? <p className="slogan">{s.slogan}</p> : null}
         {isSample ? <p className="meta warn-text">가상 예시 학교 · 연락처 연결 안 됨</p> : null}
         {s.verification_status === 'school_submitted' ? <p className="meta">학교 제출 정보(관리자 승인)</p> : null}
-        {isSample ? null : <ShareBox name={s.name} url={absUrl(`/schools/${s.slug}`)} />}
-        {isSample ? null : <div className="row">{inDb ? <Link className="btn ghost small" href={`/school/fix/${s.slug}`}>학교 담당자: 정보 고치기</Link> : null}<Link className="btn ghost small" href={`/schools/${s.slug}/promo`}>홍보 카드·배너</Link></div>}
+        <SchoolSummary s={s} matches={matches} />
       </header>
+
+      {auto ? <AutoDraftView d={auto} /> : null}
+      <section className="section"><h2>교육 활동</h2>
+        {s.intro_title ? <p className="intro-title">{s.intro_title}</p> : null}
+        {s.intro ? s.intro.split(/\n\s*\n/).map((para, i) => <p className="intro" key={i}>{para.trim()}</p>) : null}
+        {s.tags.length ? <div className="tags">{s.tags.map((t) => <span className="tag" key={t}>{t}</span>)}</div> : null}
+        {s.activities?.length ? <div className="acts">{s.activities.map((a) => <Link className="act" key={a} href={`/schools?q=${encodeURIComponent(a)}`}>{a}</Link>)}</div> : null}
+        <TagBasis s={s} />
+        {s.intro
+          ? null
+          : !detailed ? <p className="meta">{sidoLabel(s.region_sido)} 지역 학교 소개와 특색교육은 차례로 정리하고 있어요.{s.website ? <> 자세한 교육 활동은 <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 볼 수 있어요.</> : null}</p>
+          : <p className="meta"><b>확인 안 됨</b>: 학교 소개 없음.{s.homepage_collected_at ? (Object.values(s.tag_basis || {}).some((b) => /자동 (분석|판독)/.test(b)) ? '' : ' 홈페이지에서 근거 글을 찾지 못했습니다.') : (s.verification_status === 'verified_public' ? '' : '')}{s.website ? <> <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 직접 볼 수 있습니다.</> : null}</p>}
+      </section>
 
       {s.programs && s.programs.length ? (
         <section className="section"><h2>대표 프로그램</h2>
@@ -89,24 +101,10 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         <p className="meta">재학생 수(모집 인원 아님){s.school_edited_at ? ` · 학교 수정 ${fmtDate(s.school_edited_at)}` : ''}</p>
       </section>
 
-      {auto ? <AutoDraftView d={auto} /> : null}
-
-      <section className="section"><h2>교육 활동</h2>
-        {s.intro_title ? <p className="intro-title">{s.intro_title}</p> : null}
-        {s.intro ? s.intro.split(/\n\s*\n/).map((para, i) => <p className="intro" key={i}>{para.trim()}</p>) : null}
-        {s.tags.length ? <div className="tags">{s.tags.map((t) => <span className="tag" key={t}>{t}</span>)}</div> : null}
-        {s.activities?.length ? <div className="acts">{s.activities.map((a) => <Link className="act" key={a} href={`/schools?q=${encodeURIComponent(a)}`}>{a}</Link>)}</div> : null}
-        <TagBasis s={s} />
-        {s.intro
-          ? null
-          : !detailed ? <p className="meta">{sidoLabel(s.region_sido)} 지역 학교 소개와 특색교육은 차례로 정리하고 있어요.{s.website ? <> 자세한 교육 활동은 <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 볼 수 있어요.</> : null}</p>
-          : <p className="meta"><b>확인 안 됨</b>: 학교 소개 없음.{s.homepage_collected_at ? (Object.values(s.tag_basis || {}).some((b) => /자동 (분석|판독)/.test(b)) ? '' : ' 홈페이지에서 근거 글을 찾지 못했습니다.') : (s.verification_status === 'verified_public' ? '' : '')}{s.website ? <> <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 직접 볼 수 있습니다.</> : null}</p>}
-      </section>
-
       <section className="section"><h2>생활·통학 정보</h2>
         <dl className="kv">
           <dt>돌봄</dt><dd>{s.care || '학교에 문의해 주세요'}</dd>
-          <dt>통학</dt><dd>{s.transport || '학교에 문의해 주세요'}</dd>
+          <dt>통학</dt><dd>{s.transport || <><b>확인 필요</b> · 통학버스·택시 운행은 학교에 물어보세요{inDb && !isSample ? <span className="meta dd-note">학교 담당자라면 <Link href={`/school/fix/${s.slug}`}>정보 고치기</Link>에서 채워 주세요</span> : null}</>}</dd>
           <dt>학구(학교 구역)</dt><dd>{s.catchment || (s.office ? `학구와 전입 요건은 ${s.office}에 확인해 주세요.` : '관할 교육지원청 확인 필요')}{s.catchment_basis ? <span className="meta dd-note">근거: <a href={s.catchment_basis.url} target="_blank" rel="noopener">{s.catchment_basis.office} 「{s.catchment_basis.title}」({s.catchment_basis.date})</a> · 정확한 배정은 교육지원청에 확인</span> : s.catchment_source ? <span className="meta dd-note">{s.catchment_source} · 정확한 배정은 교육지원청에 확인</span> : null}</dd>
           {s.housing_note ? <><dt>주거</dt><dd>{s.housing_note}</dd></> : null}
           {s.address ? <><dt>주소</dt><dd>{s.address}</dd></> : null}
@@ -117,21 +115,31 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         <ZoneMap id={s.public_id || s.id} name={s.name} url={s.schoolzone_url} sido={s.region_sido} />
       </section>
 
-      <section className="section"><h2>이 학교로 전학·이사할 때 확인할 지원</h2>
+      <section className="section"><h2>이 학교로 전학 오려면</h2>
+        <TransferSteps s={s} />
+      </section>
+
+      <section className="section"><h2 id="support-h">이 학교로 전학·이사할 때 확인할 지원</h2>
         {!detailed && !pols.length ? <p className="meta">{sidoLabel(s.region_sido)} 지역 지원정책은 정리 중이에요.</p> : matches.length ? <SchoolPolicies matches={matches} schoolName={s.name} sigungu={s.region_sigungu} /> : <p className="meta">이 지역에 확인된 정책 정보가 아직 없습니다.</p>}
         <p className="meta">신청 전 기관 공고 확인 · <Link href="/support">전체 보기</Link></p>
       </section>
 
-      {isSample ? null : <SchoolCheer slug={s.slug} name={s.name} />}
-
       <section className="contact" aria-labelledby="contact-h"><h2 id="contact-h">방문·상담 문의</h2>
-        <p>{s.consultation || '학교 공식 전화로 문의해 주세요.'}</p>
+        <p>{s.consultation || '학교 교무실로 전화해 방문 날짜를 정해 보세요.'}</p>
         <div><p className="meta">학교 공식 전화{isSample ? ' (가상 번호)' : ''}</p><p className="phone" id="phone">{s.official_phone || '등록되지 않음'}</p></div>
         <div className="row">
           {s.official_phone ? <CopyButton text={s.official_phone} label="번호 복사" okMsg="전화번호를 복사했습니다." /> : null}
           {s.official_phone && !isSample ? <a className="btn small" href={`tel:${s.official_phone.replace(/[^0-9+]/g, '')}`}>전화 걸기</a> : null}
         </div>
+        <AskList />
       </section>
+
+      {isSample ? null : (
+        <section className="section school-tools"><h2>이 학교 알리기</h2>
+          <ShareBox name={s.name} url={absUrl(`/schools/${s.slug}`)} />
+          <div className="row">{inDb ? <Link className="btn ghost small" href={`/school/fix/${s.slug}`}>학교 담당자: 정보 고치기</Link> : null}<Link className="btn ghost small" href={`/schools/${s.slug}/promo`}>홍보 카드·배너</Link></div>
+        </section>)}
+      {isSample ? null : <StickyActions phone={s.official_phone} slug={s.slug} name={s.name} />}
     </>
   );
 }

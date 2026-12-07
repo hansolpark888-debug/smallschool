@@ -21,7 +21,7 @@ export default async function NewsPage() {
   return (
     <>
       <h1>작은학교의 새로운 이야기</h1>
-      <p className="meta">학교가 새로 알린 소식과, 날마다 바뀌는 오늘의 작은학교를 모았어요</p>
+      <p className="meta">학교가 새로 알린 소식과, 날마다 바뀌는 오늘의 작은학교를 모았어요 · <Link href="/games">쉬어가기: 작은학교 게임 ›</Link></p>
       <NewsFeed items={items} ads={ads} />
       <aside className="news-cta">
         <p><b>우리 학교 이야기를 알려 주세요.</b><br />학교 정보를 새로 고치면 소식에 올라가고, 작은학교 이음이 2주 동안 무료로 홍보해 드려요.</p>

@@ -1,12 +1,11 @@
 'use client';
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { areaOfSigungu, fmtDate } from '@/lib/format';
 import { groupOf, JN } from '@/lib/regions';
 import type { Policy } from '@/lib/types';
 import { PolicyBadge } from './Badge';
 import PolicyTags from './PolicyTags';
 import KindIcon from './KindIcon';
-import GamePromo from './GamePromo';
 
 const CATS = ['농산어촌유학', '전입·정주', '교육비', '학구·전학'];
 
@@ -41,10 +40,14 @@ export default function PolicyList({ policies, regions, schoolNames = {} }: { po
   const [sg, setSg] = useState('');
   const [cat, setCat] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
+  const [all, setAll] = useState(false); // 지역을 안 골랐을 때 175건을 다 볼지
   useEffect(() => {
     const h = decodeURIComponent(window.location.hash.replace(/^#policy-/, ''));
-    if (h && policies.some((p) => p.id === h)) {
+    const hit = h ? policies.find((p) => p.id === h) : null;
+    if (hit) {
       setOpenId(h);
+      // 학교 화면에서 정책 이름을 눌러 왔으면 그 정책의 지역을 골라 둠
+      if (hit.area === '전국') setAll(true); else setArea(hit.area === '전역' ? JN : groupOf(hit.area));
       setTimeout(() => document.getElementById('policy-' + h)?.scrollIntoView({ block: 'start' }), 50);
     }
   }, [policies]);
@@ -62,33 +65,41 @@ export default function PolicyList({ policies, regions, schoolNames = {} }: { po
     for (const p of policies) { const g = p.area === '전역' ? JN : groupOf(p.area); c[g] = (c[g] || 0) + 1; }
     return c;
   }, [policies]);
+  // 지역을 안 골랐으면 전국 공통만 먼저 (전체 보기를 누르면 모두)
+  const shown = area || sg || all ? list : list.filter((p) => p.area === '전국');
   const official = list.filter((p) => p.status === 'official').length;
   const sgList = area ? regions[area] || [] : Object.values(regions).flat();
   return (
     <>
+      <p className="pol-ask"><label htmlFor="pf-area">어디로 이사 가세요?</label></p>
       <form id="pol-form" className="filters" onSubmit={(e) => e.preventDefault()}>
-        <div><label htmlFor="pf-area">지역</label><select id="pf-area" value={area} onChange={(e) => { setArea(e.target.value); setSg(''); }}><option value="">전체</option>{Object.keys(regions).map((a) => <option key={a} value={a}>{a}{countBy[a] ? ` (${countBy[a]})` : ' (정리 전)'}</option>)}</select></div>
+        <div><label htmlFor="pf-area">시·도</label><select id="pf-area" value={area} onChange={(e) => { setArea(e.target.value); setSg(''); }}><option value="">시·도 고르기</option>{Object.keys(regions).map((a) => <option key={a} value={a}>{a}{countBy[a] ? ` (${countBy[a]})` : ' (정리 전)'}</option>)}</select></div>
         <div><label htmlFor="pf-sg">시·군·구</label><select id="pf-sg" value={sg} onChange={(e) => setSg(e.target.value)}><option value="">전체</option>{sgList.map((s) => <option key={s}>{s}</option>)}</select></div>
         <div><label htmlFor="pf-cat">분류</label><select id="pf-cat" value={cat} onChange={(e) => setCat(e.target.value)}><option value="">전체 분류</option>{CATS.map((c) => <option key={c}>{c}</option>)}</select></div>
       </form>
       <label className="check" style={{ margin: '10px 0 0' }}><input type="checkbox" checked={officialOnly} onChange={(e) => setOfficialOnly(e.target.checked)} /> 공식 공고·조례로 확인한 것만 보기</label>
-      <p className="count" aria-live="polite">정책 {list.length}건 <span className="meta">(공식 공고 확인 {official}건{area ? ' · 전국 공통 포함' : ''})</span></p>
+      {area || sg || all
+        ? <p className="count" aria-live="polite">정책 {list.length}건 <span className="meta">(공식 공고 확인 {official}건{area ? ' · 전국 공통 포함' : ''})</span></p>
+        : <p className="count" aria-live="polite">시·도를 고르면 그곳 정책이 나와요. 지금은 전국 공통 {shown.length}건 · <button type="button" className="linklike" onClick={() => setAll(true)}>전체 {list.length}건 보기</button></p>}
+      <p className="meta">제목을 누르면 자세한 내용과 출처가 펼쳐져요.</p>
       <div className="stack">
-        {list.length === 0 ? <div className="empty"><p>조건에 맞는 정책이 없습니다.</p></div> : list.map((p, pi) => (
-          <Fragment key={p.id}>{pi === 4 || pi === 24 ? <GamePromo inline /> : null}<article className="policy" id={`policy-${p.id}`}>
+        {shown.length === 0 ? <div className="empty"><p>조건에 맞는 정책이 없습니다.</p></div> : shown.map((p) => (
+          <details className="policy pol-card" key={p.id} id={`policy-${p.id}`} open={openId === p.id || undefined}>
+            <summary>
             <div className="row" style={{ gap: 6 }}><span className="badge cat">{p.category}</span><PolicyBadge status={p.status} /><span className="meta">{where(p)} · {p.year}</span></div>
             {p.short ? <p className="pshort-lg pline"><KindIcon kind={p.kind} size={20} />{p.short}</p> : null}
             <PolicyTags p={p} />
             <h2 className={p.short ? 'ptitle-sub' : undefined}>{p.title}</h2>
+            </summary>
             <dl className="kv"><dt>주관</dt><dd>{p.agency}</dd><dt>대상</dt><dd>{p.who ? <><b>{p.who}</b><br /></> : null}{p.target}</dd></dl>
             <p>{p.summary}</p>
-            {p.details.length ? <details open={openId === p.id}><summary>자세히 보기</summary><ul>{p.details.map((d, i) => <li key={i}>{d}</li>)}</ul></details> : null}
+            {p.details.length ? <ul>{p.details.map((d, i) => <li key={i}>{d}</li>)}</ul> : null}
             <Targets p={p} names={schoolNames} />
             {p.caution ? <p className="caution">{p.caution}</p> : null}
             <div className="sources"><p className="meta"><b>출처</b> (확인일 {fmtDate(p.checked_at || '2026-11-30')})</p>
               <ul>{p.sources.map((s, i) => <li key={i}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> <span className="meta">{s.publisher}{s.date ? ' · ' + fmtDate(s.date) : ''}</span></li>)}</ul>
             </div>
-          </article></Fragment>
+          </details>
         ))}
       </div>
     </>

@@ -23,7 +23,9 @@ export default function SchoolPolicies({ matches, schoolName, sigungu }: { match
   const short = schoolName.replace(/등학교$/, '');
   const school = matches.filter((m) => m.fit === 'school');
   const regionAll = matches.filter((m) => m.fit === 'region');
-  const region = regionAll.filter((m) => m.policy.kind !== 'info');
+  // 돈 지원 → 집 → 전학·통학 → 돌봄 순 (큰 혜택이 먼저 보이게)
+  const rank = (m: PolicyMatch) => ['money', 'house', 'school', 'care'].indexOf(m.policy.kind || 'info') + 1 || 9;
+  const region = regionAll.filter((m) => m.policy.kind !== 'info').sort((a, b) => rank(a) - rank(b));
   const info = regionAll.filter((m) => m.policy.kind === 'info');
   // 한눈 요약: 이 학교 대상 + 이 지역 혜택(안내 제외)을 종류별로 셈
   const counts = new Map<Kind, number>();
