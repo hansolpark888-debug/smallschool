@@ -564,6 +564,7 @@
   // ── 매 프레임 ──────────────────────────────────────────────────
   const camPos = new T.Vector3(0, 12, 12), camLook = new T.Vector3(0, 0, -2), vTmp = new T.Vector3();
   let clock = 0;
+  const camOpt = { off: null }; // 홍보 영상 촬영용 카메라 위치(평소엔 비움)
   function animFigure(o, t, moving) { const ud = o.userData; if (ud.legs) { const s = moving ? Math.sin(t * 16) * 0.7 : 0; ud.legs[0].rotation.z = s; ud.legs[1].rotation.z = -s; } if (ud.tail) ud.tail.rotation.x = Math.sin(t * 18) * 0.6; }
   function update(dt) {
     clock += dt;
@@ -639,7 +640,7 @@
     } else {
       const n2 = pads[st.pi + 1] || cur; let tx = (cur.x + n2.x) / 2, tz = (cur.z + n2.z) / 2;
       if (P.fly) { tx = (P.fly.ex + n2.x) / 2; tz = (P.fly.ez + n2.z) / 2; }
-      const off = portrait ? [1.6, 13.5, 11.2] : [2.2, 10, 9];
+      const off = camOpt.off || (portrait ? [1.6, 13.5, 11.2] : [2.2, 10, 9]);
       vTmp.set(tx + off[0], off[1], tz + off[2]); camPos.lerp(vTmp, 1 - Math.exp(-dt * 3)); camLook.lerp(vTmp.set(tx, 0, tz - (portrait ? 0.6 : 0)), 1 - Math.exp(-dt * 3.5));
     }
     st.shake = Math.max(0, st.shake - dt * 0.8); st.kick = Math.max(0, st.kick - dt * 6);
@@ -658,5 +659,5 @@
   let last = performance.now();
   function frame(t) { const raw = Math.min(0.05, (t - last) / 1000); last = t; if (!paused) update(raw); renderer.render(scene, cam); requestAnimationFrame(frame); }
   loadSchool(school); titleMode(); requestAnimationFrame(frame);
-  window.__hop = { st, P, pads, startGame, loadSchool, SCH, release, startCharge }; // 시험용
+  window.__hop = { st, P, pads, camOpt, startGame, loadSchool, SCH, release, startCharge }; // 시험용
 })();

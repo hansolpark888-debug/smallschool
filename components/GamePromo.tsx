@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 // 첫 화면·학교 찾기·소식·지원정책 목록 사이에 같은 카드를 씀. 게임을 더하면 GAMES 에 한 줄만 추가.
 const GAMES = [
   { href: '/game', vid: '/game/promo-bus.mp4', poster: '/game/promo-bus.jpg', tag: '60초 게임', name: '작은학교 통학버스', sub: '친구들을 태우고 오늘의 작은학교로 출발!' },
-  { href: '/games/hop', vid: '/games/promo-hop.mp4', poster: '/games/promo-hop.jpg', tag: '한 판 1~2분', name: '작은학교 폴짝 등굣길', sub: '꾹 눌렀다 떼면 폴짝! 징검돌 건너 등교해요' },
+  { href: '/games/hop', vid: '/games/hop/promo-hop.mp4', poster: '/games/hop/promo-hop.jpg', tag: '한 판 1~2분', name: '작은학교 폴짝 등굣길', sub: '꾹 눌렀다 떼면 폴짝! 징검돌 건너 등교해요' },
   { href: '/games/bak', vid: '/games/promo-bak.mp4', poster: '/games/promo-bak.jpg', tag: '새 게임', name: '운동회 박 터뜨리기', sub: '오재미를 던져 박을 펑! 친구들이 달려 나와요' }
 ];
 let lastPick = -1; // 한 화면에 여러 장 나오면 같은 게임이 연달아 나오지 않게

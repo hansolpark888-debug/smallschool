@@ -6,7 +6,7 @@ import LIST from '@/data/game-schools.json';
 // 새 게임을 붙일 때: 아래 GAMES 에 '게임 이름: 한 판 최고 점수(이보다 크면 안 받음)'를 넣고, 게임 끝 화면에서 public/games/board.js 를 씁니다.
 const GAMES: Record<string, number> = {
   bus: 40000, // 통학버스 /game
-  hop: 20000, // 폴짝 등굣길 /games/hop
+  hop: 60000, // 폴짝 등굣길 /games/hop (끝없이 이어지는 판, 연속 딱 점수가 커져서 넉넉히)
   bak: 40000, // 운동회 박 터뜨리기 /games/bak
 };
 type Row = { key: string; plays: number; score: number };
