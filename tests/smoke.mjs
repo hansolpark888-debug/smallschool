@@ -26,10 +26,10 @@ const errors = []; page.on('pageerror', (e) => errors.push(e.message));
 const upload = (name, mimeType, buffer) => ({ name, mimeType, buffer: Buffer.isBuffer(buffer) ? buffer : Buffer.from(buffer) });
 
 try {
-  await check('홈: 데모 안내와 하단 탭 5개', async () => {
+  await check('홈: 데모 안내와 하단 탭 6개', async () => {
     await page.goto(BASE + '/');
     ok(await page.getByText('데모', { exact: false }).first().isVisible(), '데모 안내 없음');
-    ok((await page.locator('nav.tabbar a, .tabbar a').count()) === 5, '탭 수');
+    ok((await page.locator('nav.tabbar a, .tabbar a').count()) === 6, '탭 수');
   });
   await check('홈: 입구 두 개(학교 찾기 /schools, 학교 홍보 /school)', async () => {
     ok((await page.locator('.bridge-side[href="/schools"]').count()) === 1, '학교 찾기 입구');
