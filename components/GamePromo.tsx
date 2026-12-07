@@ -9,16 +9,15 @@ const GAMES = [
   { href: '/games/bak', vid: '/games/promo-bak.mp4', poster: '/games/promo-bak.jpg', tag: '한 판 1~2분', name: '운동회 박 터뜨리기', sub: '오재미를 던져 박을 펑! 친구들이 달려 나와요' },
   { href: '/games/star', vid: '/games/promo-star.mp4', poster: '/games/promo-star.jpg', tag: '새 게임', name: '작은학교 별빛 잇기', sub: '별 하나가 학생 한 명! 별을 이어 교실에 불을 켜요' }
 ];
-let lastPick = -1; // 한 화면에 여러 장 나오면 같은 게임이 연달아 나오지 않게
+let nextInline = 1; // 목록 사이 카드는 GAMES 순서대로 돌아가며(폴짝→박→별빛→버스…), 첫 화면 카드는 늘 통학버스
 
 export default function GamePromo({ inline = false }: { inline?: boolean }) {
   const [i, setI] = useState<number | null>(null);
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
-    let k = Math.floor(Math.random() * GAMES.length);
-    if (k === lastPick) k = (k + 1 + Math.floor(Math.random() * (GAMES.length - 1))) % GAMES.length;
-    lastPick = k; setI(k);
-  }, []);
+    if (!inline) { setI(0); return; }
+    const k = nextInline % GAMES.length; nextInline++; setI(k);
+  }, [inline]);
   // 화면에 보일 때만 영상 재생 (데이터·배터리 아끼기)
   useEffect(() => {
     const v = ref.current; if (!v || i === null || typeof IntersectionObserver === 'undefined') return;
