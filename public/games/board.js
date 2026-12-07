@@ -9,7 +9,7 @@
 (() => {
   if (window.IeumBoard) return;
   // 응원 점수 배율: app/api/game/route.ts 의 GAMES rate 와 같아야 함 (서버가 최종 계산). 잘한 한 판이 어느 게임이든 비슷하게 쌓이도록.
-  const RATE = { bus: 1, hop: 2, bak: 1, star: 2 }, CHEER_MAX = 6000;
+  const RATE = { bus: 1, hop: 2, bak: 1, star: 1 }, CHEER_MAX = 6000;
   const NAMES = { bus: '통학버스', hop: '폴짝 등굣길', bak: '박 터뜨리기', star: '별빛 잇기' };
   const cheerOf = (game, score) => Math.min(CHEER_MAX, Math.round(score * (RATE[game] || 1)));
   const SIDOS = ['서울', '전남광주', '부산', '대구', '인천', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '경북', '경남', '제주'];
@@ -60,7 +60,7 @@
       <div class="ib-msg" aria-live="polite"></div>
       <div class="ib-tabs"><button class="on" data-t="r" type="button">지역 대항전</button><button data-t="s" type="button">학교 응원 순위</button></div>
       <ul class="ib-rank"><li><span>순위를 불러오는 중…</span></li></ul>
-      <p class="ib-note">이번 주(월요일부터) 네 게임에서 보탠 응원 점수의 합계예요. 게임마다 점수 크기가 달라서 폴짝·별빛은 2배로 쳐요(한 판 최대 6,000점). 이름, 연락처, 기기 정보는 저장하지 않아요.</p></div>`;
+      <p class="ib-note">이번 주(월요일부터) 네 게임에서 보탠 응원 점수의 합계예요. 게임마다 점수 크기가 달라서 폴짝은 2배로 쳐요(한 판 최대 6,000점). 이름, 연락처, 기기 정보는 저장하지 않아요.</p></div>`;
     const q = (s) => root.querySelector(s);
     const sel = q('select'), inp = q('input'), give = q('.ib-give'), msg = q('.ib-msg'), rank = q('.ib-rank'), dl = q('datalist');
     const S = { score: 0, gave: false, tab: 'r', data: null };
