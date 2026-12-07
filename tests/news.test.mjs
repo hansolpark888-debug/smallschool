@@ -1,7 +1,7 @@
 // 소식·광고 규칙 시험: node --experimental-strip-types --test tests/news.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { changed, effectsOf, nextPromotionUntil, youtubeId, interleave, adFor } from '../lib/news.ts';
+import { changed, effectsOf, nextPromotionUntil, youtubeId, interleave, adFor, dailyIntros, withDailyIntros, mixDaily } from '../lib/news.ts';
 
 const base = { name: 'x', region_sido: '광주권', region_sigungu: '동구', type: '동 지역', official_phone: '062-000-0000', website: '', total_students: 31, total_classes: 5, data_as_of: '2026-04-01', grades: [5, 5, 5, 5, 5, 6], tags: ['돌봄', '음악·오케스트라'], intro: '광주 도심 한가운데 있는 작은학교입니다. 아이들이 영화를 만들고 국악을 배웁니다.', slogan: '작아서 더 가까이', programs: [{ title: '학생 영화 제작', desc: '' }], care: '오후 7시까지 돌봄', transport: '', catchment: '', consultation: '교무실로 전화 후 방문', submitter_role: '교무부장' };
 const before = { ...base, youtube_id: null };
@@ -57,4 +57,26 @@ test('광고는 4개마다 1개, 같은 학교 연속 피함', () => {
   const out = interleave(items, ads);
   assert.equal(out.length, 10);
   assert.equal(out[4].school.slug, 'b');
+});
+
+test('오늘의 작은학교: 지역마다 정해진 수, 같은 날은 같은 학교, 짧은 소개·이미 소식 있는 학교는 빼기', () => {
+  const long = '가'.repeat(250);
+  const sc = [];
+  for (const sido of ['광주권', '전남권', '강원']) for (let i = 0; i < 6; i++) sc.push({ slug: sido + i, name: sido + i + '초등학교', region_sido: sido, region_sigungu: 'x', intro: i === 0 ? '짧은 글' : long, intro_title: '제목' + i, tags: ['돌봄', '과학', '음악', '체육'] });
+  const g = (s) => (s === '광주권' || s === '전남권' ? '전남광주' : s);
+  const a = dailyIntros(sc, g, { day: '2026-12-07', perGroup: 2, skip: new Set(['강원1']) });
+  assert.equal(a.length, 4);
+  assert.ok(a.every((n) => n.kind === 'intro' && n.tags.length === 3 && n.summary.length <= 110));
+  assert.ok(!a.some((n) => n.school.slug.endsWith('0') || n.school.slug === '강원1'));
+  assert.deepEqual(dailyIntros(sc, g, { day: '2026-12-07', perGroup: 2, skip: new Set(['강원1']) }).map((n) => n.id), a.map((n) => n.id));
+  const now = new Date('2026-12-07T12:00:00Z');
+  const merged = withDailyIntros([{ id: 'old', created_at: '2026-10-01T00:00:00Z' }, { id: 'new', created_at: '2026-12-06T00:00:00Z' }], a, now);
+  assert.equal(merged[0].id, 'new');
+  assert.equal(merged.at(-1).id, 'old');
+});
+
+test('오늘의 작은학교 섞기: 모아보기는 소개 2곳마다, 정책은 6개마다', () => {
+  const mk = (p, n) => Array.from({ length: n }, (_, i) => ({ id: p + i }));
+  const out = mixDaily(mk('i', 6), mk('l', 2), mk('p', 2));
+  assert.deepEqual(out.map((x) => x.id), ['l0', 'i0', 'i1', 'l1', 'i2', 'i3', 'p0', 'i4', 'i5', 'p1']);
 });
