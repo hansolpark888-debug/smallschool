@@ -1115,6 +1115,10 @@ a.bar-row:hover .bar i { background: #ffc933; }
 /* 푸터 맨 아래 저작권·수집 금지 한 줄: 작고 옅게 */
 .site-foot .foot-legal { font-size: .6875rem; opacity: .75; }
 
+/* 로그인 코드 안내 (2026-12-07) */
+.login-steps { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; }
+.linklike { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+
 /* 통학버스 게임 입구 (2026-12-07): 실제 게임 장면 영상 카드 */
 .game-cta { position: relative; display: block; aspect-ratio: 16 / 9; margin: 0 0 12px; border-radius: 20px; overflow: hidden; background: #b9dcc4 url('/game/promo-bus.jpg') center / cover; color: #fff; text-decoration: none; box-shadow: 0 10px 28px rgba(18, 40, 95, .18); transition: transform .3s var(--ease); }
 .game-cta:hover { transform: translateY(-2px); }
