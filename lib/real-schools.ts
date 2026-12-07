@@ -1,6 +1,6 @@
 // 실제 학교: 학교알리미(schoolinfo.go.kr) 공개용 데이터에서 학생 60명 이하 초등학교만 고른 목록.
 //  - data/real-schools.json: 전남·광주 272곳. 소개글·특색교육·학구 해설까지 정리 (scripts/import-schoolinfo.mjs + enrich-schoolinfo.mjs)
-//  - data/national-schools.json: 그 밖의 전국 1,459곳. 공시 기본 정보(학생 수·연락처·위치·돌봄·동아리·자율학교)만 (scripts/import-national.mjs)
+//  - data/national-schools.json: 그 밖의 전국 1,459곳. 공시 기본 정보 (scripts/import-national.mjs) + 소개글·분야·특색 (scripts/merge-national-intros.py, 학교알리미 특색사업 계획서·홈페이지 근거)
 // 소개·통학 등 자료에 없는 칸은 비워 두고 화면에서 '아직 정리 전'으로 보입니다. 꾸며 넣지 않습니다.
 import raw from '@/data/real-schools.json';
 import natRaw from '@/data/national-schools.json';
