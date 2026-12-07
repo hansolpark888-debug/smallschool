@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absUrl('/game'), changeFrequency: 'daily', priority: 0.5 },
     { url: absUrl('/games/hop'), changeFrequency: 'daily', priority: 0.5 },
     { url: absUrl('/games/bak'), changeFrequency: 'daily', priority: 0.5 },
+    { url: absUrl('/games/star'), changeFrequency: 'daily', priority: 0.5 },
     { url: absUrl('/about'), changeFrequency: 'yearly', priority: 0.3 },
     { url: absUrl('/privacy'), changeFrequency: 'yearly', priority: 0.1 },
     ...areas.map((a) => ({ url: absUrl(areaPath(a)), changeFrequency: 'weekly' as const, priority: 0.8 })),
