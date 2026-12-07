@@ -6,7 +6,8 @@ import { SchoolBadge } from '@/components/Badge';
 import CopyButton from '@/components/CopyButton';
 import FavButton from '@/components/FavButton';
 import AutoDraftView from '@/components/AutoDraftView';
-import { getAutoDraft, getPolicies, getSchool, policiesFor } from '@/lib/data';
+import { getAutoDraft, getPolicies, getSchool, policyMatches } from '@/lib/data';
+import SchoolPolicies from '@/components/SchoolPolicies';
 import { fmtDate, maskCount, perClass } from '@/lib/format';
 import TagBasis from '@/components/TagBasis';
 import ZoneMap from '@/components/ZoneMap';
@@ -16,7 +17,6 @@ import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
 import ShareBox from '@/components/ShareBox';
 import YouTube from '@/components/YouTube';
 import VisitPing from '@/components/VisitPing';
-import SchoolArt from '@/components/SchoolArt';
 import { absUrl, areaPath, jsonLdString, schoolDescription, schoolJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -35,7 +35,8 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const [s, all] = await Promise.all([getSchool(slug), getPolicies()]);
   if (!s) notFound();
-  const pols = policiesFor(all, s);
+  const matches = policyMatches(all, s);
+  const pols = matches.filter((m) => m.fit !== 'not');
   // 학교가 직접 고친 적이 없을 때만 홈페이지 자동 초안을 기본값으로 보여 줌
   const auto = !s.school_edited_at ? await getAutoDraft(s.id, { publishedOnly: true }) : null;
   const ov = s.overrides || {};
@@ -55,7 +56,6 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         <div className="row"><SchoolBadge s={s} /><span className="meta">{s.region_sigungu} <span className="area">{sidoLabel(s.region_sido)}</span> · {s.type}</span></div>
         <div className="card-head"><h1>{s.name}</h1><FavButton slug={s.slug} name={s.name} /></div>
         {s.slogan ? <p className="slogan">{s.slogan}</p> : null}
-        <SchoolArt s={s} variant="hero" />
         {isSample ? <p className="meta warn-text">가상 예시 학교 · 연락처 연결 안 됨</p> : null}
         {s.verification_status === 'school_submitted' ? <p className="meta">학교 제출 정보(관리자 승인)</p> : null}
         {isSample ? null : <ShareBox name={s.name} url={absUrl(`/schools/${s.slug}`)} />}
@@ -117,8 +117,8 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         <ZoneMap id={s.public_id || s.id} name={s.name} url={s.schoolzone_url} sido={s.region_sido} />
       </section>
 
-      <section className="section"><h2>{s.region_sigungu}로 전학·이사할 때 확인할 지원</h2>
-        {!detailed && !pols.length ? <p className="meta">{sidoLabel(s.region_sido)} 지역 전학·정주 지원 정책은 아직 정리 전이에요. 시·군청과 교육청 누리집의 공고를 확인해 주세요.</p> : pols.length ? <ul className="pol-mini">{pols.map((p) => <li key={p.id}><Link href={`/support#policy-${p.id}`}>{p.title}</Link> <span className="meta">{p.category} · {p.year}</span></li>)}</ul> : <p className="meta">이 지역에 확인된 정책 정보가 아직 없습니다.</p>}
+      <section className="section"><h2>이 학교로 전학·이사할 때 확인할 지원</h2>
+        {!detailed && !pols.length ? <p className="meta">{sidoLabel(s.region_sido)} 지역 전학·정주 지원 정책은 아직 정리 전이에요. 시·군청과 교육청 누리집의 공고를 확인해 주세요.</p> : matches.length ? <SchoolPolicies matches={matches} schoolName={s.name} sigungu={s.region_sigungu} /> : <p className="meta">이 지역에 확인된 정책 정보가 아직 없습니다.</p>}
         <p className="meta">신청 전 기관 공고 확인 · <Link href="/support">전체 보기</Link></p>
       </section>
 

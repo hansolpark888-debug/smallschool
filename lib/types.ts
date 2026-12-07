@@ -57,7 +57,6 @@ export interface School {
   youtube_title?: string | null;
   promotion_until?: string | null; // 선한 광고 종료 시각
   last_verified_at?: string | null;
-  art?: 'city' | 'town' | 'village' | 'mountain' | 'fishing' | 'island' | 'common'; // 목록용: 학교 유형 그림 종류(lib/school-art.ts)
 }
 
 export interface PolicySource { title: string; publisher: string; date: string; url: string }
@@ -76,6 +75,20 @@ export interface Policy {
   status: 'press' | 'official' | 'link';
   sources: PolicySource[];
   checked_at?: string;
+  /** 쉬운 한 줄 제목 */
+  short?: string;
+  /** 쉬운 대상 설명 */
+  who?: string;
+  /** 키워드 (금액·혜택·조건) */
+  tags?: string[];
+  /** 종류: money 돈 / house 집 / school 전학·통학 / care 교육·돌봄 / info 안내 */
+  kind?: 'money' | 'house' | 'school' | 'care' | 'info';
+  /** 해당 학교 id → 메모 (공식 명단 등에서 맞춘 학교. 앱 자료의 60명 이하 학교만) */
+  schools?: Record<string, string>;
+  /** 학교 명단·대상 시군 설명. complete=true 면 같은 지역의 명단 밖 학교는 '대상 아님' */
+  school_list?: { label: string; complete: boolean; kind?: 'sigungu' };
+  /** 시·군 단위 대상 지역 ('시도키|시군구') */
+  sigungu_list?: string[];
 }
 
 /** 학교 등록·고치기 양식 값 (school_submissions.payload) */

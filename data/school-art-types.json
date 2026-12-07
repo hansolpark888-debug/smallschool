@@ -1,7 +1,0 @@
-{
-  "meta": {
-    "note": "산촌·어촌·섬 그림은 공식 명단으로 확인한 학교에만 붙입니다. 학교 번호(public_id) → kind(mountain|fishing|island), basis(근거 문장), url(근거 주소), checked(확인일).",
-    "updated": "2026-12-07"
-  },
-  "schools": {}
-}
