@@ -1173,3 +1173,24 @@ a.bar-row:hover .bar i { background: #ffc933; }
 :root[data-theme="dark"] .brand-plate .bp-bg { fill: #2b55c4; }
 :root[data-theme="dark"] .brand-plate .bp-gap { stroke: #2b55c4; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-plate .bp-bg { fill: #2b55c4; } :root:not([data-theme="light"]) .brand-plate .bp-gap { stroke: #2b55c4; } }
+
+/* 지도 터치 동작 (2026-12-07): 끌어서 이동·두 손가락 확대·점 탭 카드 */
+.kmap svg { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; cursor: grab; }
+.kmap svg:active { cursor: grabbing; }
+.kmap .pin.on circle { fill: var(--yellow); stroke: var(--navy); stroke-width: 2px; fill-opacity: 1; transform: scale(1.9); }
+.map-zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.map-zoom button { width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid var(--panel-line, var(--line)); background: var(--surface); color: var(--navy); font-size: 1.35rem; font-weight: 700; line-height: 1; display: grid; place-items: center; box-shadow: 0 1px 4px rgba(16, 32, 84, .12); cursor: pointer; padding: 0; transition: transform .15s, opacity .2s; }
+.map-zoom button:active { transform: scale(.92); }
+.map-zoom button:disabled { opacity: .4; cursor: default; }
+.map-zoom .map-reset { font-size: 1.1rem; animation: map-pop .25s ease-out; }
+.map-card { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; align-items: center; gap: 10px; padding: 10px 8px 10px 14px; background: var(--surface); border: 1.5px solid var(--navy); border-radius: 12px; box-shadow: 0 4px 16px rgba(16, 32, 84, .18); animation: map-card-in .28s cubic-bezier(.2, .9, .3, 1.2) both; }
+.map-card-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.map-card-txt b { color: var(--navy); font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-card-txt span { font-size: .8125rem; color: var(--fg-3); }
+.map-card-go { flex: none; }
+.map-card-x { flex: none; width: 34px; height: 34px; border: 0; background: none; font-size: 1.4rem; color: var(--fg-3); cursor: pointer; padding: 0; }
+.map-hint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); margin: 0; padding: 6px 12px; border-radius: 999px; background: rgba(27, 58, 140, .88); color: #fff; font-size: .75rem; font-weight: 600; white-space: nowrap; pointer-events: none; animation: map-pop .4s ease-out .6s both; }
+@keyframes map-card-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes map-pop { from { opacity: 0; transform: translateX(var(--tx, 0)) scale(.9); } to { opacity: 1; } }
+.map-hint { --tx: -50%; }
+@media (prefers-reduced-motion: reduce) { .map-card, .map-hint, .map-zoom .map-reset { animation: none; } .kmap .pin circle { transition: none; } }
