@@ -459,7 +459,7 @@
     if (st.mode !== 'play') return;
     // 꼬리 충돌
     const hx = st.x + Math.cos(st.h) * 0.72, hz = st.z + Math.sin(st.h) * 0.72;
-    for (let i = 4; i < st.cars.length; i++) { const c = st.cars[i].g.position; if (Math.hypot(hx - c.x, hz - c.z) < 0.6) { crash(i); return; } }
+    if (!st.promo) for (let i = 4; i < st.cars.length; i++) { const c = st.cars[i].g.position; if (Math.hypot(hx - c.x, hz - c.z) < 0.6) { crash(i); return; } }
   }
   function crash(i) {
     st.mode = 'crash'; st.crashT = 0; st.slow = 0.25; engineSet(false);
@@ -557,9 +557,62 @@
     $('cPolL').style.display = school.pols.length ? '' : 'none'; $('cPol').style.display = school.pols.length ? '' : 'none';
     $('cLink').href = SITE + encodeURIComponent(school.slug);
     $('copied').textContent = '';
+    showBoard();
     $('end').classList.add('on'); $('end').scrollTop = 0;
     if (st.endReason !== 'crash') sfx('bell');
   }
+  // ── 이번 주 순위 (서버: /api/game, 합계만 저장) ─────────────────
+  const SIDOS = ['서울', '전남광주', '부산', '대구', '인천', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '경북', '경남', '제주'];
+  const B = { list: null, byLabel: new Map(), data: null, tab: 'r', gave: false };
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const schoolLabel = (r) => `${r[1]} · ${r[2]} ${r[3]}`;
+  $('gSido').innerHTML = '<option value="">고르기</option>' + SIDOS.map((s) => `<option>${s}</option>`).join('');
+  async function loadList() {
+    if (B.list) return; try { B.list = await (await fetch('/api/game/schools')).json(); } catch (e) { B.list = []; }
+    B.list.forEach((r) => B.byLabel.set(schoolLabel(r), r[0]));
+    $('gList').innerHTML = B.list.map((r) => `<option value="${esc(schoolLabel(r))}"></option>`).join('');
+  }
+  function pickedSchool() { const v = $('gSchool').value.trim(); if (!v) return null; if (B.byLabel.has(v)) return B.byLabel.get(v); const hit = (B.list || []).filter((r) => r[1] === v || r[1].replace(/등학교$/, '') === v.replace(/등학교$/, '')); return hit.length === 1 ? hit[0][0] : undefined; }
+  async function loadBoard() {
+    const sd = $('gSido').value, sc = pickedSchool() || '';
+    try { B.data = await (await fetch(`/api/game?sido=${encodeURIComponent(sd)}&school=${encodeURIComponent(sc)}`, { cache: 'no-store' })).json(); } catch (e) { B.data = { ready: false }; }
+    renderBoard();
+  }
+  function renderBoard() {
+    document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === B.tab));
+    const d = B.data, el = $('rank');
+    if (!d) { el.innerHTML = '<li><span>순위를 불러오는 중…</span></li>'; return; }
+    if (!d.ready) { el.innerHTML = '<li><span>순위 서버를 준비하고 있어요. 곧 열려요.</span></li>'; $('give').disabled = true; $('give').style.opacity = 0.5; return; }
+    const n = (v) => Number(v).toLocaleString('ko-KR');
+    let rows, mine;
+    if (B.tab === 'r') { const my = $('gSido').value; rows = d.sido.map((r, i) => `<li class="${r.key === my ? 'me' : ''}"><b>${i + 1}</b><span>${esc(r.key)}</span><small>${n(r.plays)}판</small><em>${n(r.score)}</em></li>`);
+      mine = d.mySido && !d.sido.some((r) => r.key === d.mySido.key) ? `<li class="me"><b>${d.mySido.rank}</b><span>${esc(d.mySido.key)}</span><small>${n(d.mySido.plays)}판</small><em>${n(d.mySido.score)}</em></li>` : ''; }
+    else { const link = (r) => `<a href="/schools/${encodeURIComponent(r.key)}">${esc(r.name)}</a><small>${esc(r.sg)}</small>`; const my = pickedSchool();
+      rows = d.school.map((r, i) => `<li class="${r.key === my ? 'me' : ''}"><b>${i + 1}</b>${link(r)}<em>${n(r.score)}</em></li>`);
+      mine = d.mySchool && !d.school.some((r) => r.key === d.mySchool.key) ? `<li class="me"><b>${d.mySchool.rank}</b>${link(d.mySchool)}<em>${n(d.mySchool.score)}</em></li>` : ''; }
+    el.innerHTML = rows.length ? rows.join('') + mine : '<li><span>이번 주 첫 점수를 보태 보세요!</span></li>';
+  }
+  function showBoard() {
+    B.gave = false; $('gMsg').textContent = ''; $('give').disabled = false; $('give').style.opacity = 1; $('give').textContent = `내 점수 ${st.score.toLocaleString('ko-KR')}점 보태기`;
+    const saved = ls('ieum-bus-sido'); if (saved && SIDOS.includes(saved)) $('gSido').value = saved;
+    $('gSchool').value = `${school.name} · ${school.sido === '광주' || school.sido === '전남' ? '전남광주' : school.sido} ${school.sg}`;
+    loadList().then(loadBoard);
+  }
+  $('give').addEventListener('click', async () => {
+    if (B.gave) return; const sido = $('gSido').value; if (!sido) { $('gMsg').textContent = '우리 지역을 먼저 골라 주세요.'; return; }
+    const sc = pickedSchool(); if (sc === undefined) { $('gMsg').textContent = '목록에서 학교를 골라 주세요. (비워 두면 지역에만 보태요)'; return; }
+    if (st.score <= 0) { $('gMsg').textContent = '0점은 보탤 수 없어요. 한 판 더 해 봐요!'; return; }
+    ls('ieum-bus-sido', sido); $('give').disabled = true;
+    try { const r = await fetch('/api/game', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ score: st.score, sido, school: sc }) }); const j = await r.json();
+      if (j.ok) { B.gave = true; $('give').textContent = '보탰어요!'; $('gMsg').textContent = sc ? `${sido}와 응원한 학교에 ${st.score.toLocaleString('ko-KR')}점을 보탰어요.` : `${sido}에 ${st.score.toLocaleString('ko-KR')}점을 보탰어요.`; sfx('light'); loadBoard(); }
+      else { $('give').disabled = false; $('gMsg').textContent = j.why === 'fast' ? '조금 있다가 다시 눌러 주세요.' : '지금은 보탤 수 없어요. 잠시 뒤 다시 해 주세요.'; } }
+    catch (e) { $('give').disabled = false; $('gMsg').textContent = '연결이 안 돼요. 잠시 뒤 다시 해 주세요.'; }
+  });
+  $('gSido').addEventListener('change', loadBoard);
+  $('gSchool').addEventListener('change', loadBoard);
+  document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => { B.tab = b.dataset.t; renderBoard(); }));
+
   $('go').addEventListener('click', startGame);
   $('again').addEventListener('click', startGame);
   $('share').addEventListener('click', async () => {
@@ -650,7 +703,10 @@
     parts.forEach((p) => { if (!p.m.visible) return; p.t += dt; if (p.t > p.life) { p.m.visible = false; return; } p.v.y -= 9 * dt; p.m.position.addScaledVector(p.v, dt); if (p.m.position.y < 0.05) { p.m.position.y = 0.05; p.v.multiplyScalar(0.6); p.v.y = Math.abs(p.v.y) * 0.4; } p.m.rotation.x += dt * 6; p.m.rotation.y += dt * 5; p.m.scale.multiplyScalar(1 - dt * 1.2); });
     // 카메라
     const aspect = cam.aspect, portrait = aspect < 0.9;
-    if (st.mode === 'title' || st.mode === 'end') {
+    if (st.promo && st.mode === 'play') {
+      const fx = Math.cos(st.h), fz = Math.sin(st.h);
+      const lx = st.x * 0.5, lz = st.z * 0.5 + 0.6; vTmp.set(lx + 2.5, 10.5, lz + 12.5); camPos.lerp(vTmp, 1 - Math.exp(-dt * 1.5)); camLook.lerp(vTmp.set(lx, 0.5, lz), 1 - Math.exp(-dt * 1.5)); void fx; void fz;
+    } else if (st.mode === 'title' || st.mode === 'end') {
       const a = clock * 0.12; const rr = portrait ? 25 : 21; vTmp.set(Math.sin(a) * rr * 0.55, portrait ? 26 : 18, Math.cos(a) * rr * 0.4 + rr * 0.75); camPos.lerp(vTmp, 1 - Math.exp(-dt * 1.5)); camLook.lerp(vTmp.set(0, 0, portrait ? (st.mode === 'title' ? 8.5 : 6) : 2), 1 - Math.exp(-dt * 2));
     } else {
       const ahead = 1.4, tx = st.x + Math.cos(st.h) * ahead, tz = st.z + Math.sin(st.h) * ahead, lim = 6.5, lx = Math.max(-lim, Math.min(lim, tx)), lz = Math.max(-lim, Math.min(lim + 1, tz));
@@ -659,7 +715,7 @@
     }
     st.shake = Math.max(0, st.shake - dt * 1.2); st.fovKick = Math.max(0, st.fovKick - dt * 10);
     cam.position.copy(camPos); if (st.shake > 0) cam.position.add(vTmp.set((Math.random() - 0.5) * st.shake * 2, (Math.random() - 0.5) * st.shake, (Math.random() - 0.5) * st.shake * 2));
-    cam.lookAt(camLook); const fov = (portrait ? 52 : 46) + st.fovKick + (st.fever > 0 ? 3 : 0); if (Math.abs(cam.fov - fov) > 0.01) { cam.fov += (fov - cam.fov) * Math.min(1, dt * 8); cam.updateProjectionMatrix(); }
+    cam.lookAt(camLook); const fov = (st.promo ? 40 : portrait ? 52 : 46) + st.fovKick + (st.fever > 0 ? 3 : 0); if (Math.abs(cam.fov - fov) > 0.01) { cam.fov += (fov - cam.fov) * Math.min(1, dt * 8); cam.updateProjectionMatrix(); }
     sun.position.set(camLook.x + 9, 18, camLook.z + 8); sun.target.position.copy(camLook);
     // 떠오르는 글자
     const w = canvas.clientWidth, hgt = canvas.clientHeight;
@@ -670,7 +726,11 @@
 
   function resize() { const w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   window.addEventListener('resize', resize); resize();
+  // 홍보 영상 찍기용(주소에 ?capture 가 있을 때만): 한 장씩 넘기며 렌더
+  const CAP = /[?&]capture/.test(location.search);
+  if (CAP) { document.body.classList.add('cap'); st.promo = true;
+    window.__cap = { st, step(dt) { update(dt); renderer.render(scene, cam); }, play(i) { if (i != null) loadSchool(SCH[i]); startGame(); st.mode = 'play'; $('count').classList.remove('on'); }, resize: (w, h) => { renderer.setPixelRatio(1); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } }; }
   let last = performance.now();
   function frame(t) { const raw = Math.min(0.05, (t - last) / 1000); last = t; if (!paused) update(raw * (st.mode === 'crash' ? st.slow : 1)); renderer.render(scene, cam); requestAnimationFrame(frame); }
-  loadSchool(school); titleMode(); requestAnimationFrame(frame);
+  loadSchool(school); titleMode(); if (!CAP) requestAnimationFrame(frame);
   })();

@@ -75,7 +75,12 @@ export default async function Home() {
         <details className="area"><summary><b>분야 고르기</b><span className="meta">예술·자연·몸·디지털 등</span></summary><div className="tag-groups">{TAG_GROUPS.map((g) => <div className="tag-group" key={g.name}><span className="tg-name">{g.name}</span>
           <div className="chips">{g.tags.filter((t) => tagCounts[t]).map((t) => <Link key={t} className={'chip' + (tagCounts[t] ? '' : ' chip-dim')} href={`/schools?tag=${encodeURIComponent(t)}`}>{t}{tagCounts[t] ? <span className="chip-n">{tagCounts[t]}</span> : null}</Link>)}</div></div>)}</div></details>
       </section>
-      <a className="game-cta" href="/game"><span className="game-bus" aria-hidden="true"><svg viewBox="0 0 48 32" width="44" height="30"><rect x="2" y="4" width="40" height="20" rx="5" fill="#ffd45c" stroke="#1b3a8c" strokeWidth="2.5" /><rect x="8" y="8" width="9" height="7" rx="1.5" fill="#1b3a8c" /><rect x="20" y="8" width="9" height="7" rx="1.5" fill="#1b3a8c" /><path d="M32 8h6v7h-6z" fill="#1b3a8c" /><circle cx="12" cy="26" r="4" fill="#17213f" /><circle cx="33" cy="26" r="4" fill="#17213f" /></svg></span><span><b>60초 게임: 작은학교 통학버스</b><br /><span className="meta">친구들을 태워 오늘의 작은학교에 데려다주세요</span></span><span aria-hidden="true">›</span></a>
+      <a className="game-cta" href="/game" aria-label="60초 게임 작은학교 통학버스 하러 가기">
+        <video className="game-vid" src="/game/promo-bus.mp4" poster="/game/promo-bus.jpg" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+        <span className="game-veil" aria-hidden="true" />
+        <span className="game-txt"><span className="game-tag">60초 게임</span><b>작은학교 통학버스</b><span className="game-sub">친구들을 태우고 오늘의 작은학교로 출발!</span></span>
+        <span className="game-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="#1b3a8c" /></svg></span>
+      </a>
       <Link className="support-cta" href="/support"><span><b>전학·정주 지원 정책 {policies.length}건</b> <span className="meta">전국</span><br /><span className="meta">농산어촌유학 체류비, 공동통학구역, 시·군 전입 지원 · 출처와 확인일 표시</span></span><span aria-hidden="true">›</span></Link>
       <section className="section">
         <div className="toolbar"><h2>둘러볼 학교</h2><Link href="/schools">전체 보기</Link></div>
