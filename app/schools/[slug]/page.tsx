@@ -4,6 +4,7 @@ import Dots from '@/components/Dots';
 import { notFound } from 'next/navigation';
 import { SchoolBadge } from '@/components/Badge';
 import CopyButton from '@/components/CopyButton';
+import SchoolCheer from '@/components/SchoolCheer';
 import FavButton from '@/components/FavButton';
 import AutoDraftView from '@/components/AutoDraftView';
 import { getAutoDraft, getPolicies, getSchool, policyMatches } from '@/lib/data';
@@ -120,6 +121,8 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         {!detailed && !pols.length ? <p className="meta">{sidoLabel(s.region_sido)} 지역 전학·정주 지원 정책은 아직 정리 전이에요. 시·군청과 교육청 누리집의 공고를 확인해 주세요.</p> : matches.length ? <SchoolPolicies matches={matches} schoolName={s.name} sigungu={s.region_sigungu} /> : <p className="meta">이 지역에 확인된 정책 정보가 아직 없습니다.</p>}
         <p className="meta">신청 전 기관 공고 확인 · <Link href="/support">전체 보기</Link></p>
       </section>
+
+      {isSample ? null : <SchoolCheer slug={s.slug} name={s.name} />}
 
       <section className="contact" aria-labelledby="contact-h"><h2 id="contact-h">방문·상담 문의</h2>
         <p>{s.consultation || '학교 공식 전화로 문의해 주세요.'}</p>
