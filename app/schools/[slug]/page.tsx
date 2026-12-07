@@ -4,6 +4,7 @@ import Dots from '@/components/Dots';
 import { notFound } from 'next/navigation';
 import { SchoolBadge } from '@/components/Badge';
 import CopyButton from '@/components/CopyButton';
+import SchoolCheer from '@/components/SchoolCheer';
 import { SchoolSummary, TransferSteps, AskList, StickyActions } from '@/components/SchoolGuide';
 import FavButton from '@/components/FavButton';
 import AutoDraftView from '@/components/AutoDraftView';
@@ -139,6 +140,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
           <ShareBox name={s.name} url={absUrl(`/schools/${s.slug}`)} />
           <div className="row">{inDb ? <Link className="btn ghost small" href={`/school/fix/${s.slug}`}>학교 담당자: 정보 고치기</Link> : null}<Link className="btn ghost small" href={`/schools/${s.slug}/promo`}>홍보 카드·배너</Link></div>
         </section>)}
+      {isSample ? null : <SchoolCheer slug={s.slug} name={s.name} />}
       {isSample ? null : <StickyActions phone={s.official_phone} slug={s.slug} name={s.name} />}
     </>
   );
