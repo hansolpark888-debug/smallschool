@@ -36,7 +36,8 @@ export default async function Home() {
             <p className="hero-sub">작은학교를 찾는 가족과<br />아이를 기다리는 학교를 잇습니다</p>
           </div>
         </HeroArt>
-        <div className="bridge">
+        {/* 입구 단추 글씨는 구글 검색 설명에 이어 붙어 보이지 않게 제외 (2026-12-07) */}
+        <div className="bridge" data-nosnippet="">
           <Link className="bridge-side" href="/schools"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><g fill="none" stroke="#1b3a8c" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="14" cy="11" r="5" /><path d="M5 34c0-9 4-14 9-14s9 5 9 14" /></g><circle cx="29" cy="20" r="4" fill="#ffd23f" /><path d="M22 35c0-6 3-9 7-9s7 3 7 9z" fill="#ffd23f" /></svg><span className="bridge-who">학부모·학생</span><b>우리 아이에게<br />맞는 학교 찾기</b><span className="bridge-go">학교 찾기 ›</span></Link>
           <span className="bridge-knot" aria-hidden="true"><i /><i /></span>
           <Link className="bridge-side" href="/school"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M10 30 32 12l22 18v24H10z" fill="none" stroke="#1b3a8c" strokeWidth="6" strokeLinejoin="round" /><circle cx="32" cy="40" r="7" fill="#ffc933" /></svg><span className="bridge-who">작은학교</span><b>우리 학교<br />홍보하기</b><span className="bridge-go">학교 알리기 ›</span></Link>
