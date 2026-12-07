@@ -110,7 +110,14 @@ a.btn{text-align:center;text-decoration:none}
 .ex{display:inline-block;background:#eceff6;color:#6a7493;font-size:11px;font-weight:900;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
 .note{font-size:13px;color:#6a7493;margin:8px 0 0}
 .copied{font-size:13px;color:var(--navy);font-weight:700;text-align:center;margin-top:6px;min-height:18px}
+.homes{display:flex;justify-content:space-between}
 .home{display:block;font-size:14px;font-weight:700;color:#6a7493;text-decoration:none;margin:-4px 0 8px;padding:6px 0}
+.fld{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:700;font-size:14px;color:#4a5578}
+.fld span{flex:none;width:76px}
+.fld select,.fld input{flex:1;font-weight:700;font-size:16px;font-family:inherit;padding:10px;border-radius:12px;border:2px solid var(--sky);background:#fff;color:var(--navy);min-height:44px}
+.rank li a{flex:1;font-weight:700;color:var(--navy);text-decoration:none}
+.rank li small{color:#8a93ad;font-weight:500;font-size:12px;white-space:nowrap}
+body.cap #hud,body.cap .sheet,body.cap .count{display:none!important}
 .pause{position:fixed;inset:0;display:none;place-items:center;background:rgba(18,40,95,.45);pointer-events:auto}
 .pause.on{display:grid}
 .pause .card{width:min(320px,90vw);text-align:center}
@@ -143,7 +150,7 @@ a.btn{text-align:center;text-decoration:none}
 <!-- 시작 화면 -->
 <div class="sheet" id="start">
   <div class="card">
-    <a class="home" href="/">‹ 작은학교 이음</a>
+    <div class="homes"><a class="home" href="/">‹ 작은학교 이음</a><a class="home" href="/games">다른 게임 ›</a></div>
     <span class="kicker" id="sKicker">오늘의 무대</span>
     <h1 id="sName">작은학교 통학버스</h1>
     <p class="sub" id="sMeta"></p>
@@ -176,6 +183,19 @@ a.btn{text-align:center;text-decoration:none}
     </div>
     <div class="copied" id="copied"></div>
   </div>
+  <div class="card" id="boardCard">
+    <h2>이번 주 다 같이 겨루기</h2>
+    <div id="giveBox">
+      <label class="fld"><span>우리 지역</span><select id="gSido" aria-label="우리 지역"></select></label>
+      <label class="fld"><span>응원할 학교</span><input id="gSchool" list="gList" autocomplete="off" placeholder="학교 이름을 적어 보세요"></label>
+      <datalist id="gList"></datalist>
+      <button class="btn y" id="give">내 점수 보태기</button>
+      <div class="copied" id="gMsg"></div>
+    </div>
+    <div class="tabs"><button class="on" data-t="r">지역 대항전</button><button data-t="s">학교 응원 순위</button></div>
+    <ul class="rank" id="rank"><li><span>순위를 불러오는 중…</span></li></ul>
+    <p class="note">이번 주(월요일부터) 보탠 점수의 합계예요. 이름, 연락처, 기기 정보는 저장하지 않아요.</p>
+  </div>
   <div class="card" id="schoolCard">
     <span class="kicker">오늘 다녀온 학교</span>
     <h2 id="cName"></h2>
@@ -197,7 +217,7 @@ a.btn{text-align:center;text-decoration:none}
 <div class="pause" id="pause"><div class="card"><h2>잠깐 멈췄어요</h2><button class="btn" id="resume">계속하기</button></div></div>
 
 <script src="/vendor/three.min.js"></script>
-<script src="/game/schools.js?v=1"></script>
-<script src="/game/game.js?v=1"></script>
+<script src="/game/schools.js?v=2"></script>
+<script src="/game/game.js?v=2"></script>
 </body>
 </html>
