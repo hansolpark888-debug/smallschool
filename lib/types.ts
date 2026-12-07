@@ -71,6 +71,12 @@ export interface Policy {
   status: 'press' | 'official' | 'link';
   sources: PolicySource[];
   checked_at?: string;
+  /** 해당 학교 id → 메모 (공식 명단 등에서 맞춘 학교. 앱 자료의 60명 이하 학교만) */
+  schools?: Record<string, string>;
+  /** 학교 명단·대상 시군 설명. complete=true 면 같은 지역의 명단 밖 학교는 '대상 아님' */
+  school_list?: { label: string; complete: boolean; kind?: 'sigungu' };
+  /** 시·군 단위 대상 지역 ('시도키|시군구') */
+  sigungu_list?: string[];
 }
 
 /** 학교 등록·고치기 양식 값 (school_submissions.payload) */
