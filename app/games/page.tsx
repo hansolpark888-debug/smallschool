@@ -1,14 +1,18 @@
 export const metadata = {
   title: '작은학교 게임',
-  description: '한 판 하고, 오늘의 작은학교 한 곳을 알아 가요. 통학버스·폴짝 등굣길 — 날마다 실제 작은학교가 무대가 되는 짧은 게임.',
+  description: '한 판 하고, 오늘의 작은학교 한 곳을 알아 가요. 통학버스·폴짝 등굣길·운동회 박 터뜨리기 — 날마다 실제 작은학교가 무대가 되는 짧은 게임.',
   alternates: { canonical: '/games' }
 };
 
 const GAMES = [
   {
-    href: '/games/hop', img: '/games/hop/promo-hop.jpg', vid: '/games/hop/promo-hop.mp4', name: '폴짝 등굣길', len: '한 판 1~2분', how: '꾹 눌렀다 떼면 폴짝',
-    line: '바다 위 징검돌을 건너 학교 섬까지. 학교 섬에 갈 때마다 한 학년씩 자라고, 6학년을 지나면 졸업이에요.',
+    href: '/games/bak', img: '/games/promo-bak.jpg', vid: '/games/promo-bak.mp4', name: '운동회 박 터뜨리기', len: '한 판 1~2분', how: '위로 쓱 밀어 던지기',
+    line: '오재미를 던져 장대에 매단 박을 펑! 그 학년 실제 학생 수만큼 맞히면 친구들이 응원단으로 달려 나와요.',
     badge: '새 게임'
+  },
+  {
+    href: '/games/hop', img: '/games/hop/promo-hop.jpg', vid: '/games/hop/promo-hop.mp4', name: '폴짝 등굣길', len: '한 판 1~2분', how: '꾹 눌렀다 떼면 폴짝',
+    line: '바다 위 징검돌을 건너 학교 섬까지. 학교 섬에 갈 때마다 한 학년씩 자라고, 6학년을 지나면 졸업이에요.'
   },
   {
     href: '/game', img: '/game/promo-bus.jpg', vid: '/game/promo-bus.mp4', name: '작은학교 통학버스', len: '60초', how: '누르고 있는 쪽으로 운전',

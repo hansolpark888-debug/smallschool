@@ -11,9 +11,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return ALT_HOSTS.map((host) => ({ source: '/:path*', has: [{ type: 'host' as const, value: host }], destination: `https://${CANONICAL_HOST}/:path*`, permanent: true }));
   },
-  // 통학버스 게임(정적 파일 public/game/index.html)을 /game 주소로, 폴짝 등굣길(public/games/hop)을 /games/hop 으로
+  // 통학버스 게임(정적 파일 public/game/index.html)을 /game 주소로, 폴짝 등굣길(public/games/hop)을 /games/hop 으로, 운동회 박 터뜨리기(public/games/bak)를 /games/bak 으로
   async rewrites() {
-    return [{ source: '/game', destination: '/game/index.html' }, { source: '/games/hop', destination: '/games/hop/index.html' }];
+    return [{ source: '/game', destination: '/game/index.html' }, { source: '/games/hop', destination: '/games/hop/index.html' }, { source: '/games/bak', destination: '/games/bak/index.html' }];
   },
   async headers() {
     return [{
