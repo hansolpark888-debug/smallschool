@@ -62,15 +62,9 @@ export default async function Home() {
         <p className="meta">{isDemoMode && useSampleSchools ? '가상 예시' : `전교생 ${REAL_META.max_students}명 이하`}</p>
       </section>
       <section className="section"><h2>지역으로 찾기</h2>
-        <div className="area-list">{Object.keys(AREAS).filter((a) => counts[a]).map((a) => {
-          const sgs = AREAS[a].filter((sg) => counts[a + '|' + sg]);
-          return (
-            <details className="area" key={a}>
-              <summary><b>{a}</b><span className="meta">학교 {counts[a]}곳{sgs.length > 1 ? ` · ${sgs.length}개 시·군·구` : ''}</span></summary>
-              <div className="chips"><Link className="chip" href={`/schools?area=${encodeURIComponent(a)}`}>{a} 전체<span className="chip-n">{counts[a]}</span></Link>{sgs.map((sg) => <Link key={sg} className="chip" href={`/schools?area=${encodeURIComponent(a)}&sigungu=${encodeURIComponent(sg)}`}>{sg}<span className="chip-n">{counts[a + '|' + sg]}</span></Link>)}</div>
-            </details>
-          );
-        })}</div>
+        <div className="area-grid">{Object.keys(AREAS).filter((a) => counts[a]).map((a) => (
+          <Link className={a === "전남광주" ? "area-tile wide" : "area-tile"} key={a} href={`/schools?area=${encodeURIComponent(a)}`}><b>{a}</b><span>{counts[a]}</span></Link>
+        ))}</div>
       </section>
       <section className="section"><h2>관심 분야로 찾기</h2>
         <details className="area"><summary><b>분야 고르기</b><span className="meta">예술·자연·몸·디지털 등</span></summary><div className="tag-groups">{TAG_GROUPS.map((g) => <div className="tag-group" key={g.name}><span className="tg-name">{g.name}</span>
