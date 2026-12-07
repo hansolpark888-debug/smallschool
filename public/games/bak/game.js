@@ -511,6 +511,8 @@
     $('best').textContent = `최고 ${st.best.toLocaleString('ko-KR')}`; $('hint').style.opacity = 1; $('swipeHand').style.opacity = 1;
     st.mode = 'play'; updHud(); updTime(); ignoreUntil = performance.now() + 250;
   }
+  // 이번 주 순위: 모든 게임 공용 (public/games/board.js, 서버 /api/game)
+  const board = window.IeumBoard ? window.IeumBoard.mount($('board'), { game: 'bak' }) : null;
   function endGame() {
     st.mode = 'end'; aiming = null; showAim(null); document.body.classList.add('ending'); $('hud').classList.remove('on'); $('toast').classList.remove('on'); toastTimer = 0; $('fever').classList.remove('on');
     const newBest = st.score > st.best; if (newBest) { st.best = st.score; try { localStorage.setItem('ieum-bak-best-' + school.slug, st.score); } catch (e) {} }
@@ -526,6 +528,7 @@
     $('cPol').innerHTML = ''; school.pols.forEach((t) => $('cPol').append(Object.assign(document.createElement('span'), { textContent: t })));
     $('cPolL').style.display = school.pols.length ? '' : 'none'; $('cPol').style.display = school.pols.length ? '' : 'none';
     $('cLink').href = SITE + encodeURIComponent(school.slug); $('copied').textContent = '';
+    if (board) board.show(st.score, school);
     setTimeout(() => { $('end').classList.add('on'); $('end').scrollTop = 0; }, 150);
   }
   $('go').addEventListener('click', startGame);

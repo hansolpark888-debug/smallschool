@@ -1,5 +1,5 @@
 export const metadata = {
-  title: '작은학교 게임',
+  title: '놀면서 작은학교 응원하기',
   description: '한 판 하고, 오늘의 작은학교 한 곳을 알아 가요. 통학버스·폴짝 등굣길·운동회 박 터뜨리기·별빛 잇기 — 날마다 실제 작은학교가 무대가 되는 짧은 게임.',
   alternates: { canonical: '/games' }
 };
@@ -27,7 +27,7 @@ const GAMES = [
 export default function Games() {
   return (
     <div className="games-page">
-      <h1>작은학교 게임</h1>
+      <h1>놀면서 작은학교 응원하기</h1>
       <p className="games-sub">한 판 하고, 오늘의 작은학교 한 곳을 알아 가요. 날마다 실제 작은학교 한 곳이 게임 무대가 돼요.</p>
       <div className="games-list">
         {GAMES.map((g) => (

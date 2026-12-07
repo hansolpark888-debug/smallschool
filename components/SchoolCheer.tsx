@@ -32,7 +32,7 @@ export default function SchoolCheer({ slug, name }: { slug: string; name: string
         <p className="cheer-score">이번 주 <b>{short}</b>의 첫 응원을 보내 주세요! 게임 한 판이면 바로 점수가 쌓여요.</p>
       )}
       <div className="row"><a className="btn" href="/games" onClick={remember}>게임으로 응원하러 가기</a></div>
-      <p className="meta">작은학교 게임 끝 화면에서 이 학교에 점수를 보탤 수 있어요. 점수는 월요일마다 새로 시작하고, 이름·연락처는 저장하지 않아요.</p>
+      <p className="meta">통학버스·폴짝 등굣길·박 터뜨리기·별빛 잇기, 네 게임 어디서든 끝 화면에서 이 학교에 응원 점수를 보탤 수 있고 모두 합쳐져요. 점수는 월요일마다 새로 시작하고, 이름·연락처는 저장하지 않아요.</p>
     </section>
   );
 }
