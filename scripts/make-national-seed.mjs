@@ -1,5 +1,5 @@
 // data/national-schools.json → supabase/seed-national-schools.sql (전남·광주 밖 전국 작은학교, 학교 표·학년 표만)
-// 소개·분야 등은 앱 안 자료에서 보여 주므로 데이터베이스에는 학교 줄만 있으면 됩니다(댓글·정보 고치기용).
+// 소개·분야 등은 앱 안 자료에서 보여 주므로 데이터베이스에는 학교 줄만 있으면 됩니다(정보 고치기용).
 // 다시 실행해도 학교가 고친 값(school_profiles, school_stat_overrides)은 건드리지 않습니다.
 import { readFileSync, writeFileSync } from 'node:fs';
 const { meta, schools } = JSON.parse(readFileSync('data/national-schools.json', 'utf8'));

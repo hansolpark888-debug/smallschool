@@ -4,6 +4,7 @@ import Dots from '@/components/Dots';
 import { notFound } from 'next/navigation';
 import { SchoolBadge } from '@/components/Badge';
 import CopyButton from '@/components/CopyButton';
+import SchoolCheer from '@/components/SchoolCheer';
 import FavButton from '@/components/FavButton';
 import AutoDraftView from '@/components/AutoDraftView';
 import { getAutoDraft, getPolicies, getSchool, policyMatches } from '@/lib/data';
@@ -11,7 +12,6 @@ import SchoolPolicies from '@/components/SchoolPolicies';
 import { fmtDate, maskCount, perClass } from '@/lib/format';
 import TagBasis from '@/components/TagBasis';
 import ZoneMap from '@/components/ZoneMap';
-import SchoolComments from '@/components/SchoolComments';
 import { isDemoMode } from '@/lib/config';
 import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
 import ShareBox from '@/components/ShareBox';
@@ -122,7 +122,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         <p className="meta">신청 전 기관 공고 확인 · <Link href="/support">전체 보기</Link></p>
       </section>
 
-      {inDb ? <SchoolComments schoolId={s.id} /> : null}
+      {isSample ? null : <SchoolCheer slug={s.slug} name={s.name} />}
 
       <section className="contact" aria-labelledby="contact-h"><h2 id="contact-h">방문·상담 문의</h2>
         <p>{s.consultation || '학교 공식 전화로 문의해 주세요.'}</p>

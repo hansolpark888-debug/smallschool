@@ -153,10 +153,10 @@
 | `data/hakgu/national-zones.json`, `public/zones/<시도>.json` | 학구 문장·학구도 그림 | `scripts/build-hakgu-national.py` (학구도 공공데이터 2026.9, 1,453곳 연결) |
 | `public/kr-map.json` | 전국 시도·시군구 경계 | `scripts/build-kr-map.py` (통계청 행정동 경계 2025.1, vuski/admdongkor) |
 | `lib/kr-regions.json`, `lib/regions.ts` | 시도→시군구 목록, 화면 이름(광주권→광주) | 지도·학교 자료에서 생성 |
-| `supabase/seed-national-schools.sql` | 데이터베이스에 1,459곳 학교 줄 추가(댓글·정보 고치기용) | `scripts/make-national-seed.mjs` |
+| `supabase/seed-national-schools.sql` | 데이터베이스에 1,459곳 학교 줄 추가(정보 고치기용) | `scripts/make-national-seed.mjs` |
 
 - 시도 값: 광주·전남은 원래대로 `광주권`·`전남권`, 나머지는 `서울`·`부산`…`제주` 짧은 이름. 지원 정책 '전역'은 전남·광주 학교에만 붙습니다.
-- 데이터베이스를 쓰는 사이트에서는 **`supabase/seed-national-schools.sql` 을 SQL Editor 에 한 번 붙여 넣고 Run** 해야 다른 지역 학교에도 댓글·정보 고치기가 열립니다(그 전에는 이 두 기능만 숨김). 앞쪽에 0006(시도 값 허용)이 함께 들어 있고, 여러 번 실행해도 괜찮습니다.
+- 데이터베이스를 쓰는 사이트에서는 **`supabase/seed-national-schools.sql` 을 SQL Editor 에 한 번 붙여 넣고 Run** 해야 다른 지역 학교에도 정보 고치기가 열립니다(그 전에는 이 기능만 숨김). 앞쪽에 0006(시도 값 허용)이 함께 들어 있고, 여러 번 실행해도 괜찮습니다.
 - 다시 만들기 순서: import-national → build-hakgu-national → import-national --hakgu → make-national-seed.
 
 ## 6. 개인정보 원칙

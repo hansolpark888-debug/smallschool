@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GamePromo from '@/components/GamePromo';
 import SchoolCard from '@/components/SchoolCard';
 import HeroArt from '@/components/HeroArt';
 import { getNews, getPolicies, getPromos, getSchools } from '@/lib/data';
@@ -75,6 +76,7 @@ export default async function Home() {
         <details className="area"><summary><b>분야 고르기</b><span className="meta">예술·자연·몸·디지털 등</span></summary><div className="tag-groups">{TAG_GROUPS.map((g) => <div className="tag-group" key={g.name}><span className="tg-name">{g.name}</span>
           <div className="chips">{g.tags.filter((t) => tagCounts[t]).map((t) => <Link key={t} className={'chip' + (tagCounts[t] ? '' : ' chip-dim')} href={`/schools?tag=${encodeURIComponent(t)}`}>{t}{tagCounts[t] ? <span className="chip-n">{tagCounts[t]}</span> : null}</Link>)}</div></div>)}</div></details>
       </section>
+      <GamePromo />
       <Link className="support-cta" href="/support"><span><b>전학·정주 지원 정책 {policies.length}건</b> <span className="meta">전국</span><br /><span className="meta">농산어촌유학 체류비, 공동통학구역, 시·군 전입 지원 · 출처와 확인일 표시</span></span><span aria-hidden="true">›</span></Link>
       <section className="section">
         <div className="toolbar"><h2>둘러볼 학교</h2><Link href="/schools">전체 보기</Link></div>

@@ -1,11 +1,12 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { areaOfSigungu, fmtDate } from '@/lib/format';
 import { groupOf, JN } from '@/lib/regions';
 import type { Policy } from '@/lib/types';
 import { PolicyBadge } from './Badge';
 import PolicyTags from './PolicyTags';
 import KindIcon from './KindIcon';
+import GamePromo from './GamePromo';
 
 const CATS = ['농산어촌유학', '전입·정주', '교육비', '학구·전학'];
 
@@ -73,8 +74,8 @@ export default function PolicyList({ policies, regions, schoolNames = {} }: { po
       <label className="check" style={{ margin: '10px 0 0' }}><input type="checkbox" checked={officialOnly} onChange={(e) => setOfficialOnly(e.target.checked)} /> 공식 공고·조례로 확인한 것만 보기</label>
       <p className="count" aria-live="polite">정책 {list.length}건 <span className="meta">(공식 공고 확인 {official}건{area ? ' · 전국 공통 포함' : ''})</span></p>
       <div className="stack">
-        {list.length === 0 ? <div className="empty"><p>조건에 맞는 정책이 없습니다.</p></div> : list.map((p) => (
-          <article className="policy" id={`policy-${p.id}`} key={p.id}>
+        {list.length === 0 ? <div className="empty"><p>조건에 맞는 정책이 없습니다.</p></div> : list.map((p, pi) => (
+          <Fragment key={p.id}>{pi === 4 || pi === 24 ? <GamePromo inline /> : null}<article className="policy" id={`policy-${p.id}`}>
             <div className="row" style={{ gap: 6 }}><span className="badge cat">{p.category}</span><PolicyBadge status={p.status} /><span className="meta">{where(p)} · {p.year}</span></div>
             {p.short ? <p className="pshort-lg pline"><KindIcon kind={p.kind} size={20} />{p.short}</p> : null}
             <PolicyTags p={p} />
@@ -87,7 +88,7 @@ export default function PolicyList({ policies, regions, schoolNames = {} }: { po
             <div className="sources"><p className="meta"><b>출처</b> (확인일 {fmtDate(p.checked_at || '2026-11-30')})</p>
               <ul>{p.sources.map((s, i) => <li key={i}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> <span className="meta">{s.publisher}{s.date ? ' · ' + fmtDate(s.date) : ''}</span></li>)}</ul>
             </div>
-          </article>
+          </article></Fragment>
         ))}
       </div>
     </>

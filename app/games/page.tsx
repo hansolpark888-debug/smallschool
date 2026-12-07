@@ -1,0 +1,47 @@
+export const metadata = {
+  title: '작은학교 게임',
+  description: '한 판 하고, 오늘의 작은학교 한 곳을 알아 가요. 통학버스·폴짝 등굣길·운동회 박 터뜨리기 — 날마다 실제 작은학교가 무대가 되는 짧은 게임.',
+  alternates: { canonical: '/games' }
+};
+
+const GAMES = [
+  {
+    href: '/games/bak', img: '/games/promo-bak.jpg', vid: '/games/promo-bak.mp4', name: '운동회 박 터뜨리기', len: '한 판 1~2분', how: '위로 쓱 밀어 던지기',
+    line: '오재미를 던져 장대에 매단 박을 펑! 그 학년 실제 학생 수만큼 맞히면 친구들이 응원단으로 달려 나와요.',
+    badge: '새 게임'
+  },
+  {
+    href: '/games/hop', img: '/games/hop/promo-hop.jpg', vid: '/games/hop/promo-hop.mp4', name: '폴짝 등굣길', len: '한 판 1~2분', how: '꾹 눌렀다 떼면 폴짝',
+    line: '바다 위 징검돌을 건너 학교 섬까지. 학교 섬에 갈 때마다 한 학년씩 자라고, 6학년을 지나면 졸업이에요.'
+  },
+  {
+    href: '/game', img: '/game/promo-bus.jpg', vid: '/game/promo-bus.mp4', name: '작은학교 통학버스', len: '60초', how: '누르고 있는 쪽으로 운전',
+    line: '친구를 태울수록 버스가 길어져요. 학교 앞 정류장에 내려 주면 학년별 교실에 불이 켜져요.'
+  }
+];
+
+export default function Games() {
+  return (
+    <div className="games-page">
+      <h1>작은학교 게임</h1>
+      <p className="games-sub">한 판 하고, 오늘의 작은학교 한 곳을 알아 가요. 날마다 실제 작은학교 한 곳이 게임 무대가 돼요.</p>
+      <div className="games-list">
+        {GAMES.map((g) => (
+          <a key={g.href} className="game-card" href={g.href}>
+            <span className="game-shot"><img src={g.img} alt={`${g.name} 게임 장면`} width={960} height={540} />
+              <video src={g.vid} poster={g.img} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+              {g.badge ? <em>{g.badge}</em> : null}
+              <span className="game-playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="#1b3a8c" /></svg></span></span>
+            <span className="game-body">
+              <b>{g.name}</b>
+              <span className="game-tags"><span>{g.how}</span><span>{g.len}</span></span>
+              <span className="game-line">{g.line}</span>
+              <span className="game-go">하러 가기 ›</span>
+            </span>
+          </a>
+        ))}
+      </div>
+      <p className="games-note">학교 이야기는 학교알리미 2026년 공시와 학교 홈페이지 공개 글에서 가져왔어요. 게임은 로그인 없이 하고, 최고 기록은 이 기기에만 저장돼요.</p>
+    </div>
+  );
+}
