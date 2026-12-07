@@ -1111,3 +1111,6 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .ptag.when { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; }
 .site-foot p.maker, .site-foot p.maker-ask { color: var(--fg-3); }
 .site-foot p.maker + p.maker-ask { margin-top: 0; }
+
+/* 푸터 맨 아래 저작권·수집 금지 한 줄: 작고 옅게 */
+.site-foot .foot-legal { font-size: .6875rem; opacity: .75; }
