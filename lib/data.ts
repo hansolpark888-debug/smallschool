@@ -8,6 +8,7 @@ import { useSampleSchools } from './config';
 import { isJeonnamGwangju } from './regions';
 const DEMO_SCHOOLS = useSampleSchools ? SAMPLE_SCHOOLS : REAL_SCHOOLS;
 import type { AutoDraft, Policy, School, Submission } from './types';
+import type { NewsItem, PromoSchool, NewsKind } from './news';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // 앱 안의 기본 자료(소개글·분야·학구 등). 데이터베이스를 연결해도 이 자료를 바탕으로 쓰고,
@@ -36,6 +37,8 @@ function mergeWithBase(base: School, r: any): School {
     if (has(p.programs)) s.programs = p.programs;
   }
   if (has(r.official_phone)) s.official_phone = r.official_phone;
+  s.youtube_id = r.youtube_id ?? null; s.youtube_title = r.youtube_title ?? null;
+  s.promotion_until = r.promotion_until ?? null; s.last_verified_at = r.last_verified_at ?? null;
   if (has(r.website)) s.website = r.website;
   const overrides: School['overrides'] = { ...(base.overrides || {}) };
   let changed = false;
@@ -64,7 +67,8 @@ function mapRowOnly(r: any): School {
     tags: p.education_tags || [], intro: p.introduction || '', care: p.care, transport: p.transport,
     consultation: p.consultation_guide, housing_note: p.housing_note, catchment: p.catchment_policy,
     slogan: p.slogan, programs: p.programs || [], last_checked: r.last_checked,
-    verification_status: r.verification_status, source: r.source, school_edited_at: p.school_edited_at
+    verification_status: r.verification_status, source: r.source, school_edited_at: p.school_edited_at,
+    youtube_id: r.youtube_id ?? null, youtube_title: r.youtube_title ?? null, promotion_until: r.promotion_until ?? null, last_verified_at: r.last_verified_at ?? null
   };
   // 학교가 고친 통계값: 화면에는 학교 값을 보여 주고 공개자료 값을 함께 남김
   const overrides: School['overrides'] = {};
@@ -165,3 +169,32 @@ export async function getAutoDraft(schoolId: string, opts: { publishedOnly?: boo
   const { data } = await q.maybeSingle();
   return (data as AutoDraft) || null;
 }
+
+// ---------- 소식피드·선한 광고 ----------
+
+/** 최근 학교 소식(공개). 표가 아직 없거나 오류면 빈 목록 — 지어낸 소식은 보여 주지 않음 */
+export const getNews = cache(async (limit = 120): Promise<NewsItem[]> => {
+  const sb = await supabaseServer();
+  if (!sb) return [];
+  const { data, error } = await sb.from('school_news').select('id, school_id, kind, title, summary, tags, created_at, schools(slug, name, region_area, region_sigungu)').eq('is_public', true).order('created_at', { ascending: false }).limit(limit);
+  if (error) { console.error('[ieum] 소식 DB 오류:', error.message); return []; }
+  return (data || []).map((r: any) => ({ ...r, school: r.schools ? { slug: r.schools.slug, name: BASE_BY_SLUG.get(r.schools.slug)?.name || r.schools.name, region_sido: r.schools.region_area, region_sigungu: r.schools.region_sigungu } : null })).filter((n) => n.school);
+});
+
+/** 선한 광고 후보: 광고 기간이 남은 학교. 기간 계산은 조회할 때 날짜 비교로만(예약 작업 없음) */
+export const getPromos = cache(async (): Promise<PromoSchool[]> => {
+  const sb = await supabaseServer();
+  if (!sb) return [];
+  const { data, error } = await sb.from('schools').select('id, slug, promotion_until').eq('is_published', true).gt('promotion_until', new Date().toISOString()).limit(200);
+  if (error || !data?.length) { if (error) console.error('[ieum] 광고 DB 오류:', error.message); return []; }
+  const { data: kinds } = await sb.from('school_news').select('school_id, kind, created_at').in('school_id', data.map((r: any) => r.id)).order('created_at', { ascending: false });
+  const lastKind = new Map<string, NewsKind>();
+  (kinds || []).forEach((k: any) => { if (!lastKind.has(k.school_id)) lastKind.set(k.school_id, k.kind); });
+  const all = await getSchools();
+  const bySlug = new Map(all.map((s) => [s.slug, s]));
+  return data.flatMap((r: any) => {
+    const s = bySlug.get(r.slug);
+    if (!s) return [];
+    return [{ slug: s.slug, name: s.name, region_sido: s.region_sido, region_sigungu: s.region_sigungu, slogan: s.slogan, tags: s.tags, programs: s.programs, total_students: s.total_students, promotion_until: r.promotion_until, last_kind: lastKind.get(r.id) || null }];
+  });
+});

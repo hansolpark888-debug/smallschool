@@ -53,6 +53,10 @@ export interface School {
   auto_highlights?: { text: string; url: string }[];           // 홈페이지에서 자동 추출한 특색 문장
   homepage_collected_at?: string | null;
   image_checked_on?: string | null;
+  youtube_id?: string | null;      // 대표 홍보영상(유튜브 영상 ID)
+  youtube_title?: string | null;
+  promotion_until?: string | null; // 선한 광고 종료 시각
+  last_verified_at?: string | null;
 }
 
 export interface PolicySource { title: string; publisher: string; date: string; url: string }
@@ -108,6 +112,8 @@ export interface SchoolPayload {
   catchment: string;
   consultation: string;
   submitter_role: string;
+  youtube_url?: string;   // 학교 대표 홍보영상(유튜브 주소만, 파일 업로드 없음)
+  youtube_title?: string;
   curriculum_meta?: { filename: string; analyzed_at: string; method: 'ai' | 'keyword' } | null;
 }
 
