@@ -5,10 +5,12 @@ export function visitSource(): string {
   const utm = q.get('utm_source'), med = q.get('utm_medium');
   if (utm === 'ieum') return med === 'good_ad' ? 'ad' : med === 'feed' ? 'feed' : 'internal';
   if (utm && ['qr', 'banner', 'share', 'card'].includes(utm)) return utm;
+  if (utm === 'blog') return 'sns'; // 네이버 블로그 글의 링크(utm_source=blog). DB 출처 칸은 그대로 두고 SNS 로 셈
   let host = '';
   try { host = document.referrer ? new URL(document.referrer).hostname : ''; } catch { /* */ }
   if (!host) return 'direct';
   if (host === window.location.hostname) return 'internal';
+  if (/(^|\.)(blog|m\.blog|cafe|m\.cafe)\.naver\.com$/.test(host)) return 'sns'; // 블로그·카페는 검색이 아니라 SNS
   if (/(^|\.)(naver|google|daum|bing|yahoo|zum|nate|duckduckgo)\./.test(host)) return 'search';
   if (/(^|\.)(instagram|facebook|kakao|band|twitter|x|t|threads|youtube|blog\.naver)\./.test(host) || /kakao|band\.us|t\.co/.test(host)) return 'sns';
   return 'other';

@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return ALT_HOSTS.map((host) => ({ source: '/:path*', has: [{ type: 'host' as const, value: host }], destination: `https://${CANONICAL_HOST}/:path*`, permanent: true }));
   },
+  // 통학버스 게임(정적 파일 public/game/index.html)을 /game 주소로
+  async rewrites() {
+    return [{ source: '/game', destination: '/game/index.html' }];
+  },
   async headers() {
     return [{
       source: '/(.*)',
