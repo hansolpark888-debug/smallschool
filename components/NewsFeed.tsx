@@ -36,11 +36,13 @@ export default function NewsFeed({ items, ads }: { items: NewsItem[]; ads: Ad[] 
   const [shown, setShown] = useState(PAGE);
   const [favs, setFavs] = useState<string[]>([]);
   const [area, setArea] = useState('');
+  const [areaFrom, setAreaFrom] = useState<'prefs' | 'filters' | ''>('');
   useEffect(() => {
     const sync = () => {
       setFavs(lsGet<string[]>(K.fav, []));
       const p = lsGet<{ area?: string } | null>(K.prefs, null), fl = lsGet<{ area?: string } | null>(K.filters, null);
       setArea(groupOf(p?.area || fl?.area || ''));
+      setAreaFrom(p?.area ? 'prefs' : fl?.area ? 'filters' : '');
     };
     sync(); window.addEventListener('ieum-store', sync);
     return () => window.removeEventListener('ieum-store', sync);
@@ -60,6 +62,7 @@ export default function NewsFeed({ items, ads }: { items: NewsItem[]; ads: Ad[] 
       <div className="seg news-filter" role="group" aria-label="소식 고르기">
         {tabs.map(([k, label]) => <button key={k} type="button" aria-pressed={f === k} onClick={() => { setF(k); setShown(PAGE); }}>{label}</button>)}
       </div>
+      {area ? <p className="meta news-area-note">{areaFrom === 'prefs' ? <>나의 조건에 적은 희망 지역이에요 · <Link href="/prefs">바꾸기</Link></> : <>학교 찾기에서 마지막으로 고른 지역이에요 · <Link href="/schools">바꾸기</Link></>}</p> : null}
       {f === 'area' && !area ? <p className="meta">학교 찾기에서 지역을 고르거나 <Link href="/prefs">나의 조건</Link>에 희망 지역을 적으면 그 지역 소식만 모아 볼 수 있어요.</p> : null}
       {f === 'fav' && !favs.length ? <p className="meta">학교 화면에서 하트를 누르면 그 학교 소식만 모아 볼 수 있어요.</p> : null}
       <div className="news-list">

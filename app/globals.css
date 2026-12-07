@@ -1048,6 +1048,7 @@ a { color: var(--navy); }
 
 /* 소식피드 */
 .news-filter { margin: 12px 0 14px; flex-wrap: wrap; }
+.news-area-note { margin: -8px 2px 12px; font-size: .75rem; }
 .news-list { display: flex; flex-direction: column; gap: 12px; }
 .news-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 6px; }
 .news-meta { margin: 0; font-size: .8125rem; color: var(--fg-3); }
