@@ -867,13 +867,6 @@ a { color: var(--navy); }
 :root[data-theme="dark"] .zn.own { fill: rgba(140, 170, 255, .3); stroke: #9db4ff; }
 
 /* 만든 사람·함께할 분 모집 (2026-12-06) */
-.site-foot .maker { display: grid; gap: 4px; padding: 14px; margin-bottom: 8px; border: 1.5px solid var(--line, #d9dfec); border-radius: 12px; background: var(--surface); }
-.site-foot .maker p { margin: 0; }
-.site-foot p.maker-who { font-size: .875rem; font-weight: 800; color: var(--fg); }
-.site-foot p.maker-ask { font-size: .8125rem; color: var(--fg); }
-.site-foot .maker-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px !important; }
-.site-foot .maker-links a.btn { color: inherit; }
-.site-foot .maker-links a.btn:not(.ghost) { color: var(--yellow-ink, #1a1400); }
 
 .school-note { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--surface-2, #f3f6fb); color: var(--fg); font-weight: 700; font-size: .875rem; }
 .dd-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -1116,3 +1109,5 @@ a { color: var(--navy); }
 .bar-v { color: var(--fg-2); white-space: nowrap; }
 a.bar-row:hover .bar i { background: #ffc933; }
 .ptag.when { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; }
+.site-foot p.maker, .site-foot p.maker-ask { color: var(--fg-3); }
+.site-foot p.maker + p.maker-ask { margin-top: 0; }
