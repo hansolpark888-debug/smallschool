@@ -1237,3 +1237,7 @@ a.bar-row:hover .bar i { background: #ffc933; }
   .bp-wheel { animation-duration: 2.4s; }
 }
 @media (max-width: 420px) { .topbar-in { gap: 8px; } .brand-plate { height: 32px; } }
+/* 맨 아래 비영리·취지 */
+.site-foot .foot-why { padding-bottom: 12px; margin-bottom: 6px; border-bottom: 1px solid var(--line); word-break: keep-all; }
+.site-foot .foot-why p { color: var(--fg-2, var(--fg-3)); font-size: .8125rem; line-height: 1.6; }
+.site-foot .foot-why p.foot-why-title { color: var(--fg, inherit); font-weight: 700; font-size: .875rem; margin-bottom: 4px; }
