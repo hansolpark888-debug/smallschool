@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import GamePromo from '@/components/GamePromo';
 import SchoolCard from '@/components/SchoolCard';
 import HeroArt from '@/components/HeroArt';
 import { getNews, getPolicies, getPromos, getSchools } from '@/lib/data';
@@ -42,14 +41,12 @@ export default async function Home() {
           <span className="bridge-knot" aria-hidden="true"><i /><i /></span>
           <Link className="bridge-side" href="/school"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M10 30 32 12l22 18v24H10z" fill="none" stroke="#1b3a8c" strokeWidth="6" strokeLinejoin="round" /><circle cx="32" cy="40" r="7" fill="#ffc933" /></svg><span className="bridge-who">작은학교</span><b>우리 학교<br />홍보하기</b><span className="bridge-go">학교 알리기 ›</span></Link>
         </div>
-        <Link className="bridge-game" href="/games"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6.5 7.5h11A4.5 4.5 0 0 1 22 12l.6 4.2a2.6 2.6 0 0 1-4.6 2l-2-2.7H8l-2 2.7a2.6 2.6 0 0 1-4.6-2L2 12a4.5 4.5 0 0 1 4.5-4.5z M7.5 10v4 M5.5 12h4" fill="none" stroke="#1b3a8c" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /><circle cx="15.5" cy="11.4" r="1.1" fill="#1b3a8c" /><circle cx="18" cy="13.4" r="1.1" fill="#1b3a8c" /></svg><span className="bridge-who">학생</span><b>게임으로 응원하기</b><span className="bridge-go">놀러 가기 ›</span></Link>
       </div></section>
       <section className="section home-news">
         <div className="toolbar"><h2>작은학교의 새로운 소식</h2><Link href="/news">전체 보기</Link></div>
         {homeNews.length || ad ? <div className="news-list">{homeNews.map((n) => <NewsCard key={n.id} n={n} />)}{ad ? <GoodAd ad={ad} /> : null}</div> : null}
         {!ad ? <aside className="news-cta"><p><b>우리 학교 이야기를 알려 주세요.</b><br />학교 정보를 새로 고치면 소식에 올라가고, 작은학교 이음이 무료로 홍보해 드려요.</p><Link className="btn small" href="/school">우리 학교 알리기 ›</Link></aside> : null}
       </section>
-      <GamePromo />
       <section className="section"><h2>지역으로 찾기</h2>
         <div className="area-grid">{Object.keys(AREAS).filter((a) => counts[a]).map((a) => (
           <Link className={a === "전남광주" ? "area-tile wide" : "area-tile"} key={a} href={`/schools?area=${encodeURIComponent(a)}`}><b>{a}</b><span>{counts[a]}</span></Link>

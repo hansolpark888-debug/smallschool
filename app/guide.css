@@ -54,13 +54,6 @@ body:has(.sticky-actions) { padding-bottom: calc(var(--tabbar-h) + 90px + env(sa
 .hero-stage.is-3d .hero-poster { visibility: hidden; transition: visibility 0s .6s; }
 .hero-stage.is-2d .hero-poster { display: none; }
 
-/* 첫 화면 세 번째 입구: 어린이 게임 (2026-12-08 사용자 요청 — 학생도 들어오게) */
-.bridge-game { margin-top: 10px; display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 8px; padding: 10px 12px; background: #ffffff; border-radius: 14px; color: #1b3a8c; text-decoration: none; }
-.bridge-game .bridge-who { margin: 0; }
-.bridge-game b { font-family: "Gothic A1", var(--font-display); font-weight: 800; font-size: clamp(.9rem, 4vw, 1.05rem); letter-spacing: -.03em; }
-.bridge-game .bridge-go { margin: 0; white-space: nowrap; }
-.bridge-game:hover .bridge-go, .bridge-game:focus-visible .bridge-go { background: #ffc933; }
-.hero-min .hero-stage.hero-tall { height: clamp(230px, calc(100svh - 490px), 520px); }
 /* 하단 메뉴 6칸 (게임 탭 포함) */
 .tabbar { grid-template-columns: repeat(6, 1fr); }
 .tabbar::before { width: calc((100% - 8px) / 6); }
