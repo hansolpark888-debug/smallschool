@@ -14,6 +14,8 @@ import SchoolComments from '@/components/SchoolComments';
 import { isDemoMode } from '@/lib/config';
 import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
 import ShareBox from '@/components/ShareBox';
+import YouTube from '@/components/YouTube';
+import VisitPing from '@/components/VisitPing';
 import SchoolArt from '@/components/SchoolArt';
 import { absUrl, areaPath, jsonLdString, schoolDescription, schoolJsonLd } from '@/lib/seo';
 
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = `${s.name} (${sidoLabel(s.region_sido)} ${s.region_sigungu})`;
   const description = schoolDescription(s) + (isSample ? ' (가상 예시)' : '');
   const url = `/schools/${s.slug}`;
-  return { title, description, alternates: { canonical: url }, robots: isSample ? { index: false } : undefined, openGraph: { title: s.name, description, url, images: [{ url: '/og-v3.jpg', width: 1200, height: 630 }] } };
+  return { title, description, alternates: { canonical: url }, robots: isSample ? { index: false } : undefined, openGraph: { title: s.name, description, url } };
 }
 
 export default async function SchoolPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -46,6 +48,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
   const ld = schoolJsonLd(s);
   return (
     <>
+      {isSample ? null : <VisitPing slug={s.slug} />}
       {ld ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(ld) }} /> : null}
       <nav className="meta"><Link href="/schools">학교 찾기</Link> › <Link href={areaPath(s.region_sido)}>{sidoLabel(s.region_sido)}</Link> › <Link href={`${areaPath(s.region_sido)}#sg-${encodeURIComponent(s.region_sigungu)}`}>{s.region_sigungu}</Link> › {s.name}</nav>
       <header className="detail-head">
@@ -56,12 +59,18 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         {isSample ? <p className="meta warn-text">가상 예시 학교 · 연락처 연결 안 됨</p> : null}
         {s.verification_status === 'school_submitted' ? <p className="meta">학교 제출 정보(관리자 승인)</p> : null}
         {isSample ? null : <ShareBox name={s.name} url={absUrl(`/schools/${s.slug}`)} />}
-        {inDb ? <div className="row"><Link className="btn ghost small" href={`/school/fix/${s.slug}`}>학교 담당자: 정보 고치기</Link></div> : null}
+        {isSample ? null : <div className="row">{inDb ? <Link className="btn ghost small" href={`/school/fix/${s.slug}`}>학교 담당자: 정보 고치기</Link> : null}<Link className="btn ghost small" href={`/schools/${s.slug}/promo`}>홍보 카드·배너</Link></div>}
       </header>
 
       {s.programs && s.programs.length ? (
         <section className="section"><h2>대표 프로그램</h2>
           <div className="programs">{s.programs.map((p, i) => <div className="program" key={i}><b>{p.title}</b><p>{p.desc}</p></div>)}</div>
+        </section>) : null}
+
+      {s.youtube_id ? (
+        <section className="section"><h2>학교 영상</h2>
+          <YouTube id={s.youtube_id} title={s.youtube_title || `${s.name} 홍보영상`} />
+          <p className="meta">학교가 등록한 유튜브 영상이에요. 문제가 있는 영상은 <a href={`mailto:azage@naver.com?subject=${encodeURIComponent(`[작은학교 이음] 영상 신고: ${s.name}`)}`}>메일로 알려 주세요</a>. 확인 후 내립니다.</p>
         </section>) : null}
 
       <section className="section"><h2>학생·학급 현황</h2>

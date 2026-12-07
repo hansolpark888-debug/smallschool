@@ -1,5 +1,5 @@
 -- 작은학교 이음 데이터베이스 한 번에 만들기 (Supabase SQL Editor 에 통째로 붙여 넣고 Run)
--- 순서: 0001 표·권한 → 0002 자동 초안 → 0003 학교 유형 → 0004 사이트 접근 권한 → 0005 학교 댓글 → 지원정책 → 실제 학교 272곳 → 0006 전국판 + 전국 학교 1,459곳
+-- 순서: 0001 표·권한 → 0002 자동 초안 → 0003 학교 유형 → 0004 사이트 접근 권한 → 0005 학교 댓글 → 지원정책 → 실제 학교 272곳 → 0006 전국판 + 전국 학교 1,459곳 → 0007 소식피드·선한 광고 → 0008 유입 집계
 
 -- ===== supabase/migrations/0001_init.sql =====
 -- 작은학교 이음 v0.3 — Supabase(PostgreSQL) 초기 스키마
@@ -14241,3 +14241,72 @@ select s.id, v.g, v.n from (values
 on conflict (school_id, grade) do update set students = excluded.students;
 
 select count(*) as "전국 작은학교(전남·광주 밖) 데이터베이스 등록 수" from schools where region_area not in ('광주권', '전남권') and source = '학교알리미 공개용 데이터';
+
+-- ===== supabase/migrations/0007_news.sql =====
+-- 0007 소식피드·선한 광고·유튜브 대표영상 (2026-12-06)
+-- Supabase 대시보드 > SQL Editor 에 통째로 붙여 넣고 Run (여러 번 실행해도 안전)
+-- 원칙: 관리자가 학교 수정을 승인할 때만 소식·무료 홍보가 생김. 사진·영상 파일은 저장하지 않고 유튜브 영상 ID만 저장.
+
+alter table schools add column if not exists youtube_id text check (youtube_id is null or youtube_id ~ '^[A-Za-z0-9_-]{11}$');
+alter table schools add column if not exists youtube_title text check (youtube_title is null or char_length(youtube_title) <= 60);
+alter table schools add column if not exists promotion_until timestamptz;   -- 선한 광고 종료 시각(이 시각 전까지 광고 후보)
+alter table schools add column if not exists last_verified_at timestamptz;  -- 학교가 정보를 마지막으로 확인(승인)한 시각
+
+create table if not exists school_news (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references schools(id) on delete cascade,
+  kind text not null check (kind in ('new', 'program', 'profile', 'care', 'consult', 'stats', 'video')),
+  title text not null check (char_length(title) <= 80),
+  summary text not null default '' check (char_length(summary) <= 200),
+  tags text[] not null default '{}',
+  is_public boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists school_news_recent on school_news (created_at desc) where is_public;
+create index if not exists school_news_school on school_news (school_id, created_at desc);
+
+alter table school_news enable row level security;
+drop policy if exists "공개 소식 읽기" on school_news;
+create policy "공개 소식 읽기" on school_news for select using (is_public and exists (select 1 from schools s where s.id = school_id and s.is_published) or has_role('admin'));
+drop policy if exists "관리자 소식 쓰기" on school_news;
+create policy "관리자 소식 쓰기" on school_news for all using (has_role('admin')) with check (has_role('admin'));
+
+grant select, insert, update, delete on school_news to anon, authenticated;
+
+-- ===== supabase/migrations/0008_visits.sql =====
+-- 0008 유입 집계 (2026-12-06): 학교 화면 방문·공유 버튼 누름을 날짜·출처별 숫자로만 셈.
+-- IP·브라우저 정보·쿠키·방문자 구분 값은 저장하지 않음. 여러 번 실행해도 안전.
+
+create table if not exists visit_daily (
+  day date not null default current_date,
+  school_id uuid not null references schools(id) on delete cascade,
+  kind text not null check (kind in ('view', 'share')),
+  source text not null check (source in ('direct', 'search', 'sns', 'internal', 'qr', 'banner', 'share', 'card', 'ad', 'feed', 'other')),
+  count integer not null default 0,
+  primary key (day, school_id, kind, source)
+);
+create index if not exists visit_daily_school on visit_daily (school_id, day desc);
+
+alter table visit_daily enable row level security;
+-- 숫자는 관리자와 그 학교를 고친 담당자(승인된 제출이 있는 사람)만 봄. 쓰기는 아래 함수로만.
+drop policy if exists "방문 숫자 읽기" on visit_daily;
+create policy "방문 숫자 읽기" on visit_daily for select using (
+  has_role('admin') or exists (select 1 from school_submissions s where s.target_school_id = visit_daily.school_id and s.submitted_by = auth.uid() and s.status = 'approved')
+);
+revoke insert, update, delete on visit_daily from anon, authenticated;
+grant select on visit_daily to authenticated;
+
+create or replace function count_visit(p_slug text, p_kind text, p_source text) returns void
+language plpgsql security definer set search_path = public as $$
+declare sid uuid;
+begin
+  if p_kind not in ('view', 'share') then return; end if;
+  if p_source not in ('direct', 'search', 'sns', 'internal', 'qr', 'banner', 'share', 'card', 'ad', 'feed', 'other') then p_source := 'other'; end if;
+  select id into sid from schools where slug = p_slug and is_published;
+  if sid is null then return; end if;
+  insert into visit_daily (day, school_id, kind, source, count) values ((now() at time zone 'Asia/Seoul')::date, sid, p_kind, p_source, 1)
+  on conflict (day, school_id, kind, source) do update set count = visit_daily.count + 1;
+end $$;
+revoke all on function count_visit(text, text, text) from public;
+grant execute on function count_visit(text, text, text) to anon, authenticated;

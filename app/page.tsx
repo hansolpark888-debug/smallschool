@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import SchoolCard from '@/components/SchoolCard';
 import HeroArt from '@/components/HeroArt';
-import { getPolicies, getSchools } from '@/lib/data';
+import { getNews, getPolicies, getPromos, getSchools } from '@/lib/data';
+import { NewsCard } from '@/components/NewsFeed';
+import GoodAd from '@/components/GoodAd';
+import { adFor, shuffle } from '@/lib/news';
 import { TAG_GROUPS } from '@/lib/sample-data';
 import { AREAS, groupOf } from '@/lib/regions';
 import { isDemoMode, useSampleSchools } from '@/lib/config';
@@ -12,7 +15,8 @@ export const metadata = { alternates: { canonical: '/' } };
 
 // 첫 화면(휴대폰 한 화면)은 입구 두 개, 아래로 내리면 숫자·지역·분야·정책·둘러볼 학교 (사용자 요청 2026-12-06)
 export default async function Home() {
-  const [schools, policies] = await Promise.all([getSchools(), getPolicies()]);
+  const [schools, policies, news, promos] = await Promise.all([getSchools(), getPolicies(), getNews(3), getPromos()]);
+  const ad = promos.length ? adFor(shuffle(promos)[0]) : null;
   // 둘러볼 학교 3곳: 열 때마다 무작위, 첫 실증학교 광주중앙초는 항상 그중 하나(자리도 무작위) (사용자 요청 2026-12-06)
   const PINNED = '광주중앙초등학교';
   const pool = schools.filter((s) => s.name !== PINNED);
@@ -40,6 +44,11 @@ export default async function Home() {
           <Link className="bridge-side" href="/school"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M10 30 32 12l22 18v24H10z" fill="none" stroke="#1b3a8c" strokeWidth="6" strokeLinejoin="round" /><circle cx="32" cy="40" r="7" fill="#ffc933" /></svg><span className="bridge-who">작은학교</span><b>우리 학교<br />홍보하기</b><span className="bridge-go">학교 알리기 ›</span></Link>
         </div>
       </div></section>
+      <section className="section home-news">
+        <div className="toolbar"><h2>작은학교의 새로운 소식</h2>{news.length ? <Link href="/news">전체 보기</Link> : null}</div>
+        {news.length || ad ? <div className="news-list">{news.map((n) => <NewsCard key={n.id} n={n} />)}{ad ? <GoodAd ad={ad} /> : null}</div> : null}
+        {!ad ? <aside className="news-cta"><p><b>우리 학교 이야기를 알려 주세요.</b><br />학교 정보를 새로 고치면 소식에 올라가고, 작은학교 이음이 무료로 홍보해 드려요.</p><Link className="btn small" href="/school">우리 학교 알리기 ›</Link></aside> : null}
+      </section>
       <section className="home-more">
         <dl className="hero-stats home-stats">
           <div><dt>작은 초등학교</dt><dd>{schools.length}<small>곳</small></dd></div>

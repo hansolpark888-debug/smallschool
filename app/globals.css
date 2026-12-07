@@ -1010,3 +1010,64 @@ a { color: var(--navy); }
 .qr-panel { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 12px; background: var(--surface); border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--line); }
 .qr-panel img { border-radius: 8px; background: #fff; }
 .qr-panel .stack { flex: 1; min-width: 180px; gap: 8px; }
+
+/* 소식피드 */
+.news-filter { margin: 12px 0 14px; flex-wrap: wrap; }
+.news-list { display: flex; flex-direction: column; gap: 12px; }
+.news-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.news-meta { margin: 0; font-size: .8125rem; color: var(--fg-3); }
+.news-kind { color: #1b3a8c; font-weight: 700; }
+.news-school { margin: 0; }
+.news-title { margin: 0; font-size: 1.0625rem; line-height: 1.45; }
+.news-sum { margin: 0; color: var(--fg-2); font-size: .9375rem; }
+.news-go { align-self: flex-start; font-weight: 600; font-size: .875rem; margin-top: 2px; }
+.news-policy .news-kind { color: var(--accent); }
+.news-video .news-kind { color: #b42318; }
+.news-cta { margin: 20px 0 0; padding: 16px; border-radius: var(--radius); background: var(--chalk-soft); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.news-cta p { margin: 0; }
+.more { margin: 14px auto 0; display: block; }
+.home-news .news-list { gap: 10px; }
+
+/* 선한 광고 (사진 없이 글자·아이콘·CSS) */
+.good-ad { position: relative; border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #1b3a8c; color: #fff; overflow: hidden; }
+.good-ad::after { content: ""; position: absolute; right: -28px; top: -28px; width: 110px; height: 110px; border-radius: 50%; border: 14px solid #ffc933; opacity: .9; pointer-events: none; }
+.good-ad.ad-program { background: #efeaf6; color: #2c2140; }
+.good-ad.ad-program::after { border-color: #c9b8e3; }
+.good-ad.ad-invite { background: #fff3cc; color: #3d2e00; }
+.good-ad.ad-invite::after { border-color: #1b3a8c; opacity: .18; }
+.ad-label { margin: 0; font-size: .75rem; font-weight: 700; letter-spacing: .02em; opacity: .85; }
+.ad-body { display: flex; gap: 12px; align-items: flex-start; position: relative; z-index: 1; }
+.ad-icon { flex: none; width: 34px; height: 34px; padding: 6px; border-radius: 10px; background: rgba(255, 255, 255, .16); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ad-program .ad-icon, .ad-invite .ad-icon { background: rgba(27, 58, 140, .1); stroke: #1b3a8c; }
+.ad-head { margin: 0; font-size: 1.25rem; line-height: 1.35; letter-spacing: -.03em; color: inherit; }
+.ad-sub { margin: 2px 0 0; font-size: .875rem; opacity: .85; }
+.ad-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; z-index: 1; }
+.ad-where { font-size: .8125rem; opacity: .8; }
+.ad-go { font-weight: 700; font-size: .875rem; color: inherit; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .16); }
+.ad-program .ad-go, .ad-invite .ad-go { background: #1b3a8c; color: #fff; }
+.ad-general .ad-go { background: #ffc933; color: #1b2a55; }
+.ad-note { margin: 0; font-size: .6875rem; opacity: .7; }
+
+/* 학교 대표 홍보영상 (누를 때만 유튜브를 불러옴) */
+.yt { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #0f1b2a; }
+.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-play { position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer; background: radial-gradient(circle at 80% 20%, rgba(255, 201, 51, .25), transparent 40%), #1b3a8c; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font: inherit; padding: 16px; text-align: center; }
+.yt-play i { width: 64px; height: 64px; border-radius: 50%; background: #ffc933; display: grid; place-items: center; }
+.yt-play i::before { content: ""; margin-left: 5px; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #1b3a8c; }
+.yt-play b { font-size: 1rem; }
+.yt-play span { font-size: .75rem; opacity: .8; }
+.home-news .news-card { padding: 12px 14px; gap: 3px; }
+.home-news .news-card .news-sum, .home-news .news-card .tags { display: none; }
+.home-news .news-title { font-size: 1rem; }
+
+/* 학교 홍보 자료 */
+.promo-img { display: block; width: 100%; max-width: 480px; height: auto; border-radius: var(--radius); border: 1px solid var(--line); margin: 6px 0 10px; }
+.code { white-space: pre-wrap; word-break: break-all; font-size: .75rem; background: var(--surface-2); padding: 12px; border-radius: var(--radius-s); }
+
+/* 통계 막대 */
+.bars { display: flex; flex-direction: column; gap: 8px; }
+.bar-row { display: grid; grid-template-columns: 5.5em 1fr auto; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-size: .875rem; }
+.bar { height: 12px; background: var(--surface-2); border-radius: 6px; overflow: hidden; display: block; }
+.bar i { display: block; height: 100%; background: #1b3a8c; border-radius: 6px; }
+.bar-v { color: var(--fg-2); white-space: nowrap; }
+a.bar-row:hover .bar i { background: #ffc933; }

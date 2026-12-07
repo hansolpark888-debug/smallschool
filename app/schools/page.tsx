@@ -24,7 +24,7 @@ export default async function SchoolsPage() {
       <Suspense fallback={<p className="meta">불러오는 중…</p>}>
         <SchoolFinder schools={schools.map((s) => toLite(s))} regions={AREAS} tags={TAGS} types={SCHOOL_TYPES} stats={stats} />
       </Suspense>
-      <nav className="section meta" aria-label="시·도별 학교 목록">시·도별 목록: {Object.keys(AREAS).filter((a) => schools.some((s) => groupOf(s.region_sido) === a)).map((a, i) => <span key={a}>{i ? ' · ' : ''}<Link href={areaPath(a)}>{a}</Link></span>)}</nav>
+      <nav className="section meta" aria-label="시·도별 학교 목록"><Link href="/stats">전국 작은학교 통계</Link> · <Link href="/lists/city">도시형 작은학교</Link> · <Link href="/lists/rural-study">농산어촌 유학 학교</Link><br />시·도별 목록: {Object.keys(AREAS).filter((a) => schools.some((s) => groupOf(s.region_sido) === a)).map((a, i) => <span key={a}>{i ? ' · ' : ''}<Link href={areaPath(a)}>{a}</Link></span>)}</nav>
     </>
   );
 }
