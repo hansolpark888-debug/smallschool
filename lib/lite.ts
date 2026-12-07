@@ -1,5 +1,4 @@
 import type { School } from './types';
-import { artFor } from './school-art';
 // 목록·지도 화면에 넘기는 가벼운 학교 자료. 전국 1,731곳이라 소개글·근거·연락처는 빼고, 비어 있는 칸은 아예 보내지 않습니다(상세 화면에서만 씀).
 export function toLite(s: School, opts: { care?: boolean } = {}): School {
   const o: Record<string, unknown> = {
@@ -8,7 +7,6 @@ export function toLite(s: School, opts: { care?: boolean } = {}): School {
     total_students: s.total_students, total_classes: s.total_classes, data_as_of: s.data_as_of, tags: s.tags,
     verification_status: s.verification_status, source: s.source
   };
-  o.art = artFor(s).kind;
   if (s.slogan) o.slogan = s.slogan;
   if (s.intro_title) o.intro_title = s.intro_title;
   if (s.activities?.length) o.activities = s.activities;
