@@ -86,7 +86,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
           </div>) : null}
         {ov.grades ? <p className="ov">학년별 학생 수는 학교가 고친 값입니다.</p> : null}
         {s.school_note ? <p className="school-note">{s.school_note}</p> : null}
-        <p className="meta">{s.stats_source || s.source}{s.synced_at ? ` (${fmtDate(s.synced_at)} 반영)` : ''} · 기준일 {fmtDate(s.data_as_of)}{s.school_edited_at ? ` · 학교 수정 ${fmtDate(s.school_edited_at)}` : ''} · 재학생 수(모집 인원 아님)</p>
+        <p className="meta">재학생 수(모집 인원 아님){s.school_edited_at ? ` · 학교 수정 ${fmtDate(s.school_edited_at)}` : ''}</p>
       </section>
 
       {auto ? <AutoDraftView d={auto} /> : null}
@@ -99,7 +99,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         <TagBasis s={s} />
         {s.intro
           ? null
-          : !detailed ? <p className="meta">{sidoLabel(s.region_sido)} 지역 학교 소개와 특색교육은 차례로 정리하고 있어요. 지금은 학교알리미 공시 정보를 보여 드려요.{s.website ? <> 자세한 교육 활동은 <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 볼 수 있어요.</> : null}</p>
+          : !detailed ? <p className="meta">{sidoLabel(s.region_sido)} 지역 학교 소개와 특색교육은 차례로 정리하고 있어요.{s.website ? <> 자세한 교육 활동은 <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 볼 수 있어요.</> : null}</p>
           : <p className="meta"><b>확인 안 됨</b>: 학교 소개 없음.{s.homepage_collected_at ? (Object.values(s.tag_basis || {}).some((b) => /자동 (분석|판독)/.test(b)) ? '' : ' 홈페이지에서 근거 글을 찾지 못했습니다.') : (s.verification_status === 'verified_public' ? '' : '')}{s.website ? <> <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 직접 볼 수 있습니다.</> : null}</p>}
       </section>
 
@@ -111,7 +111,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
           {s.housing_note ? <><dt>주거</dt><dd>{s.housing_note}</dd></> : null}
           {s.address ? <><dt>주소</dt><dd>{s.address}</dd></> : null}
           <dt>홈페이지</dt><dd>{s.website ? <a href={s.website} target="_blank" rel="noopener noreferrer">{s.website}</a> : '등록되지 않음'}</dd>
-          {s.teachers != null ? <><dt>교사 수</dt><dd>{s.teachers}명 (공시 값)</dd></> : null}
+          {s.teachers != null ? <><dt>교사 수</dt><dd>{s.teachers}명</dd></> : null}
           <dt>마지막 확인일</dt><dd>{fmtDate(s.last_checked)}</dd>
         </dl>
         <ZoneMap id={s.public_id || s.id} name={s.name} url={s.schoolzone_url} sido={s.region_sido} />

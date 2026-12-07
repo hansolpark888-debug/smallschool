@@ -38,8 +38,8 @@ export default async function RegionPage({ params }: { params: Promise<{ area: s
     <>
       <nav className="meta"><Link href="/schools">학교 찾기</Link> › {d.area}</nav>
       <h1>{d.area} 작은학교 {d.list.length}곳</h1>
-      <p className="meta">전교생 {REAL_META.max_students}명 이하 초등학교 · 학생 {d.students.toLocaleString('ko-KR')}명 · {d.groups.length}개 시·군·구 · 학교알리미 {REAL_META.year} 공시</p>
-      {detailed ? null : <p className="meta">이 지역은 학교알리미 공시 정보부터 보여 드려요. 학교 소개와 특색교육은 차례로 정리하고 있어요. 분야가 비어 있으면 &lsquo;아직 확인 전&rsquo;이라는 뜻이에요(운영하지 않는다는 뜻이 아님).</p>}
+      <p className="meta">전교생 {REAL_META.max_students}명 이하 초등학교 · 학생 {d.students.toLocaleString('ko-KR')}명 · {d.groups.length}개 시·군·구</p>
+      {detailed ? null : <p className="meta">이 지역 학교 소개와 특색교육은 차례로 정리하고 있어요. 분야가 비어 있으면 &lsquo;아직 확인 전&rsquo;이라는 뜻이에요(운영하지 않는다는 뜻이 아님).</p>}
       <p className="row"><Link className="btn small" href={`/schools?area=${encodeURIComponent(d.area)}`}>지도로 보기</Link></p>
       {d.groups.map(([sg, list]) => (
         <section className="section" key={sg} id={`sg-${encodeURIComponent(sg)}`}>

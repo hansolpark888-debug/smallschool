@@ -21,7 +21,7 @@ export function NewsCard({ n }: { n: NewsItem }) {
   const href = n.href || (n.school ? `/schools/${n.school.slug}?utm_source=ieum&utm_medium=feed` : '/');
   return (
     <article className={`news-card news-${n.kind}`}>
-      <p className="news-meta"><span className="news-kind">{KIND_LABEL[n.kind] || '소식'}</span> · {n.kind === 'intro' ? '공시·홈페이지로 정리한 소개' : n.kind === 'collection' ? '학교 자료로 묶은 목록' : <time dateTime={n.created_at} suppressHydrationWarning>{when(n.created_at)}</time>}</p>
+      <p className="news-meta"><span className="news-kind">{KIND_LABEL[n.kind] || '소식'}</span>{n.kind === 'intro' || n.kind === 'collection' ? null : <> · <time dateTime={n.created_at} suppressHydrationWarning>{when(n.created_at)}</time></>}</p>
       {n.school ? <p className="news-school"><b>{n.school.name}</b> <span className="meta">{sidoLabel(n.school.region_sido)} {n.school.region_sigungu}</span></p> : null}
       <h3 className="news-title">{n.title}</h3>
       {n.summary ? <p className="news-sum">{n.summary}</p> : null}

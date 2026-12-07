@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import './globals.css';
+import './tidy.css';
 import { isDemoMode, SITE_URL, useSampleSchools } from '@/lib/config';
 import { REAL_META } from '@/lib/real-schools';
 import TabBar from '@/components/TabBar';
@@ -18,11 +19,11 @@ export const metadata: Metadata = {
     other: { 'naver-site-verification': process.env.NAVER_SITE_VERIFICATION || '3aab3fe7db37111958e21cff06debfc40ba24038' }
   }
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f3f5f7' }, { media: '(prefers-color-scheme: dark)', color: '#0b1118' }] };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#ffffff', colorScheme: 'light' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko">
+    <html lang="ko" data-theme="light">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="site-foot wrap">
           <p className="maker">광주중앙초등학교 교사 박한솔 · <a href="mailto:azage@naver.com?subject=%5B%EC%9E%91%EC%9D%80%ED%95%99%EA%B5%90%20%EC%9D%B4%EC%9D%8C%5D%20%ED%95%A8%EA%BB%98%ED%95%98%EA%B3%A0%20%EC%8B%B6%EC%96%B4%EC%9A%94">메일</a> · <a href="https://www.instagram.com/park_han.sol/" target="_blank" rel="noopener noreferrer">인스타그램</a></p>
           <p className="maker-ask">작은학교를 함께 알릴 선생님, 학부모, 개발자를 찾아요.</p>
-          <p>학교 정보: 학교알리미 {REAL_META.year} 공시 · 안내 서비스이며 전학 승인기관이 아닙니다.</p>
+          <p>안내 서비스이며 전학 승인기관이 아닙니다 · <Link href="/about#sources">자료 출처</Link></p>
           <p><Link href="/support">전학·정주 지원정책</Link> · <Link href="/school">학교 정보 등록</Link> · <Link href="/admin">관리자</Link> · <Link href="/about">이 서비스에 대해</Link> · <Link className="foot-privacy" href="/privacy">개인정보 처리방침</Link></p>
           <p className="foot-legal">© 작은학교 이음 · 글·사진의 무단 복제와 AI 학습 등 자동 수집을 금지합니다.</p>
         </footer>

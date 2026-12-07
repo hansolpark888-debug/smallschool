@@ -4,7 +4,7 @@ export function SchoolBadge({ s }: { s: Pick<School, 'verification_status'> }) {
   switch (s.verification_status) {
     case 'sample': return <span className="badge sample" title="화면 시연용으로 만든 가상의 학교입니다">가상 예시</span>;
     case 'school_submitted': return <span className="badge submitted" title="학교 담당자가 제출하고 관리자가 승인한 정보입니다">학교 제출 · 관리자 승인</span>;
-    case 'verified_public': return <span className="badge verified" title="학교알리미 공시 자료로 확인한 실제 학교입니다">실제 학교 · 공시 자료</span>;
+    case 'verified_public': return null; // 실제 학교가 기본이라 따로 표시하지 않음(자료 출처는 소개 페이지에 한 번만)
     default: return null;
   }
 }

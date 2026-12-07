@@ -45,7 +45,7 @@ export default function Games() {
           </a>
         ))}
       </div>
-      <p className="games-note">학교 이야기는 학교알리미 2026년 공시와 학교 홈페이지 공개 글에서 가져왔어요. 게임은 로그인 없이 하고, 최고 기록은 이 기기에만 저장돼요.</p>
+      <p className="games-note">게임은 로그인 없이 하고, 최고 기록은 이 기기에만 저장돼요.</p>
     </div>
   );
 }
