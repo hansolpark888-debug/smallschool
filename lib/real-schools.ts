@@ -4,6 +4,8 @@
 // 소개·통학 등 자료에 없는 칸은 비워 두고 화면에서 '아직 정리 전'으로 보입니다. 꾸며 넣지 않습니다.
 import raw from '@/data/real-schools.json';
 import natRaw from '@/data/national-schools.json';
+// 학구도 안내서비스 학교 번호(이 학교 화면으로 바로 열기). scripts/match-schoolzone-ids.py 로 학교 이름 검색 결과를 좌표로 맞춘 값.
+import zoneIds from '@/data/hakgu/schoolzone-ids.json';
 import type { School } from './types';
 
 type RawSchool = Omit<School, 'intro' | 'care' | 'transport' | 'consultation' | 'catchment'> & { intro: string; care: string; transport: string; consultation: string; catchment: string };
@@ -12,8 +14,11 @@ const data = raw as unknown as { meta: Meta; schools: RawSchool[] };
 const nat = natRaw as unknown as { meta: Meta; schools: RawSchool[] };
 
 export const REAL_META = { ...data.meta, count: data.schools.length + nat.schools.length, jn_count: data.schools.length, national_downloaded: nat.meta.downloaded };
+const ZONE_IDS = zoneIds as Record<string, string>;
+const zoneUrl = (s: RawSchool) => ZONE_IDS[s.id] ? `https://schoolzone.emac.kr/gis/gis.do?schoolId=${ZONE_IDS[s.id]}&schoolClass=SICATC1002` : s.schoolzone_url;
 const fix = (s: RawSchool): School => ({
   ...s,
+  schoolzone_url: zoneUrl(s),
   intro: s.intro || null,
   care: s.care || null,
   transport: s.transport || null,
