@@ -4,7 +4,8 @@ import HeroArt from '@/components/HeroArt';
 import { getNews, getPolicies, getPromos, getSchools } from '@/lib/data';
 import { NewsCard } from '@/components/NewsFeed';
 import GoodAd from '@/components/GoodAd';
-import { adFor, shuffle } from '@/lib/news';
+import { adFor, dailyIntros, mixDaily, shuffle } from '@/lib/news';
+import { listNews } from '@/lib/lists';
 import { TAG_GROUPS } from '@/lib/sample-data';
 import { AREAS, groupOf } from '@/lib/regions';
 import { isDemoMode, useSampleSchools } from '@/lib/config';
@@ -17,6 +18,8 @@ export const metadata = { alternates: { canonical: '/' } };
 export default async function Home() {
   const [schools, policies, news, promos] = await Promise.all([getSchools(), getPolicies(), getNews(3), getPromos()]);
   const ad = promos.length ? adFor(shuffle(promos)[0]) : null;
+  // 학교 소식이 3개가 안 되면 '오늘의 작은학교'(이미 정리된 소개글)로 채움
+  const homeNews = news.length >= 3 ? news : [...news, ...mixDaily(dailyIntros(schools, groupOf, { perGroup: 1, skip: new Set(news.flatMap((n) => (n.school ? [n.school.slug] : []))) }), listNews(schools)).slice(0, 3 - news.length)];
   // 둘러볼 학교 3곳: 열 때마다 무작위, 첫 실증학교 광주중앙초는 항상 그중 하나(자리도 무작위) (사용자 요청 2026-12-06)
   const PINNED = '광주중앙초등학교';
   const pool = schools.filter((s) => s.name !== PINNED);
@@ -45,8 +48,8 @@ export default async function Home() {
         </div>
       </div></section>
       <section className="section home-news">
-        <div className="toolbar"><h2>작은학교의 새로운 소식</h2>{news.length ? <Link href="/news">전체 보기</Link> : null}</div>
-        {news.length || ad ? <div className="news-list">{news.map((n) => <NewsCard key={n.id} n={n} />)}{ad ? <GoodAd ad={ad} /> : null}</div> : null}
+        <div className="toolbar"><h2>작은학교의 새로운 소식</h2><Link href="/news">전체 보기</Link></div>
+        {homeNews.length || ad ? <div className="news-list">{homeNews.map((n) => <NewsCard key={n.id} n={n} />)}{ad ? <GoodAd ad={ad} /> : null}</div> : null}
         {!ad ? <aside className="news-cta"><p><b>우리 학교 이야기를 알려 주세요.</b><br />학교 정보를 새로 고치면 소식에 올라가고, 작은학교 이음이 무료로 홍보해 드려요.</p><Link className="btn small" href="/school">우리 학교 알리기 ›</Link></aside> : null}
       </section>
       <section className="home-more">

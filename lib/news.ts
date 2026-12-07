@@ -9,7 +9,7 @@ export type NewsKind = 'new' | 'program' | 'profile' | 'care' | 'consult' | 'sta
 export interface NewsItem {
   id: string;
   school_id: string;
-  kind: NewsKind | 'policy';
+  kind: NewsKind | 'policy' | 'intro' | 'collection';
   title: string;
   summary: string;
   tags: string[];
@@ -168,3 +168,57 @@ export const isAd = (x: unknown): x is Ad => !!x && typeof x === 'object' && 'te
 
 /** 무작위 섞기(광고 후보) */
 export function shuffle<T>(a: T[]): T[] { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
+// ---------- 오늘의 작은학교 (학교가 아직 고치지 않아도 보이는 기본 소식) ----------
+// 이미 정리해 둔 학교 소개글(학교알리미 공시·학교 홈페이지 바탕, 문장마다 원문 대조)에서 날마다 몇 곳씩 골라 보여 줌.
+// 새로 지어내는 문장은 없고, 소개글 제목·첫 부분·관심 분야만 그대로 씀. 날짜(한국 시간)가 같으면 같은 학교가 나옴.
+export interface IntroSource { slug: string; name: string; region_sido: string; region_sigungu: string; intro: string | null; intro_title?: string; tags: string[] }
+
+/** 한국 시간 날짜 'YYYY-MM-DD' */
+export const kstDay = (now = new Date()) => new Date(now.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
+
+/** 날짜마다 늘 같은 순서로 섞기 */
+export function rotate<T>(list: T[], day: string, key: (x: T) => string) { return [...list].sort((a, b) => hash(day + key(a)) - hash(day + key(b))); }
+
+function hash(t: string) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+/** 지역(groupKey)마다 perGroup 곳씩, 날마다 돌아가며 고름. 소개글이 넉넉한(200자 이상) 학교만 */
+export function dailyIntros(schools: IntroSource[], groupKey: (sido: string) => string, opts: { day?: string; perGroup?: number; skip?: Set<string> } = {}): NewsItem[] {
+  const day = opts.day || kstDay(), per = opts.perGroup ?? 2, skip = opts.skip || new Set<string>();
+  const groups = new Map<string, IntroSource[]>();
+  for (const s of schools) {
+    if (!s.intro || s.intro.trim().length < 200 || skip.has(s.slug)) continue;
+    const g = groupKey(s.region_sido);
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g)!.push(s);
+  }
+  const picked: IntroSource[] = [];
+  groups.forEach((list) => { picked.push(...[...list].sort((a, b) => hash(day + a.slug) - hash(day + b.slug)).slice(0, per)); });
+  // 지역이 한쪽으로 몰리지 않게 섞음(날짜 기준으로 늘 같은 순서)
+  picked.sort((a, b) => hash(day + '#' + a.slug) - hash(day + '#' + b.slug));
+  const at = day + 'T00:00:00+09:00';
+  return picked.map((s) => ({
+    id: `intro-${day}-${s.slug}`, school_id: '', kind: 'intro' as const,
+    title: (s.intro_title || '').trim() || `${s.name}를 소개합니다`,
+    summary: clip(norm(s.intro!), 110),
+    tags: s.tags.slice(0, 3), created_at: at,
+    school: { slug: s.slug, name: s.name, region_sido: s.region_sido, region_sigungu: s.region_sigungu }
+  }));
+}
+
+/** 학교 소개 2곳마다 모아보기 1개, 6개마다 지원정책 1개를 끼움 */
+export function mixDaily(intros: NewsItem[], lists: NewsItem[], extra: NewsItem[] = []) {
+  const out: NewsItem[] = []; let j = 0;
+  intros.forEach((n, i) => { if (i % 2 === 0 && j < lists.length) out.push(lists[j++]); out.push(n); });
+  const base = [...out, ...lists.slice(j)];
+  const res: NewsItem[] = []; let k = 0;
+  base.forEach((n, i) => { res.push(n); if ((i + 1) % 6 === 0 && k < extra.length) res.push(extra[k++]); });
+  return [...res, ...extra.slice(k)];
+}
+
+/** 학교가 올린 최근 소식(14일 안) → 오늘의 작은학교·모아보기 → 그보다 오래된 소식 순서 */
+export function withDailyIntros(items: NewsItem[], intros: NewsItem[], now = new Date()) {
+  const cut = now.getTime() - 14 * 86400_000;
+  const sorted = [...items].sort((a, b) => (b.created_at > a.created_at ? 1 : -1));
+  return [...sorted.filter((n) => Date.parse(n.created_at) >= cut), ...intros, ...sorted.filter((n) => Date.parse(n.created_at) < cut)];
+}

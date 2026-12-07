@@ -7,7 +7,7 @@ import { K, lsGet } from './local';
 import GoodAd from './GoodAd';
 
 type Filter = 'all' | 'area' | 'fav' | 'video';
-const KIND_LABEL: Record<string, string> = { new: '새 학교', program: '특색교육 갱신', profile: '학교 소개 갱신', care: '돌봄·통학 갱신', consult: '입학·전학 안내', stats: '학생 현황 갱신', video: '새 학교영상', policy: '지원정책' };
+const KIND_LABEL: Record<string, string> = { new: '새 학교', program: '특색교육 갱신', profile: '학교 소개 갱신', care: '돌봄·통학 갱신', consult: '입학·전학 안내', stats: '학생 현황 갱신', video: '새 학교영상', policy: '지원정책', intro: '오늘의 작은학교', collection: '모아보기' };
 const PAGE = 10;
 
 function when(iso: string) {
@@ -20,12 +20,12 @@ export function NewsCard({ n }: { n: NewsItem }) {
   const href = n.href || (n.school ? `/schools/${n.school.slug}?utm_source=ieum&utm_medium=feed` : '/');
   return (
     <article className={`news-card news-${n.kind}`}>
-      <p className="news-meta"><span className="news-kind">{KIND_LABEL[n.kind] || '소식'}</span> · <time dateTime={n.created_at} suppressHydrationWarning>{when(n.created_at)}</time></p>
+      <p className="news-meta"><span className="news-kind">{KIND_LABEL[n.kind] || '소식'}</span> · {n.kind === 'intro' ? '공시·홈페이지로 정리한 소개' : n.kind === 'collection' ? '학교 자료로 묶은 목록' : <time dateTime={n.created_at} suppressHydrationWarning>{when(n.created_at)}</time>}</p>
       {n.school ? <p className="news-school"><b>{n.school.name}</b> <span className="meta">{sidoLabel(n.school.region_sido)} {n.school.region_sigungu}</span></p> : null}
       <h3 className="news-title">{n.title}</h3>
       {n.summary ? <p className="news-sum">{n.summary}</p> : null}
       {n.tags.length ? <div className="tags">{n.tags.map((t) => <span className="tag" key={t}>{t}</span>)}</div> : null}
-      <Link className="news-go" href={href}>{n.kind === 'policy' ? '정책 보기 ›' : n.kind === 'video' ? '영상 보러 가기 ›' : '학교 정보 보기 ›'}</Link>
+      <Link className="news-go" href={href}>{n.kind === 'policy' ? '정책 보기 ›' : n.kind === 'collection' ? '학교 모두 보기 ›' : n.kind === 'video' ? '영상 보러 가기 ›' : '학교 정보 보기 ›'}</Link>
     </article>
   );
 }
