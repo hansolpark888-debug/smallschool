@@ -1160,3 +1160,7 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .game-inline { grid-column: 1 / -1; margin: 6px 0; max-width: 640px; width: 100%; justify-self: center; }
 .list > .game-inline { margin: 12px 0; }
 @media (prefers-reduced-motion: reduce) { .game-promo { transition: none; } }
+
+/* 학교 응원 점수(SchoolCheer): 응원 한마디 자리 (2026-12-07) */
+.cheer-score { font-size: 1.05rem; margin: 0; }
+.cheer-score strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }

@@ -41,6 +41,8 @@
     if (list) return; try { list = await (await fetch('/api/game/schools')).json(); } catch (e) { list = []; }
     list.forEach((r) => byLabel.set(label(r), r[0]));
   }
+  // 학교 화면의 '게임으로 응원하러 가기'로 왔으면 그 학교를 응원할 학교 칸에 미리 넣음 (하루 동안 기억)
+  function cheerRow() { try { const c = JSON.parse(ls('ieum-cheer-school') || 'null'); if (!c || Date.now() - c.t > 864e5) return null; return (list || []).find((r) => r[0] === c.slug) || null; } catch (e) { return null; } }
   function mount(root, opts) {
     if (!document.getElementById('ib-css')) { const s = document.createElement('style'); s.id = 'ib-css'; s.textContent = CSS; document.head.appendChild(s); }
     const game = opts.game; const uid = 'ib' + Math.random().toString(36).slice(2, 7);
@@ -95,7 +97,7 @@
         S.score = Math.max(0, Math.round(score || 0)); S.gave = false; msg.textContent = ''; give.disabled = false; give.textContent = `내 점수 ${n(S.score)}점 보태기`;
         const saved = ls('ieum-game-sido') || ls('ieum-bus-sido'); if (saved && SIDOS.includes(saved)) sel.value = saved;
         if (school && school.name) inp.value = `${school.name} · ${sidoOf(school.sido)} ${school.sg}`;
-        loadList().then(() => { if (!dl.children.length) dl.innerHTML = list.map((r) => `<option value="${esc(label(r))}"></option>`).join(''); load(); });
+        loadList().then(() => { const c = cheerRow(); if (c) inp.value = label(c); if (!dl.children.length) dl.innerHTML = list.map((r) => `<option value="${esc(label(r))}"></option>`).join(''); load(); });
       },
     };
   }
