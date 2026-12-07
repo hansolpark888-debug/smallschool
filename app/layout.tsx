@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   // 네이버 서치어드바이저·구글 서치 콘솔 소유 확인 값(Vercel 환경변수에 넣으면 <meta> 로 나감)
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || 'D7jurTBnm67aLpIlDx41nwazInM7H5fuDSKussgtRFo', // 구글 서치 콘솔 www.작은학교.kr (2026-12-07)
-    other: process.env.NAVER_SITE_VERIFICATION ? { 'naver-site-verification': process.env.NAVER_SITE_VERIFICATION } : undefined
+    other: { 'naver-site-verification': process.env.NAVER_SITE_VERIFICATION || '3aab3fe7db37111958e21cff06debfc40ba24038' }
   }
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f3f5f7' }, { media: '(prefers-color-scheme: dark)', color: '#0b1118' }] };
