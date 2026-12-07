@@ -35,8 +35,7 @@ export default async function StatsPage() {
       <section className="section"><h2>시·도별 작은학교</h2>
         <div className="bars" role="list">{rows.map((r) => (
           <Link className="bar-row" role="listitem" key={r.a} href={areaPath(r.a)}><span className="bar-l">{r.a}</span><span className="bar"><i style={{ width: `${(r.n / max) * 100}%` }} /></span><span className="bar-v">{r.n}곳 · {r.st.toLocaleString('ko-KR')}명</span></Link>))}</div>
-        <p className="meta">누르면 그 시·도의 학교 목록이 열려요.</p>
-      </section>
+        </section>
 
       <section className="section"><h2>학교 규모(전교생 수)</h2>
         <div className="bars" role="list">{bands.map((b) => (
@@ -47,7 +46,7 @@ export default async function StatsPage() {
         <p>도시(동 지역) <b>{city}곳</b> · 읍·면 지역 <b>{all.length - city}곳</b>. 작은학교의 {Math.round(((all.length - city) / all.length) * 100)}%가 읍·면에 있지만, 도시 한가운데에도 작은학교가 있어요.</p>
         <p className="row">{LISTS.map((l) => <Link key={l.slug} className="btn secondary small" href={`/lists/${l.slug}`}>{l.title} 목록</Link>)}</p>
       </section>
-      <p className="meta">학교 수는 공시 시점 기준이며 통폐합·휴교로 달라질 수 있어요. 지역별 해마다 바뀐 숫자는 다음 공시가 나오면 더할게요.</p>
+      <p className="meta">통폐합·휴교로 학교 수는 달라질 수 있어요.</p>
     </>
   );
 }

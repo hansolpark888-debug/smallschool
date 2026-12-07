@@ -46,7 +46,6 @@ export default function Games() {
           </a>
         ))}
       </div>
-      <p className="games-note">게임은 로그인 없이 하고, 최고 기록은 이 기기에만 저장돼요.</p>
     </div>
   );
 }
