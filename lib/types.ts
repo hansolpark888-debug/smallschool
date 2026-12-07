@@ -57,7 +57,6 @@ export interface School {
   youtube_title?: string | null;
   promotion_until?: string | null; // 선한 광고 종료 시각
   last_verified_at?: string | null;
-  art?: 'city' | 'town' | 'village' | 'mountain' | 'fishing' | 'island' | 'common'; // 목록용: 학교 유형 그림 종류(lib/school-art.ts)
 }
 
 export interface PolicySource { title: string; publisher: string; date: string; url: string }
