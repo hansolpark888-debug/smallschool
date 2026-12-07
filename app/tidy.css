@@ -14,15 +14,15 @@
 @media (min-width: 700px) { .games-page h1 { font-size: 2rem; } }
 
 /* 첫 화면 '지역으로 찾기': 지역 이름 + 학교 수만, 촘촘한 칸 (2026-12-07 사용자 "세로로 너무 길다") */
-.area-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.area-tile { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 48px; padding: 0 12px; border-radius: 12px; background: #f3f7fe; box-shadow: inset 0 0 0 1px #dfe8f8; color: #1b3a8c; text-decoration: none; transition: background .2s; }
-.area-tile b { font-size: .9375rem; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+.area-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.area-tile { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 46px; padding: 0 16px; border-radius: 12px; background: #f3f7fe; box-shadow: inset 0 0 0 1px #dfe8f8; color: #1b3a8c; text-decoration: none; transition: background .2s; }
+.area-tile b { font-size: 1rem; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
 .area-tile span { font-size: .875rem; font-weight: 600; color: #4e5968; font-variant-numeric: tabular-nums; }
 .area-tile:hover { background: #e6effc; }
 .area-tile:active { transform: scale(.98); }
 
 @media (min-width: 700px) { .area-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .area-tile span { white-space: nowrap; }
-.area-tile.wide { grid-column: span 2; background: #fff8de; box-shadow: inset 0 0 0 1px #f5e3a3; }
-.area-tile.wide span::after { content: "곳"; margin-left: 1px; font-weight: 500; }
-@media (max-width: 380px) { .area-tile { padding: 0 10px; } }
+.area-tile.wide { background: #fff8de; box-shadow: inset 0 0 0 1px #f5e3a3; }
+.area-tile span::after { content: "곳"; margin-left: 1px; font-weight: 500; }
+
