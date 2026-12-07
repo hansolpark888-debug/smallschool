@@ -24,6 +24,8 @@
 .ib-sch b{flex:1;min-width:0;color:#1b3a8c;font-size:16px;font-weight:900;line-height:1.25}
 .ib-sch b small{display:block;font-size:12px;color:#6a7493;font-weight:700}
 .ib-sch button{flex:none;border:0;background:none;color:#4a5578;font-weight:700;font-size:13px;font-family:inherit;text-decoration:underline;cursor:pointer;padding:8px 2px;min-height:44px}
+.ib-hint{font-size:12.5px;color:#6a7493;margin:6px 0 0;line-height:1.45}
+.ib-hint button{border:0;background:none;padding:6px 0;color:#1b3a8c;font-weight:800;font-size:12.5px;font-family:inherit;text-decoration:underline;cursor:pointer}
 .ib-give{display:block;width:100%;border:0;border-radius:18px;background:#ffd45c;color:#1b3a8c;font-weight:900;font-size:18px;font-family:inherit;padding:16px;margin-top:12px;box-shadow:0 5px 0 #d9a520;cursor:pointer}
 .ib-give:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a520}
 .ib-give[disabled]{opacity:.6}
@@ -59,7 +61,8 @@
       <p class="ib-sub">통학버스·폴짝 등굣길·박 터뜨리기·별빛 잇기, 네 게임 점수가 모두 응원 점수로 모여요</p>
       <label class="ib-fld"><span>우리 지역</span><select aria-label="우리 지역"><option value="">고르기</option>${SIDOS.map((s) => `<option>${s}</option>`).join('')}</select></label>
       <div class="ib-sch" hidden><span>응원할 학교</span><b></b><button type="button">다른 학교</button></div>
-      <label class="ib-fld ib-schin"><span>응원할 학교</span><input list="${uid}" autocomplete="off" spellcheck="false" placeholder="학교 이름 적기 (안 적어도 돼요)"></label>
+      <label class="ib-fld ib-schin"><span>응원할 학교</span><input list="${uid}" autocomplete="off" spellcheck="false" placeholder="우리 학교·응원하고 싶은 학교"></label>
+      <p class="ib-hint" hidden>전국 작은학교 1,731곳 어디든 응원할 수 있어요. 비워 두면 지역에만 보태요. <button type="button" class="ib-today"></button></p>
       <datalist id="${uid}"></datalist>
       <button class="ib-give" type="button">내 점수 보태기</button>
       <div class="ib-msg" aria-live="polite"></div>
@@ -67,7 +70,7 @@
       <ul class="ib-rank"><li><span>순위를 불러오는 중…</span></li></ul>
       <p class="ib-note">이번 주(월요일부터) 네 게임에서 보탠 응원 점수의 합계예요. 게임마다 점수 크기가 달라서 폴짝은 2배로 쳐요(한 판 최대 10,000점). 이름, 연락처, 기기 정보는 저장하지 않아요.</p></div>`;
     const q = (s) => root.querySelector(s);
-    const sel = q('select'), inp = q('input'), sch = q('.ib-sch'), schIn = q('.ib-schin'), give = q('.ib-give'), msg = q('.ib-msg'), rank = q('.ib-rank'), dl = q('datalist');
+    const sel = q('select'), inp = q('input'), sch = q('.ib-sch'), schIn = q('.ib-schin'), hint = q('.ib-hint'), today = q('.ib-today'), give = q('.ib-give'), msg = q('.ib-msg'), rank = q('.ib-rank'), dl = q('datalist');
     const S = { score: 0, gave: false, tab: 'r', data: null };
     const picked = () => { const v = inp.value.trim(); if (!v) return null; if (byLabel.has(v)) return byLabel.get(v); const hit = (list || []).filter((r) => r[1] === v || r[1].replace(/등학교$/, '') === v.replace(/등학교$/, '')); return hit.length === 1 ? hit[0][0] : undefined; };
     async function load() {
@@ -93,7 +96,7 @@
       if (S.gave) return; const sido = sel.value; if (!sido) { msg.textContent = '우리 지역을 먼저 골라 주세요.'; return; }
       const sc = picked(); if (sc === undefined) { msg.textContent = '목록에서 학교를 골라 주세요. (비워 두면 지역에만 보태요)'; return; }
       if (!(S.score > 0)) { msg.textContent = '0점은 보탤 수 없어요. 한 판 더 해 봐요!'; return; }
-      ls('ieum-game-sido', sido); give.disabled = true;
+      ls('ieum-game-sido', sido); if (sc) ls('ieum-cheer-last', sc); give.disabled = true;
       try { const r = await fetch('/api/game', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ game, score: S.score, sido, school: sc }) }); const j = await r.json();
         if (j.ok) { S.gave = true; give.textContent = '보탰어요!'; msg.textContent = `${sido}${sc ? '와 응원한 학교' : ''}에 응원 점수 ${n(j.added || cheerOf(game, S.score))}점을 보탰어요.`; if (opts.onGive) opts.onGive(); load(); }
         else { give.disabled = false; msg.textContent = j.why === 'fast' ? '조금 있다가 다시 눌러 주세요.' : '지금은 보탤 수 없어요. 잠시 뒤 다시 해 주세요.'; } }
@@ -102,18 +105,22 @@
     // 응원할 학교: 오늘 게임의 학교(또는 학교 화면에서 고른 학교)를 고정 글로 보여 주고, '다른 학교'를 눌러야 입력칸이 열림
     function showSchool() {
       const id = picked(), row = id && (list || []).find((r) => r[0] === id);
-      if (row) { sch.querySelector('b').innerHTML = `${esc(row[1])}<small>${esc(row[2])} ${esc(row[3])}</small>`; sch.hidden = false; schIn.hidden = true; }
-      else { sch.hidden = true; schIn.hidden = false; }
+      if (row) { sch.querySelector('b').innerHTML = `${esc(row[1])}<small>${esc(row[2])} ${esc(row[3])}</small>`; sch.hidden = false; schIn.hidden = true; hint.hidden = true; }
+      else { sch.hidden = true; schIn.hidden = false; hint.hidden = false; today.hidden = !S.stage; if (S.stage) today.textContent = `오늘 게임 학교(${S.stage.name.replace(/등학교$/, '')})로 하기`; }
     }
-    sch.querySelector('button').addEventListener('click', () => { inp.value = ''; sch.hidden = true; schIn.hidden = false; inp.focus(); load(); });
+    sch.querySelector('button').addEventListener('click', () => { inp.value = ''; showSchool(); inp.focus(); load(); });
+    today.addEventListener('click', () => { if (S.stage) { inp.value = S.stage.label; showSchool(); load(); } });
     sel.addEventListener('change', load); inp.addEventListener('change', () => { if (picked()) showSchool(); load(); });
     root.querySelectorAll('.ib-tabs button').forEach((b) => b.addEventListener('click', () => { S.tab = b.dataset.t; render(); }));
     return {
       show(score, school) {
         S.score = Math.max(0, Math.round(score || 0)); S.gave = false; msg.textContent = ''; give.disabled = false; const c = cheerOf(game, S.score); give.textContent = `응원 점수 ${n(c)}점 보태기`; 
         const saved = ls('ieum-game-sido') || ls('ieum-bus-sido'); if (saved && SIDOS.includes(saved)) sel.value = saved;
-        if (school && school.name) inp.value = `${school.name} · ${sidoOf(school.sido)} ${school.sg}`;
-        loadList().then(() => { const c = cheerRow(); if (c) inp.value = label(c); if (!dl.children.length) dl.innerHTML = list.map((r) => `<option value="${esc(label(r))}"></option>`).join(''); showSchool(); load(); });
+        // 응원할 학교 기본값: 학교 화면에서 고르고 온 학교 > 지난번에 응원한 학교 > 비워 둠(오늘 게임 학교는 버튼으로만). 무대가 된 학교에만 점수가 쏠리지 않게.
+        inp.value = ''; S.stage = school && school.name ? { name: school.name, label: `${school.name} · ${sidoOf(school.sido)} ${school.sg}` } : null;
+        loadList().then(() => { const c = cheerRow(), lastId = ls('ieum-cheer-last'), last = lastId && (list || []).find((r) => r[0] === lastId);
+          if (c) inp.value = label(c); else if (last) inp.value = label(last);
+          if (!dl.children.length) dl.innerHTML = list.map((r) => `<option value="${esc(label(r))}"></option>`).join(''); showSchool(); load(); });
       },
     };
   }
