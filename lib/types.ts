@@ -52,6 +52,7 @@ export interface School {
   auto_highlights?: { text: string; url: string }[];           // 홈페이지에서 자동 추출한 특색 문장
   homepage_collected_at?: string | null;
   image_checked_on?: string | null;
+  art?: 'city' | 'town' | 'village' | 'mountain' | 'fishing' | 'island' | 'common'; // 목록용: 학교 유형 그림 종류(lib/school-art.ts)
 }
 
 export interface PolicySource { title: string; publisher: string; date: string; url: string }
