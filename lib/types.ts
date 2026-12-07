@@ -48,6 +48,7 @@ export interface School {
   support_note?: string; // 농산어촌유학 생활공간·주거지원 요약(교육청 명단·보도)
   activities?: string[]; // 홈페이지에서 찾은 활동 낱말(승마·요트·오케스트라 등)
   intro_title?: string; // 소개글 한 줄 제목
+  intro_source?: string; // 소개글 근거 설명
   special_programs?: { title: string; detail?: string; url: string; kind: 'image' | 'html' }[]; // 홈페이지 특색교육(자동 추출)
   auto_highlights?: { text: string; url: string }[];           // 홈페이지에서 자동 추출한 특색 문장
   homepage_collected_at?: string | null;
