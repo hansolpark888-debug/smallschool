@@ -557,61 +557,12 @@
     $('cPolL').style.display = school.pols.length ? '' : 'none'; $('cPol').style.display = school.pols.length ? '' : 'none';
     $('cLink').href = SITE + encodeURIComponent(school.slug);
     $('copied').textContent = '';
-    showBoard();
+    if (board) board.show(st.score, school);
     $('end').classList.add('on'); $('end').scrollTop = 0;
     if (st.endReason !== 'crash') sfx('bell');
   }
-  // ── 이번 주 순위 (서버: /api/game, 합계만 저장) ─────────────────
-  const SIDOS = ['서울', '전남광주', '부산', '대구', '인천', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '경북', '경남', '제주'];
-  const B = { list: null, byLabel: new Map(), data: null, tab: 'r', gave: false };
-  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const schoolLabel = (r) => `${r[1]} · ${r[2]} ${r[3]}`;
-  $('gSido').innerHTML = '<option value="">고르기</option>' + SIDOS.map((s) => `<option>${s}</option>`).join('');
-  async function loadList() {
-    if (B.list) return; try { B.list = await (await fetch('/api/game/schools')).json(); } catch (e) { B.list = []; }
-    B.list.forEach((r) => B.byLabel.set(schoolLabel(r), r[0]));
-    $('gList').innerHTML = B.list.map((r) => `<option value="${esc(schoolLabel(r))}"></option>`).join('');
-  }
-  function pickedSchool() { const v = $('gSchool').value.trim(); if (!v) return null; if (B.byLabel.has(v)) return B.byLabel.get(v); const hit = (B.list || []).filter((r) => r[1] === v || r[1].replace(/등학교$/, '') === v.replace(/등학교$/, '')); return hit.length === 1 ? hit[0][0] : undefined; }
-  async function loadBoard() {
-    const sd = $('gSido').value, sc = pickedSchool() || '';
-    try { B.data = await (await fetch(`/api/game?sido=${encodeURIComponent(sd)}&school=${encodeURIComponent(sc)}`, { cache: 'no-store' })).json(); } catch (e) { B.data = { ready: false }; }
-    renderBoard();
-  }
-  function renderBoard() {
-    document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === B.tab));
-    const d = B.data, el = $('rank');
-    if (!d) { el.innerHTML = '<li><span>순위를 불러오는 중…</span></li>'; return; }
-    if (!d.ready) { el.innerHTML = '<li><span>순위 서버를 준비하고 있어요. 곧 열려요.</span></li>'; $('give').disabled = true; $('give').style.opacity = 0.5; return; }
-    const n = (v) => Number(v).toLocaleString('ko-KR');
-    let rows, mine;
-    if (B.tab === 'r') { const my = $('gSido').value; rows = d.sido.map((r, i) => `<li class="${r.key === my ? 'me' : ''}"><b>${i + 1}</b><span>${esc(r.key)}</span><small>${n(r.plays)}판</small><em>${n(r.score)}</em></li>`);
-      mine = d.mySido && !d.sido.some((r) => r.key === d.mySido.key) ? `<li class="me"><b>${d.mySido.rank}</b><span>${esc(d.mySido.key)}</span><small>${n(d.mySido.plays)}판</small><em>${n(d.mySido.score)}</em></li>` : ''; }
-    else { const link = (r) => `<a href="/schools/${encodeURIComponent(r.key)}">${esc(r.name)}</a><small>${esc(r.sg)}</small>`; const my = pickedSchool();
-      rows = d.school.map((r, i) => `<li class="${r.key === my ? 'me' : ''}"><b>${i + 1}</b>${link(r)}<em>${n(r.score)}</em></li>`);
-      mine = d.mySchool && !d.school.some((r) => r.key === d.mySchool.key) ? `<li class="me"><b>${d.mySchool.rank}</b>${link(d.mySchool)}<em>${n(d.mySchool.score)}</em></li>` : ''; }
-    el.innerHTML = rows.length ? rows.join('') + mine : '<li><span>이번 주 첫 점수를 보태 보세요!</span></li>';
-  }
-  function showBoard() {
-    B.gave = false; $('gMsg').textContent = ''; $('give').disabled = false; $('give').style.opacity = 1; $('give').textContent = `내 점수 ${st.score.toLocaleString('ko-KR')}점 보태기`;
-    const saved = ls('ieum-bus-sido'); if (saved && SIDOS.includes(saved)) $('gSido').value = saved;
-    $('gSchool').value = `${school.name} · ${school.sido === '광주' || school.sido === '전남' ? '전남광주' : school.sido} ${school.sg}`;
-    loadList().then(loadBoard);
-  }
-  $('give').addEventListener('click', async () => {
-    if (B.gave) return; const sido = $('gSido').value; if (!sido) { $('gMsg').textContent = '우리 지역을 먼저 골라 주세요.'; return; }
-    const sc = pickedSchool(); if (sc === undefined) { $('gMsg').textContent = '목록에서 학교를 골라 주세요. (비워 두면 지역에만 보태요)'; return; }
-    if (st.score <= 0) { $('gMsg').textContent = '0점은 보탤 수 없어요. 한 판 더 해 봐요!'; return; }
-    ls('ieum-bus-sido', sido); $('give').disabled = true;
-    try { const r = await fetch('/api/game', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ score: st.score, sido, school: sc }) }); const j = await r.json();
-      if (j.ok) { B.gave = true; $('give').textContent = '보탰어요!'; $('gMsg').textContent = sc ? `${sido}와 응원한 학교에 ${st.score.toLocaleString('ko-KR')}점을 보탰어요.` : `${sido}에 ${st.score.toLocaleString('ko-KR')}점을 보탰어요.`; sfx('light'); loadBoard(); }
-      else { $('give').disabled = false; $('gMsg').textContent = j.why === 'fast' ? '조금 있다가 다시 눌러 주세요.' : '지금은 보탤 수 없어요. 잠시 뒤 다시 해 주세요.'; } }
-    catch (e) { $('give').disabled = false; $('gMsg').textContent = '연결이 안 돼요. 잠시 뒤 다시 해 주세요.'; }
-  });
-  $('gSido').addEventListener('change', loadBoard);
-  $('gSchool').addEventListener('change', loadBoard);
-  document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => { B.tab = b.dataset.t; renderBoard(); }));
+  // ── 이번 주 순위: 모든 게임 공용 (public/games/board.js, 서버 /api/game) ──
+  const board = window.IeumBoard ? window.IeumBoard.mount($('board'), { game: 'bus', onGive: () => sfx('light') }) : null;
 
   $('go').addEventListener('click', startGame);
   $('again').addEventListener('click', startGame);

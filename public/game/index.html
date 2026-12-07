@@ -183,19 +183,7 @@ body.cap #hud,body.cap .sheet,body.cap .count{display:none!important}
     </div>
     <div class="copied" id="copied"></div>
   </div>
-  <div class="card" id="boardCard">
-    <h2>이번 주 다 같이 겨루기</h2>
-    <div id="giveBox">
-      <label class="fld"><span>우리 지역</span><select id="gSido" aria-label="우리 지역"></select></label>
-      <label class="fld"><span>응원할 학교</span><input id="gSchool" list="gList" autocomplete="off" placeholder="학교 이름을 적어 보세요"></label>
-      <datalist id="gList"></datalist>
-      <button class="btn y" id="give">내 점수 보태기</button>
-      <div class="copied" id="gMsg"></div>
-    </div>
-    <div class="tabs"><button class="on" data-t="r">지역 대항전</button><button data-t="s">학교 응원 순위</button></div>
-    <ul class="rank" id="rank"><li><span>순위를 불러오는 중…</span></li></ul>
-    <p class="note">이번 주(월요일부터) 보탠 점수의 합계예요. 이름, 연락처, 기기 정보는 저장하지 않아요.</p>
-  </div>
+  <div id="board"></div>
   <div class="card" id="schoolCard">
     <span class="kicker">오늘 다녀온 학교</span>
     <h2 id="cName"></h2>
@@ -218,6 +206,7 @@ body.cap #hud,body.cap .sheet,body.cap .count{display:none!important}
 
 <script src="/vendor/three.min.js"></script>
 <script src="/game/schools.js?v=2"></script>
-<script src="/game/game.js?v=2"></script>
+<script src="/games/board.js?v=1"></script>
+<script src="/game/game.js?v=3"></script>
 </body>
 </html>
