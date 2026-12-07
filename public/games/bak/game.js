@@ -540,7 +540,10 @@
     try { await navigator.clipboard.writeText(text + '\n' + url); $('copied').textContent = '복사했어요. 카톡에 붙여 넣어 보세요.'; }
     catch (e) { $('copied').textContent = '복사가 안 되는 브라우저예요.'; }
   });
-  { const sel = $('pickSchool'); sel.innerHTML = SCH.map((s, i) => `<option value="${i}"${i === todayIdx ? ' selected' : ''}>${i === todayIdx ? '오늘: ' : ''}${s.short} (${s.sg}, ${ITEM[s.item].name})</option>`).join('');
+  { const sel = $('pickSchool'); const ORD = ['서울', '전남', '광주', '부산', '대구', '인천', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '경북', '경남', '제주'], grp = {};
+    SCH.forEach((s, i) => { const k = s.sido === '전남' || s.sido === '광주' ? '전남광주' : s.sido; (grp[k] = grp[k] || []).push(i); });
+    const opt = (i) => { const s = SCH[i]; return `<option value="${i}"${i === todayIdx ? ' selected' : ''}>${i === todayIdx ? '오늘: ' : ''}${s.short} (${s.sg}, ${ITEM[s.item].name})</option>`; };
+    sel.innerHTML = ORD.filter((k, j) => k !== '광주').map((k) => (k === '전남' ? '전남광주' : k)).filter((k) => grp[k]).map((k) => `<optgroup label="${k} ${grp[k].length}곳">${grp[k].map(opt).join('')}</optgroup>`).join('');
     sel.addEventListener('change', () => { loadSchool(SCH[+sel.value]); }); }
   let paused = false;
   $('resume').addEventListener('click', () => { $('pause').classList.remove('on'); paused = false; last = performance.now(); audioInit(); });
