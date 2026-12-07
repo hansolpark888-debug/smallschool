@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { PolicyMatch } from '@/lib/data';
 import PolicyTags from './PolicyTags';
+import KindIcon, { KIND_LABEL, type Kind } from './KindIcon';
 
 const STATUS: Record<string, string> = { official: '공식 공고 확인', press: '보도 기준', link: '문의처' };
 
@@ -8,7 +9,7 @@ function Item({ m, extra }: { m: PolicyMatch; extra?: string }) {
   const p = m.policy;
   return (
     <li>
-      <Link className="pshort" href={`/support#policy-${p.id}`}>{p.short || p.title}</Link>
+      <span className="pline"><KindIcon kind={p.kind} /><Link className="pshort" href={`/support#policy-${p.id}`}>{p.short || p.title}</Link></span>
       <PolicyTags p={p} />
       {p.who ? <span className="meta fit-note">대상: {p.who}</span> : null}
       {extra ? <span className="meta fit-note fit-extra">{extra}</span> : null}
@@ -21,11 +22,24 @@ function Item({ m, extra }: { m: PolicyMatch; extra?: string }) {
 export default function SchoolPolicies({ matches, schoolName, sigungu }: { matches: PolicyMatch[]; schoolName: string; sigungu: string }) {
   const short = schoolName.replace(/등학교$/, '');
   const school = matches.filter((m) => m.fit === 'school');
-  const region = matches.filter((m) => m.fit === 'region');
+  const regionAll = matches.filter((m) => m.fit === 'region');
+  const region = regionAll.filter((m) => m.policy.kind !== 'info');
+  const info = regionAll.filter((m) => m.policy.kind === 'info');
+  // 한눈 요약: 이 학교 대상 + 이 지역 혜택(안내 제외)을 종류별로 셈
+  const counts = new Map<Kind, number>();
+  for (const m of [...school, ...region]) { const k = (m.policy.kind || 'info') as Kind; if (k !== 'info') counts.set(k, (counts.get(k) || 0) + 1); }
+  const order: Kind[] = ['money', 'house', 'school', 'care'];
   const check = matches.filter((m) => m.fit === 'check');
   const not = matches.filter((m) => m.fit === 'not');
   return (
     <div className="fit-groups">
+      {counts.size ? (
+        <div className="fit-summary" aria-label="한눈 요약">
+          <p className="fit-summary-title">{short}로 오면 확인할 지원</p>
+          <ul>{order.filter((k) => counts.get(k)).map((k) => <li key={k}><KindIcon kind={k} size={20} /><span>{KIND_LABEL[k]}</span><b>{counts.get(k)}</b></li>)}</ul>
+          {(() => { const n = school.filter((m) => m.policy.kind !== 'info').length; return n ? <p className="meta">이 중 {n}건은 {short}가 명단에 있는 지원이에요.</p> : null; })()}
+        </div>
+      ) : null}
       {school.length ? (
         <div className="fit-group">
           <h3><span className="badge fit-yes">{short} 대상</span> {short}에 오면 받을 수 있어요</h3>
@@ -38,6 +52,12 @@ export default function SchoolPolicies({ matches, schoolName, sigungu }: { match
           <h3><span className="badge fit-area">{sigungu} 공통</span> {sigungu}에 이사 오면 (학교 상관없이)</h3>
           <ul className="pol-mini">{region.map((m) => <Item key={m.policy.id} m={m} />)}</ul>
         </div>
+      ) : null}
+      {info.length ? (
+        <details className="fit-not">
+          <summary>알아두면 좋은 안내 {info.length}건</summary>
+          <ul className="pol-mini">{info.map((m) => <Item key={m.policy.id} m={m} />)}</ul>
+        </details>
       ) : null}
       {check.length ? (
         <div className="fit-group">

@@ -2,6 +2,8 @@
 순서: 전국 공통 → 시·도(lib/kr-regions.json 순서, 광주권·전남권·전역은 '전남광주') → 시·도 단위 먼저, 그다음 시·군 가나다.
 조사 메모(notes)는 앱에 넣지 않고 조사 폴더에만 둡니다."""
 import json, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import policy_kind
 src = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/policy-research/')
 regions = list(json.load(open('lib/kr-regions.json')).keys())
 order = {k: i for i, k in enumerate(['전국', '전역'] + regions)}
@@ -78,6 +80,7 @@ if kw_path.exists():
     for p in out:
         assert p['id'] in kw, f'keywords.tsv 에 없음: {p["id"]}'
         p['short'], p['who'], p['tags'] = kw[p['id']]
+        p['kind'] = policy_kind.kind(p)
 rank = {'official': 0, 'press': 1, 'link': 2}
 out.sort(key=lambda p: (order.get(p['area'], 99), p['sigungu'] is not None, p['sigungu'] or '', rank[p['status']]))
 json.dump(out, open('data/policies.json', 'w'), ensure_ascii=False, indent=1)
