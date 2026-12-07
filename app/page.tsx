@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import GamePromo from '@/components/GamePromo';
 import SchoolCard from '@/components/SchoolCard';
 import HeroArt from '@/components/HeroArt';
 import { getNews, getPolicies, getPromos, getSchools } from '@/lib/data';
@@ -7,10 +6,7 @@ import { NewsCard } from '@/components/NewsFeed';
 import GoodAd from '@/components/GoodAd';
 import { adFor, dailyIntros, mixDaily, shuffle } from '@/lib/news';
 import { listNews } from '@/lib/lists';
-import { TAG_GROUPS } from '@/lib/sample-data';
 import { AREAS, groupOf } from '@/lib/regions';
-import { isDemoMode, useSampleSchools } from '@/lib/config';
-import { REAL_META } from '@/lib/real-schools';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { alternates: { canonical: '/' } };
@@ -29,9 +25,7 @@ export default async function Home() {
   const pin = schools.find((s) => s.name === PINNED);
   if (pin) recent.splice(Math.floor(Math.random() * (recent.length + 1)), 0, pin);
   const counts: Record<string, number> = {};
-  const tagCounts: Record<string, number> = {};
-  schools.forEach((s) => { const g = groupOf(s.region_sido); const k = g + '|' + s.region_sigungu; counts[k] = (counts[k] || 0) + 1; counts[g] = (counts[g] || 0) + 1; s.tags.forEach((t) => { tagCounts[t] = (tagCounts[t] || 0) + 1; }); });
-  const total = schools.reduce((a, s) => a + (s.total_students || 0), 0);
+  schools.forEach((s) => { const g = groupOf(s.region_sido); const k = g + '|' + s.region_sigungu; counts[k] = (counts[k] || 0) + 1; counts[g] = (counts[g] || 0) + 1; });
   return (
     <>
       <section className="hero hero-min"><div className="hero-card hero-navy">
@@ -53,24 +47,11 @@ export default async function Home() {
         {homeNews.length || ad ? <div className="news-list">{homeNews.map((n) => <NewsCard key={n.id} n={n} />)}{ad ? <GoodAd ad={ad} /> : null}</div> : null}
         {!ad ? <aside className="news-cta"><p><b>우리 학교 이야기를 알려 주세요.</b><br />학교 정보를 새로 고치면 소식에 올라가고, 작은학교 이음이 무료로 홍보해 드려요.</p><Link className="btn small" href="/school">우리 학교 알리기 ›</Link></aside> : null}
       </section>
-      <section className="home-more">
-        <dl className="hero-stats home-stats">
-          <div><dt>작은 초등학교</dt><dd>{schools.length}<small>곳</small></dd></div>
-          <div><dt>학생</dt><dd>{total.toLocaleString('ko-KR')}<small>명</small></dd></div>
-          <div><dt>지원 정책<small> 전국</small></dt><dd>{policies.length}<small>건</small></dd></div>
-        </dl>
-        <p className="meta">{isDemoMode && useSampleSchools ? '가상 예시' : `전교생 ${REAL_META.max_students}명 이하`}</p>
-      </section>
       <section className="section"><h2>지역으로 찾기</h2>
         <div className="area-grid">{Object.keys(AREAS).filter((a) => counts[a]).map((a) => (
           <Link className={a === "전남광주" ? "area-tile wide" : "area-tile"} key={a} href={`/schools?area=${encodeURIComponent(a)}`}><b>{a}</b><span>{counts[a]}</span></Link>
         ))}</div>
       </section>
-      <section className="section"><h2>관심 분야로 찾기</h2>
-        <details className="area"><summary><b>분야 고르기</b><span className="meta">예술·자연·몸·디지털 등</span></summary><div className="tag-groups">{TAG_GROUPS.map((g) => <div className="tag-group" key={g.name}><span className="tg-name">{g.name}</span>
-          <div className="chips">{g.tags.filter((t) => tagCounts[t]).map((t) => <Link key={t} className={'chip' + (tagCounts[t] ? '' : ' chip-dim')} href={`/schools?tag=${encodeURIComponent(t)}`}>{t}{tagCounts[t] ? <span className="chip-n">{tagCounts[t]}</span> : null}</Link>)}</div></div>)}</div></details>
-      </section>
-      <GamePromo />
       <Link className="support-cta" href="/support"><span><b>전학·정주 지원 정책 {policies.length}건</b> <span className="meta">전국</span><br /><span className="meta">농산어촌유학 체류비, 공동통학구역, 시·군 전입 지원 · 출처와 확인일 표시</span></span><span aria-hidden="true">›</span></Link>
       <section className="section">
         <div className="toolbar"><h2>둘러볼 학교</h2><Link href="/schools">전체 보기</Link></div>

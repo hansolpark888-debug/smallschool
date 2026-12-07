@@ -26,10 +26,10 @@ const errors = []; page.on('pageerror', (e) => errors.push(e.message));
 const upload = (name, mimeType, buffer) => ({ name, mimeType, buffer: Buffer.isBuffer(buffer) ? buffer : Buffer.from(buffer) });
 
 try {
-  await check('홈: 데모 안내와 하단 탭 6개', async () => {
+  await check('홈: 데모 안내와 하단 탭 5개', async () => {
     await page.goto(BASE + '/');
     ok(await page.getByText('데모', { exact: false }).first().isVisible(), '데모 안내 없음');
-    ok((await page.locator('nav.tabbar a, .tabbar a').count()) === 6, '탭 수');
+    ok((await page.locator('nav.tabbar a, .tabbar a').count()) === 5, '탭 수');
   });
   await check('홈: 입구 두 개(학교 찾기 /schools, 학교 홍보 /school)', async () => {
     ok((await page.locator('.bridge-side[href="/schools"]').count()) === 1, '학교 찾기 입구');
@@ -63,21 +63,24 @@ try {
   await check('정책 링크 → 해당 항목 펼침', async () => {
     await page.locator('a[href*="/support#policy-gurye"]').first().click();
     await page.waitForURL(/support/);
-    await page.waitForFunction(() => document.querySelector('#policy-gurye details')?.hasAttribute('open'));
+    await page.waitForFunction(() => document.querySelector('details#policy-gurye')?.hasAttribute('open'));
   });
   await check('지원정책: 전국 자료, 시·도 고르기, 공식만 보기, 출처·확인일', async () => {
     const { readFileSync } = await import('node:fs');
     const all = JSON.parse(readFileSync(new URL('../data/policies.json', import.meta.url), 'utf8'));
     await page.goto(BASE + '/support');
-    ok((await page.locator('article.policy').count()) === all.length, '정책 수');
+    // 처음엔 전국 공통만, '전체 보기'를 누르면 모두 (2026-12-07 점검 나1)
+    ok((await page.locator('details.policy').count()) === all.filter((p) => p.area === '전국').length, '전국 공통 수');
+    await page.getByRole('button', { name: /전체 \d+건 보기/ }).click();
+    ok((await page.locator('details.policy').count()) === all.length, '정책 수');
     // 전북을 고르면 전북 정책 + 전국 공통
     const jb = all.filter((p) => p.area === '전북' || p.area === '전국').length;
     await page.selectOption('#pf-area', '전북');
-    await page.waitForFunction((n) => document.querySelectorAll('article.policy').length === n, jb);
+    await page.waitForFunction((n) => document.querySelectorAll('details.policy').length === n, jb);
     const off = all.filter((p) => (p.area === '전북' || p.area === '전국') && p.status === 'official').length;
     await page.getByLabel('공식 공고·조례로 확인한 것만 보기').check();
-    await page.waitForFunction((n) => document.querySelectorAll('article.policy').length === n, off);
-    const t = await page.locator('article.policy').first().textContent();
+    await page.waitForFunction((n) => document.querySelectorAll('details.policy').length === n, off);
+    const t = await page.locator('details.policy').first().textContent();
     ok(/확인/.test(t) && /출처/.test(t), '출처·확인일');
   });
   await check('없는 학교 주소 → 404 안내', async () => {

@@ -200,8 +200,9 @@ export default function SchoolForm(props: Props) {
           {text('youtube_url', '유튜브 주소', { type: 'url', placeholder: 'https://youtu.be/…', hint: '지우고 제출하면 영상이 내려갑니다. 승인되면 학교 화면과 소식에 올라가요.' })}
         </fieldset>
         <fieldset><legend>생활·상담 안내</legend>
+          <p className="meta">학부모가 가장 많이 묻는 칸이에요. 통학과 상담 방법은 아직 공개 자료가 없어 학교가 적어 주셔야 보여요.</p>
           {area('care', '돌봄·방과후')}
-          {area('transport', '통학', '통학버스, 대중교통 등')}
+          {area('transport', '통학', '예: 통학버스 2대(○○리·△△리), 아침 8시 출발 / 군 무료 통학택시')}
           {area('catchment', '학구 제도', '공동통학구 등. 교육청 공고와 다르게 적지 않도록 주의해 주세요.')}
           {area('consultation', '방문·상담 방법 (필수)', '예: 평일 오후 교무실로 전화 후 방문 일정 협의')}
           {text('submitter_role', '작성자 직위 (필수)', { placeholder: '예: 교무부장', hint: '이름과 개인 연락처는 받지 않습니다.' })}

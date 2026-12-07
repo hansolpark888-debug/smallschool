@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { TAG_GROUPS } from '@/lib/tags';
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { areaOfSigungu } from '@/lib/format';
 import { matchPrefs, type Prefs } from '@/lib/match';
@@ -10,7 +10,6 @@ import { K, lsGet, lsSet } from './local';
 import KrMap from './KrMap';
 import { groupOf } from '@/lib/regions';
 import SchoolCard from './SchoolCard';
-import GamePromo from './GamePromo';
 import { distKm, inKorea, type LatLng } from '@/lib/geo';
 
 const SIZE = [
@@ -93,6 +92,9 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
         </div>
       </div>
       {stats ? <p className="meta find-stats">{stats} · <Link href="/prefs">나의 조건</Link></p> : null}
+      <div className="search find-search" role="search">
+        <input id="f-q" type="search" aria-label="학교 검색" placeholder="학교 이름·지역·활동(승마 등)" value={f.q} onChange={(e) => update({ q: e.target.value })} />
+      </div>
       {f.view === 'map' ? <div id="map-slot"><KrMap schools={list} favs={favs} area={f.area} sel={f.sigungu} me={me} onPick={(p) => update({ area: p.area, sigungu: p.sigungu || '' })} />{f.area || me ? <button type="button" className="btn ghost small map-back" onClick={() => { setMe(null); update({ area: '', sigungu: '' }); }}>← 전국 보기</button> : null}</div> : null}
       <div className="near-row">
         {me
@@ -100,10 +102,7 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
           : <button type="button" className="btn secondary small near-btn" onClick={findMe} disabled={geo === 'wait'} aria-describedby="near-note">{geo === 'wait' ? '위치 찾는 중…' : <><span aria-hidden="true">◎</span> 내 위치 주변 학교 보기</>}</button>}
         <p className="meta near-note" id="near-note">{geo && geo !== 'wait' ? <span role="alert">{geo}</span> : '위치는 저장하지 않아요.'}</p>
       </div>
-      <form id="filter-form" className="stack" role="search" style={{ gap: 10 }} onSubmit={(e) => e.preventDefault()}>
-        <div className="search">
-          <input id="f-q" type="search" aria-label="학교 검색" placeholder="학교, 지역, 활동(승마·오케스트라…)으로 검색" value={f.q} onChange={(e) => update({ q: e.target.value })} />
-        </div>
+      <form id="filter-form" className="stack" style={{ gap: 10 }} onSubmit={(e) => e.preventDefault()}>
         <div className="filters">
           <div><label htmlFor="f-area">시·도</label><select id="f-area" value={f.area} onChange={(e) => update({ area: e.target.value, sigungu: '' })}><option value="">전국</option>{Object.keys(regions).filter((a) => counts[a]).map((a) => <option key={a} value={a}>{a} ({counts[a]})</option>)}</select></div>
           <div><label htmlFor="f-sigungu">시·군·구</label><select id="f-sigungu" value={f.sigungu} onChange={(e) => update({ sigungu: e.target.value, area: f.area || areaOfSigungu(regions, e.target.value) })}><option value="">{f.area ? '전체 시·군·구' : '시·도를 먼저 고르세요'}</option>{sgList.map((s) => <option key={s}>{s}</option>)}</select></div>
@@ -127,7 +126,7 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
       {list.length === 0
         ? <div className="empty"><p>조건에 맞는 학교가 없습니다. 필터를 줄이거나 다른 지역을 선택해 보세요.</p><button type="button" className="btn secondary" onClick={() => update({ ...empty, view: f.view })}>필터 초기화</button></div>
         : <>
-          <div className="list">{sorted.slice(0, shown).map((s, i) => <Fragment key={s.slug}><SchoolCard s={s} hits={prefs ? matchPrefs(s, prefs) : null} km={dist?.[s.slug]} />{i === 5 || i === 29 ? <GamePromo inline /> : null}</Fragment>)}</div>
+          <div className="list">{sorted.slice(0, shown).map((s) => <SchoolCard key={s.slug} s={s} hits={prefs ? matchPrefs(s, prefs) : null} km={dist?.[s.slug]} />)}</div>
           {list.length > shown ? <div className="more-row"><button type="button" className="btn secondary" onClick={() => setShown(shown + PAGE)}>{Math.min(PAGE, list.length - shown)}곳 더 보기 <span className="meta">({shown}/{list.length})</span></button></div> : null}
         </>}
     </>
