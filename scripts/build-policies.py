@@ -81,6 +81,15 @@ if kw_path.exists():
         assert p['id'] in kw, f'keywords.tsv 에 없음: {p["id"]}'
         p['short'], p['who'], p['tags'] = kw[p['id']]
         p['kind'] = policy_kind.kind(p)
+# 신청 시기 키워드 (lists/when.tsv: id, 한 줄). 원문에서 확인된 것만
+when_path = src / 'lists' / 'when.tsv'
+if when_path.exists():
+    ids_ok = {p['id'] for p in out}
+    for l in open(when_path):
+        if not l.strip(): continue
+        pid, when = l.rstrip('\n').split('\t')
+        assert pid in ids_ok, f'when.tsv: 없는 정책 {pid}'
+        next(p for p in out if p['id'] == pid)['when'] = when
 rank = {'official': 0, 'press': 1, 'link': 2}
 out.sort(key=lambda p: (order.get(p['area'], 99), p['sigungu'] is not None, p['sigungu'] or '', rank[p['status']]))
 json.dump(out, open('data/policies.json', 'w'), ensure_ascii=False, indent=1)

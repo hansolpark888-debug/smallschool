@@ -8,6 +8,11 @@ export function tagKind(t: string) {
 }
 
 export default function PolicyTags({ p }: { p: Policy }) {
-  if (!p.tags?.length) return null;
-  return <span className="ptags">{p.tags.map((t) => <span key={t} className={`ptag ${tagKind(t)}`}>{t}</span>)}</span>;
+  if (!p.tags?.length && !p.when) return null;
+  return (
+    <span className="ptags">
+      {(p.tags || []).map((t) => <span key={t} className={`ptag ${tagKind(t)}`}>{t}</span>)}
+      {p.when ? <span className="ptag when" title="신청 시기">⏱ {p.when}</span> : null}
+    </span>
+  );
 }
