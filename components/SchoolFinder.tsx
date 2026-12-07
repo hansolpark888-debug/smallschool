@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { TAG_GROUPS } from '@/lib/tags';
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { areaOfSigungu } from '@/lib/format';
 import { matchPrefs, type Prefs } from '@/lib/match';
@@ -10,6 +10,7 @@ import { K, lsGet, lsSet } from './local';
 import KrMap from './KrMap';
 import { groupOf } from '@/lib/regions';
 import SchoolCard from './SchoolCard';
+import GamePromo from './GamePromo';
 import { distKm, inKorea, type LatLng } from '@/lib/geo';
 
 const SIZE = [
@@ -126,7 +127,7 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
       {list.length === 0
         ? <div className="empty"><p>조건에 맞는 학교가 없습니다. 필터를 줄이거나 다른 지역을 선택해 보세요.</p><button type="button" className="btn secondary" onClick={() => update({ ...empty, view: f.view })}>필터 초기화</button></div>
         : <>
-          <div className="list">{sorted.slice(0, shown).map((s) => <SchoolCard key={s.slug} s={s} hits={prefs ? matchPrefs(s, prefs) : null} km={dist?.[s.slug]} />)}</div>
+          <div className="list">{sorted.slice(0, shown).map((s, i) => <Fragment key={s.slug}><SchoolCard s={s} hits={prefs ? matchPrefs(s, prefs) : null} km={dist?.[s.slug]} />{i === 5 || i === 29 ? <GamePromo inline /> : null}</Fragment>)}</div>
           {list.length > shown ? <div className="more-row"><button type="button" className="btn secondary" onClick={() => setShown(shown + PAGE)}>{Math.min(PAGE, list.length - shown)}곳 더 보기 <span className="meta">({shown}/{list.length})</span></button></div> : null}
         </>}
     </>

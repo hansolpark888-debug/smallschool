@@ -1,10 +1,11 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { interleave, isAd, type Ad, type NewsItem } from '@/lib/news';
 import { groupOf, sidoLabel } from '@/lib/regions';
 import { K, lsGet } from './local';
 import GoodAd from './GoodAd';
+import GamePromo from './GamePromo';
 
 type Filter = 'all' | 'area' | 'fav' | 'video';
 const KIND_LABEL: Record<string, string> = { new: '새 학교', program: '특색교육 갱신', profile: '학교 소개 갱신', care: '돌봄·통학 갱신', consult: '입학·전학 안내', stats: '학생 현황 갱신', video: '새 학교영상', policy: '지원정책', intro: '오늘의 작은학교', collection: '모아보기' };
@@ -62,7 +63,7 @@ export default function NewsFeed({ items, ads }: { items: NewsItem[]; ads: Ad[] 
       {f === 'area' && !area ? <p className="meta">학교 찾기에서 지역을 고르거나 <Link href="/prefs">나의 조건</Link>에 희망 지역을 적으면 그 지역 소식만 모아 볼 수 있어요.</p> : null}
       {f === 'fav' && !favs.length ? <p className="meta">학교 화면에서 하트를 누르면 그 학교 소식만 모아 볼 수 있어요.</p> : null}
       <div className="news-list">
-        {mixed.map((x, i) => (isAd(x) ? <GoodAd key={'ad-' + x.school.slug} ad={x} /> : <NewsCard key={(x as NewsItem).id + i} n={x as NewsItem} />))}
+        {mixed.map((x, i) => <Fragment key={isAd(x) ? 'ad-' + x.school.slug : (x as NewsItem).id + i}>{isAd(x) ? <GoodAd ad={x} /> : <NewsCard n={x as NewsItem} />}{i === 3 || i === 17 ? <GamePromo inline /> : null}</Fragment>)}
       </div>
       {!list.length && (f === 'all' || (f === 'area' && area) || (f === 'fav' && favs.length) || f === 'video') ? (
         <div className="empty"><p>{f === 'all' ? '아직 올라온 학교 소식이 없어요.' : '여기에 해당하는 소식이 아직 없어요.'}</p><p className="meta">학교 담당자가 학교 정보를 고치고 관리자 확인을 받으면 소식이 저절로 올라와요.</p></div>

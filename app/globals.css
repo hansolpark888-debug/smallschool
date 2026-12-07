@@ -1151,3 +1151,9 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .game-play { position: absolute; right: 14px; bottom: 16px; width: 52px; height: 52px; border-radius: 50%; background: #ffd45c; display: grid; place-items: center; box-shadow: 0 0 0 5px rgba(255, 212, 92, .35); animation: game-pulse 1.6s ease-in-out infinite; }
 @keyframes game-pulse { 50% { box-shadow: 0 0 0 11px rgba(255, 212, 92, 0); } }
 @media (prefers-reduced-motion: reduce) { .game-vid { display: none; } .game-play { animation: none; } }
+/* 게임 입구 카드(GamePromo): 세 게임 중 무작위, 목록 사이에도 끼움 (2026-12-07) */
+.game-promo { background: #cfe3f7; opacity: 0; transition: opacity .35s var(--ease), transform .3s var(--ease); }
+.game-promo.on { opacity: 1; }
+.game-inline { grid-column: 1 / -1; margin: 6px 0; max-width: 640px; width: 100%; justify-self: center; }
+.list > .game-inline { margin: 12px 0; }
+@media (prefers-reduced-motion: reduce) { .game-promo { transition: none; } }
