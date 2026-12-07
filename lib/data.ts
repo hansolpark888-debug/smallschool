@@ -1,7 +1,8 @@
 import 'server-only';
 import { cache } from 'react';
 import { supabaseServer } from './supabase/server';
-import { POLICIES, SAMPLE_SCHOOLS } from './sample-data';
+import { SAMPLE_SCHOOLS } from './sample-data';
+import POLICY_DATA from '../data/policies.json';
 import { REAL_SCHOOLS } from './real-schools';
 import { useSampleSchools } from './config';
 import { isJeonnamGwangju } from './regions';
@@ -104,16 +105,19 @@ export const getSchool = cache(async (slug: string): Promise<School | null> => {
   return data ? mapRow(data) : BASE_BY_SLUG.get(slug) || null;
 });
 
+/** 지원 정책: 앱 안 자료(data/policies.json, 전국 조사 결과)가 기본. DB에는 앱 자료에 없는 정책만 더해 보여 줌 */
+const POLICIES = POLICY_DATA as Policy[];
 export const getPolicies = cache(async (): Promise<Policy[]> => {
   const sb = await supabaseServer();
   if (!sb) return POLICIES;
   const { data, error } = await sb.from('policies').select('*').order('sort_order');
   if (error) { console.error('[ieum] 정책 DB 오류, 앱 안 자료로 대신 보여 줌:', error.message); return POLICIES; }
-  return (data || []) as Policy[];
+  const ids = new Set(POLICIES.map((p) => p.id));
+  return [...POLICIES, ...((data || []) as Policy[]).filter((p) => !ids.has(p.id))];
 });
 
 export function policiesFor(all: Policy[], s: Pick<School, 'region_sido' | 'region_sigungu'>) {
-  // '전역'은 전남광주 전역 정책이라 광주·전남 학교에만 붙임
+  // '전역'은 전남광주 전역 정책이라 광주·전남 학교에만 붙임. '전국' 공통 제도는 학교마다 해당 여부가 달라 학교 화면에는 붙이지 않고 정책 화면에서 보여 줌
   return all.filter((p) => (p.area === '전역' && isJeonnamGwangju(s.region_sido)) || (p.area === s.region_sido && (!p.sigungu || p.sigungu === s.region_sigungu)));
 }
 

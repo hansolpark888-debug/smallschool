@@ -21,6 +21,8 @@ export default function PrefsView({ schools, policies, regions, tags, types }: {
   const polArea = saved ? saved.area || areaOfSigungu(regions, saved.sigungu) : '';
   // 전남광주를 고르면 광주권·전남권 정책 모두
   const pols = saved ? policies.filter((pp) => {
+    if (saved.relocation === '이사 없이 통학' && pp.category === '농산어촌유학') return false;
+    if (pp.area === '전국') return true; // 전국 공통 제도
     if (polArea && pp.area !== '전역' && groupOf(pp.area) !== groupOf(polArea)) return false;
     if (saved.sigungu && isJeonnamGwangju(polArea) && pp.area !== '전역' && !pp.sigungu && !(REGIONS_RAW[pp.area] || []).includes(saved.sigungu)) return false;
     if (polArea && pp.area === '전역' && !isJeonnamGwangju(polArea)) return false;

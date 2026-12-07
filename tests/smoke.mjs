@@ -65,13 +65,20 @@ try {
     await page.waitForURL(/support/);
     await page.waitForFunction(() => document.querySelector('#policy-gurye details')?.hasAttribute('open'));
   });
-  await check('지원정책: 9건, 광주권 3건, 출처·확인일', async () => {
+  await check('지원정책: 전국 자료, 시·도 고르기, 공식만 보기, 출처·확인일', async () => {
+    const { readFileSync } = await import('node:fs');
+    const all = JSON.parse(readFileSync(new URL('../data/policies.json', import.meta.url), 'utf8'));
     await page.goto(BASE + '/support');
-    ok((await page.locator('article.policy').count()) === 9, '정책 수');
-    await page.selectOption('#pf-area', '광주권');
-    await page.waitForFunction(() => document.querySelectorAll('article.policy').length === 3);
+    ok((await page.locator('article.policy').count()) === all.length, '정책 수');
+    // 전북을 고르면 전북 정책 + 전국 공통
+    const jb = all.filter((p) => p.area === '전북' || p.area === '전국').length;
+    await page.selectOption('#pf-area', '전북');
+    await page.waitForFunction((n) => document.querySelectorAll('article.policy').length === n, jb);
+    const off = all.filter((p) => (p.area === '전북' || p.area === '전국') && p.status === 'official').length;
+    await page.getByLabel('공식 공고·조례로 확인한 것만 보기').check();
+    await page.waitForFunction((n) => document.querySelectorAll('article.policy').length === n, off);
     const t = await page.locator('article.policy').first().textContent();
-    ok(/확인/.test(t) && /출처|보도|원문/.test(t), '출처·확인일');
+    ok(/확인/.test(t) && /출처/.test(t), '출처·확인일');
   });
   await check('없는 학교 주소 → 404 안내', async () => {
     const r = await page.goto(BASE + '/schools/no-such');

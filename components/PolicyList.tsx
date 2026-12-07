@@ -1,14 +1,23 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { areaOfSigungu, fmtDate } from '@/lib/format';
-import { partLabel } from '@/lib/regions';
+import { groupOf, JN } from '@/lib/regions';
 import type { Policy } from '@/lib/types';
 import { PolicyBadge } from './Badge';
 
 const CATS = ['농산어촌유학', '전입·정주', '교육비', '학구·전학'];
 
+/** 정책 자료의 area('전국'·'전역'·광주권·전남권·시도)를 화면 이름으로 */
+function where(p: Policy) {
+  if (p.area === '전국') return '전국 공통';
+  if (p.area === '전역') return JN + ' 전역';
+  return groupOf(p.area) + (p.sigungu ? ' · ' + p.sigungu : '');
+}
+
+// regions: 화면용 지역 묶음(전남광주 하나로). 정책이 정리된 시·도에 건수를 붙여 보여 줌
 export default function PolicyList({ policies, regions }: { policies: Policy[]; regions: Record<string, string[]> }) {
   const [area, setArea] = useState('');
+  const [officialOnly, setOfficialOnly] = useState(false);
   const [sg, setSg] = useState('');
   const [cat, setCat] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
@@ -19,26 +28,35 @@ export default function PolicyList({ policies, regions }: { policies: Policy[]; 
       setTimeout(() => document.getElementById('policy-' + h)?.scrollIntoView({ block: 'start' }), 50);
     }
   }, [policies]);
+  // 시·도를 고르면 그 지역 정책을 먼저, 전국 공통은 뒤에
   const list = useMemo(() => policies.filter((p) => {
     if (cat && p.category !== cat) return false;
+    if (officialOnly && p.status !== 'official') return false;
     const a = area || areaOfSigungu(regions, sg);
-    if (a && p.area !== '전역' && p.area !== a) return false;
+    if (a && p.area !== '전국' && !(p.area === '전역' ? a === JN : groupOf(p.area) === a)) return false;
     if (sg && p.sigungu && p.sigungu !== sg) return false;
     return true;
-  }), [policies, area, sg, cat, regions]);
+  }).sort((x, y) => (area || sg ? Number(x.area === '전국') - Number(y.area === '전국') : 0)), [policies, area, sg, cat, officialOnly, regions]);
+  const countBy = useMemo(() => {
+    const c: Record<string, number> = {};
+    for (const p of policies) { const g = p.area === '전역' ? JN : groupOf(p.area); c[g] = (c[g] || 0) + 1; }
+    return c;
+  }, [policies]);
+  const official = list.filter((p) => p.status === 'official').length;
   const sgList = area ? regions[area] || [] : Object.values(regions).flat();
   return (
     <>
       <form id="pol-form" className="filters" onSubmit={(e) => e.preventDefault()}>
-        <div><label htmlFor="pf-area">지역</label><select id="pf-area" value={area} onChange={(e) => { setArea(e.target.value); setSg(''); }}><option value="">전체</option>{Object.keys(regions).map((a) => <option key={a} value={a}>{partLabel(a)}</option>)}</select></div>
+        <div><label htmlFor="pf-area">지역</label><select id="pf-area" value={area} onChange={(e) => { setArea(e.target.value); setSg(''); }}><option value="">전체</option>{Object.keys(regions).map((a) => <option key={a} value={a}>{a}{countBy[a] ? ` (${countBy[a]})` : ' (정리 전)'}</option>)}</select></div>
         <div><label htmlFor="pf-sg">시·군·구</label><select id="pf-sg" value={sg} onChange={(e) => setSg(e.target.value)}><option value="">전체</option>{sgList.map((s) => <option key={s}>{s}</option>)}</select></div>
         <div><label htmlFor="pf-cat">분류</label><select id="pf-cat" value={cat} onChange={(e) => setCat(e.target.value)}><option value="">전체 분류</option>{CATS.map((c) => <option key={c}>{c}</option>)}</select></div>
       </form>
-      <p className="count" aria-live="polite">정책 {list.length}건</p>
+      <label className="check" style={{ margin: '10px 0 0' }}><input type="checkbox" checked={officialOnly} onChange={(e) => setOfficialOnly(e.target.checked)} /> 공식 공고·조례로 확인한 것만 보기</label>
+      <p className="count" aria-live="polite">정책 {list.length}건 <span className="meta">(공식 공고 확인 {official}건{area ? ' · 전국 공통 포함' : ''})</span></p>
       <div className="stack">
         {list.length === 0 ? <div className="empty"><p>조건에 맞는 정책이 없습니다.</p></div> : list.map((p) => (
           <article className="policy" id={`policy-${p.id}`} key={p.id}>
-            <div className="row" style={{ gap: 6 }}><span className="badge cat">{p.category}</span><PolicyBadge status={p.status} /><span className="meta">{p.area === '전역' ? '전남광주 전역' : partLabel(p.area) + (p.sigungu ? ' · ' + p.sigungu : '')} · {p.year}</span></div>
+            <div className="row" style={{ gap: 6 }}><span className="badge cat">{p.category}</span><PolicyBadge status={p.status} /><span className="meta">{where(p)} · {p.year}</span></div>
             <h2>{p.title}</h2>
             <dl className="kv"><dt>주관</dt><dd>{p.agency}</dd><dt>대상</dt><dd>{p.target}</dd></dl>
             <p>{p.summary}</p>
