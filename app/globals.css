@@ -1109,4 +1109,5 @@ a { color: var(--navy); }
 .bar-v { color: var(--fg-2); white-space: nowrap; }
 a.bar-row:hover .bar i { background: #ffc933; }
 .ptag.when { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; }
-.site-foot p.maker { color: var(--fg-3); }
+.site-foot p.maker, .site-foot p.maker-ask { color: var(--fg-3); }
+.site-foot p.maker + p.maker-ask { margin-top: 0; }
