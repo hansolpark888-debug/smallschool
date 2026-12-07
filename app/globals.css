@@ -1114,3 +1114,10 @@ a.bar-row:hover .bar i { background: #ffc933; }
 
 /* 푸터 맨 아래 저작권·수집 금지 한 줄: 작고 옅게 */
 .site-foot .foot-legal { font-size: .6875rem; opacity: .75; }
+
+/* 통학버스 게임 입구 (2026-12-07) */
+.game-cta { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 14px 16px; border-radius: 18px; background: #fff4d1; color: #1b3a8c; text-decoration: none; border: 2px solid #ffd45c; }
+.game-cta > span:nth-child(2) { flex: 1; }
+.game-cta b { font-family: var(--font-display); font-size: 1.05rem; }
+.game-cta .meta { color: #5a6488; font-size: 0.9rem; }
+.game-bus { flex: none; display: grid; place-items: center; }
