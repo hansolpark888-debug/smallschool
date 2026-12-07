@@ -4,6 +4,7 @@ import { areaOfSigungu, fmtDate } from '@/lib/format';
 import { groupOf, JN } from '@/lib/regions';
 import type { Policy } from '@/lib/types';
 import { PolicyBadge } from './Badge';
+import PolicyTags from './PolicyTags';
 
 const CATS = ['농산어촌유학', '전입·정주', '교육비', '학구·전학'];
 
@@ -74,8 +75,10 @@ export default function PolicyList({ policies, regions, schoolNames = {} }: { po
         {list.length === 0 ? <div className="empty"><p>조건에 맞는 정책이 없습니다.</p></div> : list.map((p) => (
           <article className="policy" id={`policy-${p.id}`} key={p.id}>
             <div className="row" style={{ gap: 6 }}><span className="badge cat">{p.category}</span><PolicyBadge status={p.status} /><span className="meta">{where(p)} · {p.year}</span></div>
-            <h2>{p.title}</h2>
-            <dl className="kv"><dt>주관</dt><dd>{p.agency}</dd><dt>대상</dt><dd>{p.target}</dd></dl>
+            {p.short ? <p className="pshort-lg">{p.short}</p> : null}
+            <PolicyTags p={p} />
+            <h2 className={p.short ? 'ptitle-sub' : undefined}>{p.title}</h2>
+            <dl className="kv"><dt>주관</dt><dd>{p.agency}</dd><dt>대상</dt><dd>{p.who ? <><b>{p.who}</b><br /></> : null}{p.target}</dd></dl>
             <p>{p.summary}</p>
             {p.details.length ? <details open={openId === p.id}><summary>자세히 보기</summary><ul>{p.details.map((d, i) => <li key={i}>{d}</li>)}</ul></details> : null}
             <Targets p={p} names={schoolNames} />

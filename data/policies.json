@@ -86,7 +86,14 @@
    "label": "대상 군(전남·충북·연천은 따로 정리)",
    "complete": true,
    "kind": "sigungu"
-  }
+  },
+  "short": "대상 군에 살면 한 사람당 월 15만원",
+  "who": "대상 군 주민 누구나(아이 포함)",
+  "tags": [
+   "1인 월 15만원",
+   "지역상품권",
+   "이사 후 거주 확인"
+  ]
  },
  {
   "id": "kr-education-innovation-zone",
@@ -116,7 +123,13 @@
     "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156787794"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "작은학교 혁신 지역 지정",
+  "who": "지정 지역 학교",
+  "tags": [
+   "가족 지원금 아님",
+   "학교 지원"
+  ]
  },
  {
   "id": "kr-transfer-law",
@@ -146,7 +159,13 @@
     "url": "https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=68795"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "초등학교 전학 절차 안내",
+  "who": "이사로 전학하는 모든 가정",
+  "tags": [
+   "절차 안내",
+   "통학구역 확인"
+  ]
  },
  {
   "id": "integration",
@@ -179,7 +198,13 @@
     "url": "https://view.asiae.co.kr/article/2026061015281737320"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "전남광주 학구는 그대로",
+  "who": "전남광주로 이사하는 가정",
+  "tags": [
+   "학구 유지",
+   "안내"
+  ]
  },
  {
   "id": "rural-ordinance",
@@ -211,7 +236,13 @@
     "url": "https://www.koreatopnews.net/news/article.html?no=429212"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "전남광주 유학은 바깥 학생만",
+  "who": "통합특별시 밖 학생",
+  "tags": [
+   "광주 학생은 대상 아님",
+   "조례"
+  ]
  },
  {
   "id": "se-rural-study",
@@ -249,7 +280,14 @@
     "url": "https://www.webeconomy.co.kr/news/articleView.html?idxno=2388010"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "서울 학생 유학 월 30만원 수준",
+  "who": "서울 공립초 1~6학년",
+  "tags": [
+   "월 30만원 수준",
+   "6개월·1년",
+   "서울 학생만"
+  ]
  },
  {
   "id": "bs-smallschool-ordinance",
@@ -282,7 +320,13 @@
     "url": "https://opinion.lawmaking.go.kr/gcom/sgLmPp/320423?pageIndex=12&pageIndexSub=11&mappingAdmRulSeq=2000000319748&announceType=TYPE6"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "부산 작은학교 지원 근거",
+  "who": "부산 작은학교",
+  "tags": [
+   "조례",
+   "가족 지원금 아님"
+  ]
  },
  {
   "id": "dg-two-way-common-zone",
@@ -321,7 +365,13 @@
   "school_list": {
    "label": "2024년 시범 권역 학교(보도)",
    "complete": false
-  }
+  },
+  "short": "권역 안 학교 골라 다니기",
+  "who": "권역 안에 사는 초등학생",
+  "tags": [
+   "주소 이전 없이 전학",
+   "학교 선택"
+  ]
  },
  {
   "id": "ic-child-dream-allowance",
@@ -350,7 +400,13 @@
     "url": "https://www.incheon.go.kr/welfare/WE020418"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "아이 꿈 수당 월 5만원",
+  "who": "인천에 사는 정해진 나이 아동",
+  "tags": [
+   "월 5만원",
+   "전입 후 30일 안 신청"
+  ]
  },
  {
   "id": "ic-rural-study",
@@ -404,7 +460,14 @@
     "url": "https://www.metroseoul.co.kr/article/20251116500119"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "강화·옹진 유학 월 60만원",
+  "who": "강화·옹진 밖 초·중학생 가족",
+  "tags": [
+   "학생당 월 60만원",
+   "가족 함께 이사",
+   "6개월~1년"
+  ]
  },
  {
   "id": "gwangju-entry",
@@ -429,7 +492,13 @@
     "url": "https://www.newspim.com/news/view/20260219000539"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "광주 초등 신입생 10만원",
+  "who": "광주 초등 신입생",
+  "tags": [
+   "입학 10만원",
+   "전학생 아님"
+  ]
  },
  {
   "id": "dj-small-school-joint-zone",
@@ -474,7 +543,13 @@
   "school_list": {
    "label": "작은학교 쪽 공동(일방)통학구역 학교(보도)",
    "complete": false
-  }
+  },
+  "short": "주소 그대로 작은학교로",
+  "who": "큰 학교 학구에 사는 학생",
+  "tags": [
+   "주소 이전 없이 전학",
+   "통학 지원"
+  ]
  },
  {
   "id": "us-ulju-oneway-common-district",
@@ -518,7 +593,12 @@
   "school_list": {
    "label": "2026학년도 받는 작은학교(통학구역 원문)",
    "complete": true
-  }
+  },
+  "short": "주소 그대로 작은학교로",
+  "who": "정해진 큰 학교 구역 학생",
+  "tags": [
+   "주소 이전 없이 전학"
+  ]
  },
  {
   "id": "sj-myeon-small-school-common-zone",
@@ -552,7 +632,13 @@
     "url": "https://www.news-home.co.kr/news/articleView.html?idxno=47036"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "면지역 작은학교 공동학구",
+  "who": "동지역 등 학생",
+  "tags": [
+   "공동학구",
+   "통학버스"
+  ]
  },
  {
   "id": "gg-circular-school-bus",
@@ -579,7 +665,12 @@
     "url": "https://m.seoul.co.kr/news/2025/08/07/20250807500032"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "여러 학교 도는 통학버스",
+  "who": "통학이 불편한 학생",
+  "tags": [
+   "통학버스"
+  ]
  },
  {
   "id": "gg-gapyeong-entrance",
@@ -606,7 +697,13 @@
     "url": "https://www.law.go.kr/LSW/ordinInfoR.do?ordinSeq=2124495"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "초등 입학 30만원",
+  "who": "가평에 사는 초등 신입생",
+  "tags": [
+   "입학 30만원",
+   "1회"
+  ]
  },
  {
   "id": "gg-yeoncheon-basic-income",
@@ -647,7 +744,13 @@
     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16292799"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "살면 한 사람당 월 15만원",
+  "who": "연천 주민 누구나(아이 포함)",
+  "tags": [
+   "1인 월 15만원",
+   "지역상품권"
+  ]
  },
  {
   "id": "gg-pocheon-pouri",
@@ -679,7 +782,12 @@
     "url": "https://kgnews.co.kr/mobile/article.html?no=913276"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "초등 안심셔틀·에듀택시",
+  "who": "교통이 불편한 초등학생",
+  "tags": [
+   "통학 셔틀"
+  ]
  },
  {
   "id": "gw-rural-study",
@@ -796,7 +904,14 @@
   "school_list": {
    "label": "강원온마을유학 유학학교(교육청 누리집)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 월 60~100만원",
+  "who": "강원 밖 초1~중2 가족",
+  "tags": [
+   "월 60~100만원",
+   "최대 2년",
+   "가족 함께 이사"
+  ]
  },
  {
   "id": "gw-yanggu-move-in",
@@ -825,7 +940,13 @@
     "url": "https://www.yanggu.go.kr/user_sub?gfnc=www&mu_idx=338"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 한 사람당 30만원",
+  "who": "다른 지역에서 이사 오는 사람",
+  "tags": [
+   "1인 30만원",
+   "4인 120만원"
+  ]
  },
  {
   "id": "gw-taebaek-move-in",
@@ -853,7 +974,13 @@
     "url": "https://www.taebaek.go.kr/www/contents.do?key=229"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 한 사람당 10만원",
+  "who": "다른 지역에서 이사 오는 사람",
+  "tags": [
+   "1인 10만원",
+   "30일 거주 후"
+  ]
  },
  {
   "id": "gw-hongcheon-move-in",
@@ -882,7 +1009,13 @@
     "url": "https://www.hongcheon.go.kr/www/contents.do?key=413"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 한 사람당 5만원",
+  "who": "다른 지역에서 이사 오는 사람",
+  "tags": [
+   "1인 5만원",
+   "1년 안 신청"
+  ]
  },
  {
   "id": "gw-hongcheon-samsaeng-housing",
@@ -925,7 +1058,13 @@
   "school_list": {
    "label": "",
    "complete": true
-  }
+  },
+  "short": "삼생초 가족 주택 월 30만원",
+  "who": "삼생초로 오는 가족",
+  "tags": [
+   "주택 월 30만원",
+   "가구·가전 있음"
+  ]
  },
  {
   "id": "gw-hwacheon-move-in",
@@ -961,7 +1100,13 @@
     "url": "https://www.law.go.kr/ordinInfoR.do?ordinSeq=2068731"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 한 사람당 20만원",
+  "who": "1년 넘게 사는 전입자",
+  "tags": [
+   "1인 20만원",
+   "집수리 150만원"
+  ]
  },
  {
   "id": "cb-small-school-ordinance",
@@ -1027,7 +1172,13 @@
     "url": "https://www.gukjenews.com/news/articleView.html?idxno=3530286"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "주소 그대로 작은학교로(선정 학교)",
+  "who": "큰 학교 학구에 사는 학생",
+  "tags": [
+   "주소 이전 없이 전학",
+   "선정 학교만"
+  ]
  },
  {
   "id": "cb-rural-basic-income",
@@ -1073,7 +1224,13 @@
    "label": "대상 5개 군",
    "complete": true,
    "kind": "sigungu"
-  }
+  },
+  "short": "살면 한 사람당 월 15만원 이상",
+  "who": "대상 군 주민 누구나(아이 포함)",
+  "tags": [
+   "1인 월 15만원~",
+   "지역상품권"
+  ]
  },
  {
   "id": "cb-goesan-iyuhak",
@@ -1116,7 +1273,14 @@
   "school_list": {
    "label": "참여 학교 8곳",
    "complete": true
-  }
+  },
+  "short": "괴산 6개월 유학, 숙소 제공",
+  "who": "유치원·초등 자녀 둔 도시 가정",
+  "tags": [
+   "숙소 제공",
+   "6개월",
+   "체험 무료"
+  ]
  },
  {
   "id": "cb-danyang-move-in-grant",
@@ -1143,7 +1307,13 @@
     "url": "https://www.danyang.go.kr/dy21/2207"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 세대당 50만원",
+  "who": "다른 지역에서 이사 오는 세대",
+  "tags": [
+   "세대 50만원",
+   "다자녀 30만원 더"
+  ]
  },
  {
   "id": "cb-danyang-school-housing",
@@ -1185,7 +1355,13 @@
   "school_list": {
    "label": "",
    "complete": false
-  }
+  },
+  "short": "학교 연계 임대주택 우선 입주",
+  "who": "가평초·어상천초로 오는 가족",
+  "tags": [
+   "임대주택",
+   "우선 입주"
+  ]
  },
  {
   "id": "cb-boeun-multichild-move-in",
@@ -1218,7 +1394,13 @@
     "url": "https://www.boeun.go.kr/boeunlife/selectLfecycleBoeunlifeWebView.do?key=1285&lfecycleNo=132"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "다자녀 이사 오면 50만원 더",
+  "who": "자녀 둘 이상 전입 가족",
+  "tags": [
+   "세대 50만원",
+   "주거비 2년"
+  ]
  },
  {
   "id": "cb-yeongdong-move-in",
@@ -1247,7 +1429,13 @@
     "url": "https://www.yd21.go.kr/kr/html/sub04/0409.html"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "가족 이사 오면 25만원",
+  "who": "2명 이상 함께 전입한 세대",
+  "tags": [
+   "세대 25만원",
+   "이사비·집수리"
+  ]
  },
  {
   "id": "cb-okcheon-move-in",
@@ -1278,7 +1466,13 @@
     "url": "https://www.oc.go.kr/www/contents.do?key=4839"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 한 사람당 20만원",
+  "who": "6개월 넘게 사는 전입자",
+  "tags": [
+   "1인 20만원",
+   "학생 3년간 해마다 10만원"
+  ]
  },
  {
   "id": "cb-okcheon-school-commute",
@@ -1308,7 +1502,12 @@
     "url": "https://www.oc.go.kr/www/contents.do?key=4841"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "초등 통학비 하루 1,600원",
+  "who": "옥천 초·중·고 학생",
+  "tags": [
+   "통학비 하루 1,600원"
+  ]
  },
  {
   "id": "cb-eumseong-move-in",
@@ -1338,7 +1537,14 @@
     "url": "https://www.eumseong.go.kr/www/contents.do?key=514"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 10만원·학생 20만원",
+  "who": "음성 전입자와 학생",
+  "tags": [
+   "1인 10만원",
+   "학생 20만원",
+   "장학금 20만원"
+  ]
  },
  {
   "id": "cb-jincheon-move-in",
@@ -1367,7 +1573,13 @@
     "url": "https://www.jincheon.go.kr/home/sub.do?menukey=3491"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "학생 전입 20만원",
+  "who": "진천 전입 세대와 학생",
+  "tags": [
+   "학생 20만원",
+   "다자녀 40만원"
+  ]
  },
  {
   "id": "cn-rural-study",
@@ -1437,7 +1649,14 @@
   "school_list": {
    "label": "2026년 운영학교(보도). 2027학년도 15곳 명단은 확인 중",
    "complete": false
-  }
+  },
+  "short": "유학 오면 월 최대 60만원",
+  "who": "다른 시·도·도내 큰 학교 학생 가족",
+  "tags": [
+   "가구 월 60만원 이하",
+   "1년 단위",
+   "가족 함께 이사"
+  ]
  },
  {
   "id": "cn-small-school-ordinance",
@@ -1479,7 +1698,13 @@
     "url": "https://news.cne.go.kr/boardCnts/view.do?boardID=1003&boardSeq=2069644&lev=0&searchType=null&statusYN=W&page=1&s=news&m=0401&opType=N"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "작은학교 전학 제한 완화",
+  "who": "작은학교로 옮기려는 가정",
+  "tags": [
+   "학구 밖 전학 가능",
+   "통학·돌봄 지원"
+  ]
  },
  {
   "id": "cn-gongju-move-in",
@@ -1508,7 +1733,13 @@
     "url": "https://gongju.go.kr/kr/sub06_01_06_05_01.do"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 상품권 3만원",
+  "who": "공주로 이사 오는 사람",
+  "tags": [
+   "상품권 3만원",
+   "고교생 최대 80만원"
+  ]
  },
  {
   "id": "cn-geumsan-move-in",
@@ -1535,7 +1766,13 @@
     "url": "https://www.geumsan.go.kr/kr/html/sub05/05100101.html"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 세대주 10만원",
+  "who": "금산으로 이사 오는 가족",
+  "tags": [
+   "세대주 10만원",
+   "가족 5만원씩"
+  ]
  },
  {
   "id": "cn-boryeong-move-in",
@@ -1562,7 +1799,13 @@
     "url": "http://study.brcn.go.kr/kor/sub05_10_02.do"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 기념품·학생 지원금",
+  "who": "보령으로 이사 오는 사람",
+  "tags": [
+   "상품권",
+   "전입학생 지원금"
+  ]
  },
  {
   "id": "cn-buyeo-move-in",
@@ -1590,7 +1833,13 @@
     "url": "https://www.buyeo.go.kr/html/kr/together/together_03220308.html"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 세대 5만원",
+  "who": "부여로 이사 오는 세대",
+  "tags": [
+   "세대 5만원",
+   "초등 따로 없음"
+  ]
  },
  {
   "id": "cn-seocheon-rural-housing",
@@ -1624,7 +1873,13 @@
     "url": "http://www.civilreporter.co.kr/news/articleView.html?idxno=500335"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "유학 가족 주택 마련",
+  "who": "서천 유학 가족",
+  "tags": [
+   "유학 가족 주택",
+   "빈집 고침"
+  ]
  },
  {
   "id": "cn-yesan-move-in",
@@ -1653,7 +1908,12 @@
     "url": "https://www.yesan.go.kr/kor/sub06_06_01.do"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 한 사람당 5만원",
+  "who": "예산으로 이사 오는 사람",
+  "tags": [
+   "1인 5만원"
+  ]
  },
  {
   "id": "jb-rural-study",
@@ -1768,7 +2028,14 @@
   "school_list": {
    "label": "2027학년도 유학 운영학교(모집 안내 붙임, 2026-12-01 현행화)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 월 50~70만원",
+  "who": "전북 밖 초1~중3 가족",
+  "tags": [
+   "교육청 월 30~50만원",
+   "도·군 학생당 20만원",
+   "가족 함께 이사"
+  ]
  },
  {
   "id": "jb-eoulim-school",
@@ -1941,7 +2208,13 @@
   "school_list": {
    "label": "공동통학구 어울림학교(교육청 지정현황)",
    "complete": true
-  }
+  },
+  "short": "주소 그대로 작은학교로",
+  "who": "묶인 큰 학교 구역 학생",
+  "tags": [
+   "주소 이전 없이 전학",
+   "통학 편의"
+  ]
  },
  {
   "id": "jb-edupay-entrance",
@@ -1968,7 +2241,13 @@
     "url": "https://www.pressian.com/pages/articles/2026022313361434472"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "초등 입학 20만원",
+  "who": "전북 초등 1학년",
+  "tags": [
+   "입학 20만원",
+   "현금"
+  ]
  },
  {
   "id": "jb-gochang-move-in",
@@ -1996,7 +2275,13 @@
     "url": "https://www.ajunews.com/view/20240115163634986"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "이사 오면 한 사람당 15만원",
+  "who": "다른 지역에서 이사 오는 사람",
+  "tags": [
+   "1인 15만원",
+   "6개월 뒤 신청"
+  ]
  },
  {
   "id": "jb-gimje-moving-cost",
@@ -2023,7 +2308,12 @@
     "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003191937"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "가족 이사비 30만원",
+  "who": "2명 이상 함께 이사 온 세대",
+  "tags": [
+   "세대 30만원"
+  ]
  },
  {
   "id": "jb-namwon-samae-housing",
@@ -2058,7 +2348,13 @@
   "school_list": {
    "label": "",
    "complete": true
-  }
+  },
+  "short": "사매초 근처 다자녀 임대주택",
+  "who": "자녀 둘 이상 무주택 가구",
+  "tags": [
+   "시세 30~40% 임대",
+   "최대 20년"
+  ]
  },
  {
   "id": "jb-namwon-return-farm",
@@ -2085,7 +2381,14 @@
     "url": "https://news.mtn.co.kr/news-detail/2026071616025975393"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "귀농·귀촌 이사비·집수리",
+  "who": "남원으로 귀농·귀촌한 가구",
+  "tags": [
+   "이사비",
+   "집수리",
+   "금액 확인 필요"
+  ]
  },
  {
   "id": "jb-muju-moving-cost",
@@ -2111,7 +2414,12 @@
     "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003191937"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "귀농·귀촌 이사비 50만원",
+  "who": "무주로 귀농·귀촌한 사람",
+  "tags": [
+   "이사비 최대 50만원"
+  ]
  },
  {
   "id": "jb-buan-hope-house",
@@ -2139,7 +2447,13 @@
     "url": "https://www.wikitree.co.kr/articles/1139165"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "빈집 4년 무료로 빌려줌",
+  "who": "귀농귀촌인·청년 등",
+  "tags": [
+   "빈집 무상 4년",
+   "모집 때만"
+  ]
  },
  {
   "id": "jb-sunchang-rural-study",
@@ -2199,7 +2513,13 @@
   "school_list": {
    "label": "순창 유학 운영학교 12곳",
    "complete": true
-  }
+  },
+  "short": "순창 유학 학교 12곳",
+  "who": "전북 밖 초·중학생 가족",
+  "tags": [
+   "유학 운영학교",
+   "전북유학 지원금 받음"
+  ]
  },
  {
   "id": "jb-sunchang-settle",
@@ -2234,7 +2554,13 @@
     "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003191937"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "아이 있는 귀농 세대 50만원",
+  "who": "순창으로 귀농·귀촌한 세대",
+  "tags": [
+   "이사정착비 50만원",
+   "집수리"
+  ]
  },
  {
   "id": "jb-wanju-rural-center",
@@ -2270,7 +2596,13 @@
   "school_list": {
    "label": "",
    "complete": false
-  }
+  },
+  "short": "유학센터에서 지내며 학교 다니기",
+  "who": "전북 밖 초1~중2 학생",
+  "tags": [
+   "센터형 유학",
+   "학생 혼자"
+  ]
  },
  {
   "id": "jb-wanju-move-in-gift",
@@ -2296,7 +2628,12 @@
     "url": "https://jjan.kr/article/20260403500100"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 로컬푸드 꾸러미",
+  "who": "완주로 이사 온 세대",
+  "tags": [
+   "5만원 상당 꾸러미"
+  ]
  },
  {
   "id": "jb-iksan-rural-study",
@@ -2332,7 +2669,13 @@
   "school_list": {
    "label": "",
    "complete": true
-  }
+  },
+  "short": "웅포초·함라초 가족 유학",
+  "who": "수도권 초1~5 자녀 가족",
+  "tags": [
+   "가족체류지",
+   "가족캠프"
+  ]
  },
  {
   "id": "jb-imsil-rural-housing",
@@ -2366,7 +2709,12 @@
   "school_list": {
    "label": "",
    "complete": true
-  }
+  },
+  "short": "지사초 유학 가족 주택",
+  "who": "지사초로 유학 오는 가족",
+  "tags": [
+   "유학 가족 주택 12세대"
+  ]
  },
  {
   "id": "jb-imsil-academy-fee",
@@ -2394,7 +2742,13 @@
     "url": "https://www.thepowernews.co.kr/view.php?ud=202612041029313913dfcd109a8_7"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "초등 학원비 월 12만원",
+  "who": "임실 초·중학생(선발)",
+  "tags": [
+   "학원비 월 12만원",
+   "1년"
+  ]
  },
  {
   "id": "jb-jeongeup-move-in",
@@ -2422,7 +2776,13 @@
     "url": "https://www.newscj.com/news/articleView.html?idxno=3362594"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "이사 오면 한 사람당 최대 50만원",
+  "who": "정읍으로 이사 온 사람",
+  "tags": [
+   "1인 최대 50만원",
+   "1년 나눠 받음"
+  ]
  },
  {
   "id": "jb-jeongeup-rural-housing",
@@ -2455,7 +2815,13 @@
     "url": "https://www.seoul.co.kr/news/society/2026/05/27/20260527500249"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "칠보면 유학 가족 주택",
+  "who": "정읍으로 유학 오는 가족",
+  "tags": [
+   "유학 가족 주택 10세대",
+   "텃밭"
+  ]
  },
  {
   "id": "jb-jinan-lh-housing",
@@ -2489,7 +2855,13 @@
   "school_list": {
    "label": "",
    "complete": false
-  }
+  },
+  "short": "오천초 유학 가족 임대주택",
+  "who": "오천초 유학 가족·귀농 가족",
+  "tags": [
+   "임대주택",
+   "유학 가족 10세대"
+  ]
  },
  {
   "id": "rural-study",
@@ -2606,7 +2978,14 @@
   "school_list": {
    "label": "2027학년도 1학기 유학 운영학교(교육청 모집 안내 붙임4)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 월 30~50만원",
+  "who": "전남광주 밖 초·중학생 가족",
+  "tags": [
+   "교육청 월 30~50만원",
+   "최대 5년",
+   "시·군 추가 있음"
+  ]
  },
  {
   "id": "seoul-rural",
@@ -2640,7 +3019,13 @@
     "url": "https://www.fnnews.com/news/202611241029091249"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "서울 학생 유학(이번 모집 끝)",
+  "who": "서울 공립초 1~6학년",
+  "tags": [
+   "월 30만원 수준",
+   "모집 마감"
+  ]
  },
  {
   "id": "jn-basic-income",
@@ -2694,7 +3079,13 @@
    "label": "대상 12개 군",
    "complete": true,
    "kind": "sigungu"
-  }
+  },
+  "short": "살면 한 사람당 월 15만원 이상",
+  "who": "대상 12개 군 주민(아이 포함)",
+  "tags": [
+   "1인 월 15~20만원",
+   "지역상품권"
+  ]
  },
  {
   "id": "return-farm",
@@ -2717,7 +3108,12 @@
     "url": "https://jnfarm.jeonnam.go.kr/"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "귀농·귀촌 지원 찾는 곳",
+  "who": "농촌으로 이사할 가정",
+  "tags": [
+   "문의처"
+  ]
  },
  {
   "id": "jn-gangjin-birthincome",
@@ -2746,7 +3142,13 @@
     "url": "https://www.law.go.kr/ordinInfoR.do?ordinSeq=2169081"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "아이 매달 최대 10만원",
+  "who": "전남광주에서 태어난 아이",
+  "tags": [
+   "월 최대 10만원",
+   "다른 지역 출생은 대상 아님"
+  ]
  },
  {
   "id": "jn-gangjin-rural-extra",
@@ -2784,7 +3186,13 @@
   "school_list": {
    "label": "2027학년도 1학기 유학 운영학교(교육청 모집 안내 붙임4)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 군에서 월 30~60만원 더",
+  "who": "강진 유학 학생·가족",
+  "tags": [
+   "군 추가 월 30~60만원",
+   "교육청 지원과 별도"
+  ]
  },
  {
   "id": "jn-gangjin-childcare",
@@ -2809,7 +3217,14 @@
     "url": "https://www.wikitree.co.kr/articles/1157674"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "아이 1명당 월 60만원",
+  "who": "거주 요건 갖춘 강진 가정",
+  "tags": [
+   "월 60만원",
+   "7년",
+   "거주 요건 확인"
+  ]
  },
  {
   "id": "jn-gangjin-house",
@@ -2835,7 +3250,13 @@
     "url": "https://supple.kr/news/cmx8b3qll71bpqv7inxukkkni"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "빈집 월 1만원 주택",
+  "who": "강진으로 이주하는 가구",
+  "tags": [
+   "월세 1만원",
+   "경쟁 있음"
+  ]
  },
  {
   "id": "jn-goheung-rural-extra",
@@ -2869,7 +3290,13 @@
   "school_list": {
    "label": "2027학년도 1학기 유학 운영학교(교육청 모집 안내 붙임4)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 군에서 월 30만원 더",
+  "who": "고흥 유학 가족",
+  "tags": [
+   "군 추가 월 30만원",
+   "교육청 지원과 별도"
+  ]
  },
  {
   "id": "jn-goheung-housing",
@@ -2897,7 +3324,13 @@
     "url": "https://news.mtn.co.kr/news-detail/2026092204300181121"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "공공임대·유학 가족 주택",
+  "who": "청년·귀농·유학 가족",
+  "tags": [
+   "공공임대",
+   "유학 시설 6호"
+  ]
  },
  {
   "id": "jn-goheung-entrance",
@@ -2925,7 +3358,13 @@
     "url": "https://www.twig24.com/news/local_govern/2026/03/04/20260304500273"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "초등 입학 10만원",
+  "who": "고흥 초등 신입생",
+  "tags": [
+   "입학 10만원",
+   "전입 6개월 뒤 신청 가능"
+  ]
  },
  {
   "id": "jn-goksong-dorawoji",
@@ -2953,7 +3392,13 @@
     "url": "https://www.wikitree.co.kr/articles/1048654"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "최대 3년 살아보는 가족 주택",
+  "who": "곡성 이주 준비 가족",
+  "tags": [
+   "임시 주택",
+   "최대 3년"
+  ]
  },
  {
   "id": "jn-gwangyang-rural-extra",
@@ -2986,7 +3431,13 @@
   "school_list": {
    "label": "2027학년도 1학기 유학 운영학교(교육청 모집 안내 붙임4)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 시에서 월 30만원 더",
+  "who": "광양 유학 가족",
+  "tags": [
+   "시 추가 월 30만원",
+   "교육청 지원과 별도"
+  ]
  },
  {
   "id": "jn-gwangyang-entrance",
@@ -3013,7 +3464,12 @@
     "url": "https://www.wikitree.co.kr/articles/1128269"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "초등 입학 20만원",
+  "who": "광양 초등 신입생",
+  "tags": [
+   "입학 20만원"
+  ]
  },
  {
   "id": "jn-gurye-rural-extra",
@@ -3052,7 +3508,13 @@
   "school_list": {
    "label": "2027학년도 1학기 유학 운영학교(교육청 모집 안내 붙임4)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 군에서 월 40만원 더",
+  "who": "구례 유학 가족",
+  "tags": [
+   "군 추가 월 40만원",
+   "교육청 지원과 별도"
+  ]
  },
  {
   "id": "gurye",
@@ -3091,7 +3553,13 @@
   "school_list": {
    "label": "보도에 나온 유학 운영 학교",
    "complete": false
-  }
+  },
+  "short": "구례 유학 학교·예비 캠프",
+  "who": "구례 유학 준비 가정",
+  "tags": [
+   "유학생 많은 지역",
+   "예비 캠프"
+  ]
  },
  {
   "id": "jn-damyang-rural-extra",
@@ -3128,7 +3596,13 @@
   "school_list": {
    "label": "2027학년도 1학기 유학 운영학교(교육청 모집 안내 붙임4)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 군에서 월 30만원 더",
+  "who": "담양 유학 가족",
+  "tags": [
+   "군 추가 월 30만원",
+   "교육청 지원과 별도"
+  ]
  },
  {
   "id": "jn-damyang-entrance",
@@ -3155,7 +3629,12 @@
     "url": "https://www.wikitree.co.kr/articles/1128269"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "초등 입학 10만원",
+  "who": "담양 초등 신입생",
+  "tags": [
+   "입학 10만원"
+  ]
  },
  {
   "id": "jn-mokpo-entrance",
@@ -3182,7 +3661,12 @@
     "url": "https://view.asiae.co.kr/en/article/2026032317235834907"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "초등 입학 10만원",
+  "who": "목포 초등 신입생",
+  "tags": [
+   "입학 10만원"
+  ]
  },
  {
   "id": "muan",
@@ -3209,7 +3693,12 @@
     "url": "https://www.ajunews.com/view/20260511153316347"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "전입 지원 63가지 모음",
+  "who": "무안으로 이사 오는 주민",
+  "tags": [
+   "안내서"
+  ]
  },
  {
   "id": "jn-boseong-rural-extra",
@@ -3247,7 +3736,13 @@
   "school_list": {
    "label": "2027학년도 1학기 유학 운영학교(교육청 모집 안내 붙임4)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 군에서 월 30만원 더",
+  "who": "보성 유학 가족",
+  "tags": [
+   "군 추가 월 30만원",
+   "교육청 지원과 별도"
+  ]
  },
  {
   "id": "jn-shinan-birth",
@@ -3275,7 +3770,12 @@
     "url": "https://www.law.go.kr/ordinInfoR.do?ordinSeq=2164739"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "아이 낳으면 240만원부터",
+  "who": "신안에서 아이 낳는 가정",
+  "tags": [
+   "출산 240~970만원"
+  ]
  },
  {
   "id": "jn-shinan-sunlight-child",
@@ -3308,7 +3808,13 @@
     "url": "https://view.asiae.co.kr/en/article/2025102716085634683"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "아동 햇빛수당 연 120만원 수준",
+  "who": "신안 18세 미만 아동",
+  "tags": [
+   "연 120만원 수준",
+   "지역상품권"
+  ]
  },
  {
   "id": "jn-yeosu-jeonse",
@@ -3335,7 +3841,13 @@
     "url": "https://m.go.seoul.co.kr/news/publicnews/2025/10/22/20251022500260"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "전세대출 이자 월 최대 20만원",
+  "who": "여수 무주택 청년·자녀 가정",
+  "tags": [
+   "이자 월 20만원",
+   "자녀 있으면 더"
+  ]
  },
  {
   "id": "jn-yeosu-entrance",
@@ -3362,7 +3874,12 @@
     "url": "https://www.wikitree.co.kr/articles/1128269"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "초등 입학 10만원",
+  "who": "여수 초등 신입생",
+  "tags": [
+   "입학 10만원"
+  ]
  },
  {
   "id": "jn-yeonggwang-rural-village",
@@ -3396,7 +3913,12 @@
   "school_list": {
    "label": "농촌유학마을 학교",
    "complete": true
-  }
+  },
+  "short": "군남초 유학 가족 주택",
+  "who": "군남초로 유학 오는 가족",
+  "tags": [
+   "유학 가족 주택 4동"
+  ]
  },
  {
   "id": "jn-yeongam-rural-extra",
@@ -3432,7 +3954,13 @@
   "school_list": {
    "label": "2027학년도 1학기 유학 운영학교(교육청 모집 안내 붙임4)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 군에서 월 30만원 더",
+  "who": "영암 유학 가족",
+  "tags": [
+   "군 추가 월 30만원",
+   "교육청 지원과 별도"
+  ]
  },
  {
   "id": "jn-yeongam-interest",
@@ -3461,7 +3989,13 @@
     "url": "https://m.go.seoul.co.kr/news/publicnews/2026/10/12/20261012500264"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "집 대출 이자 월 최대 15만원",
+  "who": "신혼·다자녀 가정",
+  "tags": [
+   "이자 월 15만원",
+   "최대 3년"
+  ]
  },
  {
   "id": "jn-wando-rural-extra",
@@ -3494,7 +4028,13 @@
   "school_list": {
    "label": "2027학년도 1학기 유학 운영학교(교육청 모집 안내 붙임4)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 군에서 월 40만원 더",
+  "who": "완도 유학 가족",
+  "tags": [
+   "군 추가 월 40만원",
+   "교육청 지원과 별도"
+  ]
  },
  {
   "id": "jn-wando-entrance",
@@ -3521,7 +4061,12 @@
     "url": "https://www.twig24.com/news/local_govern/2026/02/23/20260223500327"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "초등 입학 10만원",
+  "who": "완도 초등 신입생",
+  "tags": [
+   "입학 10만원"
+  ]
  },
  {
   "id": "jn-jangseong-rural-extra",
@@ -3554,7 +4099,13 @@
   "school_list": {
    "label": "2027학년도 1학기 유학 운영학교(교육청 모집 안내 붙임4)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 군에서 월 30만원 더",
+  "who": "장성 유학 가족",
+  "tags": [
+   "군 추가 월 30만원",
+   "교육청 지원과 별도"
+  ]
  },
  {
   "id": "jn-jangseong-movein",
@@ -3587,7 +4138,13 @@
     "url": "https://www.jangseong.go.kr/images/www/contents/policy1_260115.pdf"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "전입장려금(금액 확인 필요)",
+  "who": "장성으로 이사 오는 주민",
+  "tags": [
+   "전입장려금",
+   "금액 확인 필요"
+  ]
  },
  {
   "id": "jn-jangheung-rural-extra",
@@ -3622,7 +4179,13 @@
   "school_list": {
    "label": "2027학년도 1학기 유학 운영학교(교육청 모집 안내 붙임4)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 군에서 월 30만원 더",
+  "who": "장흥 유학 가족",
+  "tags": [
+   "군 추가 월 30만원",
+   "교육청 지원과 별도"
+  ]
  },
  {
   "id": "jn-jangheung-repair",
@@ -3648,7 +4211,12 @@
     "url": "https://www.wikitree.co.kr/articles/1136883"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "이사 와서 집 고치면 최대 500만원",
+  "who": "장흥 전입 세대(자기 집)",
+  "tags": [
+   "집수리 최대 500만원"
+  ]
  },
  {
   "id": "jn-jindo-2026",
@@ -3677,7 +4245,13 @@
     "url": "https://www.jindo.go.kr/data/home/767/different_systems_2026.pdf"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "6개월 살아보는 귀농인의 집",
+  "who": "진도 이사 준비 가정",
+  "tags": [
+   "살아보기 주택",
+   "출산·양육 지원"
+  ]
  },
  {
   "id": "jn-jindo-manwon",
@@ -3706,7 +4280,13 @@
     "url": "https://www.fnnews.com/news/202611191253127797"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "월세 1만원 주택",
+  "who": "청년·신혼부부(자녀 우선)",
+  "tags": [
+   "월세 1만원",
+   "2027년 3월 입주"
+  ]
  },
  {
   "id": "hampyeong",
@@ -3753,7 +4333,13 @@
   "school_list": {
    "label": "유학 세대 주택이 있는 학교",
    "complete": false
-  }
+  },
+  "short": "유학 오면 군에서 월 20만원 더",
+  "who": "함평 유학 가구",
+  "tags": [
+   "군 추가 월 20만원",
+   "유학 가족 주택"
+  ]
  },
  {
   "id": "jn-haenam-rural-extra",
@@ -3789,7 +4375,13 @@
   "school_list": {
    "label": "2027학년도 1학기 유학 운영학교(교육청 모집 안내 붙임4)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 군에서 월 40만원 더",
+  "who": "해남 유학 가족",
+  "tags": [
+   "군 추가 월 40만원",
+   "교육청 지원과 별도"
+  ]
  },
  {
   "id": "jn-haenam-vacant-house",
@@ -3817,7 +4409,13 @@
     "url": "https://view.asiae.co.kr/en/article/2025030515022885050"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "빈집 월 1만원 임대",
+  "who": "해남 밖에서 오는 가구",
+  "tags": [
+   "월세 1만원",
+   "모집 때만"
+  ]
  },
  {
   "id": "jn-hwasun-housing",
@@ -3843,7 +4441,13 @@
     "url": "https://www.twig24.com/news/2026/02/11/20260211500157"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "청년 월 1만원 임대주택",
+  "who": "화순 청년(18~49세)",
+  "tags": [
+   "월세 1만원",
+   "청년"
+  ]
  },
  {
   "id": "jn-hwasun-entrance",
@@ -3870,7 +4474,12 @@
     "url": "https://www.wikitree.co.kr/articles/1128269"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "초등 입학 20만원",
+  "who": "화순 초등 신입생",
+  "tags": [
+   "입학 20만원"
+  ]
  },
  {
   "id": "gb-small-school-free-zone",
@@ -3924,7 +4533,12 @@
     "url": "https://www.law.go.kr/자치법규/경상북도교육청작은학교지원조례"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "주소 그대로 작은학교로",
+  "who": "자유학구 큰 학교 구역 학생",
+  "tags": [
+   "주소 이전 없이 전학"
+  ]
  },
  {
   "id": "gb-dream-small-school",
@@ -3967,7 +4581,13 @@
   "school_list": {
    "label": "2026년 인증 학교(35곳 중 일부)",
    "complete": false
-  }
+  },
+  "short": "교육청 인증 우수 작은학교",
+  "who": "학교 고르는 가족",
+  "tags": [
+   "교육청 인증",
+   "지원금 아님"
+  ]
  },
  {
   "id": "gb-goryeong-purchase-rental",
@@ -3995,7 +4615,13 @@
     "url": "https://kbmaeil.com/article/20260407500399"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "임대료 월 9~18만원 주택",
+  "who": "무주택 청년·신혼 등",
+  "tags": [
+   "시세 30~50%",
+   "군 밖 거주자도 일부"
+  ]
  },
  {
   "id": "gb-mungyeong-nongam-free-zone",
@@ -4029,7 +4655,12 @@
   "school_list": {
    "label": "",
    "complete": true
-  }
+  },
+  "short": "주소 그대로 농암초로",
+  "who": "자유학구 지역 초등학생",
+  "tags": [
+   "주소 이전 없이 전학"
+  ]
  },
  {
   "id": "gb-mungyeong-move-in",
@@ -4058,7 +4689,13 @@
     "url": "https://www.gbmg.go.kr/portal/contents.do?mId=0603050612"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사비 한 사람당 30만원",
+  "who": "2명 이상 함께 전입한 세대",
+  "tags": [
+   "이사비 1인 30만원",
+   "집수리 200만원"
+  ]
  },
  {
   "id": "gb-bonghwa-rental-housing",
@@ -4094,7 +4731,12 @@
     "url": "https://kbmaeil.com/article/202502170909377"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "단지형 임대주택",
+  "who": "봉화로 이주하는 사람",
+  "tags": [
+   "임대주택 51동"
+  ]
  },
  {
   "id": "gb-sangju-move-in",
@@ -4123,7 +4765,12 @@
     "url": "https://www.sangju.go.kr/page/16643/11784.tc"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 한 사람당 20만원",
+  "who": "6개월 넘게 사는 전입자",
+  "tags": [
+   "1인 20만원"
+  ]
  },
  {
   "id": "gb-seongju-settlement",
@@ -4152,7 +4799,13 @@
     "url": "https://www.sj.go.kr/download/ko/ingu_260408.pdf"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 최대 100만원",
+  "who": "성주로 이사 온 사람",
+  "tags": [
+   "정착금 최대 100만원",
+   "집수리"
+  ]
  },
  {
   "id": "gb-seongju-stay-garden",
@@ -4180,7 +4833,13 @@
     "url": "https://www.imaeil.com/page/view/2025121811070106874"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "최대 2년 살아보는 주택",
+  "who": "성주 밖에 살던 사람",
+  "tags": [
+   "살아보기 주택",
+   "최대 2년"
+  ]
  },
  {
   "id": "gb-andong-move-in",
@@ -4207,7 +4866,12 @@
     "url": "https://www.andong.go.kr/portal/contents.do?mId=0615010000"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 한 사람당 10만원",
+  "who": "안동으로 이사 온 사람",
+  "tags": [
+   "1인 10만원"
+  ]
  },
  {
   "id": "gb-yeongju-move-in",
@@ -4235,7 +4899,12 @@
     "url": "https://www.yeongju.go.kr/open_content/main/page.do?mnu_uid=10946"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 한 사람당 30만원",
+  "who": "6개월 넘게 사는 전입자",
+  "tags": [
+   "1인 30만원"
+  ]
  },
  {
   "id": "gb-uiseong-settlement",
@@ -4264,7 +4933,13 @@
     "url": "https://www.usc.go.kr/ko/page.do?mnu_uid=206"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 한 사람당 20만원",
+  "who": "의성으로 이사 온 사람",
+  "tags": [
+   "1인 20만원",
+   "전입학생 학자금"
+  ]
  },
  {
   "id": "gn-local-study",
@@ -4332,7 +5007,13 @@
   "school_list": {
    "label": "2020~2024년 선정 학교(2026년 선정 학교는 미확인)",
    "complete": false
-  }
+  },
+  "short": "작은학교 옆 이주 가족 임대주택",
+  "who": "선정 학교로 이사 오는 가족",
+  "tags": [
+   "임대주택",
+   "선정 학교만"
+  ]
  },
  {
   "id": "gn-rural-study",
@@ -4374,7 +5055,13 @@
     "url": "https://news.knn.co.kr/news/article/193310"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "서울 학생 경남 유학",
+  "who": "서울 공립초 1~6학년",
+  "tags": [
+   "6개월·1년",
+   "서울 학생만"
+  ]
  },
  {
   "id": "gn-geochang-smallschool-housing",
@@ -4416,7 +5103,13 @@
   "school_list": {
    "label": "",
    "complete": true
-  }
+  },
+  "short": "이 학교 가족용 임대주택",
+  "who": "선정 학교로 이사 오는 가족",
+  "tags": [
+   "임대주택",
+   "선정 학교만"
+  ]
  },
  {
   "id": "gn-geochang-movein",
@@ -4442,7 +5135,12 @@
     "url": "https://www.kpinews.kr/newsView/179547862905933"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "4인 가족 이사 오면 100만원",
+  "who": "거창으로 이사 온 세대",
+  "tags": [
+   "4인 이상 100만원"
+  ]
  },
  {
   "id": "gn-goseong-smallschool-housing",
@@ -4486,7 +5184,13 @@
   "school_list": {
    "label": "",
    "complete": true
-  }
+  },
+  "short": "이 학교 가족용 임대주택",
+  "who": "선정 학교로 이사 오는 가족",
+  "tags": [
+   "임대주택",
+   "선정 학교만"
+  ]
  },
  {
   "id": "gn-goseong-movein",
@@ -4516,7 +5220,13 @@
     "url": "https://www.goseong.go.kr/index.goseong?menuCd=DOM_000000105013000000"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "전입 장려금·세금 환급",
+  "who": "고성으로 이사 오는 가구",
+  "tags": [
+   "전입 장려금",
+   "주민세·재산세 환급"
+  ]
  },
  {
   "id": "gn-namhae-smallschool-housing",
@@ -4559,7 +5269,13 @@
   "school_list": {
    "label": "",
    "complete": true
-  }
+  },
+  "short": "이 학교 가족용 임대주택",
+  "who": "선정 학교로 이사 오는 가족",
+  "tags": [
+   "임대주택",
+   "선정 학교만"
+  ]
  },
  {
   "id": "gn-namhae-vacant-house-repair",
@@ -4588,7 +5304,12 @@
     "url": "https://www.namhae.go.kr/modules/welfare/policy/policy.do?sno=1433&amode=view&cate1=00041&cate2=00044&pageCd=DE0101010000&siteGubun=depart"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "빈집 고치면 최대 1,000만원",
+  "who": "남해 전입 세대",
+  "tags": [
+   "빈집수리 최대 1,000만원"
+  ]
  },
  {
   "id": "gn-miryang-movein",
@@ -4617,7 +5338,13 @@
     "url": "https://www.miryang.go.kr/web/index.do?mnNo=50801000000"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 한 사람당 20만원",
+  "who": "밀양으로 이사 온 사람",
+  "tags": [
+   "1인 20만원",
+   "중고생 20만원"
+  ]
  },
  {
   "id": "gn-sancheong-movein",
@@ -4644,7 +5371,13 @@
     "url": "https://kpinews.kr/newsView/179555117426148"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "전입 학생 30만원",
+  "who": "산청으로 이사 온 세대·학생",
+  "tags": [
+   "학생 1인 30만원",
+   "세대 상품권"
+  ]
  },
  {
   "id": "gn-uiryeong-smallschool-housing",
@@ -4686,7 +5419,13 @@
   "school_list": {
    "label": "",
    "complete": true
-  }
+  },
+  "short": "이 학교 가족용 임대주택",
+  "who": "선정 학교로 이사 오는 가족",
+  "tags": [
+   "임대주택",
+   "선정 학교만"
+  ]
  },
  {
   "id": "gn-uiryeong-movein",
@@ -4717,7 +5456,13 @@
     "url": "https://www.uiryeong.go.kr/index.uiryeong?menuCd=DOM_000000205001002008"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "가족 수 따라 정착 지원금",
+  "who": "의령으로 이사 온 가구",
+  "tags": [
+   "정착 지원금",
+   "6개월 거주 후"
+  ]
  },
  {
   "id": "gn-changnyeong-smallschool-housing",
@@ -4758,7 +5503,13 @@
   "school_list": {
    "label": "",
    "complete": true
-  }
+  },
+  "short": "이 학교 가족용 임대주택",
+  "who": "선정 학교로 이사 오는 가족",
+  "tags": [
+   "임대주택",
+   "선정 학교만"
+  ]
  },
  {
   "id": "gn-changnyeong-movein",
@@ -4787,7 +5538,13 @@
     "url": "https://www.law.go.kr/LSW/ordinInfoR.do?ordinSeq=2032435"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "전입정착금·전세자금",
+  "who": "창녕으로 이사 온 가구",
+  "tags": [
+   "전입정착금",
+   "전세자금"
+  ]
  },
  {
   "id": "gn-hadong-movein",
@@ -4816,7 +5573,13 @@
     "url": "https://www.hadong.go.kr/specialty/00401/00403.web"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "가족 수 따라 전입 지원금",
+  "who": "하동으로 이사 온 가구",
+  "tags": [
+   "전입 지원금",
+   "금액 확인 필요"
+  ]
  },
  {
   "id": "gn-haman-movein",
@@ -4845,7 +5608,14 @@
     "url": "https://www.haman.go.kr/00099/00100/00138.web"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "이사 오면 한 사람당 10만원",
+  "who": "함안으로 이사 온 사람",
+  "tags": [
+   "1인 10만원",
+   "초등 입학 20만원",
+   "빈집수리 500만원"
+  ]
  },
  {
   "id": "gn-hamyang-smallschool-housing",
@@ -4887,7 +5657,13 @@
   "school_list": {
    "label": "",
    "complete": true
-  }
+  },
+  "short": "이 학교 가족용 임대주택",
+  "who": "선정 학교로 이사 오는 가족",
+  "tags": [
+   "임대주택",
+   "선정 학교만"
+  ]
  },
  {
   "id": "gn-hamyang-movein",
@@ -4919,7 +5695,14 @@
     "url": "https://www.hygn.go.kr/01659/01675/01758.web"
    }
   ],
-  "checked_at": "2026-12-07"
+  "checked_at": "2026-12-07",
+  "short": "가족 수 따라 전입축하금",
+  "who": "함양으로 이사 온 가구",
+  "tags": [
+   "전입축하금",
+   "세금 혜택",
+   "빈집 수선"
+  ]
  },
  {
   "id": "gn-hapcheon-smallschool-housing",
@@ -4960,7 +5743,13 @@
   "school_list": {
    "label": "",
    "complete": true
-  }
+  },
+  "short": "이 학교 가족용 임대주택",
+  "who": "선정 학교로 이사 오는 가족",
+  "tags": [
+   "임대주택",
+   "선정 학교만"
+  ]
  },
  {
   "id": "jj-rural-study",
@@ -5040,7 +5829,14 @@
   "school_list": {
    "label": "2027학년도 운영학교 17곳(교육청 모집 안내)",
    "complete": true
-  }
+  },
+  "short": "유학 오면 월 60~120만원",
+  "who": "제주 밖 초1~중2 가족",
+  "tags": [
+   "가구 월 60~120만원",
+   "최대 2년",
+   "가족 함께 이사"
+  ]
  },
  {
   "id": "jj-small-school-village-housing",
@@ -5075,7 +5871,13 @@
     "url": "https://www.fnnews.com/news/202607011451171546"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "작은학교 마을 임대주택",
+  "who": "작은학교 마을로 오는 가족",
+  "tags": [
+   "마을 임대주택",
+   "조례"
+  ]
  },
  {
   "id": "jj-closed-school-public-housing",
@@ -5111,7 +5913,13 @@
   "school_list": {
    "label": "",
    "complete": false
-  }
+  },
+  "short": "작은학교 옆 공공임대(추진 중)",
+  "who": "다자녀·신혼 가구",
+  "tags": [
+   "공공임대 약 60호",
+   "2028년 완공 목표"
+  ]
  },
  {
   "id": "jj-school-district-transfer",
@@ -5138,6 +5946,11 @@
     "url": "https://www.fnnews.com/news/202610210932185517"
    }
   ],
-  "checked_at": "2026-12-06"
+  "checked_at": "2026-12-06",
+  "short": "주소 그대로 작은학교로",
+  "who": "제주시 큰 학교 구역 학생",
+  "tags": [
+   "주소 이전 없이 전학"
+  ]
  }
 ]

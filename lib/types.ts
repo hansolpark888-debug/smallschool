@@ -71,6 +71,12 @@ export interface Policy {
   status: 'press' | 'official' | 'link';
   sources: PolicySource[];
   checked_at?: string;
+  /** 쉬운 한 줄 제목 */
+  short?: string;
+  /** 쉬운 대상 설명 */
+  who?: string;
+  /** 키워드 (금액·혜택·조건) */
+  tags?: string[];
   /** 해당 학교 id → 메모 (공식 명단 등에서 맞춘 학교. 앱 자료의 60명 이하 학교만) */
   schools?: Record<string, string>;
   /** 학교 명단·대상 시군 설명. complete=true 면 같은 지역의 명단 밖 학교는 '대상 아님' */

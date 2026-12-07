@@ -67,6 +67,17 @@ if links_path.exists():
         total_missing += len(missing)
         if 'same' not in links[pid]:
             print(f'  {pid}: 학교 {len(found)}곳 연결, 앱 자료(60명 이하)에 없는 학교 {len(missing)}곳 {missing[:12]}')
+# 쉬운 한 줄 제목·대상·키워드 (lists/keywords.tsv: id, 한 줄, 누구, 키워드|키워드)
+kw_path = src / 'lists' / 'keywords.tsv'
+if kw_path.exists():
+    kw = {}
+    for l in open(kw_path):
+        if not l.strip(): continue
+        pid, short, who, tags = l.rstrip('\n').split('\t')
+        kw[pid] = (short, who, [t for t in tags.split('|') if t])
+    for p in out:
+        assert p['id'] in kw, f'keywords.tsv 에 없음: {p["id"]}'
+        p['short'], p['who'], p['tags'] = kw[p['id']]
 rank = {'official': 0, 'press': 1, 'link': 2}
 out.sort(key=lambda p: (order.get(p['area'], 99), p['sigungu'] is not None, p['sigungu'] or '', rank[p['status']]))
 json.dump(out, open('data/policies.json', 'w'), ensure_ascii=False, indent=1)
