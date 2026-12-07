@@ -98,7 +98,7 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
         {me
           ? <><span className="near-on">내 위치에서 가까운 순으로 보는 중</span><button type="button" className="btn ghost small" onClick={() => setMe(null)}>내 위치 끄기</button></>
           : <button type="button" className="btn secondary small near-btn" onClick={findMe} disabled={geo === 'wait'} aria-describedby="near-note">{geo === 'wait' ? '위치 찾는 중…' : <><span aria-hidden="true">◎</span> 내 위치 주변 학교 보기</>}</button>}
-        <p className="meta near-note" id="near-note">{geo && geo !== 'wait' ? <span role="alert">{geo}</span> : '위치는 이 화면에서만 쓰고 서버로 보내거나 저장하지 않아요.'}</p>
+        <p className="meta near-note" id="near-note">{geo && geo !== 'wait' ? <span role="alert">{geo}</span> : '위치는 저장하지 않아요.'}</p>
       </div>
       <form id="filter-form" className="stack" role="search" style={{ gap: 10 }} onSubmit={(e) => e.preventDefault()}>
         <div className="search">

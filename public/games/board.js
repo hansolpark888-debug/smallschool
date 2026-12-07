@@ -58,17 +58,16 @@
     const game = opts.game; const uid = 'ib' + Math.random().toString(36).slice(2, 7);
     root.innerHTML = `<div class="ib">
       <h2>이번 주 다 같이 겨루기</h2>
-      <p class="ib-sub">통학버스·폴짝 등굣길·박 터뜨리기·별빛 잇기, 네 게임 점수가 모두 응원 점수로 모여요</p>
       <label class="ib-fld"><span>우리 지역</span><select aria-label="우리 지역"><option value="">고르기</option>${SIDOS.map((s) => `<option>${s}</option>`).join('')}</select></label>
       <div class="ib-sch" hidden><span>응원할 학교</span><b></b><button type="button">다른 학교</button></div>
       <label class="ib-fld ib-schin"><span>응원할 학교</span><input list="${uid}" autocomplete="off" spellcheck="false" placeholder="우리 학교·응원하고 싶은 학교"></label>
-      <p class="ib-hint" hidden>전국 작은학교 1,731곳 어디든 응원할 수 있어요. 비워 두면 지역에만 보태요. <button type="button" class="ib-today"></button></p>
+      <p class="ib-hint" hidden>비워 두면 지역에만 보태요. <button type="button" class="ib-today"></button></p>
       <datalist id="${uid}"></datalist>
       <button class="ib-give" type="button">내 점수 보태기</button>
       <div class="ib-msg" aria-live="polite"></div>
       <div class="ib-tabs"><button class="on" data-t="r" type="button">지역 대항전</button><button data-t="s" type="button">학교 응원 순위</button></div>
       <ul class="ib-rank"><li><span>순위를 불러오는 중…</span></li></ul>
-      <p class="ib-note">이번 주(월요일부터) 네 게임에서 보탠 응원 점수의 합계예요. 게임마다 점수 크기가 달라서 폴짝은 2배로 쳐요(한 판 최대 10,000점). 이름, 연락처, 기기 정보는 저장하지 않아요.</p></div>`;
+      <p class="ib-note">네 게임 점수를 합쳐요 · 월요일마다 새로 시작</p></div>`;
     const q = (s) => root.querySelector(s);
     const sel = q('select'), inp = q('input'), sch = q('.ib-sch'), schIn = q('.ib-schin'), hint = q('.ib-hint'), today = q('.ib-today'), give = q('.ib-give'), msg = q('.ib-msg'), rank = q('.ib-rank'), dl = q('datalist');
     const S = { score: 0, gave: false, tab: 'r', data: null };

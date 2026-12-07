@@ -70,7 +70,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
       {s.youtube_id ? (
         <section className="section"><h2>학교 영상</h2>
           <YouTube id={s.youtube_id} title={s.youtube_title || `${s.name} 홍보영상`} />
-          <p className="meta">학교가 등록한 유튜브 영상이에요. 문제가 있는 영상은 <a href={`mailto:azage@naver.com?subject=${encodeURIComponent(`[작은학교 이음] 영상 신고: ${s.name}`)}`}>메일로 알려 주세요</a>. 확인 후 내립니다.</p>
+          <p className="meta"><a href={`mailto:azage@naver.com?subject=${encodeURIComponent(`[작은학교 이음] 영상 신고: ${s.name}`)}`}>영상 신고</a></p>
         </section>) : null}
 
       <section className="section"><h2>학생·학급 현황</h2>
@@ -118,7 +118,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
       </section>
 
       <section className="section"><h2>이 학교로 전학·이사할 때 확인할 지원</h2>
-        {!detailed && !pols.length ? <p className="meta">{sidoLabel(s.region_sido)} 지역 전학·정주 지원 정책은 아직 정리 전이에요. 시·군청과 교육청 누리집의 공고를 확인해 주세요.</p> : matches.length ? <SchoolPolicies matches={matches} schoolName={s.name} sigungu={s.region_sigungu} /> : <p className="meta">이 지역에 확인된 정책 정보가 아직 없습니다.</p>}
+        {!detailed && !pols.length ? <p className="meta">{sidoLabel(s.region_sido)} 지역 지원정책은 정리 중이에요.</p> : matches.length ? <SchoolPolicies matches={matches} schoolName={s.name} sigungu={s.region_sigungu} /> : <p className="meta">이 지역에 확인된 정책 정보가 아직 없습니다.</p>}
         <p className="meta">신청 전 기관 공고 확인 · <Link href="/support">전체 보기</Link></p>
       </section>
 

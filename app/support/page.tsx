@@ -14,7 +14,6 @@ export default async function SupportPage() {
     <>
       <h1>전학·정주 지원 정책</h1>
       <p className="meta warn-text">신청 전 기관 공고 확인 · 지원 자격은 기관이 판단</p>
-      <p className="meta">교육부·시·도 교육청·시·군 공고와 조례를 먼저 찾고, 공식 원문을 못 찾은 것은 &lsquo;언론 보도 확인&rsquo;으로 따로 표시했어요. 시·군 지원은 아직 다 모으지 못한 지역이 많아요.</p>
       <PolicyList policies={policies} regions={AREAS} schoolNames={schoolNames} />
     </>
   );

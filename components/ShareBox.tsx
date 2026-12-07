@@ -32,7 +32,7 @@ export default function ShareBox({ name, url }: { name: string; url: string }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={qrSrc} width={180} height={180} alt={`${name} 학교 소개 주소 QR코드`} />
           <div className="stack">
-            <p className="meta">입학 안내장·리플렛·현수막·학교 홈페이지에 넣어 쓰세요. 찍으면 이 학교 화면이 열려요.</p>
+            <p className="meta">찍으면 이 학교 화면이 열려요.</p>
             <a className="btn small" href={`${qrSrc}?download`} download>QR 이미지 저장</a>
           </div>
         </div>
