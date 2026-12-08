@@ -1192,3 +1192,48 @@ a.bar-row:hover .bar i { background: #ffc933; }
 @keyframes map-pop { from { opacity: 0; transform: translateX(var(--tx, 0)) scale(.9); } to { opacity: 1; } }
 .map-hint { --tx: -50%; }
 @media (prefers-reduced-motion: reduce) { .map-card, .map-hint, .map-zoom .map-reset { animation: none; } .kmap .pin circle { transition: none; } }
+
+/* 상단바 버스 행렬 (2026-12-08, components/BusParade.tsx): 로고와 '학교 담당자' 사이에서 버스를 아이·동물이 따라 왔다 갔다 */
+.bus-parade { flex: 1 1 auto; min-width: 0; align-self: stretch; position: relative; overflow: hidden; container-type: inline-size; pointer-events: none;
+  --bp-t: 22s;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
+.bus-parade::after { content: ""; position: absolute; left: 0; right: 0; bottom: 9px; border-top: 1.5px dashed #dfe6f3; }
+.bp-run { position: absolute; left: 0; bottom: 9px; width: 218px; line-height: 0; z-index: 1; animation: bp-run var(--bp-t) linear infinite; will-change: transform; }
+.bp-flip { position: relative; width: 218px; height: 36px; overflow: hidden; animation: bp-flip var(--bp-t) linear infinite; }
+.bp-art { position: absolute; right: 0; bottom: 0; width: 218px; height: 36px; }
+.bus-parade svg * { transform-box: fill-box; }
+.bp-sign { transform-origin: center; animation: bp-flip var(--bp-t) linear infinite; }
+@keyframes bp-run { 0% { transform: translateX(-100%); } 48% { transform: translateX(100cqw); } 50% { transform: translateX(100cqw); } 98%, 100% { transform: translateX(-100%); } }
+@keyframes bp-flip { 0%, 49% { transform: scaleX(1); } 49.4%, 99% { transform: scaleX(-1); } 99.4%, 100% { transform: scaleX(1); } }
+/* 걷기·뛰기 */
+.bp-step { animation: bp-bob .36s ease-in-out infinite alternate; }
+.bp-leg, .bp-arm { transform-origin: 50% 0; animation: bp-swing .36s ease-in-out infinite alternate; }
+.bp-leg2 { animation-direction: alternate-reverse; }
+.bp-arm { animation-direction: alternate-reverse; }
+.bp-trot { animation: bp-bob .22s ease-in-out infinite alternate; }
+.bp-paw { transform-origin: 50% 0; animation: bp-swing .22s ease-in-out infinite alternate; }
+.bp-paw2 { animation-direction: alternate-reverse; }
+.bp-tail { transform-origin: 50% 100%; animation: bp-wag .18s ease-in-out infinite alternate; }
+.bp-ctail { transform-origin: 100% 100%; animation: bp-wag .6s ease-in-out infinite alternate; }
+.bp-hop { animation: bp-hop .6s cubic-bezier(.3, 0, .4, 1) infinite; }
+.bp-waddle { transform-origin: 50% 100%; animation: bp-waddle .32s ease-in-out infinite alternate; }
+.bp-bus { animation: bp-bob .3s ease-in-out infinite alternate; --bp-b: -.6px; }
+.bp-wheel { transform-origin: center; animation: bp-spin .7s linear infinite; }
+@keyframes bp-bob { from { transform: translateY(0); } to { transform: translateY(var(--bp-b, -1.2px)); } }
+@keyframes bp-swing { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+@keyframes bp-wag { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes bp-waddle { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes bp-hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-5px); } 70% { transform: translateY(0); } }
+@keyframes bp-spin { to { transform: rotate(360deg); } }
+/* 휴대폰: 작게, 좁은 창으로 지나가는 모습. 너무 좁으면 숨김 */
+/* 휴대폰: 30px 높이로 줄이고 고양이·아이·강아지·버스만(뒤쪽 토끼·오리 등은 잘라 짧은 행렬) */
+@media (max-width: 480px) { .bus-parade { --bp-t: 11s; } .bp-run, .bp-flip { width: 116px; } .bp-flip { height: 30px; } .bp-art { width: 182px; height: 30px; } .bp-run, .bus-parade::after { bottom: 11px; } }
+@container (max-width: 44px) { .bp-run { display: none; } }
+/* 움직임 줄이기: 멈추지 않고 천천히(첫 화면 장면과 같은 원칙), 몸 흔들기는 끔 */
+@media (prefers-reduced-motion: reduce) {
+  .bus-parade { --bp-t: 44s; }
+  .bp-step, .bp-leg, .bp-arm, .bp-trot, .bp-paw, .bp-tail, .bp-ctail, .bp-hop, .bp-waddle, .bp-bus { animation: none; }
+  .bp-wheel { animation-duration: 2.4s; }
+}
+@media (max-width: 420px) { .topbar-in { gap: 8px; } .brand-plate { height: 32px; } }
