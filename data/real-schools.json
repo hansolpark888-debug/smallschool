@@ -518,8 +518,8 @@
    "address": "전남광주통합특별시 동구 제봉로 167 (궁동)",
    "lat": 35.1515933272,
    "lng": 126.9182963033,
-   "website": "https://k-jungang.gen.es.kr",
-   "official_phone": "062-220-8204",
+   "website": "https://k-jungang.jge.es.kr/",
+   "official_phone": "062-220-8203",
    "total_students": 31,
    "total_classes": 5,
    "grades": [
@@ -598,8 +598,8 @@
    "facts": [
     {
      "label": "방과후학교",
-     "value": "특기적성 14개 · 교과 0개 프로그램",
-     "source": "학교알리미 2026년 공시"
+     "value": "전 학년 무료 7개 (미술·바이올린·종이공예·생활악기·보드게임·AI교육·음악줄넘기)",
+     "source": "학교 리플렛 2026 (학교 제공, 2026-12-08)"
     },
     {
      "label": "동아리",

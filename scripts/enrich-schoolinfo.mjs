@@ -144,6 +144,9 @@ export function enrich(data, { care, clubs, special, homepage, image, specialTag
       if (o.special_programs) { s.special_programs = o.special_programs; delete s.auto_highlights; }
       if (o.activities) s.activities = o.activities;
       if (o.care) s.care = o.care; // 학교가 알려 준 돌봄·늘봄 안내(비용 등)
+      if (o.official_phone) s.official_phone = o.official_phone; // 학교가 알려 준 대표(입학·전입 상담) 전화
+      if (o.website) s.website = o.website;
+      if (o.facts) for (const f of o.facts) { const i = facts.findIndex((x) => x.label === f.label); if (i >= 0) facts[i] = f; else facts.push(f); } // 학교가 알려 준 최신 값(공시 대신)
     }
     s.tags = [...tags];
     s.tag_basis = basis;
