@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import SchoolFinder from '@/components/SchoolFinder';
 import { getSchools } from '@/lib/data';
 import { TAGS } from '@/lib/sample-data';
@@ -21,9 +20,8 @@ export default async function SchoolsPage() {
   const stats = `작은 초등학교 ${schools.length}곳 · 학생 ${total.toLocaleString('ko-KR')}명` + (isDemoMode && useSampleSchools ? ' · 가상 예시' : ` · 전교생 ${REAL_META.max_students}명 이하`);
   return (
     <>
-      <Suspense fallback={<p className="meta">불러오는 중…</p>}>
-        <SchoolFinder schools={schools.map((s) => toLite(s))} regions={AREAS} tags={TAGS} types={SCHOOL_TYPES} stats={stats} />
-      </Suspense>
+      {/* Suspense 로 감싸면 React 가 큰 목록을 '나중에 끼워 넣기'로 따로 보내, 휴대폰에서 아래 링크 묶음만 먼저 보이는 일이 있어(2026-12-08) 첫 화면에 바로 그립니다 */}
+      <SchoolFinder schools={schools.map((s) => toLite(s))} regions={AREAS} tags={TAGS} types={SCHOOL_TYPES} stats={stats} />
       <nav className="section meta" aria-label="시·도별 학교 목록"><Link href="/stats">전국 작은학교 통계</Link> · <Link href="/lists/city">도시형 작은학교</Link> · <Link href="/lists/rural-study">농산어촌 유학 학교</Link><br />시·도별 목록: {Object.keys(AREAS).filter((a) => schools.some((s) => groupOf(s.region_sido) === a)).map((a, i) => <span key={a}>{i ? ' · ' : ''}<Link href={areaPath(a)}>{a}</Link></span>)}</nav>
     </>
   );
