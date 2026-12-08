@@ -143,6 +143,7 @@ export function enrich(data, { care, clubs, special, homepage, image, specialTag
       }
       if (o.special_programs) { s.special_programs = o.special_programs; delete s.auto_highlights; }
       if (o.activities) s.activities = o.activities;
+      if (o.care) s.care = o.care; // 학교가 알려 준 돌봄·늘봄 안내(비용 등)
     }
     s.tags = [...tags];
     s.tag_basis = basis;
