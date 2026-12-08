@@ -65,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="site-foot wrap">
           <div className="foot-why">
             <p className="foot-why-title">작아서 더 크게 자라는 학교</p>
-            <p>작은학교 이음은 전교생 60명 이하 작은학교를 찾는 가족과 아이들을 기다리는 학교를 잇는 비영리 서비스입니다. 모든 선생님이 학교 홍보까지 할 수는 없지만 학생이 오길 바라는 마음은 모두 간절해서, 현직 초등교사가 그 일을 대신 하려고 만들었습니다. 광고·후원·수수료 없이 개인 자격으로 운영하며, 교육청 공식 서비스가 아닙니다.</p>
+            <p>홍보할 틈 없는 작은학교 선생님들을 대신해, 학교를 찾는 가족과 잇고자 현직 초등교사가 만든 비영리 서비스입니다. 광고·후원 없이 개인 자격으로 운영하며, 교육청 공식 서비스는 아닙니다.</p>
           </div>
           <p className="maker">광주중앙초등학교 교사 박한솔 · <a href="mailto:azage@naver.com?subject=%5B%EC%9E%91%EC%9D%80%ED%95%99%EA%B5%90%20%EC%9D%B4%EC%9D%8C%5D%20%ED%95%A8%EA%BB%98%ED%95%98%EA%B3%A0%20%EC%8B%B6%EC%96%B4%EC%9A%94">메일</a> · <a href="https://www.instagram.com/park_han.sol/" target="_blank" rel="noopener noreferrer">인스타그램</a></p>
           <p className="maker-ask">작은학교를 함께 알릴 선생님, 학부모, 개발자를 찾아요.</p>
