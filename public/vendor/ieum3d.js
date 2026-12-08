@@ -234,8 +234,9 @@ function startIeum3D(canvas, THREE, opts) {
     (t) => [V(2.2 + Math.sin(t * 0.25) * 1.4, 2.0, 8.2), V(0, 1.5, 0)],                                                    // 학교 앞
   ];
 
-  // 동물 소리 (2026-12-06): 모두 브라우저에서 직접 합성(녹음 파일 없음). 기본 꺼짐, 오른쪽 위 버튼으로 켜기.
-  const snd = { ctx: null, out: null, on: false, btn: null };
+  // 동물 소리 (2026-12-06): 모두 브라우저에서 직접 합성(녹음 파일 없음). 기본 꺼짐.
+  // 2026-12-08: 장면 안 소리 버튼·오르골 음악은 빼고, 상단바 소리 버튼(배경음악, lib/bgm.ts)을 켰을 때만 동물 소리가 남.
+  const snd = { get on() { const g = window.__ieumSound; return !!(g && g.on && g.ctx); }, get ctx() { return window.__ieumSound && window.__ieumSound.ctx; }, get out() { return window.__ieumSound && window.__ieumSound.sfx; } };
   function sndEnv(g, t0, a, peak, dur) { g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + a); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); }
   function tone(type, t0, dur, f, peak, filt) { const c = snd.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; f(o.frequency, t0); let node = o;
     if (filt) { const b = c.createBiquadFilter(); b.type = filt.type || 'bandpass'; b.Q.value = filt.q || 4; filt.f(b.frequency, t0); o.connect(b); node = b; }
@@ -250,39 +251,8 @@ function startIeum3D(canvas, THREE, opts) {
     bird(t0) { [0, 0.16, 0.3].forEach((d) => tone('sine', t0 + d, 0.1, (f, t) => { f.setValueAtTime(3200, t); f.exponentialRampToValueAtTime(4400, t + 0.06); f.exponentialRampToValueAtTime(3600, t + 0.1); }, 0.07)); },
   };
 
-  // 잔잔한 오르골 멜로디 (직접 작곡·합성, 3/4박자 8마디 반복). 소리를 켰을 때만, 아주 작게.
-  const SONG = { bpm: 92, mel: [['E5', 1], ['G5', 1], ['C6', 1], ['B5', 1], ['G5', 1], ['E5', 1], ['F5', 1], ['A5', 1], ['D6', 1], ['C6', 3], ['A5', 1], ['F5', 1], ['D5', 1], ['G5', 1], ['E5', 1], ['C5', 1], ['D5', 1], ['G5', 1], ['B5', 1], ['C6', 2], [null, 1]],
-    bass: ['C4', 'G3', 'F3', 'C4', 'F3', 'C4', 'G3', 'C4'] };
-  const hz = (nm) => { const i = { C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 }[nm[0]]; return 440 * Math.pow(2, (i + (+nm[1] - 4) * 12) / 12); };
-  function boxNote(t0, f, peak, dur) { const c = snd.ctx; [[1, 'sine', 1], [2, 'sine', 0.35], [1, 'triangle', 0.25]].forEach(([m, type, v]) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f * m; o.connect(g); g.connect(snd.music);
-    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(peak * v, t0 + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); o.start(t0); o.stop(t0 + dur + 0.05); }); }
-  function startMusic() {
-    const c = snd.ctx; if (snd.music) return;
-    snd.music = c.createGain(); snd.music.gain.value = 0.28; const d = c.createDelay(1), fb = c.createGain(); d.delayTime.value = 0.32; fb.gain.value = 0.25;
-    snd.music.connect(snd.out); snd.music.connect(d); d.connect(fb); fb.connect(d); d.connect(snd.out);
-    const beat = 60 / SONG.bpm; let next = c.currentTime + 0.3, mi = 0, bar = 0, beatInBar = 0;
-    snd.timer = setInterval(() => { if (c.state !== 'running') return; while (next < c.currentTime + 0.6) {
-      const [nm, len] = SONG.mel[mi]; if (beatInBar === 0) boxNote(next, hz(SONG.bass[bar % 8]), 0.16, beat * 3);
-      if (nm) boxNote(next, hz(nm), 0.22, Math.max(1.1, len * beat * 1.4));
-      next += len * beat; beatInBar += len; while (beatInBar >= 3) { beatInBar -= 3; bar++; } mi = (mi + 1) % SONG.mel.length; } }, 150);
-  }
   const SHOT_SOUND = { 1: 'dog', 2: 'cat', 3: 'duck', 4: 'bird' };
-  function playFor(shot) { if (!snd.on || !snd.ctx || !visible || document.hidden) return; const name = SHOT_SOUND[shot]; if (name) SOUNDS[name](snd.ctx.currentTime + 0.9); }
-  function soundButton() {
-    const host = canvas.parentNode; if (!host || host.querySelector('.ieum-snd')) return;
-    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'ieum-snd';
-    b.style.cssText = 'position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#1b3a8c;display:grid;place-items:center;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(23,33,63,.18)';
-    const icon = (on) => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>' + (on ? '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M17 9l5 6M22 9l-5 6"/>') + '</svg>';
-    const paint = () => { b.innerHTML = icon(snd.on); b.setAttribute('aria-pressed', String(snd.on)); b.setAttribute('aria-label', snd.on ? '소리 끄기' : '소리 켜기 (동물 소리·잔잔한 음악)'); };
-    b.addEventListener('click', () => {
-      snd.on = !snd.on;
-      if (snd.on && !snd.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { snd.on = false; paint(); return; } snd.ctx = new AC(); snd.out = snd.ctx.createGain(); snd.out.gain.value = 0.18; snd.out.connect(snd.ctx.destination); }
-      if (snd.ctx) { if (snd.on) { snd.ctx.resume(); startMusic(); } else snd.ctx.suspend(); }
-      paint(); if (snd.on) playFor(lastShot);
-    });
-    paint(); host.appendChild(b); snd.btn = b;
-  }
+  function playFor(shot) { if (!snd.on || !visible || document.hidden) return; const name = SHOT_SOUND[shot]; if (name) SOUNDS[name](snd.ctx.currentTime + 0.9); }
   let lastShot = -1, lockShot = null;
   const SHOT = 5.5, BLEND = 1.6;
   const ease = (x) => x * x * (3 - 2 * x);
@@ -356,8 +326,7 @@ function startIeum3D(canvas, THREE, opts) {
   const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; }); io.observe(canvas);
   function frame(now) { if (stopped) return; const dt = Math.min(0.05, (now - last) / 1000); last = now; if (visible && !document.hidden) { time += dt * speed; update(time); renderer.render(scene, cam); } raf = requestAnimationFrame(frame); }
   update(time); renderer.render(scene, cam); raf = requestAnimationFrame(frame);
-  soundButton();
-  return { setTime: (s) => { time = s; update(time); renderer.render(scene, cam); }, setTextStyle: (nm) => { buildWords(nm); update(time); renderer.render(scene, cam); }, lockShot: (k) => { lockShot = k; }, stop: () => { stopped = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); renderer.dispose(); if (snd.btn) snd.btn.remove(); if (snd.timer) clearInterval(snd.timer); if (snd.ctx) snd.ctx.close(); } };
+  return { setTime: (s) => { time = s; update(time); renderer.render(scene, cam); }, setTextStyle: (nm) => { buildWords(nm); update(time); renderer.render(scene, cam); }, lockShot: (k) => { lockShot = k; }, stop: () => { stopped = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); renderer.dispose(); } };
 }
 
 window.startIeum3D = startIeum3D;
