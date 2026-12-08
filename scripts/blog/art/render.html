@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}canvas{display:block}</style></head><body>
+<canvas id="cv"></canvas>
+<script src="../../../public/vendor/three.min.js"></script><script src="lib.js"></script>
+<script>
+const P = new URLSearchParams(location.search), W = +P.get('w') || 966, H = +P.get('h') || 644, which = P.get('cam') || 'cam';
+const s = document.createElement('script'); s.src = 'scenes/' + P.get('scene') + '.js'; s.onload = go; document.body.appendChild(s);
+function go() {
+  const T = THREE, cv = document.getElementById('cv');
+  const r = new T.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(2); r.setSize(W, H);
+  r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+  const scene = new T.Scene(); scene.add(new T.HemisphereLight('#ffffff', '#c9d8ee', 2.3));
+  const sun = new T.DirectionalLight('#fff1d6', 1.9); sun.position.set(10, 18, 12); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 70 }); sun.shadow.bias = -0.0006; scene.add(sun);
+  const cam = new T.PerspectiveCamera(40, W / H, 0.1, 300);
+  const out = window.SCENE(makeArt(T, scene), scene, cam) || {};
+  const c = out[which] || out.cam; cam.fov = c.fov || 40; cam.position.set(...c.pos); cam.lookAt(...c.look); cam.updateProjectionMatrix();
+  r.render(scene, cam); window.DONE = true;
+}
+</script></body></html>
