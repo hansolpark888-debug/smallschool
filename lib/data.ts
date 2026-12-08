@@ -24,7 +24,12 @@ function mapRow(r: any): School {
 function mergeWithBase(base: School, r: any): School {
   const p = r.school_profiles || {};
   const s: School = { ...base, id: r.id, public_id: base.id, verification_status: r.verification_status || base.verification_status };
-  if (p.school_edited_at) {
+  // 앱 안 자료에 학교가 직접 알려 준 값(data/support/school-overrides.json, school_edited_at)이 있으면,
+  // 데이터베이스 쪽 수정이 그보다 '뒤 날짜'일 때만 덮습니다. 같은 날이거나 더 오래된 DB 값(처음 넣은 공시 전화·홈페이지 등)은 무시.
+  const baseEdited = base.school_edited_at ? String(base.school_edited_at).slice(0, 10) : '';
+  const dbEdited = p.school_edited_at ? String(p.school_edited_at).slice(0, 10) : '';
+  const dbWins = !baseEdited || (!!dbEdited && dbEdited > baseEdited);
+  if (p.school_edited_at && dbWins) {
     s.school_edited_at = p.school_edited_at;
     if (has(p.introduction) && p.introduction !== base.intro) { s.intro = p.introduction; s.intro_title = undefined; }
     if (has(p.education_tags)) s.tags = p.education_tags;
@@ -36,13 +41,13 @@ function mergeWithBase(base: School, r: any): School {
     if (has(p.slogan)) s.slogan = p.slogan;
     if (has(p.programs)) s.programs = p.programs;
   }
-  if (has(r.official_phone)) s.official_phone = r.official_phone;
+  if (dbWins && has(r.official_phone)) s.official_phone = r.official_phone;
   s.youtube_id = r.youtube_id ?? null; s.youtube_title = r.youtube_title ?? null;
   s.promotion_until = r.promotion_until ?? null; s.last_verified_at = r.last_verified_at ?? null;
-  if (has(r.website)) s.website = r.website;
+  if (dbWins && has(r.website)) s.website = r.website;
   const overrides: School['overrides'] = { ...(base.overrides || {}) };
   let changed = false;
-  for (const o of r.school_stat_overrides || []) {
+  for (const o of dbWins ? r.school_stat_overrides || [] : []) {
     if (o.field === 'total_students' || o.field === 'total_classes') {
       const f = o.field as 'total_students' | 'total_classes';
       overrides[f] = { public: base.overrides?.[f]?.public ?? base[f], school: o.value };
