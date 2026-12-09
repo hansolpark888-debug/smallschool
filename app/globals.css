@@ -1246,3 +1246,53 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .site-foot .foot-why { padding-bottom: 12px; margin-bottom: 6px; border-bottom: 1px solid var(--line); word-break: keep-all; }
 .site-foot .foot-why p { color: var(--fg-2, var(--fg-3)); font-size: .8125rem; line-height: 1.6; }
 .site-foot .foot-why p.foot-why-title { color: var(--fg, inherit); font-weight: 700; font-size: .875rem; margin-bottom: 4px; }
+
+/* 응원 점수판 /cheer (2026-12-09): 게임 안 해도 지역·학교별 응원 점수 보기 */
+.cheer-page h1 { margin: 4px 0 6px; }
+.cheer-page .seg a { font-size: .875rem; color: var(--muted); padding: 7px 16px; min-height: 36px; border-radius: 9px; text-decoration: none; display: inline-flex; align-items: center; }
+.cheer-page .seg a[aria-current="page"] { background: var(--surface); color: var(--fg); font-weight: 700; box-shadow: 0 1px 3px rgba(15, 27, 42, .12); }
+.cheer-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 0 0 14px; }
+.cheer-card h2 { font-size: 1rem; margin: 0 0 10px; padding: 0; border: 0; }
+.cheer-card h2::after { display: none; }
+.cheer-more summary { cursor: pointer; font-size: .8125rem; color: var(--fg-2); margin-top: 10px; }
+.cheer-more .bars { margin-top: 8px; }
+.cheer-empty { background: var(--surface-2); border-radius: 14px; padding: 16px; text-align: center; color: var(--fg-2); }
+.cheer-bars .bar-row { grid-template-columns: 6.4em 1fr 6.6em; padding: 3px 6px; margin-inline: -6px; border-radius: 8px; }
+.cheer-bars .bar-l { display: flex; gap: 6px; align-items: baseline; white-space: nowrap; }
+.cheer-bars .bar-l em, .cr-rank { font-style: normal; font-weight: 700; color: var(--fg-3); font-variant-numeric: tabular-nums; min-width: 1.4em; text-align: right; }
+.cheer-bars .bar-v { font-variant-numeric: tabular-nums; font-size: .8125rem; text-align: right; }
+.cheer-bars .podium .bar-l { font-weight: 700; color: var(--navy, #1b3a8c); }
+.cheer-bars .podium .bar-l em, .cheer-list .podium .cr-rank { color: #c98a00; }
+.cheer-bars .bar-row.on { background: #fff6d6; }
+.cheer-bars .bar-row.on .bar i { background: #ffc933; }
+.cheer-chips { flex-wrap: nowrap; overflow-x: auto; margin: 4px -16px 8px; padding: 2px 16px 6px; scrollbar-width: none; }
+.cheer-chips::-webkit-scrollbar { display: none; }
+.cheer-chips .chip { flex: none; }
+.cheer-chips .chip[aria-current] { background: #1b3a8c; color: #fff; box-shadow: none; font-weight: 600; }
+.cheer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.cheer-list li { display: grid; grid-template-columns: 2em 1fr auto; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.cheer-list li:last-child { border-bottom: 0; }
+.cr-rank { font-size: 1rem; }
+.cheer-list .podium .cr-rank { font-size: 1.15rem; }
+.cr-name { display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: inherit; }
+.cr-name b { font-size: 1rem; color: var(--navy, #1b3a8c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cr-name span { font-size: .75rem; color: var(--fg-3); }
+.cr-score { text-align: right; font-size: .75rem; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.cr-score b { font-size: 1.05rem; color: var(--fg); margin-right: 1px; }
+.cr-score .bar { height: 6px; margin-top: 5px; }
+.cheer-list .podium .cr-score .bar i { background: #ffc933; }
+.cheer-cta { margin: 24px 0 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+/* 놀이터 위 요약 카드(CheerBoard) */
+.cheer-sum { display: block; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 0 0 18px; transition: border-color .2s; }
+.cheer-sum:hover { border-color: #1b3a8c; }
+.cheer-sum-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.cheer-sum-h b { font-size: 1.05rem; color: var(--navy, #1b3a8c); }
+.cheer-sum-h span { font-size: .8125rem; color: var(--fg-2); white-space: nowrap; }
+.cheer-sum-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cheer-sum-cols h3 { font-size: .75rem; color: var(--fg-3); margin: 0 0 4px; font-weight: 600; }
+.cheer-sum-cols ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: .875rem; }
+.cheer-sum-cols li { display: flex; gap: 6px; align-items: baseline; min-width: 0; }
+.cheer-sum-cols li em { font-style: normal; font-weight: 700; color: #c98a00; min-width: 1em; }
+.cheer-sum-cols li span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cheer-sum-cols li small { color: var(--fg-2); font-variant-numeric: tabular-nums; font-size: .75rem; }
+.cheer-sum-empty { margin: 0; font-size: .875rem; color: var(--fg-2); }
