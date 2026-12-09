@@ -15,3 +15,6 @@ export function schoolToPayload(s: School): SchoolPayload {
     youtube_url: s.youtube_id ? `https://youtu.be/${s.youtube_id}` : '', youtube_title: s.youtube_title || '', curriculum_meta: null
   };
 }
+
+/** 관리자 항목별 승인에서 고를 수 있는 내용 항목. '지금 그대로 두기'를 고르면 승인 전에 제출 값을 지금 공개 값으로 바꿔 둠 */
+export const PICKABLE: (keyof SchoolPayload)[] = ['tags', 'slogan', 'intro', 'programs', 'care', 'transport', 'catchment', 'consultation'];

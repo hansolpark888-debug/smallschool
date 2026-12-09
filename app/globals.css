@@ -211,6 +211,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 .badge.verified { background: var(--accent-soft); color: var(--accent); }
 .badge.pending { background: var(--surface-2); color: var(--muted); }
 .badge.danger { background: var(--surface-2); color: var(--danger); }
+.badge.new { background: var(--info-soft); color: var(--info); }
+.polish-helper { margin: 12px 0; padding: 12px; border: 1px solid var(--line, #e5e5e5); border-radius: 12px; background: var(--surface-2); }
+.polish-helper summary { cursor: pointer; }
+.polish-helper ol { padding-left: 1.2em; }
+.pick-fields { margin: 8px 0; }
 .fav-btn { border: 0; background: transparent; cursor: pointer; padding: 6px; border-radius: 50%; color: var(--muted); min-width: 40px; min-height: 40px; transition: background .2s; }
 .fav-btn:hover { background: var(--surface-2); }
 .fav-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; display: block; margin: auto; }

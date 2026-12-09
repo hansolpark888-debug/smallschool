@@ -2,8 +2,11 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import AutoDraftAdmin from '@/components/AutoDraftAdmin';
 import ReviewPanel from '@/components/ReviewPanel';
+import PolishHelper from '@/components/PolishHelper';
 import NewsAdmin from '@/components/NewsAdmin';
 import { getSessionUser } from '@/lib/supabase/server';
+import { getSchool } from '@/lib/data';
+import { PICKABLE, schoolToPayload } from '@/lib/payload';
 import type { AutoDraft, SchoolPayload, Submission } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -59,6 +62,17 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     ? await sb.from('schools').select('*, school_profiles(*), grade_stats(grade,students), school_stat_overrides(field,value)').in('id', targetIds)
     : { data: [] as any[] };
   const byId = new Map((targets || []).map((t: any) => [t.id, t]));
+  // '지금 공개' 칸은 실제 공개 화면과 같은 값(앱 안 자료 + DB 수정 합친 값)으로 보여 줌
+  const shownBy = new Map<string, any>();
+  for (const t of (targets || []) as any[]) { const sc = await getSchool(t.slug); if (sc) shownBy.set(t.id, sc); }
+  // 교육과정 PDF 원본(비공개 보관함) 1시간짜리 열람 주소
+  const pdfBy = new Map<string, string>();
+  for (const s of list) {
+    const path = s.payload.curriculum_meta?.path;
+    if (!path) continue;
+    const { data: signed } = await sb.storage.from('curriculum').createSignedUrl(path, 3600);
+    if (signed?.signedUrl) pdfBy.set(s.id, signed.signedUrl);
+  }
   const { data: webSchools } = await sb.from('schools').select('id, name, website, school_profiles(school_edited_at)').not('website', 'is', null).order('name');
   const { data: drafts } = await sb.from('school_auto_drafts').select('*');
   const draftBy = new Map(((drafts || []) as AutoDraft[]).map((d) => [d.school_id, d]));
@@ -78,13 +92,18 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       </nav>
       {list.length ? list.map((s) => {
         const cur = s.target_school_id ? byId.get(s.target_school_id) : null;
-        const before = cur ? currentAsPayload(cur) : null;
+        const shown = s.target_school_id ? shownBy.get(s.target_school_id) : null;
+        const before = cur ? { ...currentAsPayload(cur), ...(shown ? schoolToPayload(shown) : {}), submitter_role: null } as any : null;
         const pub = (before as any)?._public;
         return (
           <section className="sub-card" key={s.id}>
             <div className="card-head"><b>{s.payload.name}</b><span className="badge pending">{s.kind === 'edit' ? '정보 고치기' : '새 학교'} · {STATUS[s.status]}</span></div>
             <p className="meta">제출 {new Date(s.created_at).toLocaleString('ko-KR')} · 작성자 직위 {s.payload.submitter_role || '—'}
-              {s.payload.curriculum_meta ? ` · 교육과정 분석(${s.payload.curriculum_meta.method === 'ai' ? 'AI 요약' : '단어 분석'}) ${s.payload.curriculum_meta.filename}` : ''}</p>
+              {s.payload.curriculum_meta ? ` · 교육과정 ${s.payload.curriculum_meta.method === 'ai' ? 'AI 다듬기' : '단어 분석'} ${s.payload.curriculum_meta.filename}` : ''}
+              </p>
+            {s.payload.curriculum_meta?.path || s.payload.curriculum_meta?.text ? <p><span className="badge new">교육과정 발췌본 새로 올라옴</span>{pdfBy.get(s.id) ? <> <a href={pdfBy.get(s.id)} target="_blank" rel="noopener noreferrer">발췌본 PDF 열기</a></> : null}</p> : null}
+            {(s.status === 'pending' || s.status === 'needs_changes') ? <PolishHelper id={s.id} pdfUrl={pdfBy.get(s.id) || null} pages={s.payload.curriculum_meta?.pages || null} excerpt={s.payload.curriculum_meta?.text || null} submittedIntro={s.payload.intro}
+              current={{ name: s.payload.name, slogan: String(before?.slogan ?? s.payload.slogan ?? ''), tags: (before?.tags ?? s.payload.tags) || [], intro: String(before?.intro ?? s.payload.intro ?? ''), programs: (before?.programs ?? s.payload.programs) || [] }} /> : null}
             {s.review_note ? <p className="meta">이전 메모: {s.review_note}</p> : null}
             {pub ? <p className="meta">공개자료 값: 학생 {pub.total_students ?? '—'}명 · {pub.total_classes ?? '—'}학급 · 학년별 {pub.grades.map((g: any) => g ?? '—').join(', ')}. 다르게 승인하면 &quot;학교 수정값&quot;으로 저장되고 공개자료 값은 남습니다.</p> : null}
             <div className="table-scroll"><table className="compare">
@@ -96,7 +115,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               })}</tbody>
             </table></div>
             {before ? <p className="meta">● 표시와 색칠된 칸이 바뀐 항목입니다.</p> : null}
-            {s.status === 'pending' || s.status === 'needs_changes' ? <ReviewPanel id={s.id} /> : null}
+            {s.status === 'pending' || s.status === 'needs_changes' ? <ReviewPanel id={s.id} pickable={before ? PICKABLE.filter((k) => show(before[k]) !== show(s.payload[k])).map((k) => ({ key: k, label: FIELDS.find(([f]) => f === k)?.[1] || k })) : []} /> : null}
           </section>
         );
       }) : <p className="meta">해당하는 제출이 없습니다.</p>}

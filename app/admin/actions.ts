@@ -2,14 +2,14 @@
 import { revalidatePath } from 'next/cache';
 import { getSessionUser } from '@/lib/supabase/server';
 import { getSchool } from '@/lib/data';
-import { schoolToPayload } from '@/lib/payload';
+import { PICKABLE, schoolToPayload } from '@/lib/payload';
 import { effectsOf, nextPromotionUntil, type Before } from '@/lib/news';
 import type { SchoolPayload } from '@/lib/types';
 
 type Result = { ok: true } | { ok: false; error: string };
 
 /** 관리자 검토. 실제 권한 확인은 DB 함수(approve_submission / review_submission)가 다시 합니다. */
-export async function reviewSubmission(id: string, decision: 'approve' | 'needs_changes' | 'rejected', note: string): Promise<Result> {
+export async function reviewSubmission(id: string, decision: 'approve' | 'needs_changes' | 'rejected', note: string, keep: string[] = []): Promise<Result> {
   const { sb, user, role } = await getSessionUser();
   if (!sb || !user) return { ok: false, error: '로그인이 필요합니다.' };
   if (role !== 'admin') return { ok: false, error: '관리자만 검토할 수 있습니다.' };
@@ -22,6 +22,17 @@ export async function reviewSubmission(id: string, decision: 'approve' | 'needs_
     // 승인 전 공개 화면 값을 기억해 두었다가, 승인 뒤 비교해서 소식·선한 광고를 만듦
     const { data: sub } = await sb.from('school_submissions').select('kind, target_school_id, payload').eq('id', id).maybeSingle();
     const before = sub?.kind === 'edit' && sub.target_school_id ? await beforeOf(sb, sub.target_school_id) : null;
+    const kept = before ? keep.filter((k) => (PICKABLE as string[]).includes(k)) : [];
+    const cm = (sub?.payload as SchoolPayload | undefined)?.curriculum_meta;
+    if (sub && (kept.length || cm?.text)) {
+      const patched = { ...(sub.payload as SchoolPayload) } as Record<string, unknown>;
+      for (const k of kept) patched[k] = (before as Record<string, unknown>)[k];
+      // 발췌 글자는 검토용이라 공개 표(school_profiles)에 남기지 않음
+      if (cm?.text) patched.curriculum_meta = { ...cm, text: null };
+      const { error: pe } = await sb.rpc('admin_set_submission_payload', { sub_id: id, new_payload: patched });
+      if (pe) return { ok: false, error: '항목별 승인을 준비하지 못했습니다(0011 SQL 실행 필요): ' + pe.message };
+      sub.payload = patched;
+    }
     const { data: sid, error } = await sb.rpc('approve_submission', { sub_id: id, note: memo || null });
     if (error) return { ok: false, error: error.message };
     // 소식·광고가 실패해도 승인은 그대로 둠(소식 표가 아직 없을 때 등)
@@ -30,6 +41,23 @@ export async function reviewSubmission(id: string, decision: 'approve' | 'needs_
   revalidatePath('/admin');
   revalidatePath('/schools', 'layout');
   revalidatePath('/');
+  return { ok: true };
+}
+
+/** 다듬은 글(Claude·ChatGPT 결과)을 제출 내용에 넣기. 승인 전이라 공개 화면은 안 바뀌고, 아래 비교표에서 항목별로 골라 승인 */
+export async function applyPolished(id: string, fields: { slogan?: string; tags?: string[]; intro?: string; programs?: { title: string; desc: string }[] }): Promise<Result> {
+  const { sb, user, role } = await getSessionUser();
+  if (!sb || !user || role !== 'admin') return { ok: false, error: '관리자만 할 수 있습니다.' };
+  const { data: sub } = await sb.from('school_submissions').select('payload').eq('id', id).maybeSingle();
+  if (!sub) return { ok: false, error: '제출을 찾을 수 없습니다.' };
+  const next: Record<string, unknown> = { ...(sub.payload as SchoolPayload) };
+  if (fields.slogan) next.slogan = fields.slogan.slice(0, 40);
+  if (fields.tags?.length) next.tags = fields.tags;
+  if (fields.intro) next.intro = fields.intro.slice(0, 3000);
+  if (fields.programs?.length) next.programs = fields.programs.slice(0, 5).map((p) => ({ title: p.title.slice(0, 30), desc: p.desc.slice(0, 200) }));
+  const { error } = await sb.rpc('admin_set_submission_payload', { sub_id: id, new_payload: next });
+  if (error) return { ok: false, error: '넣지 못했습니다(0011 SQL 실행 필요): ' + error.message };
+  revalidatePath('/admin');
   return { ok: true };
 }
 

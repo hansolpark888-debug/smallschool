@@ -27,7 +27,7 @@ export const PayloadSchema = z.object({
   submitter_role: z.string().trim().min(2, '작성자 직위를 입력해 주세요.').max(30),
   youtube_url: z.string().trim().max(200).optional().refine((v) => !v || !!youtubeId(v), '유튜브 영상 주소를 넣어 주세요. 예: https://youtu.be/영상번호'),
   youtube_title: z.string().trim().max(60, '영상 제목은 60자 이내로 적어 주세요.').optional(),
-  curriculum_meta: z.object({ filename: z.string().max(200), analyzed_at: z.string(), method: z.enum(['ai', 'keyword']), path: z.string().max(300).nullable().optional() }).nullable().optional()
+  curriculum_meta: z.object({ filename: z.string().max(200), analyzed_at: z.string(), method: z.enum(['ai', 'keyword']), path: z.string().max(300).nullable().optional(), pages: z.string().max(400).nullable().optional(), text: z.string().max(60_000).nullable().optional() }).nullable().optional()
 }).superRefine((d, ctx) => {
   const filled = d.grades.filter((g) => g != null) as number[];
   if (filled.length) {

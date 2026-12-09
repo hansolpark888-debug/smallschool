@@ -116,7 +116,7 @@ export interface SchoolPayload {
   submitter_role: string;
   youtube_url?: string;   // 학교 대표 홍보영상(유튜브 주소만, 파일 업로드 없음)
   youtube_title?: string;
-  curriculum_meta?: { filename: string; analyzed_at: string; method: 'ai' | 'keyword'; path?: string | null } | null; // path: 비공개 보관함(curriculum)의 PDF 위치
+  curriculum_meta?: { filename: string; analyzed_at: string; method: 'ai' | 'keyword'; path?: string | null; pages?: string | null; text?: string | null } | null; // path: 비공개 보관함(curriculum)의 발췌본 PDF, pages: '고른 쪽 / 전체 쪽', text: 고른 쪽 글자(개인 연락처 줄 뺌)
 }
 
 export interface Submission {
