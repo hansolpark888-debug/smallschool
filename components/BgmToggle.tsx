@@ -1,5 +1,5 @@
 'use client';
-/* 상단바 소리 버튼 (2026-12-08): 잔잔한 배경음악 켜기/끄기. 기본은 꺼짐.
+/* 상단바 소리 버튼 (2026-12-09): 첫 화면 장면에 있던 소리 버튼을 위로 올림. 기본은 꺼짐.
    한 번 켜 두면 기기에 기억해서, 다음에 들어왔을 때 화면 어디든 처음 누르는 순간 다시 흘러나옴
    (브라우저는 사용자가 누르기 전에는 소리를 못 내게 막기 때문). */
 import { useEffect, useRef, useState } from 'react';
@@ -33,7 +33,7 @@ export default function BgmToggle() {
 
   return (
     <button ref={ref} type="button" className={'bgm-btn' + (on ? ' on' : '')} onClick={toggle}
-      aria-pressed={on} aria-label={on ? '배경음악 끄기' : '잔잔한 배경음악 켜기'} title={on ? '배경음악 끄기' : '배경음악 켜기'}>
+      aria-pressed={on} aria-label={on ? '소리 끄기' : '소리 켜기 (동물 소리·잔잔한 음악)'} title={on ? '소리 끄기' : '소리 켜기'}>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" />
         {on

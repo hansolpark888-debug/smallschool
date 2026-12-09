@@ -235,7 +235,7 @@ function startIeum3D(canvas, THREE, opts) {
   ];
 
   // 동물 소리 (2026-12-06): 모두 브라우저에서 직접 합성(녹음 파일 없음). 기본 꺼짐.
-  // 2026-12-08: 장면 안 소리 버튼·오르골 음악은 빼고, 상단바 소리 버튼(배경음악, lib/bgm.ts)을 켰을 때만 동물 소리가 남.
+  // 2026-12-09: 소리 버튼과 오르골 음악은 상단바(components/BgmToggle.tsx, lib/bgm.ts)로 옮김. 그 버튼을 켜면 동물 소리가 남.
   const snd = { get on() { const g = window.__ieumSound; return !!(g && g.on && g.ctx); }, get ctx() { return window.__ieumSound && window.__ieumSound.ctx; }, get out() { return window.__ieumSound && window.__ieumSound.sfx; } };
   function sndEnv(g, t0, a, peak, dur) { g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + a); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); }
   function tone(type, t0, dur, f, peak, filt) { const c = snd.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; f(o.frequency, t0); let node = o;
