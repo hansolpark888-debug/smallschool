@@ -26,7 +26,7 @@ export default function CheerSummary() {
       {d && !d.sido.length ? <p className="cheer-sum-empty">이번 주 첫 응원을 기다리고 있어요.</p> : (
         <div className="cheer-sum-cols">
           <div><h3>지역</h3>{list(d?.sido, (r) => r.key)}</div>
-          <div><h3>학교</h3>{d && !d.school.length ? <p className="cheer-sum-empty">아직 없어요</p> : list(d?.school, (r) => (r.name || r.key).replace(/등학교$/, ''))}</div>
+          <div><h3>학교</h3>{d && !d.school.length ? <p className="cheer-sum-empty">아직 없어요</p> : list(d?.school, (r) => (r.name || r.key).replace(/초등학교/, '초'))}</div>
         </div>
       )}
     </Link>

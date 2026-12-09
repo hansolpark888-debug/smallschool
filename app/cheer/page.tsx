@@ -12,7 +12,7 @@ export const metadata = {
 const n = (v: number) => v.toLocaleString('ko-KR');
 const PERIODS: { k: Period; label: string }[] = [{ k: 'week', label: '이번 주' }, { k: 'last', label: '지난주' }, { k: 'all', label: '전체 누적' }];
 const md = (iso: string) => { const [, m, d] = iso.split('-').map(Number); return `${m}월 ${d}일`; };
-const short = (s: string) => s.replace(/등학교$/, '');
+const short = (s: string) => s.replace(/초등학교/, '초');
 
 export default async function CheerPage({ searchParams }: { searchParams: Promise<{ w?: string; sido?: string }> }) {
   const sp = await searchParams;
@@ -25,7 +25,7 @@ export default async function CheerPage({ searchParams }: { searchParams: Promis
   const regions = board?.regions || [];
   const rmax = Math.max(1, ...regions.map((r) => r.score));
   const list = (board?.schools || []).filter((s) => !sido || s.sido === sido);
-  const top = list.slice(0, 30);
+  const top = list.slice(0, 20);
   const smax = Math.max(1, ...top.map((s) => s.score));
   const inArea = sido ? [...SCHOOLS.values()].filter((s) => s.sido === sido).length : SCHOOLS.size;
 
@@ -76,7 +76,7 @@ export default async function CheerPage({ searchParams }: { searchParams: Promis
             ) : (
               <p className="cheer-empty">아직 응원받은 학교가 없어요. 첫 응원을 보내 주세요!</p>
             )}
-            {list.length > top.length ? <p className="meta">위 30곳만 보여요. 우리 학교 점수는 학교 화면 맨 아래 &lsquo;응원하기&rsquo;에서 볼 수 있어요.</p> : null}
+            {list.length > top.length ? <p className="meta">위 20곳만 보여요. 우리 학교 점수는 학교 화면 맨 아래 &lsquo;응원하기&rsquo;에서 볼 수 있어요.</p> : null}
           </section>
         </>
       )}

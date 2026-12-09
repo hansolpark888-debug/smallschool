@@ -1248,10 +1248,11 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .cheer-page .seg a[aria-current="page"] { background: var(--surface); color: var(--fg); font-weight: 700; box-shadow: 0 1px 3px rgba(15, 27, 42, .12); }
 .cheer-when { margin: 6px 0 14px; }
 .cheer-empty { background: var(--surface-2); border-radius: 14px; padding: 16px; text-align: center; color: var(--fg-2); }
-.cheer-bars .bar-row { grid-template-columns: 7.2em 1fr auto; padding: 3px 6px; margin-inline: -6px; border-radius: 8px; }
+.cheer-page .hero-stats { margin-bottom: 8px; }
+.cheer-bars .bar-row { grid-template-columns: 6.4em 1fr 6.6em; padding: 3px 6px; margin-inline: -6px; border-radius: 8px; }
 .cheer-bars .bar-l { display: flex; gap: 6px; align-items: baseline; white-space: nowrap; }
 .cheer-bars .bar-l em, .cr-rank { font-style: normal; font-weight: 700; color: var(--fg-3); font-variant-numeric: tabular-nums; min-width: 1.4em; text-align: right; }
-.cheer-bars .bar-v { font-variant-numeric: tabular-nums; font-size: .8125rem; }
+.cheer-bars .bar-v { font-variant-numeric: tabular-nums; font-size: .8125rem; text-align: right; }
 .cheer-bars .podium .bar-l { font-weight: 700; color: var(--navy, #1b3a8c); }
 .cheer-bars .podium .bar-l em, .cheer-list .podium .cr-rank { color: #c98a00; }
 .cheer-bars .bar-row.on { background: #fff6d6; }
