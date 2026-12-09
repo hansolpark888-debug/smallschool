@@ -32,7 +32,7 @@ export default function SchoolCheer({ slug, name }: { slug: string; name: string
         <p className="cheer-score">이번 주 첫 응원을 보내 주세요!</p>
       )}
       <p className="meta">게임을 한 판 하면 점수가 {short} 응원 점수로 쌓여요.</p>
-      <div className="row"><a className="btn" href="/games" onClick={remember}>게임하고 응원하기 ›</a></div>
+      <div className="row"><a className="btn" href="/games" onClick={remember}>게임하고 응원하기 ›</a><a className="btn ghost" href="/cheer">응원 점수판 보기</a></div>
     </section>
   );
 }
