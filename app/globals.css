@@ -1242,6 +1242,15 @@ a.bar-row:hover .bar i { background: #ffc933; }
   .bp-wheel { animation-duration: 2.4s; }
 }
 @media (max-width: 420px) { .topbar-in { gap: 8px; } .brand-plate { height: 32px; } }
+/* 상단바 소리 버튼 (2026-12-08, components/BgmToggle.tsx): 잔잔한 배경음악 켜기/끄기 */
+.bgm-btn { flex: none; width: 36px; height: 36px; margin-right: -4px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #8a96b3; background: transparent; transition: background .2s var(--ease), color .2s var(--ease); -webkit-tap-highlight-color: transparent; }
+.bgm-btn:hover { background: var(--surface-2); }
+.bgm-btn:focus-visible { outline: 2px solid #1b3a8c; outline-offset: 2px; }
+.bgm-btn.on { color: #1b3a8c; background: #fff4cc; }
+.bgm-btn.on .bgm-w1, .bgm-btn.on .bgm-w2 { animation: bgm-wave 2.4s ease-in-out infinite; }
+.bgm-btn.on .bgm-w2 { animation-delay: .4s; }
+@keyframes bgm-wave { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .bgm-btn.on .bgm-w1, .bgm-btn.on .bgm-w2 { animation: none; } }
 /* 맨 아래 비영리·취지 */
 .site-foot .foot-why { padding-bottom: 12px; margin-bottom: 6px; border-bottom: 1px solid var(--line); word-break: keep-all; }
 .site-foot .foot-why p { color: var(--fg-2, var(--fg-3)); font-size: .8125rem; line-height: 1.6; }
