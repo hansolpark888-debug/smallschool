@@ -122,7 +122,7 @@ export async function removeVideo(schoolId: string): Promise<Result> {
   return { ok: true };
 }
 
-/** 묻고 답하기(0011): 답변 달기·공개·숨기기·지우기 */
+/** 묻고 답하기(0012): 답변 달기·공개·숨기기·지우기 */
 export async function answerQuestion(id: string, answer: string, status: 'public' | 'hidden' | 'pending'): Promise<Result> {
   const { sb, user, role } = await getSessionUser();
   if (!sb || !user || role !== 'admin') return { ok: false, error: '관리자만 할 수 있습니다.' };

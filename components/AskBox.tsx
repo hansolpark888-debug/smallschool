@@ -1,6 +1,6 @@
 'use client';
 /* 묻고 답하기 글쓰기 (2026-12-09). 소식 화면 위. 별명+질문만 받고, 운영자가 확인·답변하면 소식 목록에 섞여 보임.
-   저장: /api/questions → site_questions(0011). 연락처·학생 정보는 적지 않게 안내하고, 전화번호·이메일이 보이면 막음. */
+   저장: /api/questions → site_questions(0012). 연락처·학생 정보는 적지 않게 안내하고, 전화번호·이메일이 보이면 막음. */
 import { useState } from 'react';
 
 const WHY: Record<string, string> = {

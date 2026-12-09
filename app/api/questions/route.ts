@@ -1,6 +1,6 @@
 import { supabaseServer } from '@/lib/supabase/server';
 
-// 묻고 답하기 질문 받기 (2026-12-09). 확인 전 상태로만 저장(supabase/migrations/0011_questions.sql submit_question).
+// 묻고 답하기 질문 받기 (2026-12-09). 확인 전 상태로만 저장(supabase/migrations/0012_questions.sql submit_question).
 // 별명·질문만 받고 IP 는 저장하지 않음(같은 접속 도배 막기용으로 메모리에만 잠깐).
 const recent = new Map<string, number>();
 const PHONE = /01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/;

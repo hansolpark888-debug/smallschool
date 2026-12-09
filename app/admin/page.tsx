@@ -106,7 +106,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       }) : <p className="meta">해당하는 제출이 없습니다.</p>}
       <section className="section" id="qna"><h2>묻고 답하기 {qOpen.length ? <span className="badge pending">답할 것 {qOpen.length}</span> : null}</h2>
         <p className="meta">방문자가 소식 화면에서 보낸 질문이에요. 공개한 질문만 소식 목록에 섞여 보이고, 답변을 달면 &lsquo;운영자 답변&rsquo;으로 함께 보여요. 개인정보가 담긴 글은 숨기거나 지워 주세요.</p>
-        {qErr ? <p className="meta">질문 표가 아직 없어요. supabase/migrations/0011_questions.sql 을 먼저 실행해 주세요.</p>
+        {qErr ? <p className="meta">질문 표가 아직 없어요. supabase/migrations/0012_questions.sql 을 먼저 실행해 주세요.</p>
           : qs.length ? <ul className="plain-list">{[...qOpen, ...qs.filter((q) => !qOpen.includes(q))].map((q) => <QuestionAdmin key={q.id} q={q} />)}</ul> : <p className="meta">아직 질문이 없어요.</p>}
       </section>
       <section className="section" id="news"><h2>학교 소식·영상</h2>

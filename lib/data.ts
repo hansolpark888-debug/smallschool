@@ -186,7 +186,7 @@ export const getNews = cache(async (limit = 120): Promise<NewsItem[]> => {
   return (data || []).map((r: any) => ({ ...r, school: r.schools ? { slug: r.schools.slug, name: BASE_BY_SLUG.get(r.schools.slug)?.name || r.schools.name, region_sido: r.schools.region_area, region_sigungu: r.schools.region_sigungu } : null })).filter((n) => n.school);
 });
 
-/** 묻고 답하기(0011): 운영자가 공개한 질문. 소식 목록에 섞음. 답변한 시각 기준으로 정렬 */
+/** 묻고 답하기(0012): 운영자가 공개한 질문. 소식 목록에 섞음. 답변한 시각 기준으로 정렬 */
 export const getQuestions = cache(async (limit = 40): Promise<NewsItem[]> => {
   const sb = await supabaseServer();
   if (!sb) return [];
