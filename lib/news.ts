@@ -9,13 +9,14 @@ export type NewsKind = 'new' | 'program' | 'profile' | 'care' | 'consult' | 'sta
 export interface NewsItem {
   id: string;
   school_id: string;
-  kind: NewsKind | 'policy' | 'intro' | 'collection';
+  kind: NewsKind | 'policy' | 'intro' | 'collection' | 'qna';
   title: string;
   summary: string;
   tags: string[];
   created_at: string;
   school?: { slug: string; name: string; region_sido: string; region_sigungu: string } | null;
   href?: string; // 정책 소식처럼 학교가 아닌 곳으로 가는 경우
+  qna?: { nickname: string; answer: string | null }; // 묻고 답하기: title = 질문, qna.answer = 운영자 답변
 }
 
 export interface PromoSchool {

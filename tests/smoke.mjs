@@ -122,6 +122,7 @@ try {
     ok(body.includes('단어 분석'), '방식 표시');
     ok(body.includes('생태환경'), '생태환경 제안');
     ok(!body.includes('010-1234-5678'), '휴대전화 노출');
+    ok((await page.locator('#apply-intro').count()) === 0, '단어 분석으로 소개 초안을 만들지 않음');
   });
   await check('교육과정 PDF 분석 (pdf.js 워커 로컬 제공)', async () => {
     const p2 = await ctx.newPage();

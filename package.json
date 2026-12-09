@@ -11,7 +11,7 @@
     "seed:sql": "node --no-warnings scripts/make-seed.mjs",
     "sync": "node scripts/sync-public-data.mjs",
     "test:e2e": "node tests/smoke.mjs",
-    "test": "node --test tests/sync.test.mjs tests/collect.test.mjs tests/import.test.mjs tests/collect-homepages.test.mjs && node --experimental-strip-types --no-warnings --test tests/news.test.mjs",
+    "test": "node --test tests/sync.test.mjs tests/collect.test.mjs tests/import.test.mjs tests/collect-homepages.test.mjs && node --experimental-strip-types --no-warnings --test tests/news.test.mjs tests/polish.test.mjs",
     "test:sql": "bash tests/sql/run.sh"
   },
   "dependencies": {
@@ -20,6 +20,7 @@
     "@supabase/supabase-js": "2.119.0",
     "mammoth": "1.12.3",
     "next": "15.5.29",
+    "pdf-lib": "^1.17.1",
     "pdfjs-dist": "6.4.299",
     "qrcode": "1.5.4",
     "react": "19.2.9",

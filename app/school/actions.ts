@@ -1,7 +1,6 @@
 'use server';
 import { revalidatePath } from 'next/cache';
 import { analyzeByKeywords } from '@/lib/curriculum/keyword';
-import { AI_MAX_CHARS, analyzeWithClaude } from '@/lib/curriculum/ai';
 import { isDemoMode } from '@/lib/config';
 import { getSessionUser } from '@/lib/supabase/server';
 import type { CurriculumAnalysis, SchoolPayload } from '@/lib/types';
@@ -9,28 +8,14 @@ import { PayloadSchema } from '@/lib/validate';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string; fieldErrors?: Record<string, string> };
 
-/** 교육과정 텍스트 분석. 로그인한 담당자만 AI 를 쓸 수 있고, 키가 없거나 데모 모드면 단어 분석. */
+/**
+ * 교육과정 분석 (2026-12-09 바뀜): 단어 세기로는 '교육 분야 후보'만 찾고, 소개 초안·프로그램 후보는 만들지 않습니다.
+ * (단어로 이어 붙인 초안이 사람이 다듬은 글보다 나빠지는 문제.) 소개글은 관리자가 PDF와 지금 글을 함께 보고 다듬습니다.
+ */
 export async function analyzeCurriculum(text: string): Promise<Result<CurriculumAnalysis>> {
-  if (!text || text.replace(/\s/g, '').length < 50) return { ok: false, error: '글자를 거의 읽지 못했습니다. 스캔한 이미지 PDF는 분석할 수 없습니다.' };
-  if (text.length > AI_MAX_CHARS) return { ok: false, error: `문서가 너무 깁니다(${text.length.toLocaleString()}자). ${AI_MAX_CHARS.toLocaleString()}자 이하가 되도록 교육과정의 학교 특색·중점 부분만 PDF로 나눠 올려 주세요.` };
-  const keyword = analyzeByKeywords(text);
-  if (isDemoMode) return { ok: true, data: { ...keyword, method_note: keyword.method_note + ' (데모 모드에서는 AI 요약을 쓰지 않습니다.)' } };
-  const { sb, user } = await getSessionUser();
-  if (!sb || !user) return { ok: false, error: '로그인 후 이용할 수 있습니다.' };
-  if (!process.env.ANTHROPIC_API_KEY) return { ok: true, data: { ...keyword, method_note: keyword.method_note + ' (AI 키가 설정되지 않아 단어 분석을 사용했습니다.)' } };
-  // 비용 보호: 한 사람당 하루 AI_DAILY_LIMIT 회(기본 10회)
-  const limit = Number(process.env.AI_DAILY_LIMIT || 10);
-  const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
-  const { count } = await sb.from('ai_usage').select('id', { count: 'exact', head: true }).eq('user_id', user.id).gte('at', since);
-  if ((count ?? 0) >= limit) return { ok: true, data: { ...keyword, method_note: keyword.method_note + ` (AI 요약은 하루 ${limit}회까지라 단어 분석을 사용했습니다.)` } };
-  await sb.from('ai_usage').insert({ user_id: user.id, chars: text.length });
-  try {
-    const ai = await analyzeWithClaude(text);
-    return { ok: true, data: ai || keyword };
-  } catch (e) {
-    console.error('curriculum AI error', e);
-    return { ok: true, data: { ...keyword, method_note: keyword.method_note + ` (AI 요약에 실패해 단어 분석으로 대신했습니다: ${(e as Error).message})` } };
-  }
+  if (!text || text.replace(/\s/g, '').length < 50) return { ok: false, error: '글자를 거의 읽지 못했습니다. 스캔한 이미지 PDF라도 그대로 제출하면 관리자가 원본을 보고 다듬어 드려요.' };
+  const k = analyzeByKeywords(text);
+  return { ok: true, data: { ...k, programs: [], intro_draft: '', slogan_candidates: [], care: null, transport: null, method_note: '단어 분석으로 교육 분야 후보만 찾았습니다.' } };
 }
 
 /** 학교 등록·고치기 제출 → school_submissions (관리자 승인 전에는 공개되지 않음) */

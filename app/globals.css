@@ -211,6 +211,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 .badge.verified { background: var(--accent-soft); color: var(--accent); }
 .badge.pending { background: var(--surface-2); color: var(--muted); }
 .badge.danger { background: var(--surface-2); color: var(--danger); }
+.badge.new { background: var(--info-soft); color: var(--info); }
+.polish-helper { margin: 12px 0; padding: 12px; border: 1px solid var(--line, #e5e5e5); border-radius: 12px; background: var(--surface-2); }
+.polish-helper summary { cursor: pointer; }
+.polish-helper ol { padding-left: 1.2em; }
+.pick-fields { margin: 8px 0; }
 .fav-btn { border: 0; background: transparent; cursor: pointer; padding: 6px; border-radius: 50%; color: var(--muted); min-width: 40px; min-height: 40px; transition: background .2s; }
 .fav-btn:hover { background: var(--surface-2); }
 .fav-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; display: block; margin: auto; }
@@ -1237,6 +1242,15 @@ a.bar-row:hover .bar i { background: #ffc933; }
   .bp-wheel { animation-duration: 2.4s; }
 }
 @media (max-width: 420px) { .topbar-in { gap: 8px; } .brand-plate { height: 32px; } }
+/* 상단바 소리 버튼 (2026-12-08, components/BgmToggle.tsx): 잔잔한 배경음악 켜기/끄기 */
+.bgm-btn { flex: none; width: 36px; height: 36px; margin-right: -4px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #8a96b3; background: transparent; transition: background .2s var(--ease), color .2s var(--ease); -webkit-tap-highlight-color: transparent; }
+.bgm-btn:hover { background: var(--surface-2); }
+.bgm-btn:focus-visible { outline: 2px solid #1b3a8c; outline-offset: 2px; }
+.bgm-btn.on { color: #1b3a8c; background: #fff4cc; }
+.bgm-btn.on .bgm-w1, .bgm-btn.on .bgm-w2 { animation: bgm-wave 2.4s ease-in-out infinite; }
+.bgm-btn.on .bgm-w2 { animation-delay: .4s; }
+@keyframes bgm-wave { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .bgm-btn.on .bgm-w1, .bgm-btn.on .bgm-w2 { animation: none; } }
 /* 맨 아래 비영리·취지 */
 .site-foot .foot-why { padding-bottom: 12px; margin-bottom: 6px; border-bottom: 1px solid var(--line); word-break: keep-all; }
 .site-foot .foot-why p { color: var(--fg-2, var(--fg-3)); font-size: .8125rem; line-height: 1.6; }
@@ -1291,3 +1305,28 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .cheer-sum-cols li span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cheer-sum-cols li small { color: var(--fg-2); font-variant-numeric: tabular-nums; font-size: .75rem; }
 .cheer-sum-empty { margin: 0; font-size: .875rem; color: var(--fg-2); }
+
+/* 묻고 답하기 (2026-12-09): 소식 위 글쓰기(AskBox) + 소식 목록 속 질문·답변 카드 */
+.ask-open { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; font: inherit; color: inherit; background: #fff8de; border: 1px solid #f3dc8c; border-radius: 16px; padding: 12px 14px; margin: 12px 0 14px; cursor: pointer; }
+.ask-open > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.ask-open b { color: var(--navy, #1b3a8c); font-size: 1rem; }
+.ask-open small { color: var(--fg-2); font-size: .8125rem; }
+.ask-open > span:last-child { font-size: 1.3rem; color: var(--navy, #1b3a8c); }
+.ask-ic { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #ffc933; color: #1b3a8c; font-weight: 800; font-size: 1.15rem; display: grid; place-items: center; }
+.ask-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 12px 0 14px; display: flex; flex-direction: column; gap: 10px; }
+.ask-box .field > span { font-size: .78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.ask-h { margin: 0; color: var(--navy, #1b3a8c); }
+.ask-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ask-err { margin: 0; color: var(--danger, #c0392b); font-size: .875rem; }
+.ask-done { background: #f1f8ee; border-color: #cfe6c4; }
+.ask-done p { margin: 0; }
+.news-qna { gap: 10px; }
+.qna-q, .qna-a { display: flex; gap: 10px; align-items: flex-start; }
+.qna-a { background: #f3f6fd; border-radius: 12px; padding: 10px 12px; }
+.qna-mark { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .875rem; background: #ffc933; color: #1b3a8c; }
+.qna-a .qna-mark { background: #1b3a8c; color: #fff; }
+.qna-who { margin: 0 0 2px; font-size: .75rem; color: var(--fg-3); }
+.qna-who b { color: var(--navy, #1b3a8c); }
+.qna-text { margin: 0; white-space: pre-line; line-height: 1.6; }
+.qna-q .qna-text { font-weight: 600; }
+.qna-wait { margin: 0; }

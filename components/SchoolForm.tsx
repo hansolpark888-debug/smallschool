@@ -4,7 +4,9 @@ import { partLabel } from '@/lib/regions';
 import { useRouter } from 'next/navigation';
 import { useRef, useState, useTransition } from 'react';
 import { analyzeCurriculum, demoHomepageDraft, submitSchool } from '@/app/school/actions';
-import { extractText } from '@/lib/curriculum/extract';
+import { extractDoc, makeExcerpt, pickPages } from '@/lib/curriculum/extract';
+import { stripPersonalLines } from '@/lib/curriculum/keyword';
+import { supabaseBrowser } from '@/lib/supabase/client';
 import type { AutoDraft, CurriculumAnalysis, Program, SchoolPayload } from '@/lib/types';
 import { fmtDate } from '@/lib/format';
 import { toast } from './Toast';
@@ -54,21 +56,40 @@ export default function SchoolForm(props: Props) {
   const set = (x: Partial<SchoolPayload>) => setD((p) => ({ ...p, ...x }));
   const numOrNull = (v: string) => (v.trim() === '' ? null : Math.max(0, parseInt(v, 10) || 0));
 
+  /** 발췌본 PDF를 비공개 보관함에 남김(관리자만 열람). 보관함이 없거나 실패해도 분석은 계속. */
+  async function saveExcerpt(blob: Blob): Promise<string | null> {
+    try {
+      const sb = supabaseBrowser();
+      if (!sb || blob.size > 50 * 1024 * 1024) return null;
+      const { data } = await sb.auth.getUser();
+      if (!data.user) return null;
+      const path = `${data.user.id}/${Date.now()}-excerpt.pdf`;
+      const { error } = await sb.storage.from('curriculum').upload(path, blob, { contentType: 'application/pdf', upsert: false });
+      return error ? null : path;
+    } catch { return null; }
+  }
+
   async function analyze() {
     // 화면이 다 준비되기 전에 고른 파일도 놓치지 않도록 입력칸에서 직접 다시 읽음
     const file = fileState || fileInput.current?.files?.[0] || null;
     if (!file) { setStatus('먼저 파일을 골라 주세요.'); return; }
-    if (file.size > 50 * 1024 * 1024) { setStatus('50MB 이하 파일만 분석할 수 있습니다.'); return; }
+    if (file.size > 100 * 1024 * 1024) { setStatus('100MB 이하 파일만 올릴 수 있습니다.'); return; }
     setBusy(true); setStatus('파일에서 글자를 읽는 중입니다…');
     try {
-      const text = await extractText(file);
-      setStatus(`글자 ${text.length.toLocaleString()}자를 읽었습니다. 분석 중입니다… (AI 요약은 1분쯤 걸릴 수 있습니다)`);
-      const r = await analyzeCurriculum(text);
+      const doc = await extractDoc(file);
+      const isPdf = file.name.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf';
+      const sel = doc.pages.length > 3 ? pickPages(doc.pages) : { text: doc.text, picked: doc.pages.map((_, i) => i + 1) };
+      let path: string | null = null;
+      if (isPdf && props.canSubmit) {
+        setStatus(`${doc.pages.length}쪽 중 소개에 쓸 만한 ${sel.picked.length}쪽으로 발췌본을 만드는 중입니다…`);
+        try { path = await saveExcerpt(await makeExcerpt(file, sel.picked)); } catch { path = null; }
+      }
+      const r = await analyzeCurriculum(doc.text);
       if (!r.ok) { setStatus(r.error); return; }
       setAnalysis(r.data); setSrcs(null);
       setPicked(r.data.tags.filter((t) => t.suggested).map((t) => t.tag));
-      set({ curriculum_meta: { filename: file.name, analyzed_at: new Date().toISOString(), method: r.data.method } });
-      setStatus(`${file.name} 분석 완료 · ${r.data.method === 'ai' ? 'AI 요약' : '단어 분석'}`);
+      set({ curriculum_meta: { filename: file.name, analyzed_at: new Date().toISOString(), method: r.data.method, path, pages: sel.picked.length ? `${sel.picked.join(',')} / ${doc.pages.length}` : null, text: stripPersonalLines(sel.text).slice(0, 60_000) } });
+      setStatus(`${file.name} 분석 완료${path ? ` · ${doc.pages.length}쪽 중 ${sel.picked.length}쪽 발췌본을 관리자에게 전달하도록 보관했어요` : ''}`);
     } catch (e) {
       setStatus((e as Error).message || '분석하지 못했습니다.');
     } finally { setBusy(false); }
@@ -129,7 +150,7 @@ export default function SchoolForm(props: Props) {
           </div>
         ) : null}
         <h3>교육과정 파일 올리기</h3>
-        <p className="meta">학교 교육과정 문서(PDF·DOCX·TXT)를 올리면 교육 분야, 근거 문장, 대표 프로그램 후보, 소개 초안을 제안합니다. 파일은 브라우저에서 글자만 뽑고 원본은 저장하지 않습니다. AI 요약을 쓰면 뽑은 글자(휴대전화·이메일이 든 줄 제외)가 Anthropic Claude API로 전송됩니다. 한글(HWP)은 PDF로 저장해 올려 주세요.</p>
+        <p className="meta">학교 교육과정 문서(PDF·DOCX·TXT)를 올리면 교육 분야 후보를 보여 드려요. PDF는 특색교육·학년별 활동·방과후·돌봄·연간 행사 일정이 나오는 쪽만 골라 발췌본을 만들고, 관리자만 볼 수 있는 비공개 보관함에 남겨요(원본 전체는 저장하지 않아요). 제출하시면 관리자가 발췌본과 지금 소개글을 함께 읽고 다듬어 드려요. 한글(HWP)은 PDF로 저장해 올려 주세요.</p>
         <div className="row"><input type="file" id="r-file" ref={fileInput} accept=".pdf,.docx,.txt,application/pdf,text/plain" onChange={(e) => setFile(e.target.files?.[0] || null)} /><button type="button" className="btn secondary small" id="r-analyze" onClick={analyze} disabled={busy}>{busy ? '분석 중…' : '분석하기'}</button></div>
         <p className="meta" id="r-file-status" aria-live="polite">{status}</p>
         {analysis ? (
@@ -144,15 +165,7 @@ export default function SchoolForm(props: Props) {
                   {t.evidence.length ? <ul className="evidence">{t.evidence.map((ev, i) => <li key={i}>{ev}</li>)}</ul> : null}</li>))}</ul>
               <button type="button" className="btn secondary small" id="apply-tags" onClick={() => { set({ tags: Array.from(new Set([...d.tags, ...picked])) }); toast(`분야 ${picked.length}개를 양식에 반영했습니다.`); }}>고른 분야를 양식에 반영</button>
             </> : <p className="meta">찾은 교육 분야가 없습니다.</p>}
-            <h3>대표 프로그램 후보</h3>
-            {analysis.programs.length ? <ul className="hl">{analysis.programs.map((p, i) => (
-              <li key={i}><b>{p.title}</b><p className="meta">{p.desc}</p>{p.evidence && p.evidence !== p.desc ? <p className="meta">근거: {p.evidence}</p> : null}
-                <button type="button" className="btn ghost small" data-add-hl={i} onClick={() => addProgram(p)}>프로그램에 추가</button></li>))}</ul>
-              : <p className="meta">대표 프로그램 후보를 찾지 못했습니다.</p>}
-            {analysis.slogan_candidates.length ? <><h3>한 줄 소개 후보</h3><div className="chips">{analysis.slogan_candidates.map((s) => <button type="button" className="chip" key={s} onClick={() => { set({ slogan: s }); toast('한 줄 소개에 넣었습니다.'); }}>{s}</button>)}</div></> : null}
-            <h3>소개 초안</h3>
-            {analysis.intro_draft ? <><p className="draft">{analysis.intro_draft}</p><button type="button" className="btn secondary small" id="apply-intro" onClick={() => { set({ intro: d.intro.trim() ? d.intro.trim() + '\n\n' + analysis.intro_draft : analysis.intro_draft }); toast('소개란에 초안을 넣었습니다. 학교 상황에 맞게 고쳐 주세요.'); }}>소개란에 넣기</button></> : <p className="meta">초안을 만들 만큼 내용이 많지 않았습니다.</p>}
-            {(analysis.care || analysis.transport) ? <button type="button" className="btn ghost small" onClick={() => { set({ care: d.care || analysis.care || '', transport: d.transport || analysis.transport || '' }); toast('돌봄·통학 칸이 비어 있던 곳에 채웠습니다.'); }}>돌봄·통학 내용 채우기</button> : null}
+            <p className="meta">단어 분석은 교육 분야 후보를 찾는 데만 써요. 소개글과 대표 프로그램은 지금 쓰신 그대로 두고, 제출하시면 관리자가 교육과정 발췌본과 지금 글을 함께 읽고 다듬어 드려요.</p>
           </div>) : null}
       </section>
 
