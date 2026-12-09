@@ -149,3 +149,24 @@ export async function removeVideo(schoolId: string): Promise<Result> {
   revalidatePath('/admin'); revalidatePath('/news'); revalidatePath('/schools', 'layout');
   return { ok: true };
 }
+
+/** 묻고 답하기(0012): 답변 달기·공개·숨기기·지우기 */
+export async function answerQuestion(id: string, answer: string, status: 'public' | 'hidden' | 'pending'): Promise<Result> {
+  const { sb, user, role } = await getSessionUser();
+  if (!sb || !user || role !== 'admin') return { ok: false, error: '관리자만 할 수 있습니다.' };
+  const a = answer.trim().slice(0, 2000);
+  const { error } = await sb.from('site_questions').update({ answer: a || null, answered_at: a ? new Date().toISOString() : null, status }).eq('id', id);
+  if (error) return { ok: false, error: error.message };
+  await sb.from('audit_logs').insert({ actor_id: user.id, action: 'question_' + status, target_table: 'site_questions', target_id: id });
+  revalidatePath('/admin'); revalidatePath('/news');
+  return { ok: true };
+}
+export async function deleteQuestion(id: string): Promise<Result> {
+  const { sb, user, role } = await getSessionUser();
+  if (!sb || !user || role !== 'admin') return { ok: false, error: '관리자만 할 수 있습니다.' };
+  const { error } = await sb.from('site_questions').delete().eq('id', id);
+  if (error) return { ok: false, error: error.message };
+  await sb.from('audit_logs').insert({ actor_id: user.id, action: 'question_delete', target_table: 'site_questions', target_id: id });
+  revalidatePath('/admin'); revalidatePath('/news');
+  return { ok: true };
+}

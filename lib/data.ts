@@ -186,6 +186,15 @@ export const getNews = cache(async (limit = 120): Promise<NewsItem[]> => {
   return (data || []).map((r: any) => ({ ...r, school: r.schools ? { slug: r.schools.slug, name: BASE_BY_SLUG.get(r.schools.slug)?.name || r.schools.name, region_sido: r.schools.region_area, region_sigungu: r.schools.region_sigungu } : null })).filter((n) => n.school);
 });
 
+/** 묻고 답하기(0012): 운영자가 공개한 질문. 소식 목록에 섞음. 답변한 시각 기준으로 정렬 */
+export const getQuestions = cache(async (limit = 40): Promise<NewsItem[]> => {
+  const sb = await supabaseServer();
+  if (!sb) return [];
+  const { data, error } = await sb.from('site_questions').select('id, nickname, body, answer, answered_at, created_at').eq('status', 'public').order('created_at', { ascending: false }).limit(limit);
+  if (error) { if (!/site_questions/.test(error.message)) console.error('[ieum] 질문 DB 오류:', error.message); return []; }
+  return (data || []).map((r: any) => ({ id: 'qna-' + r.id, school_id: '', kind: 'qna' as const, title: r.body, summary: '', tags: [], created_at: r.answered_at || r.created_at, school: null, qna: { nickname: r.nickname, answer: r.answer } }));
+});
+
 /** 선한 광고 후보: 광고 기간이 남은 학교. 기간 계산은 조회할 때 날짜 비교로만(예약 작업 없음) */
 export const getPromos = cache(async (): Promise<PromoSchool[]> => {
   const sb = await supabaseServer();

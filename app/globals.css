@@ -1305,3 +1305,28 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .cheer-sum-cols li span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cheer-sum-cols li small { color: var(--fg-2); font-variant-numeric: tabular-nums; font-size: .75rem; }
 .cheer-sum-empty { margin: 0; font-size: .875rem; color: var(--fg-2); }
+
+/* 묻고 답하기 (2026-12-09): 소식 위 글쓰기(AskBox) + 소식 목록 속 질문·답변 카드 */
+.ask-open { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; font: inherit; color: inherit; background: #fff8de; border: 1px solid #f3dc8c; border-radius: 16px; padding: 12px 14px; margin: 12px 0 14px; cursor: pointer; }
+.ask-open > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.ask-open b { color: var(--navy, #1b3a8c); font-size: 1rem; }
+.ask-open small { color: var(--fg-2); font-size: .8125rem; }
+.ask-open > span:last-child { font-size: 1.3rem; color: var(--navy, #1b3a8c); }
+.ask-ic { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #ffc933; color: #1b3a8c; font-weight: 800; font-size: 1.15rem; display: grid; place-items: center; }
+.ask-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 12px 0 14px; display: flex; flex-direction: column; gap: 10px; }
+.ask-box .field > span { font-size: .78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.ask-h { margin: 0; color: var(--navy, #1b3a8c); }
+.ask-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ask-err { margin: 0; color: var(--danger, #c0392b); font-size: .875rem; }
+.ask-done { background: #f1f8ee; border-color: #cfe6c4; }
+.ask-done p { margin: 0; }
+.news-qna { gap: 10px; }
+.qna-q, .qna-a { display: flex; gap: 10px; align-items: flex-start; }
+.qna-a { background: #f3f6fd; border-radius: 12px; padding: 10px 12px; }
+.qna-mark { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .875rem; background: #ffc933; color: #1b3a8c; }
+.qna-a .qna-mark { background: #1b3a8c; color: #fff; }
+.qna-who { margin: 0 0 2px; font-size: .75rem; color: var(--fg-3); }
+.qna-who b { color: var(--navy, #1b3a8c); }
+.qna-text { margin: 0; white-space: pre-line; line-height: 1.6; }
+.qna-q .qna-text { font-weight: 600; }
+.qna-wait { margin: 0; }

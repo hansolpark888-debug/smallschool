@@ -8,7 +8,7 @@ import GoodAd from './GoodAd';
 import GamePromo from './GamePromo';
 
 type Filter = 'all' | 'area' | 'fav' | 'video';
-const KIND_LABEL: Record<string, string> = { new: '새 학교', program: '특색교육 갱신', profile: '학교 소개 갱신', care: '돌봄·통학 갱신', consult: '입학·전학 안내', stats: '학생 현황 갱신', video: '새 학교영상', policy: '지원정책', intro: '오늘의 작은학교', collection: '모아보기' };
+const KIND_LABEL: Record<string, string> = { new: '새 학교', program: '특색교육 갱신', profile: '학교 소개 갱신', care: '돌봄·통학 갱신', consult: '입학·전학 안내', stats: '학생 현황 갱신', video: '새 학교영상', policy: '지원정책', intro: '오늘의 작은학교', collection: '모아보기', qna: '묻고 답하기' };
 const PAGE = 10;
 
 function when(iso: string) {
@@ -18,6 +18,15 @@ function when(iso: string) {
 }
 
 export function NewsCard({ n }: { n: NewsItem }) {
+  if (n.qna) return (
+    <article className="news-card news-qna">
+      <p className="news-meta"><span className="news-kind">묻고 답하기</span> · <time dateTime={n.created_at} suppressHydrationWarning>{when(n.created_at)}</time></p>
+      <div className="qna-q"><span className="qna-mark">Q</span><div><p className="qna-who">{n.qna.nickname}</p><p className="qna-text">{n.title}</p></div></div>
+      {n.qna.answer ? (
+        <div className="qna-a"><span className="qna-mark">A</span><div><p className="qna-who"><b>운영자</b> 답변</p><p className="qna-text">{n.qna.answer}</p></div></div>
+      ) : <p className="meta qna-wait">운영자가 답변을 준비하고 있어요.</p>}
+    </article>
+  );
   const href = n.href || (n.school ? `/schools/${n.school.slug}?utm_source=ieum&utm_medium=feed` : '/');
   return (
     <article className={`news-card news-${n.kind}`}>

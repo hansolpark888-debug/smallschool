@@ -3,7 +3,7 @@ import Link from 'next/link';
 export const metadata = { title: '개인정보 처리방침', alternates: { canonical: '/privacy' } };
 
 // 처리방침을 바꾸면 아래 날짜와 '바뀐 내용'을 함께 고칩니다.
-const EFFECTIVE = '2026년 12월 7일';
+const EFFECTIVE = '2026년 12월 16일';
 const CONTACT = 'azage@naver.com';
 
 export default function Privacy() {
@@ -18,6 +18,7 @@ export default function Privacy() {
           <thead><tr><th>누가</th><th>항목</th><th>목적</th><th>보관 기간</th></tr></thead>
           <tbody>
             <tr><td>학교 담당자 (로그인)</td><td>이메일 주소(필수), 로그인 기록(접속 시각·IP 주소), 작성자 직위(필수)</td><td>본인 확인, 학교 정보 등록·고치기 요청과 검토 결과 안내</td><td>탈퇴 요청 시까지. 탈퇴하면 계정과 제출 기록을 함께 지웁니다(승인되어 공개된 학교 정보는 남습니다).</td></tr>
+            <tr><td>묻고 답하기에 질문한 분</td><td>별명, 질문 내용, 작성 시각</td><td>운영자 답변과 함께 소식 화면에 공개</td><td>지우기를 요청하거나 운영자가 지울 때까지</td></tr>
             <tr><td>모든 방문자</td><td>접속 기록(IP 주소, 브라우저 종류, 방문 시각)</td><td>서비스 제공, 장애·악용 대응</td><td>각 업체가 정한 짧은 기간 뒤 자동 삭제</td></tr>
           </tbody>
         </table>
@@ -98,6 +99,7 @@ export default function Privacy() {
 
       <h2>12. 시행일과 변경</h2>
       <p>이 처리방침은 {EFFECTIVE}부터 적용합니다. 내용을 바꾸면 적용 7일 전에 이 페이지에 알립니다.</p>
+      <p><b>바뀐 내용 (2026년 12월 16일):</b> 소식 화면에 &lsquo;묻고 답하기&rsquo;를 새로 열어, 질문하는 분의 별명·질문 내용·작성 시각을 받습니다(로그인·이메일·연락처는 받지 않음). 질문은 운영자가 확인한 뒤 답변과 함께 공개되며, 지우기를 원하면 위 메일로 알려 주세요.</p>
       <p><b>바뀐 내용 (2026년 12월 7일):</b> 학교 화면의 &lsquo;응원 한마디&rsquo; 기능을 없애, 별명·글 내용·작성 시각을 더 이상 받지 않습니다. 모으는 정보가 줄어드는 변경이라 바로 적용합니다. 이미 남겨진 글은 화면에 보이지 않으며, 지우기를 원하면 위 메일로 알려 주세요.</p>
       <p className="meta"><Link href="/about">이 서비스에 대해</Link></p>
     </div>
