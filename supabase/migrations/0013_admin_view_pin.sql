@@ -30,7 +30,7 @@ begin
   if pin ~ '^(.)\1{5}$' or pin in ('123456', '654321', '012345', '543210') then raise exception '너무 쉬운 숫자예요. 다른 6자리로 정해 주세요'; end if;
   insert into admin_view_pin (id, pin_hash) values (1, extensions.crypt(pin, extensions.gen_salt('bf', 10)))
   on conflict (id) do update set pin_hash = excluded.pin_hash, fails = 0, fails_total = 0, locked_until = null, updated_at = now();
-  delete from admin_view_sessions;
+  update admin_view_sessions set expires_at = now() where expires_at > now();
   insert into audit_logs (actor_id, action, target_table, target_id) values (auth.uid(), 'set_view_pin', 'admin_view_pin', '1');
 end $$;
 
@@ -63,7 +63,6 @@ begin
     return jsonb_build_object('ok', false, 'reason', 'wrong', 'left', 5 - (r.fails + 1));
   end if;
   update admin_view_pin set fails = 0, fails_total = 0, locked_until = null where id = 1;
-  delete from admin_view_sessions where expires_at < now();
   tok := encode(extensions.gen_random_bytes(32), 'hex');
   insert into admin_view_sessions (token_hash, expires_at) values (encode(extensions.digest(tok, 'sha256'), 'hex'), now() + interval '12 hours');
   return jsonb_build_object('ok', true, 'token', tok);
@@ -71,7 +70,7 @@ end $$;
 
 create or replace function admin_view_close(token text) returns void
 language sql security definer set search_path = public, extensions as $$
-  delete from admin_view_sessions where token_hash = encode(extensions.digest(token, 'sha256'), 'hex');
+  update admin_view_sessions set expires_at = now() where token_hash = encode(extensions.digest(token, 'sha256'), 'hex') and expires_at > now();
 $$;
 
 -- 보기 전용 자료 한 번에. 관리자 화면과 같은 모양(제출·대상 학교·소식·질문·방문·기록). 교육과정 발췌 글자·PDF 위치는 뺌.
@@ -109,8 +108,8 @@ begin
   );
 end $$;
 
-revoke all on function admin_set_view_pin(text) from public;
-revoke all on function admin_view_pin_status() from public;
+revoke all on function admin_set_view_pin(text) from public, anon;
+revoke all on function admin_view_pin_status() from public, anon;
 revoke all on function admin_pin_open(text) from public;
 revoke all on function admin_view_close(text) from public;
 revoke all on function admin_view_snapshot(text, text) from public;
