@@ -170,3 +170,13 @@ export async function deleteQuestion(id: string): Promise<Result> {
   revalidatePath('/admin'); revalidatePath('/news');
   return { ok: true };
 }
+
+/** 보기 전용 숫자 PIN 정하기(관리자만). 실제 확인·저장은 DB 함수 admin_set_view_pin 이 합니다. */
+export async function setViewPin(pin: string): Promise<Result> {
+  const { sb, user, role } = await getSessionUser();
+  if (!sb || !user || role !== 'admin') return { ok: false, error: '관리자만 PIN 을 정할 수 있습니다.' };
+  if (!/^[0-9]{6}$/.test(pin)) return { ok: false, error: 'PIN 은 숫자 6자리로 정해 주세요.' };
+  const { error } = await sb.rpc('admin_set_view_pin', { pin });
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
