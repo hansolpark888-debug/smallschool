@@ -116,7 +116,7 @@ export interface SchoolPayload {
   submitter_role: string;
   youtube_url?: string;   // 학교 대표 홍보영상(유튜브 주소만, 파일 업로드 없음)
   youtube_title?: string;
-  curriculum_meta?: { filename: string; analyzed_at: string; method: 'ai' | 'keyword' } | null;
+  curriculum_meta?: { filename: string; analyzed_at: string; method: 'ai' | 'keyword'; path?: string | null } | null; // path: 비공개 보관함(curriculum)의 PDF 위치
 }
 
 export interface Submission {
@@ -137,6 +137,7 @@ export interface CurriculumAnalysis {
   tags: { tag: string; evidence: string[]; score?: number; suggested: boolean }[];
   programs: { title: string; desc: string; evidence?: string }[];
   intro_draft: string;
+  intro_changes?: string[]; // AI 다듬기: 기존 글에서 무엇을 바꿨는지(근거 쪽수)
   slogan_candidates: string[];
   care: string | null;
   transport: string | null;

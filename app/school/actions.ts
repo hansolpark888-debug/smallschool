@@ -1,7 +1,7 @@
 'use server';
 import { revalidatePath } from 'next/cache';
 import { analyzeByKeywords } from '@/lib/curriculum/keyword';
-import { AI_MAX_CHARS, analyzeWithClaude } from '@/lib/curriculum/ai';
+import { AI_MAX_CHARS, PDF_MAX_BYTES, polishWithClaude, type PolishBase } from '@/lib/curriculum/ai';
 import { isDemoMode } from '@/lib/config';
 import { getSessionUser } from '@/lib/supabase/server';
 import type { CurriculumAnalysis, SchoolPayload } from '@/lib/types';
@@ -9,27 +9,67 @@ import { PayloadSchema } from '@/lib/validate';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string; fieldErrors?: Record<string, string> };
 
-/** 교육과정 텍스트 분석. 로그인한 담당자만 AI 를 쓸 수 있고, 키가 없거나 데모 모드면 단어 분석. */
-export async function analyzeCurriculum(text: string): Promise<Result<CurriculumAnalysis>> {
-  if (!text || text.replace(/\s/g, '').length < 50) return { ok: false, error: '글자를 거의 읽지 못했습니다. 스캔한 이미지 PDF는 분석할 수 없습니다.' };
-  if (text.length > AI_MAX_CHARS) return { ok: false, error: `문서가 너무 깁니다(${text.length.toLocaleString()}자). ${AI_MAX_CHARS.toLocaleString()}자 이하가 되도록 교육과정의 학교 특색·중점 부분만 PDF로 나눠 올려 주세요.` };
-  const keyword = analyzeByKeywords(text);
-  if (isDemoMode) return { ok: true, data: { ...keyword, method_note: keyword.method_note + ' (데모 모드에서는 AI 요약을 쓰지 않습니다.)' } };
-  const { sb, user } = await getSessionUser();
+/** 한국 시간 오늘 0시 (하루 1번 제한 기준) */
+function kstTodayStart(): string {
+  const now = new Date(Date.now() + 9 * 3600_000);
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - 9 * 3600_000).toISOString();
+}
+
+/**
+ * 교육과정으로 소개글 다듬기 (2026-12-09 새 방식).
+ * - PDF는 브라우저가 비공개 보관함(curriculum)에 먼저 올리고 path 만 넘김. 너무 크면 뽑은 글자(text)를 넘김.
+ * - AI가 PDF와 '지금 양식에 있는 글(사이트 공개 글 + 학교가 고친 값)'을 한 번에 읽어 다듬은 글을 돌려줌.
+ * - 학교당 하루 1번(한국 시간). 같은 날 다시 누르면 아까 만든 결과를 다시 보여 줌(돈 안 듦).
+ * - AI 키가 없거나 데모 모드면 단어 분석으로 '교육 분야 후보'만 보여 줌(소개 초안은 만들지 않음).
+ */
+export async function polishCurriculum(input: { path?: string | null; text?: string | null; filename: string; targetSchoolId?: string | null; base: PolishBase }): Promise<Result<CurriculumAnalysis>> {
+  const text = input.text || '';
+  if (!input.path && text.replace(/\s/g, '').length < 50) return { ok: false, error: '글자를 거의 읽지 못했습니다. 스캔한 이미지 PDF라면 20MB 이하로 줄여 올려 주세요.' };
+  if (text.length > AI_MAX_CHARS) return { ok: false, error: `문서가 너무 깁니다(${text.length.toLocaleString()}자). 교육과정의 학교 특색·중점 부분만 PDF로 나눠 올려 주세요.` };
+  const keywordOnly = (note: string): Result<CurriculumAnalysis> => {
+    if (!text) return { ok: false, error: note };
+    const k = analyzeByKeywords(text);
+    return { ok: true, data: { ...k, programs: [], intro_draft: '', slogan_candidates: [], care: null, transport: null, method_note: `단어 분석으로 교육 분야 후보만 찾았습니다. ${note}` } };
+  };
+  if (isDemoMode) return keywordOnly('(데모 모드에서는 AI 다듬기를 쓰지 않습니다.)');
+  const { sb, user, role } = await getSessionUser();
   if (!sb || !user) return { ok: false, error: '로그인 후 이용할 수 있습니다.' };
-  if (!process.env.ANTHROPIC_API_KEY) return { ok: true, data: { ...keyword, method_note: keyword.method_note + ' (AI 키가 설정되지 않아 단어 분석을 사용했습니다.)' } };
-  // 비용 보호: 한 사람당 하루 AI_DAILY_LIMIT 회(기본 10회)
-  const limit = Number(process.env.AI_DAILY_LIMIT || 10);
-  const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
-  const { count } = await sb.from('ai_usage').select('id', { count: 'exact', head: true }).eq('user_id', user.id).gte('at', since);
-  if ((count ?? 0) >= limit) return { ok: true, data: { ...keyword, method_note: keyword.method_note + ` (AI 요약은 하루 ${limit}회까지라 단어 분석을 사용했습니다.)` } };
-  await sb.from('ai_usage').insert({ user_id: user.id, chars: text.length });
+  if (!process.env.ANTHROPIC_API_KEY) return keywordOnly('(AI 키가 아직 설정되지 않았습니다.)');
+
+  const schoolKey = input.targetSchoolId ? `school:${input.targetSchoolId}` : `new:${user.id}`;
+  if (role !== 'admin') {
+    // 같은 날 내가 만든 결과가 있으면 그대로 다시 보여 줌
+    const { data: mine } = await sb.from('ai_usage').select('result').eq('user_id', user.id).eq('school_key', schoolKey)
+      .gte('at', kstTodayStart()).not('result', 'is', null).order('at', { ascending: false }).limit(1);
+    if (mine?.[0]?.result) {
+      const r = mine[0].result as CurriculumAnalysis;
+      return { ok: true, data: { ...r, method_note: '오늘 이미 AI 다듬기를 써서, 아까 만든 결과를 다시 불러왔습니다. 내일 다시 쓸 수 있어요. ' + r.method_note } };
+    }
+    const { data: used, error: usedErr } = await sb.rpc('ai_school_used_today', { key: schoolKey });
+    if (usedErr) return keywordOnly('(AI 사용 기록 표가 준비되지 않았습니다: 0011 SQL 실행 필요)');
+    if (used) return { ok: false, error: '이 학교는 오늘 이미 AI 다듬기를 썼어요. 내일(한국 시간 자정 이후) 다시 쓸 수 있어요.' };
+  }
+
+  let pdfBase64: string | undefined;
+  if (input.path) {
+    if (!input.path.startsWith(user.id + '/')) return { ok: false, error: '올린 파일을 찾을 수 없습니다.' };
+    const { data: blob, error } = await sb.storage.from('curriculum').download(input.path);
+    if (error || !blob) return { ok: false, error: '올린 PDF를 읽지 못했습니다: ' + (error?.message || '파일 없음') };
+    if (blob.size > PDF_MAX_BYTES) return { ok: false, error: 'PDF가 20MB보다 큽니다.' };
+    pdfBase64 = Buffer.from(await blob.arrayBuffer()).toString('base64');
+  }
+
+  const { data: row, error: insErr } = await sb.from('ai_usage').insert({ user_id: user.id, chars: text.length, school_key: schoolKey }).select('id').single();
+  if (insErr) return keywordOnly('(AI 사용 기록을 남기지 못했습니다: ' + insErr.message + ')');
   try {
-    const ai = await analyzeWithClaude(text);
-    return { ok: true, data: ai || keyword };
+    const ai = await polishWithClaude({ base: input.base, pdfBase64, text: pdfBase64 ? undefined : text });
+    if (!ai) throw new Error('AI 키가 없습니다.');
+    await sb.from('ai_usage').update({ result: ai }).eq('id', row.id);
+    return { ok: true, data: ai };
   } catch (e) {
     console.error('curriculum AI error', e);
-    return { ok: true, data: { ...keyword, method_note: keyword.method_note + ` (AI 요약에 실패해 단어 분석으로 대신했습니다: ${(e as Error).message})` } };
+    await sb.from('ai_usage').delete().eq('id', row.id); // 실패한 시도는 하루 1번에 세지 않음
+    return keywordOnly(`(AI 다듬기에 실패했습니다: ${(e as Error).message} 잠시 뒤 다시 눌러 주세요.)`);
   }
 }
 
