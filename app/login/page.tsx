@@ -20,7 +20,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <>
       <h1>{forAdmin ? '관리자 로그인' : '학교 담당자 로그인'}</h1>
-      {forAdmin ? <p className="meta">로그인하면 바로 관리자 화면(학교 정보 승인·소식 관리)으로 넘어가요.</p> : null}
+      {forAdmin ? <p className="meta">로그인하면 바로 관리자 화면(학교 정보 승인·소식 관리)으로 넘어가요. 확인만 하려면 <Link href="/admin/pin">숫자 PIN 으로 보기</Link>.</p> : null}
       {sp.error === 'link' ? (
         <div className="notice warn">
           <p><b>예전 방식의 링크라 로그인이 안 됐어요.</b> 아래에서 로그인 메일을 새로 받아 가장 최근 메일의 링크를 눌러 주세요. 이제는 휴대폰 메일 앱에서 눌러도 돼요.</p>

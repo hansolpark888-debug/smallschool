@@ -1330,3 +1330,14 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .qna-text { margin: 0; white-space: pre-line; line-height: 1.6; }
 .qna-q .qna-text { font-weight: 600; }
 .qna-wait { margin: 0; }
+.pw-setup { margin: 8px 0 16px; }
+.pw-setup > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.pin-box { max-width: 320px; margin: 16px auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.pin-dots { display: flex; gap: 14px; }
+.pin-dots span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); }
+.pin-dots span.on { background: var(--accent); border-color: var(--accent); }
+.pin-msg { min-height: 1.5em; text-align: center; }
+.pin-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+.pin-key { height: 60px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); font-size: 1.5rem; font-weight: 600; color: inherit; cursor: pointer; }
+.pin-key:active { transform: scale(.96); }
+.view-banner { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
