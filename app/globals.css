@@ -1246,9 +1246,12 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .cheer-page h1 { margin: 4px 0 6px; }
 .cheer-page .seg a { font-size: .875rem; color: var(--muted); padding: 7px 16px; min-height: 36px; border-radius: 9px; text-decoration: none; display: inline-flex; align-items: center; }
 .cheer-page .seg a[aria-current="page"] { background: var(--surface); color: var(--fg); font-weight: 700; box-shadow: 0 1px 3px rgba(15, 27, 42, .12); }
-.cheer-when { margin: 6px 0 14px; }
+.cheer-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 0 0 14px; }
+.cheer-card h2 { font-size: 1rem; margin: 0 0 10px; padding: 0; border: 0; }
+.cheer-card h2::after { display: none; }
+.cheer-more summary { cursor: pointer; font-size: .8125rem; color: var(--fg-2); margin-top: 10px; }
+.cheer-more .bars { margin-top: 8px; }
 .cheer-empty { background: var(--surface-2); border-radius: 14px; padding: 16px; text-align: center; color: var(--fg-2); }
-.cheer-page .hero-stats { margin-bottom: 8px; }
 .cheer-bars .bar-row { grid-template-columns: 6.4em 1fr 6.6em; padding: 3px 6px; margin-inline: -6px; border-radius: 8px; }
 .cheer-bars .bar-l { display: flex; gap: 6px; align-items: baseline; white-space: nowrap; }
 .cheer-bars .bar-l em, .cr-rank { font-style: normal; font-weight: 700; color: var(--fg-3); font-variant-numeric: tabular-nums; min-width: 1.4em; text-align: right; }
@@ -1261,8 +1264,9 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .cheer-chips::-webkit-scrollbar { display: none; }
 .cheer-chips .chip { flex: none; }
 .cheer-chips .chip[aria-current] { background: #1b3a8c; color: #fff; box-shadow: none; font-weight: 600; }
-.cheer-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; }
-.cheer-list li { display: grid; grid-template-columns: 2em 1fr 7.5em; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.cheer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.cheer-list li { display: grid; grid-template-columns: 2em 1fr auto; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.cheer-list li:last-child { border-bottom: 0; }
 .cr-rank { font-size: 1rem; }
 .cheer-list .podium .cr-rank { font-size: 1.15rem; }
 .cr-name { display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: inherit; }
