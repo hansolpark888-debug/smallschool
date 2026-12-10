@@ -11,6 +11,7 @@ const GAMES: Record<string, { max: number; rate: number }> = {
   hop: { max: 60000, rate: 2 }, // 폴짝 등굣길 /games/hop (끝없는 판, 잘한 판 1,000~1,500점)
   bak: { max: 40000, rate: 1 }, // 운동회 박 터뜨리기 /games/bak (잘한 판 2,000~3,000점)
   star: { max: 20000, rate: 1 }, // 별빛 잇기 /games/star (보통 판 2,000~3,000점, 아주 잘하면 5,000~7,000)
+  farm: { max: 40000, rate: 0.3 }, // 텃밭 일손 /games/farm (60초, 잘한 판 7,000~10,000점)
 };
 const CHEER_MAX = 10000; // 한 판으로 너무 많이 쌓이지 않게 (DB 한도 40000 보다 작게)
 type Row = { key: string; plays: number; score: number };

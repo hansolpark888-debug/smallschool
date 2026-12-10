@@ -2,11 +2,11 @@ import CheerSummary from '@/components/CheerSummary';
 
 export const metadata = {
   title: '놀면서 작은학교 응원하기',
-  description: '한 판 하고, 오늘의 작은학교 한 곳을 알아 가요. 통학버스·폴짝 등굣길·운동회 박 터뜨리기·별빛 잇기 — 날마다 실제 작은학교가 무대가 되는 짧은 게임.',
+  description: '한 판 하고, 오늘의 작은학교 한 곳을 알아 가요. 통학버스·폴짝 등굣길·운동회 박 터뜨리기·별빛 잇기·텃밭 일손 — 날마다 실제 작은학교가 무대가 되는 짧은 게임.',
   alternates: { canonical: '/games' }
 };
 
-// 보여 주는 순서(2026-12-07 사용자): 통학버스 → 폴짝 → 박 터뜨리기 → 별빛 잇기 (재미있는 것부터)
+// 보여 주는 순서(2026-12-07 사용자): 통학버스 → 폴짝 → 박 터뜨리기 → 별빛 잇기 → 텃밭 일손(2026-12-11 추가)
 const GAMES = [
   {
     href: '/game', img: '/game/promo-bus.jpg', vid: '/game/promo-bus.mp4', name: '작은학교 통학버스', len: '60초', how: '누르고 있는 쪽으로 운전',
@@ -22,7 +22,11 @@ const GAMES = [
   },
   {
     href: '/games/star', img: '/games/promo-star.jpg', vid: '/games/promo-star.mp4', name: '별빛 잇기', len: '한 판 2분 안팎', how: '손을 떼지 않고 쭉 잇기',
-    line: '밤하늘의 별 하나가 실제 학생 한 명. 별을 이어 학년 별자리를 그리면 교실에 불이 켜지고, 이을 때마다 자장가가 한 음씩 울려요.',
+    line: '밤하늘의 별 하나가 실제 학생 한 명. 별을 이어 학년 별자리를 그리면 교실에 불이 켜지고, 이을 때마다 자장가가 한 음씩 울려요.'
+  },
+  {
+    href: '/games/farm', img: '/games/promo-farm.jpg', vid: '/games/promo-farm.mp4', name: '텃밭 일손', len: '60초', how: '쓱쓱 그어 뽑고 거두기',
+    line: '학교 텃밭의 잡초는 쏙, 익은 작물은 리어카로! 강아지 바둑이를 쓰다듬으면 한 줄을 싹 달리고, 고양이 나비는 두더지를 잡아 줘요.',
     badge: '새 게임'
   }
 ];
