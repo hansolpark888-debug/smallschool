@@ -41,25 +41,25 @@ export function NewsCard({ n }: { n: NewsItem }) {
   );
 }
 
-// 카드뉴스: 소식 목록에는 표지 1장만, 누르면 나머지 카드가 아래로 주르륵 펼쳐짐(2026-12-10 사용자 요청)
+// 카드뉴스: 소식 목록 한 칸에서 옆으로 밀어 넘겨 보기(2026-12-10 사용자 요청) + 쪽 번호·이전/다음 단추
 function CardStory({ n }: { n: NewsItem }) {
   const cards = n.cards || [];
-  const [open, setOpen] = useState(false);
-  const top = useRef<HTMLElement>(null);
-  const toggle = () => { if (open) top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); setOpen(!open); };
-  const [first, ...rest] = cards;
+  const [i, setI] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const go = (k: number) => { const el = ref.current; if (!el) return; const t = Math.max(0, Math.min(cards.length - 1, k)); el.scrollTo({ left: t * el.clientWidth, behavior: 'smooth' }); };
   return (
-    <article className={`news-card news-cards${open ? ' open' : ''}`} ref={top}>
+    <article className="news-card news-cards">
       <p className="news-meta"><span className="news-kind">카드뉴스</span> · <time dateTime={n.created_at} suppressHydrationWarning>{when(n.created_at)}</time></p>
       <h3 className="news-title">{n.title}</h3>
-      {first ? (
-        <button type="button" className="cards-cover" onClick={toggle} aria-expanded={open} aria-label={open ? '카드 접기' : `카드 ${cards.length}장 모두 펼쳐 보기`}>
-          <img src={first.src} alt={first.alt} width={1080} height={1350} decoding="async" />
-          {!open ? <span className="cards-badge">1 / {cards.length} · 눌러서 펼쳐 보기</span> : null}
-        </button>
-      ) : null}
-      {open ? <div className="cards-list">{rest.map((c) => <img key={c.src} src={c.src} alt={c.alt} width={1080} height={1350} loading="lazy" decoding="async" />)}</div> : null}
-      <button type="button" className="btn ghost cards-toggle" onClick={toggle}>{open ? '카드 접기 ▴' : `나머지 ${rest.length}장 펼쳐 보기 ▾`}</button>
+      <div className="cards-wrap">
+        <div className="cards-track" ref={ref} onScroll={(e) => { const el = e.currentTarget; setI(Math.round(el.scrollLeft / Math.max(1, el.clientWidth))); }} aria-label={`${n.title} 카드 ${cards.length}장, 옆으로 넘겨 보기`}>
+          {cards.map((c, k) => <img key={c.src} src={c.src} alt={c.alt} width={1080} height={1350} loading={k < 2 ? 'eager' : 'lazy'} decoding="async" />)}
+        </div>
+        <span className="cards-count" aria-hidden="true">{i + 1} / {cards.length}</span>
+        {i > 0 ? <button type="button" className="cards-nav prev" onClick={() => go(i - 1)} aria-label="이전 카드">‹</button> : null}
+        {i < cards.length - 1 ? <button type="button" className="cards-nav next" onClick={() => go(i + 1)} aria-label="다음 카드">›</button> : null}
+      </div>
+      <div className="cards-dots" aria-hidden="true">{cards.map((c, k) => <i key={c.src} className={k === i ? 'on' : ''} />)}</div>
       {n.summary ? <p className="news-sum">{n.summary}</p> : null}
       {n.href ? <Link className="news-go" href={n.href}>지원정책 모아 보기 ›</Link> : null}
     </article>

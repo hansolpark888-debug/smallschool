@@ -1392,10 +1392,15 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .map-crumb button { white-space: nowrap; flex: none; }
 .map-crumb b { min-width: 0; }
 
-/* 카드뉴스 소식(2026-12-10): 표지 1장 → 누르면 아래로 펼침 */
+/* 카드뉴스 소식(2026-12-10): 옆으로 넘기는 4:5 그림 */
 .news-cards { gap: 10px; }
-.cards-cover { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 14px; overflow: hidden; }
-.cards-cover img, .cards-list img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 14px; }
-.cards-badge { position: absolute; right: 10px; top: 10px; background: rgba(23, 33, 63, .78); color: #fff; font-size: .8125rem; font-weight: 700; border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
-.cards-list { display: flex; flex-direction: column; gap: 10px; }
-.cards-toggle { align-self: stretch; }
+.cards-wrap { position: relative; }
+.cards-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 14px; background: #fffaf0; -webkit-overflow-scrolling: touch; }
+.cards-track::-webkit-scrollbar { display: none; }
+.cards-track img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 4 / 5; scroll-snap-align: start; scroll-snap-stop: always; display: block; }
+.cards-count { position: absolute; top: 10px; right: 10px; background: rgba(23, 33, 63, .72); color: #fff; font-size: .75rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; }
+.cards-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); color: #1b3a8c; font-size: 1.5rem; line-height: 1; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); cursor: pointer; }
+.cards-nav.prev { left: 8px; } .cards-nav.next { right: 8px; }
+.cards-dots { display: flex; justify-content: center; gap: 5px; }
+.cards-dots i { width: 6px; height: 6px; border-radius: 50%; background: #cfd6e8; transition: width .2s; }
+.cards-dots i.on { background: #1b3a8c; width: 16px; border-radius: 3px; }
