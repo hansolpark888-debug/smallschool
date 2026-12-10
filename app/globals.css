@@ -1341,3 +1341,53 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .pin-key { height: 60px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); font-size: 1.5rem; font-weight: 600; color: inherit; cursor: pointer; }
 .pin-key:active { transform: scale(.96); }
 .view-banner { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+
+/* ===== 쉬운 지도 (2026-12-10): 시·군·구 경계·학교 수 색·누름 반응 ===== */
+.kmap { display: flex; flex-direction: column; }
+.kmap .map-rg.sgn, .kmap .map-rg.sg.pick { stroke: rgba(27, 58, 140, .28); stroke-width: .6px; transition: fill .15s, filter .15s; cursor: pointer; }
+.kmap .map-rg.sg.pick:hover { filter: brightness(1.04) saturate(1.2); }
+.kmap .map-rg.sg.off { opacity: .45; }
+.kmap .map-rg.dim { fill: #e7ecf4; stroke: #cfd8e6; cursor: pointer; }
+.kmap .map-sido-line { fill: transparent; stroke: #1b3a8c; stroke-width: 1.3px; stroke-linejoin: round; pointer-events: none; transition: fill .12s; }
+.kmap .map-sel-line { fill: none; stroke: #1b3a8c; stroke-width: 2.6px; stroke-linejoin: round; pointer-events: none; }
+/* 누름 반응: 닿는 순간 바로 */
+.kmap .map-rg.sg.press, .kmap .map-rg.dim.press { fill: #8fb4ff !important; transition: none; }
+.kmap .map-sido-line.press { fill: rgba(255, 255, 255, .45); stroke-width: 3px; transition: none; }
+/* 전국 보기: 점은 확대해야 보임, 작은 시도 이름·시군구 이름도 확대 단계별로 */
+.kmap.nat svg:not(.z1) .pin { display: none; }
+.kmap.nat .map-name.sgl { display: none; }
+.kmap.nat svg.z2 .map-name.sgl { display: inline; }
+.kmap.nat svg.z2 .map-name.sido { display: none; }
+.kmap.nat svg:not(.z1) .map-name.mini { display: none; }
+.kmap .map-name { fill: #17213f; font-weight: 700; stroke: #fff; stroke-linejoin: round; letter-spacing: -.02em; }
+.kmap .map-name.sido { font-weight: 800; fill: #1b3a8c; }
+.kmap .map-name .map-n { font-weight: 800; fill: #b45f00; }
+.kmap .map-name.sgv.zero { fill: #7a8698; font-weight: 600; }
+.kmap .map-name.sgv.sel { fill: #1b3a8c; font-weight: 900; }
+.kmap .pin.out circle { fill-opacity: .25; stroke-opacity: .4; }
+.kmap.has-sel .pin:not(.out) circle { fill-opacity: 1; stroke-width: 1.5px; }
+.kmap .map-school.on { fill: #1b3a8c; }
+/* 아래 띠: 색 설명 + 출처 (지도를 가리지 않게 지도 밖) */
+.kmap .map-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; background: var(--surface); border-top: 1px solid var(--line); font-size: .6875rem; color: var(--fg-3); }
+.kmap .map-legend { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.kmap .ml-t { font-weight: 700; color: var(--fg-2); }
+.kmap .ml-c { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.kmap .ml-c i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(27, 58, 140, .25); display: inline-block; }
+.kmap .map-foot .map-src { position: static; font-size: .625rem; white-space: nowrap; }
+.kmap .map-card { bottom: 40px; }
+.kmap .map-hint { bottom: 42px; }
+.map-sel b em { font-style: normal; color: #b45f00; font-weight: 800; margin-left: 4px; }
+.map-sel { border-color: #f6a72a; }
+/* 위치 표시줄: 전국 › 전남광주 › 해남군 */
+.map-crumb { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; gap: 2px; max-width: calc(100% - 64px); padding: 3px; background: rgba(255, 255, 255, .94); border: 1.5px solid var(--navy); border-radius: 999px; box-shadow: 0 1px 6px rgba(16, 32, 84, .15); font-size: .8125rem; }
+.map-crumb button { border: 0; background: none; color: var(--navy); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 6px 8px; min-height: 32px; cursor: pointer; border-radius: 999px; }
+.map-crumb button:active { background: var(--sky); }
+.map-crumb b { padding: 6px 10px 6px 4px; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-crumb i { font-style: normal; color: var(--fg-3); }
+@media (prefers-reduced-motion: reduce) { .kmap .map-rg { transition: none; } }
+.kmap .pin.out circle { transform: scale(.5); }
+.kmap.nat .map-hint { top: 10px; bottom: auto; left: 10px; transform: none; --tx: 0; }
+.kmap .map-sido-line { stroke-width: 1.1px; }
+.map-crumb { overflow: hidden; }
+.map-crumb button { white-space: nowrap; flex: none; }
+.map-crumb b { min-width: 0; }

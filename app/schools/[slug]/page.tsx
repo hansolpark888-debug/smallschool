@@ -56,6 +56,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
       <header className="detail-head">
         <div className="row"><SchoolBadge s={s} /><span className="meta">{s.region_sigungu} <span className="area">{sidoLabel(s.region_sido)}</span> · {s.type}</span></div>
         <div className="card-head"><h1>{s.name}</h1><FavButton slug={s.slug} name={s.name} /></div>
+        <p className="i18n-only ko-name" data-no-i18n lang="ko">{s.name}</p>
         {s.slogan ? <p className="slogan">{s.slogan}</p> : null}
         {isSample ? <p className="meta warn-text">가상 예시 학교 · 연락처 연결 안 됨</p> : null}
         {s.verification_status === 'school_submitted' ? <p className="meta">학교 제출 정보(관리자 승인)</p> : null}

@@ -1,0 +1,875 @@
+@kr-rural-basic-income
+s: Sống ở huyện áp dụng: 150.000 won/người/tháng
+t: Dự án thí điểm Thu nhập cơ bản nông thôn (36 huyện năm 2027)
+w: Mọi cư dân huyện áp dụng (kể cả trẻ em)
+m: Dự án thí điểm của Bộ Nông nghiệp trao cho cư dân các huyện suy giảm dân số 150.000 won/người/tháng bằng phiếu mua hàng địa phương. Bắt đầu ở 17 huyện năm 2026; ngày 3/12/2026 chọn thêm 19 huyện, nên năm 2027 sẽ áp dụng ở 36 huyện. Gia đình mới chuyển đến cũng có thể nhận sau khi được xác nhận cư trú thực tế trong một thời gian nhất định.
+@kr-education-innovation-zone
+s: Chỉ định vùng đổi mới cho trường nhỏ
+t: Chỉ định Vùng tiên phong đổi mới giáo dục (tháng 11/2026, 43 vùng)
+w: Trường ở vùng được chỉ định
+m: Ngày 3/11/2026, Bộ Giáo dục chỉ định 43 Vùng tiên phong đổi mới giáo dục. Ở vùng suy giảm dân số (32 vùng loại 1), đổi mới trường nhỏ là nhiệm vụ bắt buộc, mỗi vùng được hỗ trợ 2 tỷ won/năm. Có thể có chương trình học chung giữa các trường nhỏ, xe đưa đón, tăng cường chăm sóc sau giờ học.
+@kr-transfer-law
+s: Hướng dẫn thủ tục chuyển trường tiểu học
+t: Thủ tục chuyển trường tiểu học và khu học (Nghị định thi hành Luật Giáo dục Tiểu học và Trung học, Điều 16, 17, 21)
+w: Mọi gia đình chuyển trường do chuyển nhà
+m: Khi học sinh tiểu học chuyển trường do chuyển nhà, trưởng trung tâm phường/xã nơi ở mới sẽ chỉ định trường, phụ huynh báo cho trường cũ và trường mới. Trường được phân phụ thuộc vào khu học do giám đốc giáo dục quy định. Các quy định đặc biệt như khu học chung hay chuyển vào trường nhỏ do từng Sở Giáo dục quy định riêng, nên cần hỏi Phòng Giáo dục quận/huyện.
+@integration
+s: Khu học ở Jeonnam-Gwangju giữ nguyên
+t: Thành lập Thành phố đặc biệt hợp nhất Jeonnam-Gwangju, Sở Giáo dục hợp nhất và khu học
+w: Gia đình chuyển đến Jeonnam-Gwangju
+m: Ngày 1/7/2026, Sở Giáo dục Gwangju và Jeonnam hợp nhất thành Sở Giáo dục Thành phố đặc biệt hợp nhất Jeonnam-Gwangju. Theo báo chí trước khi thành lập, về nguyên tắc vẫn giữ hệ thống khu học hiện có; việc mở rộng quyền chọn trường chỉ được nhắc đến như vấn đề xem xét lâu dài.
+@rural-ordinance
+s: Du học nông thôn ở Jeonnam-Gwangju chỉ dành cho học sinh nơi khác
+t: Quy định thúc đẩy du học nông thôn (đối tượng: học sinh ngoài thành phố hợp nhất)
+w: Học sinh ngoài thành phố đặc biệt hợp nhất
+m: Ngày 23/10/2026, quy định thúc đẩy du học nông thôn của Sở Giáo dục Thành phố đặc biệt hợp nhất Jeonnam-Gwangju được thông qua. Đối tượng là học sinh ngoài thành phố hợp nhất; 73 học sinh Gwangju đang tham gia vẫn tiếp tục được hỗ trợ theo biện pháp chuyển tiếp.
+@se-rural-study
+s: Học sinh Seoul du học: khoảng 300.000 won/tháng
+t: Du học nông thôn của Sở Giáo dục Seoul (tuyển học kỳ 1 năm học 2027)
+w: Học sinh lớp 1–6 trường tiểu học công lập ở Seoul
+m: Học sinh Seoul chuyển đến học ở trường nông thôn vùng khác trong 6 tháng hoặc 1 năm. Sở Giáo dục Seoul cùng Sở Giáo dục và chính quyền địa phương nơi tiếp nhận hỗ trợ chi phí hằng tháng. Từ năm học 2027, Gyeongnam cũng có loại dài hạn (từ 6 tháng).
+@bs-smallschool-ordinance
+s: Căn cứ hỗ trợ trường nhỏ ở Busan
+t: Quy định của Sở Giáo dục Busan về hỗ trợ trường nhỏ (ban hành và có hiệu lực 31/12/2025)
+w: Trường nhỏ ở Busan
+m: Quy định hỗ trợ trường nhỏ do Hội đồng thành phố Busan ban hành có hiệu lực từ 31/12/2025. Quy định này là căn cứ để giám đốc Sở Giáo dục lập kế hoạch hỗ trợ và xây dựng các chế độ như khu học chung để duy trì trường nhỏ.
+@bs-small-school-free-zone
+s: Vào trường nhỏ mà không chuyển hộ khẩu
+t: Busan: khu học tự do trường nhỏ / khu học mở rộng (vào trường nhỏ không cần chuyển địa chỉ)
+w: Học sinh trường lớn ở Gijang, Gangseo, Saha, Buk-gu
+m: Học sinh sống trong khu học của trường lớn có thể nhập học hoặc chuyển đến trường nhỏ được chỉ định mà không cần chuyển địa chỉ. Bắt đầu năm 2022 ở 6 trường tiểu học nông thôn huyện Gijang; theo báo chí, từ năm học 2025 mở rộng ra Gangseo-gu, Saha-gu, Buk-gu.
+@bs-gijang-school-entry
+s: Vào tiểu học được 100.000 won
+t: Huyện Gijang: quà mừng nhập học tiểu học, THCS, THPT (100.000 won/em)
+w: Học sinh mới có hộ khẩu ở Gijang
+m: Học sinh mới vào tiểu học, THCS, THPT (kể cả cơ sở giáo dục thay thế) có đăng ký cư trú ở huyện Gijang được nhận 100.000 won/em. Có thể nhận nếu chuyển đến Gijang và đăng ký địa chỉ trước khi nhập học.
+@dg-two-way-common-zone
+s: Chọn trường trong khu vực
+t: Daegu: khu học chung hai chiều (chọn trường tiểu học nhỏ)
+w: Học sinh tiểu học sống trong khu vực
+m: Sở Giáo dục Daegu gộp khu học của 3–4 trường ở nơi có nhiều trường tiểu học nhỏ, để học sinh chọn trường trong nhóm mà không cần chuyển địa chỉ. Kế hoạch thí điểm được đưa tin năm 2024 và năm 2026 vẫn đang vận hành.
+@ic-rural-study
+s: Du học Ganghwa/Ongjin: 600.000 won/tháng
+t: Incheon: du học nông thôn cả gia đình "Trường Mallang Gaetti" (Ganghwa, Ongjin)
+w: Gia đình học sinh tiểu học, THCS ngoài Ganghwa/Ongjin
+m: Học sinh thành phố cùng gia đình chuyển đến trường tiểu học, THCS nhỏ ở Ganghwa hoặc Ongjin trong 6 tháng đến 1 năm. Theo báo chí năm đầu (2025), mỗi em được 600.000 won/tháng, Sở Giáo dục và huyện chia đôi. Tuyển theo loại trải nghiệm ngắn hạn vào tháng 5 và loại lưu trú dài hạn cho học kỳ 2.
+@ic-child-dream-allowance
+s: Trợ cấp "Ước mơ của trẻ" 50.000 won/tháng
+t: Incheon: trợ cấp Ước mơ của trẻ (50.000 won/tháng)
+w: Trẻ ở độ tuổi quy định sống tại Incheon
+m: Để đối phó tỷ lệ sinh thấp, Incheon trao cho trẻ ở độ tuổi quy định 50.000 won/tháng bằng điểm thẻ Incheon e-Eum. Gia đình chuyển đến Incheon cũng được nhận; nếu đăng ký trong 30 ngày sau khi chuyển đến thì được nhận từ tháng chuyển đến.
+@ic-island-ferry-pass
+s: Tàu ra đảo 1.500 won một chiều
+t: Incheon i-Sea Pass: tàu khách 1.500 won một chiều cho cư dân đảo và thị dân Incheon
+w: Cư dân đảo Ganghwa/Ongjin và thị dân Incheon
+m: Incheon hỗ trợ giá vé tàu đến 22 đảo không có cầu (17 ở Ongjin, 5 ở Ganghwa). Cư dân đảo và thị dân Incheon chỉ trả 1.500 won một chiều, phần còn lại thành phố chi trả. Gia đình chuyển đến trường trên đảo sẽ giảm nhiều chi phí đi lại vào đất liền.
+@ic-elementary-entry-allowance
+s: Vào tiểu học được 200.000 won
+t: Incheon: tiền chuẩn bị nhập học cho học sinh lớp 1 tiểu học 200.000 won
+w: Học sinh mới vào tiểu học ở Incheon
+m: Ở Incheon, mỗi học sinh mới vào tiểu học được 200.000 won. Theo báo chí năm 2026, không cần đăng ký riêng, tiền được chuyển vào tài khoản đã đăng ký với trường vào cuối tháng 3.
+@ic-multichild-learning-prep
+s: Từ con thứ ba: 200.000 won chuẩn bị học tập
+t: Incheon: chi phí chuẩn bị học tập cho gia đình đông con (từ con thứ ba 200.000 won)
+w: Con thứ ba trở đi đang học ở Incheon
+m: Sở Giáo dục Incheon trao cho học sinh tiểu học, THCS, THPT là con thứ ba trở đi 200.000 won/em bằng phiếu Zero Pay. Tiếp tục áp dụng năm học 2026, dự kiến nhận đơn vào tháng 5.
+@ic-ganghwa-neighborhood-guide
+s: Có người hướng dẫn khi chuyển đến Ganghwa
+t: Huyện Ganghwa: ghép người hướng dẫn khu phố (hỗ trợ người mới chuyển đến)
+w: Người chuyển đến huyện Ganghwa
+m: Chương trình huyện Ganghwa bắt đầu năm 2026, ghép một kèm một người mới chuyển đến với trưởng thôn hoặc người về quê làm nông đi trước. Họ hướng dẫn cách dùng tiện ích, văn hóa địa phương, dịch vụ hành chính và quan hệ hàng xóm. Đây không phải chương trình trao tiền.
+@ic-seohae5-settlement-allowance
+s: Sống ở 5 đảo biển Tây: 120.000 won/tháng
+t: Trợ cấp định cư 5 đảo biển Tây (sống từ 6 tháng: 120.000 won/tháng)
+w: Cư dân Baengnyeong, Daecheong, Yeonpyeong từ 6 tháng
+m: Cư dân 5 đảo biển Tây gần Triều Tiên nhận trợ cấp sinh hoạt hằng tháng. Theo báo chí năm 2026, sống từ 6 tháng đến dưới 10 năm được 120.000 won/tháng, từ 10 năm được 200.000 won/tháng. Gia đình chuyển đến trường nhỏ ở các đảo này nên kiểm tra xem sau 6 tháng có được nhận không.
+@gwangju-entry
+s: Học sinh lớp 1 ở Gwangju: 100.000 won
+t: Gwangju: tiền chuẩn bị nhập học cho học sinh mới tiểu học, THCS, THPT
+w: Học sinh mới vào tiểu học ở Gwangju
+m: Năm học 2026, vào tháng 3, học sinh mới vào tiểu học ở Gwangju được 100.000 won, học sinh mới vào THCS, THPT được 300.000 won. Chương trình kéo dài từ năm 2022.
+@dj-school-commute-ordinance
+s: Xe buýt và chi phí đi học cho trường nhỏ
+t: Quy định của Sở Giáo dục Daejeon về hỗ trợ đi học (căn cứ cho xe buýt, chi phí đi học trường nhỏ)
+w: Học sinh trường nhỏ, vùng đi học khó khăn ở Daejeon
+m: Quy định ban hành tháng 6/2025 cho phép giám đốc Sở Giáo dục chọn học sinh trường nhỏ hoặc vùng đi học khó khăn làm đối tượng hỗ trợ, bằng cách vận hành xe buýt (tự quản hoặc thuê) hoặc chi trả chi phí đi học.
+@dj-small-school-joint-zone
+s: Vào trường nhỏ giữ nguyên địa chỉ
+t: Daejeon: khu học chung (một chiều) trường nhỏ và hỗ trợ trường nhỏ
+w: Học sinh sống trong khu học trường lớn
+m: Sở Giáo dục Daejeon mở rộng khu học chung (một chiều) quanh các trường nhỏ mẫu, để học sinh trường lớn có thể chuyển đến trường nhỏ gần đó mà không cần chuyển địa chỉ. Theo báo chí, năm học 2026 số trường được hỗ trợ tăng từ 3 lên 5 trường tiểu học.
+@us-ulju-oneway-common-district
+s: Vào trường nhỏ giữ nguyên địa chỉ
+t: Ulsan: khu học chung một chiều (trường lớn → trường nhỏ, không chuyển địa chỉ)
+w: Học sinh khu học trường lớn được chỉ định
+m: Khu học đã được mở rộng để học sinh sống trong khu học trường lớn có thể nhập học hoặc chuyển đến trường nhỏ hay phân hiệu được chỉ định mà không cần chuyển nhà. Biện pháp nhằm duy trì trường nhỏ và phân hiệu.
+@sj-multichild-school-entry
+s: Con thứ ba vào tiểu học được 200.000 won
+t: Sejong: tiền hỗ trợ nhập học tiểu học cho gia đình đông con (từ con thứ ba 200.000 won)
+w: Con thứ ba trở đi vào tiểu học ở Sejong
+m: Sejong trao 200.000 won bằng tiền địa phương "Yeominjeon" khi con thứ ba trở đi của gia đình đông con vào tiểu học. Phải có đăng ký cư trú ở Sejong vào ngày nhập học (đầu tháng 3), nên nên chuyển nhà xong trước khi nhập học.
+@sj-myeon-small-school-common-zone
+s: Khu học chung cho trường nhỏ vùng xã
+t: Sejong: khu học chung và xe buýt cho trường nhỏ vùng xã (myeon)
+w: Học sinh khu vực phường (dong) và nơi khác
+m: Theo tin về phát biểu tại hội đồng thành phố tháng 11/2025, Sở Giáo dục Sejong đã áp dụng khu học chung, hỗ trợ kinh phí chương trình đặc sắc và chạy xe buýt để duy trì trường nhỏ vùng xã. Trường tiểu học Suwang và Gamseong được giới thiệu là trường phụ huynh khu phường tìm đến.
+@gg-circular-school-bus
+s: Xe buýt đi vòng qua nhiều trường
+t: Gyeonggi: xe buýt tuần hoàn đưa đón học sinh "Safe Edu Bus" (chạy ở 9 thành phố/huyện)
+w: Học sinh đi học bất tiện (9 thành phố/huyện)
+m: Thay vì mỗi trường có xe riêng, một xe đi vòng qua nhiều trường trong một khu vực để đón học sinh. Sở Giáo dục Gyeonggi cho biết dự định mở rộng xe này ra toàn bộ 31 thành phố, huyện của tỉnh.
+@gg-gapyeong-entrance
+s: Vào tiểu học được 300.000 won
+t: Huyện Gapyeong: tiền hỗ trợ nhập học tiểu học (300.000 won)
+w: Học sinh mới vào tiểu học sống ở Gapyeong
+m: Theo quy định chính sách dân số của huyện Gapyeong, học sinh có đăng ký cư trú ở Gapyeong được hỗ trợ một lần 300.000 won khi lần đầu vào trường tiểu học trong huyện. Gia đình chuyển đến Gapyeong trước khi nhập học có thể nhận.
+@gg-namyangju-entrance-gift
+s: Vào lớp 1 được 100.000 won
+t: Namyangju: quà mừng nhập học tiểu học (100.000 won)
+w: Học sinh lớp 1 sống ở Namyangju
+m: Theo báo chí, Namyangju trao cho học sinh lớp 1 phiếu mua hàng Namyangju trị giá 100.000 won. Phải có đăng ký cư trú ở Namyangju vào ngày nhập học.
+@gg-yangju-entrance-gift
+s: Vào lớp 1 được 200.000 won
+t: Yangju: quà mừng nhập học tiểu học (200.000 won)
+w: Học sinh lớp 1 sống ở Yangju
+m: Theo báo chí, Yangju trao 200.000 won cho mỗi học sinh mới vào tiểu học. Có thể chọn thẻ Yangju Love (tiền địa phương) hoặc chuyển khoản.
+@gg-yeoncheon-basic-income
+s: Sống ở đây: 150.000 won/người/tháng
+t: Huyện Yeoncheon: thu nhập cơ bản nông thôn (150.000 won/cư dân/tháng)
+w: Mọi cư dân Yeoncheon (kể cả trẻ em)
+m: Yeoncheon là vùng thí điểm thu nhập cơ bản nông thôn của chính phủ: năm 2026–2027 mỗi cư dân nhận 150.000 won/tháng bằng phiếu mua hàng địa phương. Cả gia đình chuyển đến thì mỗi người đều nhận, đáng chú ý khi chuyển đến Yeoncheon, nơi có 9 trường nhỏ của Gyeonggi.
+@gg-yongin-entrance-gift
+s: Vào lớp 1 được 100.000 won
+t: Yongin: tiền chuẩn bị nhập học cho học sinh mới tiểu học, THCS, THPT (100.000 won)
+w: Học sinh mới vào tiểu học, THCS, THPT ở Yongin
+m: Yongin trao cho học sinh lớp đầu cấp tiểu học, THCS, THPT 100.000 won/em vào thẻ Yongin Y-Pay. Phải có đăng ký cư trú ở Yongin từ ngày nhập học đến khi nộp đơn; năm 2026 nhận đơn từ 3 đến 31/3.
+@gg-paju-entrance-gift
+s: Vào lớp 1 được 100.000 won
+t: Paju: quà mừng nhập học tiểu học (100.000 won)
+w: Học sinh lớp 1 sống ở Paju
+m: Paju trao một lần 100.000 won Paju Pay cho học sinh lần đầu vào tiểu học (kể cả chương trình tiểu học của cơ sở giáo dục thay thế). Phải có đăng ký cư trú ở Paju vào ngày 1/3.
+@gg-paju-school-vehicle
+s: Hỗ trợ xe buýt và xe đưa đón học sinh
+t: Paju: xe buýt học sinh "Paprika" và hỗ trợ xe đưa đón của trường
+w: Học sinh ở Paju
+m: Qua dự án Đặc khu phát triển giáo dục, Paju mở rộng xe buýt dành riêng cho học sinh "Paprika" đến khu Unjeong, Geumchon, Munsan và hỗ trợ xe đưa đón cho 28 trường ở nơi Paprika không chạy qua.
+@gg-pocheon-pouri
+s: Xe đưa đón an toàn và taxi giáo dục cho học sinh tiểu học
+t: Pocheon: xe đưa đón an toàn thông minh "Pouri" và Edu-taxi cho học sinh tiểu học
+w: Học sinh tiểu học ở nơi giao thông bất tiện
+m: Pocheon vận hành xe "Pouri" để học sinh tiểu học ở nơi giao thông công cộng bất tiện đi lại đến cơ sở giáo dục sau giờ học. Tháng 7/2026 mở rộng đến Soheul, Yeongbuk, Ildong; theo báo chí còn có "Edu-taxi" cho học sinh vùng khó đi lại.
+@gg-hwaseong-entrance-gift
+s: Vào lớp 1 được 200.000 won
+t: Hwaseong: quà mừng nhập học tiểu học (200.000 won)
+w: Gia đình học sinh lớp 1 sống ở Hwaseong
+m: Hwaseong trao một lần 200.000 won tiền địa phương cho một phụ huynh của học sinh lớp 1. Phải có đăng ký cư trú ở Hwaseong vào ngày khai giảng, nên chuyển đến Hwaseong trước khi nhập học là được nhận.
+@gg-hwaseong-schoolbus-rent
+s: Hỗ trợ chi phí xe buýt trường
+t: Hwaseong: hỗ trợ tiền thuê xe buýt cho trường tiểu học, THCS
+w: Học sinh tiểu học, THCS ở Hwaseong
+m: Theo báo chí, Hwaseong hỗ trợ chi phí 107 xe buýt thuê do 50 trường tiểu học và THCS vận hành. Có thể tham khảo khi kiểm tra trường nhỏ mình muốn có xe buýt hay không.
+@gw-rural-study
+s: Du học nông thôn: 600.000–1.000.000 won/tháng
+t: Gangwon: du học "On-Maeul" (du học nông thôn Gangwon, học kỳ 1 năm học 2027)
+w: Gia đình học sinh lớp 1 tiểu học đến lớp 8 ngoài Gangwon
+m: Học sinh ngoài Gangwon chuyển đến sống và học ở trường nhỏ vùng thị trấn, xã của Gangwon; từ năm học 2027 gọi là "Gangwon On-Maeul". Theo trang web Sở Giáo dục, loại cả gia đình được hỗ trợ tiền ở 600.000 won/tháng cho 1 em, 800.000 won cho 2 em, 1.000.000 won cho 3 em trở lên, tối đa 2 năm.
+@gw-gangneung-school-prep
+s: Tiền chuẩn bị vào tiểu học 200.000 won
+t: Gangneung: tiền chuẩn bị nhập học (tiểu học 200.000 won)
+w: Học sinh nhập học có hộ khẩu ở Gangneung
+m: Học sinh vào tiểu học, THCS, THPT có đăng ký cư trú ở Gangneung được nhận tiền chuẩn bị nhập học bằng tiền địa phương: tiểu học 200.000 won, THCS và THPT 300.000 won, kể cả khi học ở trường vùng khác.
+@gw-yanggu-move-in
+s: Chuyển đến được 300.000 won/người
+t: Huyện Yanggu: tiền hỗ trợ chuyển đến (300.000 won/người) và ưu đãi
+w: Người chuyển đến từ vùng khác
+m: Đăng ký chuyển đến huyện Yanggu được 300.000 won/người (gia đình 4 người là 1.200.000 won). Mỗi hộ còn được phiếu đổi đặc sản 50.000 won, vé gửi xe công cộng 1 năm, mỗi người 2 vé xem phim.
+@gw-chuncheon-school-entry
+s: Vào tiểu học được phiếu mua hàng 100.000 won
+t: Chuncheon: quà mừng nhập học tiểu học (phiếu Chuncheon Love 100.000 won)
+w: Học sinh lớp 1 sống ở Chuncheon
+m: Học sinh lớp 1 có đăng ký cư trú ở Chuncheon được nhận phiếu Chuncheon Love 100.000 won. Có thể nhận nếu chuyển đến Chuncheon quanh thời điểm nhập học và giữ đăng ký cư trú từ ngày nhập học.
+@gw-taebaek-move-in
+s: Chuyển đến được 100.000 won/người
+t: Taebaek: hỗ trợ hộ chuyển đến (100.000 won/người)
+w: Người chuyển đến từ vùng khác
+m: Chuyển đến Taebaek và sống trên 30 ngày thì mỗi người được nhận một lần 100.000 won (phiếu Taebaek Love, Tantan Pay).
+@gw-hongcheon-move-in
+s: Chuyển đến được 50.000 won/người
+t: Huyện Hongcheon: hỗ trợ người chuyển đến (50.000 won/người)
+w: Người chuyển đến từ vùng khác
+m: Đăng ký chuyển đến huyện Hongcheon được 50.000 won/người, 10 túi rác có phí và 1 vé rạp chiếu phim nhỏ. Phải đăng ký trong vòng 1 năm kể từ ngày chuyển đến.
+@gw-hongcheon-samsaeng-housing
+s: Nhà cho gia đình trường Samsaeng 300.000 won/tháng
+t: Hongcheon: nhà ở gia đình tại làng du học Samsaeng
+w: Gia đình đến học trường Samsaeng
+m: Làng du học Samsaeng (Saenggok-ri, Seoseok-myeon, huyện Hongcheon) có nhà riêng cho gia đình du học, chuyển đến. Với phí 300.000 won/tháng có thể ở nhà khoảng 66 m² có sẵn nội thất và đồ điện.
+@gw-hwacheon-move-in
+s: Chuyển đến được 200.000 won/người
+t: Huyện Hwacheon: chính sách tăng dân số (200.000 won/thành viên hộ, sửa nhà 1.500.000 won)
+w: Người chuyển đến sống trên 1 năm
+m: Chuyển đến huyện Hwacheon và sống từ 1 năm trở lên thì mỗi thành viên hộ được 200.000 won (gia đình 4 người là 800.000 won). Hộ chuyển đến mua và sửa nhà có thể được 1.500.000 won tiền sửa nhà.
+@cb-small-school-ordinance
+s: Vào trường nhỏ giữ nguyên địa chỉ (trường được chọn)
+t: Chungbuk: quy định hỗ trợ trường nhỏ và khu học chung (một chiều) "trường nhỏ muốn tìm đến"
+w: Học sinh sống trong khu học trường lớn
+m: Tháng 4/2025, Sở Giáo dục Chungbuk ban hành quy định hỗ trợ trường nhỏ và dựa vào đó mở rộng chương trình "trường đặc sắc nông thôn muốn tìm đến" ra toàn bộ trường nhỏ trong tỉnh. Trường được chọn có thể áp dụng khu học chung (một chiều), nên học sinh sống trong khu học trường lớn có thể chuyển đến trường nhỏ đó mà không cần chuyển địa chỉ.
+@cb-rural-basic-income
+s: Sống ở đây: từ 150.000 won/người/tháng
+t: Thu nhập cơ bản nông thôn (Boeun, Okcheon, Yeongdong, Goesan, Danyang)
+w: Mọi cư dân huyện áp dụng (kể cả trẻ em)
+m: Ở Chungbuk, huyện Boeun và Okcheon là vùng thí điểm, từ năm 2027 có thêm Yeongdong, Goesan, Danyang. Ngoài mức cơ bản 150.000 won/tháng bằng phiếu mua hàng địa phương của chính phủ, huyện chi thêm.
+@cb-goesan-iyuhak
+s: Du học 6 tháng ở Goesan, có chỗ ở
+t: Du học trẻ em Goesan (loại cả gia đình, tháng 2–8/2027)
+w: Gia đình thành phố có con mẫu giáo, tiểu học
+m: Gia đình thành phố đến du học 6 tháng tại một trong 8 trường tiểu học nhỏ ở Goesan. Huyện cung cấp chỗ ở gần trường và tổ chức miễn phí trại làm quen cho gia đình và chương trình trải nghiệm địa phương.
+@cb-danyang-move-in-grant
+s: Chuyển đến được 500.000 won/hộ
+t: Huyện Danyang: tiền mừng hộ chuyển đến (500.000 won) và thưởng hộ đông con (300.000 won)
+w: Hộ chuyển đến từ vùng khác
+m: Từ năm 2026, hộ mới lập khi chuyển đến huyện Danyang được 500.000 won. Chuyển đến cùng từ hai con 18 tuổi trở xuống được thêm 300.000 won.
+@cb-danyang-school-housing
+s: Ưu tiên vào nhà thuê gắn với trường
+t: Danyang: nhà thuê công "Đến trường" gắn với trường nhỏ
+w: Gia đình đến trường Gapyeong, Eosangcheon
+m: Huyện Danyang cung cấp 33 căn nhà thuê công để duy trì trường nhỏ và hỗ trợ người về quê. Trong đó 23 căn gắn với trường ưu tiên hộ chuyển đến cho con học trường tiểu học Gapyeong hoặc Eosangcheon.
+@cb-boeun-multichild-move-in
+s: Gia đình đông con chuyển đến được thêm 500.000 won
+t: Huyện Boeun: hỗ trợ thêm hộ đông con chuyển đến (500.000 won/hộ) và chi phí nhà ở
+w: Gia đình có từ hai con chuyển đến
+m: Gia đình có từ hai con chuyển đến Boeun và sống từ 6 tháng được thêm 500.000 won/hộ ngoài tiền thưởng chuyển đến. Hộ đông con chưa có nhà, thu nhập từ 120% trung vị trở xuống có thể được hỗ trợ lãi vay hoặc tiền thuê nhà 2 năm.
+@cb-yeongdong-move-in
+s: Gia đình chuyển đến được 250.000 won
+t: Huyện Yeongdong: hỗ trợ hộ chuyển đến (250.000 won) và tiền chuyển nhà, sửa nhà cho người về quê
+w: Hộ từ 2 người cùng chuyển đến
+m: Từ 2 người trong gia đình chuyển đến Yeongdong thì mỗi hộ được phiếu Yeongdong Love trị giá 250.000 won. Hộ về quê làm nông còn có thể xin hỗ trợ tiền chuyển nhà, tân gia, sửa nhà.
+@cb-okcheon-move-in
+s: Chuyển đến được 200.000 won/người
+t: Huyện Okcheon: tiền thưởng chuyển đến (200.000 won/người, học sinh thêm 100.000 won/năm trong 3 năm)
+w: Người chuyển đến sống trên 6 tháng
+m: Chuyển đến Okcheon và sống từ 6 tháng, mỗi người được 200.000 won tiền địa phương, học sinh được thêm 100.000 won mỗi năm trong 3 năm. Hộ còn được thẻ giao thông 100.000 won và túi rác. Bố mẹ và 2 con tiểu học: năm đầu 800.000 won + thẻ giao thông, 2 năm sau mỗi năm 200.000 won.
+@cb-okcheon-school-commute
+s: Tiền đi học tiểu học 1.600 won/ngày
+t: Huyện Okcheon: hỗ trợ tiền đi lại đến trường (tiểu học 1.600 won/ngày)
+w: Học sinh ở Okcheon
+m: Okcheon hỗ trợ tiền đi lại đến trường cho học sinh trong huyện: tiểu học 1.600 won/ngày, THCS và THPT 2.600 won/ngày. Không áp dụng nếu nhà cách trường dưới 2 km đường chim bay, v.v.
+@cb-eumseong-move-in
+s: Chuyển đến 100.000 won, học sinh 200.000 won
+t: Huyện Eumseong: hỗ trợ chuyển đến (100.000 won/người, học sinh chuyển đến 200.000 won, học bổng 200.000 won)
+w: Người chuyển đến và học sinh ở Eumseong
+m: Chuyển đến Eumseong được ngay 100.000 won Eumseong Happy Pay/người. Con học trường trong huyện được thêm 200.000 won hỗ trợ học sinh chuyển đến, ngoài ra còn có học bổng chuyển đến 200.000 won. Có thể nhận cùng lúc.
+@cb-jincheon-move-in
+s: Học sinh chuyển đến được 200.000 won
+t: Huyện Jincheon: chính sách khuyến khích chuyển đến 2026 (chuyển đến cùng nhiều con 400.000 won, học sinh 200.000 won)
+w: Hộ và học sinh chuyển đến Jincheon
+m: Bố mẹ và từ 2 con dưới 18 tuổi cùng chuyển đến Jincheon trong một ngày được 400.000 won. Học sinh học trường trong huyện (kể cả Thành phố đổi mới Chungbuk) được 200.000 won (người chuyển đến sau 18/9/2026).
+@cb-chungju-multichild-school-entry
+s: Con thứ hai vào tiểu học được 300.000 won
+t: Chungju: tiền hỗ trợ nhập học cho gia đình đông con (con thứ hai trở đi vào tiểu học 300.000 won)
+w: Gia đình có từ hai con sống ở Chungju
+m: Gia đình ở Chungju có từ 2 con, khi con thứ hai trở đi vào tiểu học được hỗ trợ một lần 300.000 won. Theo quy định, phải đăng ký cư trú và sống thực tế ở Chungju từ 6 tháng trước ngày nhập học, nên cần tính trước thời điểm chuyển nhà.
+@cn-rural-study
+s: Du học nông thôn tối đa 600.000 won/tháng
+t: Chungnam: du học nông thôn (loại cả gia đình, năm học 2027)
+w: Gia đình học sinh tỉnh khác hoặc trường lớn trong tỉnh
+m: Học sinh tỉnh khác hoặc trường lớn trong tỉnh cùng người giám hộ chuyển đến trường nông thôn nhỏ ở Chungnam, sống theo từng năm. Năm học 2027 số trường tăng từ 8 lên 15, Sở Giáo dục Chungnam hỗ trợ chi phí lưu trú hằng tháng cho mỗi hộ.
+@cn-small-school-ordinance
+s: Nới lỏng hạn chế chuyển vào trường nhỏ
+t: Quy định hỗ trợ trường nhỏ tỉnh Chungnam và nới lỏng chuyển trường vào trường nhỏ
+w: Gia đình muốn chuyển sang trường nhỏ
+m: Từ năm 2015, Chungnam có quy định hỗ trợ trường nhỏ, ưu tiên hỗ trợ đi học, chăm sóc sau giờ học, chương trình đặc sắc cho trường có từ 60 học sinh trở xuống. Sở Giáo dục nới lỏng hạn chế để học sinh ngoài khu học cũng có thể chuyển sang trường nhỏ.
+@cn-gongju-move-in
+s: Chuyển đến được phiếu 30.000 won
+t: Gongju: hỗ trợ chung cho người chuyển đến (phiếu Onnuri 30.000 won...) và tiền hỗ trợ học sinh THPT
+w: Người chuyển đến Gongju
+m: Chuyển đến Gongju được phiếu Onnuri 30.000 won, túi rác, miễn học phí 1 khóa ở trung tâm phúc lợi. Con đang học (hoặc sắp vào) THPT trong thành phố cùng chuyển đến thì được 200.000 won mỗi đợt, tối đa 800.000 won Gongju Pay.
+@cn-geumsan-move-in
+s: Chuyển đến: chủ hộ 100.000 won
+t: Huyện Geumsan: hỗ trợ người chuyển đến (chủ hộ 100.000 won, thành viên 50.000 won)
+w: Gia đình chuyển đến Geumsan
+m: Gia đình chuyển đến Geumsan được nhận một lần phiếu Geumsan Love: chủ hộ 100.000 won, mỗi thành viên 50.000 won. Gia đình 4 người được 250.000 won.
+@cn-boryeong-move-in
+s: Chuyển đến có quà và tiền hỗ trợ học sinh
+t: Boryeong: ưu đãi chuyển đến (quà kỷ niệm, hỗ trợ học sinh chuyển đến)
+w: Người chuyển đến Boryeong
+m: Chuyển đến Boryeong được quà kỷ niệm như phiếu Boryeong Love, vé sky bike miễn phí, tiền hỗ trợ học sinh chuyển vào trường trong thành phố, cùng giảm phí dùng cơ sở thể thao.
+@cn-buyeo-move-in
+s: Chuyển đến được 50.000 won/hộ
+t: Huyện Buyeo: hỗ trợ chuyển đến (hộ 50.000 won, chi phí đồ dùng cho học sinh THCS/THPT)
+w: Hộ chuyển đến Buyeo
+m: Chủ hộ lần đầu chuyển đến lập hộ ở Buyeo được 50.000 won tiền địa phương. Nếu anh chị em đang học THCS, THPT trong huyện cùng chuyển đến thì nhận tiền mua đồ dùng làm nhiều đợt. Không có khoản hỗ trợ riêng cho học sinh tiểu học.
+@cn-seocheon-rural-housing
+s: Nhà cho gia đình du học
+t: Huyện Seocheon: nhà ở cho gia đình du học nông thôn, cải tạo nhà bỏ trống
+w: Gia đình du học ở Seocheon
+m: Seocheon có nhiều trường du học nông thôn nhất Chungnam (8 trường năm học 2027). Theo báo chí, huyện đã chuẩn bị nhà cho gia đình du học và năm 2026 sửa nhà bỏ trống cho gia đình du học vào ở.
+@cn-yesan-move-in
+s: Chuyển đến được 50.000 won/người
+t: Huyện Yesan: chi phí chuyển đến (50.000 won/người)
+w: Người chuyển đến Yesan
+m: Chuyển đến Yesan, mỗi người được một lần phiếu Yesan Love 50.000 won (gia đình 4 người 200.000 won). Con học THPT trong huyện có thể nhận thêm tiền đồ dùng học sinh.
+@cn-cheongyang-10k-house
+s: Nhà bỏ trống 10.000 won/tháng
+t: Huyện Cheongyang: "Nhà nối kết" từ nhà bỏ trống (10.000 won/tháng, không đặt cọc)
+w: Hộ thanh niên, mới cưới, về quê đến Cheongyang
+m: Cheongyang sửa nhà nông thôn bỏ trống và cho thuê 10.000 won/tháng không cần đặt cọc. Trả trước tiền thuê 1 năm (120.000 won), gia hạn tối đa 3 năm. Năm 2026 tuyển hai đợt: tháng 1 (3 căn) và tháng 10 (5 căn).
+@cn-cheongyang-return-farm
+s: Hỗ trợ sửa nhà bỏ trống cho gia đình về quê
+t: Huyện Cheongyang: tiền sửa nhà cho người về quê làm nông và "Nhà của người về quê" (theo quy định)
+w: Gia đình về quê làm nông ở Cheongyang
+m: Quy định của huyện Cheongyang có căn cứ hỗ trợ sửa nhà (nhà bỏ trống), hỗ trợ định cư và "Nhà của người về quê" để ở tạm. Nên hỏi khi gia đình có con muốn về quê làm nông.
+@cn-taean-return-farm
+s: Mua nhà, giới thiệu nhà bỏ trống cho gia đình về quê
+t: Huyện Taean: hỗ trợ mua nhà và giới thiệu nhà bỏ trống cho người về quê (theo quy định)
+w: Gia đình về quê ở Taean
+m: Quy định huyện Taean có căn cứ trợ cấp hoặc cho vay để mua, xây, sửa nhà cho người về quê làm nông, ngư và giới thiệu nhà bỏ trống. Nên hỏi khi muốn sống gần trường nhỏ ven biển.
+@cn-hongseong-return-farm
+s: Về quê làm nông: sửa nhà bỏ trống 4 triệu won
+t: Huyện Hongseong: tiền sửa nhà bỏ trống (4 triệu won) và thưởng định cư thanh niên (5 triệu won)
+w: Gia đình về quê làm nông ở Hongseong
+m: Theo quy định huyện Hongseong, gia đình chuyển đến và bắt đầu làm nông, ngư có thể nhận tiền sửa nhà bỏ trống và thưởng định cư thanh niên, giảm gánh nặng nhà ở cho gia đình trẻ có con.
+@jb-rural-study
+s: Du học nông thôn 500.000–700.000 won/tháng
+t: Du học Jeonbuk (du học nông thôn Jeonbuk, tuyển năm học 2027)
+w: Gia đình học sinh lớp 1 đến lớp 9 ngoài Jeonbuk
+m: Học sinh tỉnh khác chuyển đến trường nhỏ nông thôn Jeonbuk. Theo thông báo tuyển năm học 2027 (24/11/2026, cập nhật 1/12), loại cả gia đình và loại quê hương được Sở Giáo dục hỗ trợ 300.000–500.000 won/hộ/tháng (tối đa 9 năm), tỉnh và thành phố/huyện hỗ trợ 200.000 won/học sinh/tháng (tối đa 3 năm). Năm học 2027 có thêm "loại quê hương": sống với ông bà ở quê bố mẹ.
+@jb-eoulim-school
+s: Vào trường nhỏ giữ nguyên địa chỉ
+t: Jeonbuk: khu học chung trường Eoulim (vào trường nhỏ không cần chuyển địa chỉ)
+w: Học sinh khu học trường lớn được liên kết
+m: Sở Giáo dục Jeonbuk chỉ định trường nhỏ từ 100 học sinh trở xuống là trường Eoulim; ở trường loại khu học chung, học sinh sống trong khu học trường lớn liên kết có thể nhập học, chuyển trường mà không cần chuyển địa chỉ. Danh sách trường theo loại (150 trường) được công bố trên trang web Sở.
+@jb-edupay-entrance
+s: Vào tiểu học được 200.000 won
+t: Jeonbuk Edu-Pay: tiền hỗ trợ nhập học (lớp 1 tiểu học 200.000 won)
+w: Học sinh lớp 1 ở Jeonbuk
+m: Sở Giáo dục Jeonbuk trao tiền hỗ trợ nhập học cho mọi học sinh lớp đầu cấp. Năm 2026, tiểu học là 200.000 won, chuyển tiền mặt vào tài khoản phụ huynh đăng ký.
+@jb-gochang-move-in
+s: Chuyển đến được 150.000 won/người
+t: Huyện Gochang: tiền thưởng chuyển đến (150.000 won/thành viên hộ)
+w: Người chuyển đến từ vùng khác
+m: Từ năm 2024, Gochang trao tiền thưởng chuyển đến bằng phiếu Gochang Love: 150.000 won/thành viên hộ. Đăng ký tại trung tâm hành chính xã/thị trấn sau 6 tháng chuyển đến.
+@jb-gunsan-first-grade-arts
+s: Năng khiếu lớp 1: 100.000 won/tháng
+t: Gunsan: hỗ trợ "Khám phá ước mơ của con" (lớp 1 năng khiếu 100.000 won/tháng)
+w: Học sinh lớp 1 sống ở Gunsan
+m: Mọi học sinh lớp 1 sống ở Gunsan đều được 100.000 won/tháng trong 1 năm cho học nghệ thuật, thể thao. Chuyển đến Gunsan và đăng ký địa chỉ là đủ điều kiện.
+@jb-gimje-moving-cost
+s: Tiền chuyển nhà 300.000 won + 200.000 won/người
+t: Gimje: tiền chuyển nhà (300.000 won/hộ) và thưởng chuyển đến (200.000 won/người)
+w: Gia đình cùng chuyển đến Gimje
+m: Gimje hỗ trợ 300.000 won tiền chuyển nhà cho hộ cả gia đình cùng chuyển đến. Người đã sống ở thành phố/huyện khác từ 3 năm rồi chuyển đến Gimje còn được thêm 200.000 won/người.
+@jb-namwon-return-farm
+s: Con gia đình về quê: 500.000 won/em
+t: Namwon: tiền định cư cho con người về quê (500.000 won/em)
+w: Con của gia đình về quê ở vùng xã, thị trấn Namwon
+m: Sống ở vùng khác từ 1 năm rồi chuyển đến vùng xã, thị trấn của Namwon và cho con học trường ở Namwon thì mỗi con được một lần 500.000 won (gia đình trở về quê Namwon được 600.000 won). Theo báo chí, Namwon còn hỗ trợ tiền chuyển nhà, sửa nhà.
+@jb-namwon-samae-housing
+s: Nhà thuê gần trường Samae cho gia đình đông con
+t: Namwon: nhà thuê LH "Utopia nông thôn Samae" (duy trì trường nhỏ, đông con)
+w: Hộ chưa có nhà có từ hai con
+m: Nhà thuê do Namwon cùng LH xây gần trường tiểu học Samae và THCS Yongbok để duy trì trường nhỏ. Năm 2022, 10 căn cho gia đình đông con được cho thuê với tiền cọc, tiền thuê bằng 30–40% giá thị trường; nếu giữ điều kiện có thể ở tối đa 20 năm.
+@jb-muju-moving-cost
+s: Tiền chuyển nhà 500.000 won cho người về quê
+t: Huyện Muju: hỗ trợ tiền chuyển nhà cho người về quê (500.000 won)
+w: Người về quê ở Muju
+m: Theo báo chí, Muju hỗ trợ tiền chuyển nhà thực tế tối đa 500.000 won cho người về quê. Thuê nhà ngắn hạn theo tháng cũng được đăng ký.
+@jb-buan-hope-house
+s: Cho mượn nhà bỏ trống miễn phí 4 năm
+t: Huyện Buan: dự án "Nhà hy vọng" tái tạo nhà bỏ trống (miễn phí 4 năm)
+w: Người về quê, thanh niên, v.v.
+m: Buan sửa nhà bỏ trống và cho hộ thu nhập thấp, người khuyết tật, người về quê, thanh niên mượn miễn phí 4 năm. Năm 2026 tuyển người ở cho 11 căn vào tháng 6.
+@jb-sunchang-rural-study
+s: 12 trường du học ở Sunchang
+t: Sunchang: 12 trường du học nông thôn (vùng du học lớn nhất Jeonbuk)
+w: Gia đình học sinh tiểu học, THCS ngoài Jeonbuk
+m: Sunchang có nhiều học sinh du học Jeonbuk nhất, năm 2026 có 99 em học ở đây. Theo Sở Giáo dục Sunchang (năm học 2025), 12 trường tiểu học như Gurim, Ingye có du học nông thôn.
+@jb-sunchang-settle
+s: Hộ về quê có con: 500.000 won
+t: Huyện Sunchang: hỗ trợ định cư người về quê (tiền chuyển nhà, sửa nhà)
+w: Hộ về quê ở Sunchang
+m: Sunchang hỗ trợ tiền chuyển nhà, định cư và tiền sửa, xây nhà cho hộ về quê từ vùng khác. Theo báo chí, hộ từ 3 người có con được 500.000 won tiền chuyển nhà.
+@jb-wanju-rural-center
+s: Sống ở trung tâm du học và đi học
+t: Huyện Wanju: trung tâm du học nông thôn (Unju, Dongsang; loại trung tâm)
+w: Học sinh lớp 1 đến lớp 8 ngoài Jeonbuk
+m: Ở Wanju, học sinh có thể sống tại trung tâm du học và học ở trường gần đó. Trung tâm Unju (trường Unju) và trung tâm "Làng mở" ở Dongsang-myeon tuyển học sinh mỗi học kỳ.
+@jb-wanju-move-in-gift
+s: Chuyển đến được túi thực phẩm địa phương
+t: Huyện Wanju: hỗ trợ khuyến khích chuyển đến (túi thực phẩm địa phương/hộ)
+w: Hộ chuyển đến Wanju
+m: Theo báo chí, Wanju tặng hộ chuyển đến túi thực phẩm địa phương trị giá 50.000 won và 10 túi rác có phí.
+@jb-iksan-rural-study
+s: Du học gia đình ở trường Ungpo, Hamra
+t: Du học nông thôn kiểu Iksan (trường Ungpo, Hamra, nhà ở gia đình)
+w: Gia đình có con lớp 1–5 ở vùng thủ đô
+m: Iksan chọn trường tiểu học Ungpo và Hamra làm trường du học nông thôn, sửa nhà ở gia đình tại làng Jinso và Seosandong để đón gia đình thành phố. Nhóm đặc khu phát triển giáo dục tổ chức trại gia đình.
+@jb-imsil-rural-housing
+s: Nhà cho gia đình du học trường Jisa
+t: Imsil: nhà ở cho gia đình du học nông thôn (12 căn ở Jisa-myeon)
+w: Gia đình du học đến trường Jisa
+m: Jeonbuk và huyện Imsil xây nhà 12 căn gần trường tiểu học, THCS Jisa cho gia đình du học, hoàn thành tháng 9/2025. Theo báo chí, cùng năm Jinan và Sunchang cũng hoàn thành nhà tương tự.
+@jb-imsil-academy-fee
+s: Học phí học thêm tiểu học 120.000 won/tháng
+t: Huyện Imsil: hỗ trợ học phí học thêm cho học sinh tiểu học, THCS (tiểu học 120.000 won/tháng)
+w: Học sinh tiểu học, THCS ở Imsil (được chọn)
+m: Imsil hỗ trợ học phí học thêm 1 năm cho học sinh được chọn: tiểu học 120.000 won/tháng. Hồ sơ năm 2027 nhận trực tiếp ngày 14–17/12/2026.
+@jb-jangsu-move-in
+s: Chuyển đến Jangsu được 100.000 won/người
+t: Huyện Jangsu: hỗ trợ thành viên hộ chuyển đến (100.000 won/người)
+w: Gia đình từ vùng khác chuyển đến Jangsu
+m: Chuyển từ vùng khác đến Jangsu và sống từ 6 tháng, mỗi thành viên hộ được 100.000 won phiếu Jangsu Love. Cả gia đình chuyển đến thì nhận theo số người.
+@jb-jangsu-return-farm-housing
+s: Sửa nhà tối đa 5 triệu won
+t: Huyện Jangsu: tiền sửa nhà cho người về quê (tối đa 5 triệu won) và nơi ở tạm
+w: Hộ chuyển đến Jangsu chưa đến 5 năm
+m: Hộ về quê chuyển đến Jangsu chưa đến 5 năm được hỗ trợ một nửa chi phí sửa nhà, tối đa 5 triệu won. Có "Nhà của người về quê" và nơi ở tạm trong lúc tìm nhà.
+@jb-jangsu-hope-house
+s: Nhà bỏ trống đã sửa, cho mượn miễn phí 4 năm
+t: Huyện Jangsu: "Nhà hy vọng" cho thuê nhà bỏ trống (miễn phí 4 năm)
+w: Gia đình về quê đến Jangsu
+m: Jangsu sửa nhà bỏ trống và cho mượn miễn phí 4 năm. Người về quê cũng được vào ở, nên đáng tìm hiểu khi tìm nhà ở Jangsu.
+@jb-jeongeup-move-in
+s: Chuyển đến tối đa 500.000 won/người
+t: Jeongeup: tiền hỗ trợ chuyển đến (tối đa 500.000 won/người)
+w: Người chuyển đến Jeongeup
+m: Chuyển đến và đăng ký địa chỉ ở Jeongeup, mỗi người có thể nhận tối đa 500.000 won phiếu Jeongeup Love: 200.000 won sau 6 tháng và 300.000 won sau 6 tháng tiếp theo.
+@jb-jeongeup-rural-housing
+s: Nhà cho gia đình du học ở Chilbo-myeon
+t: Jeongeup: nhà ở cho gia đình du học nông thôn ở Chilbo-myeon (10 nhà riêng)
+w: Gia đình du học đến Jeongeup
+m: Jeonbuk và Jeongeup xây 10 nhà riêng cho gia đình du học ở Sisan-ri, Chilbo-myeon, hoàn thành tháng 6/2026, bắt đầu vào ở từ tháng 8. Theo báo chí, mỗi nhà có vườn rau, nội thất và đồ điện.
+@jb-jinan-lh-housing
+s: Nhà thuê cho gia đình du học trường Ocheon
+t: Huyện Jinan và LH: 30 căn nhà thuê (gồm 10 căn cho gia đình du học)
+w: Gia đình du học trường Ocheon, gia đình về quê
+m: Jinan ký thỏa thuận với LH cung cấp 30 căn nhà thuê ở Jinan-eup: 10 căn cho gia đình du học trường tiểu học Ocheon, 20 căn cho người về quê.
+@rural-study
+s: Du học nông thôn 300.000–500.000 won/tháng
+t: Du học nông thôn Jeonnam-Gwangju (loại cả gia đình, ở nhà nông dân, ở trung tâm)
+w: Gia đình học sinh tiểu học, THCS ngoài Jeonnam-Gwangju
+m: Học sinh sống ngoài Jeonnam-Gwangju chuyển đến học ở trường nhỏ vùng Jeonnam ít nhất một học kỳ. Trang web Sở Giáo dục có thông báo tuyển học kỳ 1 năm học 2027 và hướng dẫn thực hiện (sửa đổi lần 6, 10/11/2026). Sở Giáo dục hỗ trợ chi phí lưu trú hằng tháng, một số thành phố/huyện hỗ trợ thêm.
+@seoul-rural
+s: Du học cho học sinh Seoul (đợt này đã kết thúc)
+t: Du học nông thôn học sinh Seoul học kỳ 1 năm 2027 (đã hết hạn)
+w: Học sinh lớp 1–6 trường tiểu học công lập ở Seoul
+m: Sở Giáo dục Seoul đã tuyển học sinh du học nông thôn học kỳ 1 năm học 2027 từ 26/11 đến 2/12/2026. Vùng tiếp nhận có Jeonnam, thời gian tham gia 6 tháng hoặc 1 năm.
+@jn-basic-income
+s: Sống ở đây: từ 150.000 won/người/tháng
+t: Dự án thí điểm Thu nhập cơ bản nông thôn (12 huyện, năm 2027)
+w: Cư dân 12 huyện áp dụng (kể cả trẻ em)
+m: 12 huyện vùng Jeonnam được chọn vào dự án thí điểm của Bộ Nông nghiệp, trong năm 2027 mỗi cư dân nhận phiếu mua hàng địa phương hằng tháng. Mức cơ bản 150.000 won/tháng, một số huyện chi thêm.
+@return-farm
+s: Nơi tìm hỗ trợ về quê
+t: Nơi hỏi về hỗ trợ nhà ở, định cư cho người về quê
+w: Gia đình chuyển về nông thôn
+m: Hỗ trợ nhà ở và định cư cho người về quê khác nhau theo thành phố, huyện. Có thể tìm chương trình từng nơi trên trang web của trung tâm hỗ trợ tổng hợp.
+@jn-gangjin-childcare
+s: 600.000 won/tháng cho mỗi con
+t: Huyện Gangjin: trợ cấp nuôi con (600.000 won/tháng/con)
+w: Gia đình ở Gangjin đủ điều kiện cư trú
+m: Gangjin trao cho gia đình đủ điều kiện cư trú 600.000 won/tháng mỗi con trong 7 năm, tối đa 50,4 triệu won. Theo báo chí, đây là chính sách tiêu biểu giúp tăng tỷ lệ sinh và định cư.
+@jn-gangjin-birthincome
+s: Tối đa 100.000 won/tháng cho mỗi con
+t: Huyện Gangjin: thu nhập cơ bản khi sinh con (theo quy định)
+w: Trẻ sinh ra ở Jeonnam-Gwangju
+m: Theo quy định, Gangjin trao tối đa 100.000 won/tháng bằng tiền mặt hoặc phiếu Gangjin Love từ tháng sinh nhật đầu tiên đến tháng trước sinh nhật 19 tuổi. Tuy nhiên trẻ sinh ngoài Jeonnam-Gwangju rồi chuyển đến thì không thuộc đối tượng theo quy định.
+@jn-gangjin-house
+s: Nhà bỏ trống 10.000 won/tháng
+t: Huyện Gangjin: nhà bỏ trống cải tạo giá 10.000 won (Gangjin Pumae)
+w: Hộ chưa có nhà chuyển đến Gangjin
+m: Gangjin sửa nhà bỏ trống và cho thuê 10.000 won/tháng ("Gangjin Pumae"). Đến nay 121 hộ (341 người) đã hoặc sắp vào ở; đợt 3 năm 2026 có 61 hộ đăng ký cho 8 căn.
+@jn-gangjin-rural-extra
+s: Huyện hỗ trợ thêm 300.000–600.000 won/tháng
+t: Huyện Gangjin: hỗ trợ thêm chi phí du học nông thôn (năm học 2027)
+w: Học sinh, gia đình du học ở Gangjin
+m: Ngoài hỗ trợ của Sở Giáo dục, Gangjin hỗ trợ thêm 300.000–600.000 won/tháng mỗi học sinh loại cả gia đình, 300.000 won/tháng mỗi học sinh loại nhà nông dân và trung tâm. Số tiền theo bảng hỗ trợ chi phí năm học 2027 của Sở (đính kèm thông báo chính thức).
+@jn-goheung-rural-extra
+s: Huyện hỗ trợ thêm 300.000 won/tháng
+t: Huyện Goheung: hỗ trợ thêm chi phí du học nông thôn (năm học 2027)
+w: Gia đình du học ở Goheung
+m: Ngoài hỗ trợ của Sở Giáo dục, Goheung hỗ trợ thêm 300.000 won/tháng mỗi hộ loại cả gia đình. Số tiền theo bảng hỗ trợ chi phí năm học 2027 của Sở (đính kèm thông báo chính thức).
+@jn-goheung-housing
+s: Nhà thuê công, nhà cho gia đình du học
+t: Huyện Goheung: nhà thuê công (thanh niên, về quê, cơ sở du học nông thôn)
+w: Thanh niên, người về quê, gia đình du học
+m: Goheung đặt mục tiêu 500 căn nhà thuê công, đã cung cấp hoặc xác định 464 căn. Năm 2022–2025 xây 6 căn cho du học nông thôn, năm 2027 dự định xây 50 "nhà 10.000 won kiểu Jeonnam".
+@jn-goheung-entrance
+s: Vào tiểu học được 100.000 won
+t: Huyện Goheung: quà mừng nhập học (tiểu học 100.000 won, đăng ký đợt 2 sau khi chuyển đến)
+w: Học sinh mới vào tiểu học ở Goheung
+m: Goheung trao quà mừng nhập học cho học sinh mới vào trường trong huyện: tiểu học 100.000 won. Theo báo chí, kể cả khi lúc nhập học chưa có hộ khẩu ở Goheung, sau 6 tháng chuyển đến có thể đăng ký đợt 2 qua trường.
+@jn-goksong-dorawoji
+s: Nhà gia đình ở thử tối đa 3 năm
+t: Huyện Gokseong: nơi ở tạm "Làng Dorawoji" (nhà gia đình, tối đa 3 năm)
+w: Gia đình chuẩn bị chuyển đến Gokseong
+m: Ở Ogok-myeon, huyện Gokseong có nơi ở tạm "Dorawoji" cho gia đình và thanh niên chuẩn bị về quê ở tối đa 3 năm: 4 nhà gia đình, 3 nhà thanh niên. Đợt đầu đã vào ở xong tháng 5/2025.
+@jn-gwangyang-rural-extra
+s: Thành phố hỗ trợ thêm 300.000 won/tháng
+t: Gwangyang: hỗ trợ thêm chi phí du học nông thôn (năm học 2027)
+w: Gia đình du học ở Gwangyang
+m: Ngoài hỗ trợ của Sở Giáo dục, Gwangyang hỗ trợ thêm 300.000 won/tháng mỗi hộ loại cả gia đình. Số tiền theo bảng hỗ trợ chi phí năm học 2027 của Sở (đính kèm thông báo chính thức).
+@jn-gwangyang-entrance
+s: Vào tiểu học được 200.000 won
+t: Gwangyang: quà mừng nhập học tiểu học (200.000 won)
+w: Học sinh lớp 1 ở Gwangyang
+m: Gwangyang trao cho mỗi học sinh lớp 1 năm học 2026 200.000 won vào thẻ Gwangyang Love. Phải có đăng ký cư trú ở Gwangyang từ ngày nhập học đến ngày đăng ký.
+@jn-gurye-rural-extra
+s: Huyện hỗ trợ thêm 400.000 won/tháng
+t: Huyện Gurye: hỗ trợ thêm chi phí du học nông thôn (năm học 2027)
+w: Gia đình du học ở Gurye
+m: Ngoài hỗ trợ của Sở Giáo dục, Gurye hỗ trợ thêm 400.000 won/tháng mỗi hộ loại cả gia đình. Số tiền theo bảng hỗ trợ chi phí năm học 2027 của Sở (đính kèm thông báo chính thức).
+@gurye
+s: Trường du học Gurye và trại dự bị
+t: Du học nông thôn Gurye (trại tuyển gia đình dự bị 2027)
+w: Gia đình chuẩn bị du học ở Gurye
+m: Theo báo chí, khoảng 110 trong số 426 học sinh du học của Jeonnam-Gwangju ở Gurye. Ngày 23–24/10/2026 tổ chức trại cho gia đình dự bị 2027: 115 hộ đăng ký, chọn 24 hộ (87 người).
+@jn-damyang-rural-extra
+s: Huyện hỗ trợ thêm 300.000 won/tháng
+t: Huyện Damyang: hỗ trợ thêm chi phí du học nông thôn (năm học 2027)
+w: Gia đình du học ở Damyang
+m: Ngoài hỗ trợ của Sở Giáo dục, Damyang hỗ trợ thêm 300.000 won/tháng mỗi hộ loại cả gia đình. Số tiền theo bảng hỗ trợ chi phí năm học 2027 của Sở (đính kèm thông báo chính thức).
+@jn-damyang-entrance
+s: Vào tiểu học được 100.000 won
+t: Huyện Damyang: quà mừng nhập học tiểu học (100.000 won)
+w: Học sinh mới vào tiểu học ở Damyang
+m: Theo báo chí, Damyang hỗ trợ học sinh mới vào tiểu học năm học 2026 quà mừng 100.000 won. Bài báo tổng hợp nhiều nơi, không nêu cách đăng ký và điều kiện cư trú.
+@jn-mokpo-entrance
+s: Vào tiểu học được 100.000 won
+t: Mokpo: quà mừng nhập học tiểu học (100.000 won)
+w: Học sinh mới vào tiểu học ở Mokpo
+m: Mokpo trao cho mỗi học sinh mới vào tiểu học năm học 2026 100.000 won vào thẻ Mokpo Love, không xét thu nhập. Đăng ký tại trung tâm hành chính nơi cư trú từ 30/3 đến 30/11.
+@muan
+s: Tổng hợp 63 hỗ trợ chuyển đến
+t: Huyện Muan: sổ tay hỗ trợ chuyển đến 2026
+w: Cư dân chuyển đến Muan
+m: Muan phát hành "Sổ tay hỗ trợ chuyển đến 2026" tổng hợp 63 chương trình trong 11 lĩnh vực.
+@jn-boseong-rural-extra
+s: Huyện hỗ trợ thêm 300.000 won/tháng
+t: Huyện Boseong: hỗ trợ thêm chi phí du học nông thôn (năm học 2027)
+w: Gia đình du học ở Boseong
+m: Ngoài hỗ trợ của Sở Giáo dục, Boseong hỗ trợ thêm 300.000 won/tháng mỗi hộ loại cả gia đình. Số tiền theo bảng hỗ trợ chi phí năm học 2027 của Sở (đính kèm thông báo chính thức).
+@jn-shinan-birth
+s: Sinh con được từ 2,4 triệu won
+t: Huyện Sinan: tiền khuyến khích sinh con (theo quy định)
+w: Gia đình sinh con ở Sinan
+m: Sống ở Sinan và sinh con được nhận nhiều đợt từ 2,4 triệu won cho con đầu đến 9,7 triệu won cho con thứ tư trở đi. Bố mẹ và con phải tiếp tục sống ở Sinan đến khi hết hỗ trợ.
+@jn-shinan-sunlight-child
+s: Trợ cấp "ánh nắng" cho trẻ khoảng 1,2 triệu won/năm
+t: Huyện Sinan: trợ cấp trẻ em "ánh nắng" (trẻ dưới 18 tuổi)
+w: Trẻ dưới 18 tuổi ở Sinan
+m: Sinan dùng "lương hưu ánh nắng" chia lợi nhuận điện mặt trời cho cư dân để trao trợ cấp cho trẻ dưới 18 tuổi bằng phiếu mua hàng địa phương. Theo báo chí, năm 2025 khoảng 1,2 triệu won/trẻ/năm.
+@jn-yeosu-jeonse
+s: Lãi vay thuê nhà jeonse tối đa 200.000 won/tháng
+t: Yeosu: hỗ trợ lãi vay thuê nhà jeonse (thêm cho gia đình có con)
+w: Thanh niên, gia đình có con chưa có nhà ở Yeosu
+m: Yeosu hỗ trợ lãi vay thuê nhà jeonse tối đa 200.000 won/tháng trong 2 năm cơ bản, thêm tối đa 100.000 won/tháng tùy số con và kéo dài thời gian. Gia đình 3 con được 300.000 won/tháng trong 5 năm, tổng tối đa 18 triệu won.
+@jn-yeosu-entrance
+s: Vào tiểu học được 100.000 won
+t: Yeosu: quà mừng nhập học tiểu học (100.000 won)
+w: Học sinh mới vào tiểu học ở Yeosu
+m: Theo báo chí, Yeosu hỗ trợ học sinh mới vào tiểu học năm học 2026 quà mừng 100.000 won. Bài báo tổng hợp nhiều nơi, không nêu cách đăng ký và điều kiện cư trú.
+@jn-yeonggwang-rural-village
+s: Nhà cho gia đình du học trường Gunnam
+t: Huyện Yeonggwang: làng du học nông thôn (nhà gia đình trường Gunnam)
+w: Gia đình du học đến trường Gunnam
+m: Yeonggwang xây 4 nhà (mỗi nhà 58 m²) "làng du học Gunnam" gần trường tiểu học Gunnam; tháng 2/2025 có 4 hộ (13 người) từ Seoul, Gyeonggi vào ở. Theo báo chí, 3 nhà ở làng Myoryang dự kiến hoạt động nửa cuối 2025.
+@jn-yeongam-rural-extra
+s: Huyện hỗ trợ thêm 300.000 won/tháng
+t: Huyện Yeongam: hỗ trợ thêm chi phí du học nông thôn (năm học 2027)
+w: Gia đình du học ở Yeongam
+m: Ngoài hỗ trợ của Sở Giáo dục, Yeongam hỗ trợ thêm 300.000 won/tháng mỗi hộ loại cả gia đình. Số tiền theo bảng hỗ trợ chi phí năm học 2027 của Sở (đính kèm thông báo chính thức).
+@jn-yeongam-interest
+s: Lãi vay mua nhà tối đa 150.000 won/tháng
+t: Huyện Yeongam: "An tâm lãi vay nhà mình" (lãi vay mua nhà, thuê jeonse)
+w: Gia đình mới cưới, đông con
+m: Với vợ chồng mới cưới và gia đình đông con mua nhà hoặc thuê jeonse ở Yeongam, huyện trả thay lãi vay tối đa 150.000 won/tháng trong tối đa 3 năm, tối đa 5,4 triệu won/hộ.
+@jn-wando-rural-extra
+s: Huyện hỗ trợ thêm 400.000 won/tháng
+t: Huyện Wando: hỗ trợ thêm chi phí du học nông thôn (năm học 2027)
+w: Gia đình du học ở Wando
+m: Ngoài hỗ trợ của Sở Giáo dục, Wando hỗ trợ thêm 400.000 won/tháng mỗi hộ loại cả gia đình. Số tiền theo bảng hỗ trợ chi phí năm học 2027 của Sở (đính kèm thông báo chính thức).
+@jn-wando-entrance
+s: Vào tiểu học được 100.000 won
+t: Huyện Wando: quà mừng nhập học (tiểu học 100.000 won)
+w: Học sinh mới vào tiểu học ở Wando
+m: Wando trao quà mừng nhập học bằng phiếu Wando Love cho học sinh mới có đăng ký cư trú ở Wando vào ngày nhập học: tiểu học 100.000 won.
+@jn-jangseong-rural-extra
+s: Huyện hỗ trợ thêm 300.000 won/tháng
+t: Huyện Jangseong: hỗ trợ thêm chi phí du học nông thôn (năm học 2027)
+w: Gia đình du học ở Jangseong
+m: Ngoài hỗ trợ của Sở Giáo dục, Jangseong hỗ trợ thêm 300.000 won/tháng mỗi hộ loại cả gia đình. Số tiền theo bảng hỗ trợ chi phí năm học 2027 của Sở (đính kèm thông báo chính thức).
+@jn-jangseong-movein
+s: Thưởng chuyển đến (số tiền cần xác nhận)
+t: Huyện Jangseong: thưởng chuyển đến (quy định ứng phó suy giảm dân số)
+w: Cư dân chuyển đến Jangseong
+m: Theo quy định ứng phó suy giảm dân số, Jangseong có thể trao thưởng chuyển đến trong phạm vi ngân sách; kế hoạch năm 2026 có ngân sách thưởng ở 4 lĩnh vực như chuyển đến, kết hôn. Tuy nhiên số tiền và điều kiện theo người, theo hộ nằm ở phụ lục quy định mà chúng tôi chưa kiểm tra được.
+@jn-jangheung-rural-extra
+s: Huyện hỗ trợ thêm 300.000 won/tháng
+t: Huyện Jangheung: hỗ trợ thêm chi phí du học nông thôn (năm học 2027)
+w: Gia đình du học ở Jangheung
+m: Ngoài hỗ trợ của Sở Giáo dục, Jangheung hỗ trợ thêm 300.000 won/tháng mỗi hộ loại cả gia đình. Số tiền theo bảng hỗ trợ chi phí năm học 2027 của Sở (đính kèm thông báo chính thức).
+@jn-jangheung-repair
+s: Chuyển đến sửa nhà tối đa 5 triệu won
+t: Huyện Jangheung: hỗ trợ sửa nhà cho hộ chuyển đến
+w: Hộ chuyển đến Jangheung (nhà của mình)
+m: Hộ chuyển đến Jangheung và sống thực tế trong nhà cũ của mình hoặc thành viên hộ được hỗ trợ tiền sửa nhà tối đa 5 triệu won/hộ.
+@jn-jindo-2026
+s: "Nhà của người về quê" ở thử 6 tháng
+t: Huyện Jindo: "Nhà của người về quê" (Bobaeseom House) và hỗ trợ sinh, nuôi con (thay đổi năm 2026)
+w: Gia đình chuẩn bị chuyển đến Jindo
+m: "Những chế độ thay đổi năm 2026" của huyện Jindo có "Nhà của người về quê" để thị dân định về quê ở thử giá rẻ 6 tháng, cùng hỗ trợ sinh và nuôi con.
+@jn-jindo-manwon
+s: Nhà thuê 10.000 won/tháng
+t: Jindo: "Nhà ước mơ thanh niên" 10.000 won (thanh niên, vợ chồng mới cưới)
+w: Thanh niên, vợ chồng mới cưới (ưu tiên có con)
+m: Ở Jindo-eup đang xây nhà thuê 10.000 won/tháng: 30 căn cho thanh niên (59 m²), 30 căn cho vợ chồng mới cưới (84 m²), vào ở từ tháng 3/2027. Có suất cho người sống ở vùng khác đăng ký, ưu tiên vợ chồng mới cưới có con.
+@hampyeong
+s: Huyện hỗ trợ thêm 200.000 won/tháng
+t: Huyện Hampyeong: hỗ trợ thêm cho hộ du học nông thôn
+w: Hộ du học ở Hampyeong
+m: Hampyeong cho biết hỗ trợ hộ được chọn du học học kỳ 2 năm học 2025 thêm 200.000 won/tháng ngoài hỗ trợ của Sở Giáo dục. Theo báo chí, huyện đang xây 10 nhà thuê cho gia đình (4 ở Eomda-myeon, 6 ở Haebo-myeon).
+@jn-haenam-rural-extra
+s: Huyện hỗ trợ thêm 400.000 won/tháng
+t: Huyện Haenam: hỗ trợ thêm chi phí du học nông thôn (năm học 2027)
+w: Gia đình du học ở Haenam
+m: Ngoài hỗ trợ của Sở Giáo dục, Haenam hỗ trợ thêm 400.000 won/tháng mỗi hộ loại cả gia đình và 400.000 won/tháng mỗi học sinh loại nhà nông dân. Số tiền theo bảng hỗ trợ chi phí năm học 2027 của Sở (đính kèm thông báo chính thức).
+@jn-haenam-vacant-house
+s: Nhà bỏ trống cho thuê 10.000 won/tháng
+t: Huyện Haenam: dự án tái tạo nhà bỏ trống "thuê 10.000 won"
+w: Hộ đến từ ngoài Haenam
+m: Haenam tuyển người ở nhà bỏ trống đã sửa với giá thuê 10.000 won/tháng. Đối tượng là người đăng ký cư trú và sống ngoài Haenam từ 1 năm; năm 2025 chọn được 5 hộ.
+@jn-hwasun-housing
+s: Nhà thuê 10.000 won/tháng cho thanh niên
+t: Huyện Hwasun: nhà thuê 10.000 won (tiền thuê 10.000 won/tháng)
+w: Thanh niên ở Hwasun (18–49 tuổi)
+m: Hwasun thuê nhà thuê công rồi cho thanh niên thuê lại 10.000 won/tháng. Theo báo chí, năm 2026 đợt 1 tuyển 23 hộ, có cả vợ chồng mới cưới đang ở.
+@jn-hwasun-entrance
+s: Vào tiểu học được 200.000 won
+t: Huyện Hwasun: quà mừng nhập học tiểu học (200.000 won)
+w: Học sinh mới vào tiểu học ở Hwasun
+m: Theo báo chí, Hwasun hỗ trợ học sinh mới vào tiểu học năm học 2026 quà mừng 200.000 won. Bài báo tổng hợp nhiều nơi, không nêu cách đăng ký và điều kiện cư trú.
+@gb-small-school-free-zone
+s: Vào trường nhỏ giữ nguyên địa chỉ
+t: Gyeongbuk: khu học tự do trường nhỏ (chuyển vào trường nhỏ không cần chuyển địa chỉ)
+w: Học sinh khu học trường lớn trong khu học tự do
+m: Sở Giáo dục Gyeongbuk gộp trường lớn đông học sinh với trường nhỏ gần đó thành "khu học tự do", để học sinh sống trong khu học trường lớn có thể vào trường nhỏ mà không cần chuyển địa chỉ. Thí điểm năm 2019 và theo báo chí vẫn tiếp tục. Chiều ngược lại, từ trường nhỏ sang trường lớn, bị hạn chế.
+@gb-dream-small-school
+s: Trường nhỏ xuất sắc được Sở Giáo dục chứng nhận
+t: Gyeongbuk: chứng nhận "Trường nhỏ nuôi dưỡng ước mơ" (5 trường năm 2026)
+w: Gia đình đang chọn trường
+m: Từ năm 2020, mỗi năm Sở Giáo dục Gyeongbuk chứng nhận 5 trường nhỏ vận hành tốt là "Trường nhỏ nuôi dưỡng ước mơ". Không trao tiền trực tiếp cho gia đình, nhưng hữu ích khi chọn trường mạnh về chương trình đặc sắc và chăm sóc.
+@gb-gyeongju-school-entry
+s: Vào tiểu học được 100.000 won
+t: Gyeongju: quà mừng nhập học tiểu học (100.000 won/em)
+w: Học sinh mới vào tiểu học có hộ khẩu ở Gyeongju
+m: Học sinh mới vào tiểu học có đăng ký cư trú ở Gyeongju được 100.000 won. Có thể nhận nếu chuyển đến Gyeongju và đăng ký địa chỉ trước khi nhập học.
+@gb-goryeong-purchase-rental
+s: Nhà thuê 90.000–180.000 won/tháng
+t: Huyện Goryeong: nhà thuê do nhà nước mua lại (thanh niên, mới cưới, Tổng công ty phát triển Gyeongbuk)
+w: Thanh niên, vợ chồng mới cưới chưa có nhà
+m: Tháng 4/2026, theo báo chí, Tổng công ty phát triển Gyeongbuk với hỗ trợ của tỉnh và huyện tuyển người ở 48 căn nhà thuê ở Goryeong. Tiền thuê bằng 30–50% giá thị trường; có thêm hỗ trợ của huyện thì khoảng 90.000–180.000 won/tháng.
+@gb-mungyeong-nongam-free-zone
+s: Học trường Nongam mà không cần chuyển hộ khẩu
+t: Trường tiểu học Nongam ở Mungyeong được chỉ định là khu học tự do của trường nhỏ (năm học 2026)
+w: Học sinh tiểu học trong khu học tự do
+m: Phòng giáo dục Mungyeong đã thông báo trước việc điều chỉnh khu học, chỉ định trường tiểu học Nongam là "khu học tự do của trường nhỏ" từ năm học 2026. Học sinh ở khu vực liên quan có thể nhập học hoặc chuyển trường đến Nongam mà không cần chuyển địa chỉ.
+@gb-mungyeong-move-in
+s: 300.000 won mỗi người tiền chuyển nhà
+t: Hỗ trợ chuyển đến Mungyeong (chuyển nhà 300.000 won mỗi người, sửa nhà 2 triệu won)
+w: Hộ gia đình từ 2 người trở lên cùng chuyển đến
+m: Nếu từ 2 người trở lên cùng chuyển đến Mungyeong, mỗi người nhận 300.000 won tiền chuyển nhà, hộ gia đình còn có thể nhận 2 triệu won sửa nhà và một phần lãi vay jeonse. Nộp đơn tại trung tâm phường/xã trong vòng 1 năm sau khi đăng ký chuyển đến.
+@gb-bonghwa-rental-housing
+s: Khu nhà ở cho thuê
+t: Nhà ở cho thuê theo nhu cầu của huyện Bonghwa (Vườn nhỏ kiểu Gyeongbuk ở Mulya-myeon, Bonghwa-eup, Chunyang-myeon)
+w: Người chuyển đến Bonghwa
+m: Theo tin tháng 4/2026, huyện Bonghwa đã cung cấp 51 căn nhà cho thuê qua dự án Vườn nhỏ kiểu Gyeongbuk ở Mulya-myeon và các dự án điều kiện sống ở Bonghwa-eup, Chunyang-myeon. Đây là các khu nhà có trung tâm cộng đồng và vườn rau cuối tuần.
+@gb-sangju-move-in
+s: 200.000 won mỗi người khi chuyển đến
+t: Tiền hỗ trợ chuyển đến Sangju (200.000 won mỗi người)
+w: Người chuyển đến sống từ 6 tháng trở lên
+m: Nếu chuyển đến Sangju và sống hơn 6 tháng, mỗi người nhận 200.000 won tiền địa phương Sangju. Chủ hộ mới lập còn được tặng quà chào mừng như túi rác.
+@gb-seongju-settlement
+s: Tối đa 1 triệu won khi chuyển đến
+t: Tiền hỗ trợ định cư huyện Seongju (tối đa 1 triệu won) và chi phí sửa nhà
+w: Người đã chuyển đến Seongju
+m: Khi chuyển đến huyện Seongju, bạn nhận tiền hỗ trợ định cư chia nhiều đợt, tối đa 1 triệu won (phiếu Seongju), tùy thời gian giữ địa chỉ. Hộ đã nhận còn có thể được hỗ trợ sửa nhà riêng.
+@gb-seongju-stay-garden
+s: Nhà để sống thử tối đa 2 năm
+t: Vườn nhỏ lưu trú huyện Seongju (nhà ở thử tối đa 2 năm)
+w: Người từng sống ngoài Seongju
+m: 19 căn nhà lưu trú được xây trên nền phân hiệu Baegun cũ ở Suryun-myeon, huyện Seongju, được biết mở cửa vào mùa xuân 2026. Bạn có thể sống ở đây tối đa 2 năm để chuẩn bị định cư tại Seongju.
+@gb-andong-move-in
+s: 100.000 won mỗi người khi chuyển đến
+t: Hỗ trợ người chuyển đến "Có địa chỉ Andong" (100.000 won mỗi người)
+w: Người đã chuyển đến Andong
+m: Chuyển đến Andong, mỗi người nhận một lần phiếu mua hàng 100.000 won. Nếu cả gia đình cùng chuyển đến, mỗi thành viên đều được nhận.
+@gb-yeongju-move-in
+s: 300.000 won mỗi người khi chuyển đến
+t: Tiền hỗ trợ chuyển đến Yeongju (phiếu Yeongju 300.000 won)
+w: Người chuyển đến sống từ 6 tháng trở lên
+m: Nếu chuyển đến Yeongju và sống ít nhất 6 tháng, bạn nhận một lần 300.000 won phiếu Yeongju. Mang giấy tờ tùy thân đến trung tâm phường/xã nộp đơn trong khoảng từ 6 tháng đến 2 năm sau khi đăng ký chuyển đến.
+@gb-yeongcheon-school-entry
+s: 200.000 won khi vào tiểu học
+t: Quà mừng nhập học tiểu học Yeongcheon (200.000 won mỗi học sinh)
+w: Học sinh lớp 1 có hộ khẩu ở Yeongcheon
+m: Học sinh vào lớp 1 có hộ khẩu ở Yeongcheon nhận 200.000 won vào thẻ Yeongcheon. Được biết chính sách tiếp tục trong năm 2026 sau năm 2025.
+@gb-yecheon-return-farm
+s: Tối đa 1 triệu won tiền chuyển nhà cho gia đình về quê làm nông
+t: Chi phí chuyển nhà về quê làm nông huyện Yecheon (tối đa 1 triệu won), hỗ trợ định cư và sửa nhà
+w: Gia đình từ thành phố chuyển về Yecheon làm nông
+m: Gia đình từ thành phố chuyển đến huyện Yecheon để làm nông được hỗ trợ tối đa 1 triệu won mỗi hộ tiền thuê xe chuyển nhà. Hộ về quê làm nông cùng chuyển đến cũng có thể đăng ký hỗ trợ định cư và sửa nhà nông thôn (hỗ trợ 80%).
+@gb-yecheon-school-entry
+s: 100.000 won khi vào tiểu học
+t: Quà mừng nhập học tiểu học huyện Yecheon (100.000 won)
+w: Học sinh lớp 1 ở Yecheon
+m: Được biết huyện Yecheon tặng học sinh vào tiểu học 100.000 won tiền địa phương.
+@gb-uljin-school-entry
+s: 100.000 won khi vào tiểu học
+t: Quà mừng nhập học huyện Uljin (lớp 1 tiểu học 100.000 won)
+w: Học sinh lớp 1 có hộ khẩu ở Uljin
+m: Học sinh mới có hộ khẩu ở huyện Uljin nhận quà mừng nhập học: lớp 1 tiểu học 100.000 won, lớp 1 trung học cơ sở 200.000 won, lớp 1 trung học phổ thông 300.000 won.
+@gb-uiseong-settlement
+s: 200.000 won mỗi người khi chuyển đến
+t: Tiền hỗ trợ định cư huyện Uiseong (200.000 won mỗi người) và ưu đãi
+w: Người đã chuyển đến Uiseong
+m: Chuyển đến huyện Uiseong, mỗi thành viên gia đình nhận 200.000 won tiền định cư (phiếu Uiseong). Học sinh nhập học hoặc chuyển đến trường trong huyện có thể đăng ký riêng tiền hỗ trợ học tập.
+@gn-local-study
+s: Nhà cho thuê cho gia đình chuyển đến bên cạnh trường nhỏ
+t: Phục hồi trường nhỏ Gyeongnam (du học địa phương kiểu Gyeongnam): nhà cho thuê và hỗ trợ gia đình chuyển đến
+w: Gia đình chuyển đến trường được chọn
+m: Tỉnh Gyeongnam, Sở giáo dục Gyeongnam và LH xây nhà cho thuê cho gia đình chuyển đến gần trường nhỏ và sửa nhà trống để đón gia đình có con. Các trường được chọn từ năm 2020, năm 2026 lại tiếp tục tuyển địa điểm mới.
+@gn-rural-study
+s: Học sinh Seoul du học nông thôn ở Gyeongnam
+t: Du học nông thôn Gyeongnam (thỏa thuận với Sở giáo dục Seoul; dài hạn từ học kỳ 1 năm 2027)
+w: Học sinh lớp 1–6 trường tiểu học công lập Seoul
+m: Sở giáo dục Seoul và Gyeongnam ký thỏa thuận du học nông thôn ngày 16/10/2026, nên từ học kỳ 1 năm 2027 học sinh Seoul có thể học ở trường nông thôn Gyeongnam 6 tháng hoặc 1 năm. Gyeongnam chuẩn bị trường và nhà ở; Seoul tuyển học sinh và chi trả một phần sinh hoạt phí.
+@gn-geoje-school-entry
+s: 100.000 won khi vào tiểu học
+t: Quà mừng lần đầu vào mẫu giáo, tiểu học ở Geoje (100.000 won mỗi học sinh tiểu học)
+w: Học sinh lớp 1 có hộ khẩu ở Geoje trước khi nhập học
+m: Trẻ có hộ khẩu ở Geoje lần đầu vào tiểu học nhận 100.000 won không phân biệt thu nhập (mẫu giáo 95.000 won). Cha mẹ và con phải chuyển hộ khẩu đến Geoje trước ngày nhập học; nếu chuyển đến sau khi đã nhập học nơi khác thì không được nhận.
+@gn-geochang-smallschool-housing
+s: Nhà thuê cho gia đình học trường này
+t: Huyện Geochang: nhà thuê cho gia đình chuyển đến (duy trì trường nhỏ)
+w: Gia đình chuyển đến trường được chọn
+m: Theo dự án duy trì trường nhỏ của Gyeongnam, nhà thuê cho gia đình chuyển đến đã hoặc đang được xây gần trường nhỏ ở Huyện Geochang. Gia đình chuyển đến và cho con học trường đó là đối tượng được vào ở.
+@gn-geochang-movein
+s: 1 triệu won khi gia đình 4 người chuyển đến
+t: Tiền hỗ trợ định cư huyện Geochang (1 triệu won cho hộ từ 4 người)
+w: Hộ gia đình đã chuyển đến Geochang
+m: Huyện Geochang trao tiền hỗ trợ định cư cho hộ chuyển đến theo số người. Theo tin tức, từ tháng 10/2021 hộ từ 4 người trở lên được 1 triệu won.
+@gn-goseong-smallschool-housing
+s: Nhà thuê cho gia đình học trường này
+t: Huyện Goseong: nhà thuê cho gia đình chuyển đến (duy trì trường nhỏ)
+w: Gia đình chuyển đến trường được chọn
+m: Theo dự án duy trì trường nhỏ của Gyeongnam, nhà thuê cho gia đình chuyển đến đã hoặc đang được xây gần trường nhỏ ở Huyện Goseong. Gia đình chuyển đến và cho con học trường đó là đối tượng được vào ở.
+@gn-goseong-movein
+s: Tiền thưởng chuyển đến và hoàn thuế
+t: Tiền thưởng chuyển đến huyện Goseong, hoàn thuế địa phương và các chính sách dân số khác
+w: Hộ gia đình chuyển đến Goseong
+m: Hộ đã sống nơi khác từ 2 năm trở lên rồi chuyển đến huyện Goseong nhận tiền thưởng chuyển đến chia nhiều đợt. Hộ từ 2 người được hoàn thuế cư trú và thuế tài sản nhà ở trong 2 năm; còn có hỗ trợ sinh con, kết hôn và nhà ở.
+@gn-gimhae-multichild-jeonse
+s: Lãi jeonse tối đa 1,5 triệu won mỗi năm
+t: Hỗ trợ lãi vay jeonse cho gia đình đông con ở Gimhae (tối đa 1,5 triệu won mỗi năm)
+w: Gia đình có từ 2 con trở lên, không có nhà, thuê jeonse ở Gimhae
+m: Với hộ đông con thuê nhà jeonse ở Gimhae, thành phố hỗ trợ lãi vay bằng 1,5% dư nợ, tối đa 1,5 triệu won mỗi năm trong tối đa 5 năm. Gia đình có từ 2 con chuyển đến Gimhae và thuê jeonse có thể đăng ký nếu đáp ứng điều kiện tại ngày thông báo.
+@gn-namhae-smallschool-housing
+s: Nhà thuê cho gia đình học trường này
+t: Huyện Namhae: nhà thuê cho gia đình chuyển đến (duy trì trường nhỏ)
+w: Gia đình chuyển đến trường được chọn
+m: Theo dự án duy trì trường nhỏ của Gyeongnam, nhà thuê cho gia đình chuyển đến đã hoặc đang được xây gần trường nhỏ ở Huyện Namhae. Gia đình chuyển đến và cho con học trường đó là đối tượng được vào ở.
+@gn-namhae-vacant-house-repair
+s: Tối đa 10 triệu won sửa nhà trống
+t: Hỗ trợ sửa nhà trống cho hộ chuyển đến huyện Namhae (tối đa 10 triệu won mỗi hộ)
+w: Hộ gia đình chuyển đến Namhae
+m: Nếu chuyển đến huyện Namhae và sống trong nhà trống đã sửa, bạn có thể nhận tối đa 10 triệu won mỗi hộ tiền sửa nhà. Hộ chuyển đến trong vòng 2 năm và hộ dự định chuyển đến đều có thể đăng ký; tiền được trả sau khi đăng ký chuyển đến và hoàn thành sửa chữa. Người thuê nhà có thể đăng ký nếu chủ nhà đồng ý.
+@gn-miryang-movein
+s: 200.000 won mỗi người khi chuyển đến
+t: Quà chuyển đến Miryang và hỗ trợ học sinh THCS, THPT chuyển đến
+w: Người đã chuyển đến Miryang
+m: Nếu đã sống ở thành phố/huyện khác từ 1 năm trở lên rồi chuyển đến Miryang, mỗi người nhận 200.000 won vào thẻ Miryang. Học sinh chuyển đến trường THCS, THPT Miryang có thể nhận 200.000 won mỗi năm học; xây nhà riêng mới và chuyển vào được 1 triệu won.
+@gn-sacheon-school-entry
+s: 100.000 won khi vào tiểu học
+t: Quà mừng nhập học tiểu học Sacheon (100.000 won mỗi học sinh)
+w: Học sinh lớp 1 có hộ khẩu ở Sacheon trước khi nhập học
+m: Trẻ có hộ khẩu ở Sacheon lần đầu vào trường tiểu học trong thành phố nhận 100.000 won. Trẻ từng sống nơi khác phải đăng ký chuyển đến Sacheon trước ngày nhập học.
+@gn-sancheong-movein
+s: 300.000 won mỗi học sinh chuyển trường + 200.000 won mỗi người
+t: Hỗ trợ người chuyển đến huyện Sancheong (200.000 won mỗi người) và học sinh (300.000 won mỗi học sinh)
+w: Gia đình và học sinh đã chuyển đến Sancheong
+m: Nếu chuyển đến Sancheong từ thành phố/huyện khác và sống hơn 6 tháng, mỗi người nhận 200.000 won phiếu Sancheong. Học sinh chuyển đến cùng cha mẹ và chuyển vào trường ở Sancheong được thêm 300.000 won mỗi em.
+@gn-uiryeong-smallschool-housing
+s: Nhà thuê cho gia đình học trường này
+t: Huyện Uiryeong: nhà thuê cho gia đình chuyển đến (duy trì trường nhỏ)
+w: Gia đình chuyển đến trường được chọn
+m: Theo dự án duy trì trường nhỏ của Gyeongnam, nhà thuê cho gia đình chuyển đến đã hoặc đang được xây gần trường nhỏ ở Huyện Uiryeong. Gia đình chuyển đến và cho con học trường đó là đối tượng được vào ở.
+@gn-uiryeong-movein
+s: Tiền định cư theo số người trong gia đình
+t: Tiền hỗ trợ định cư cho hộ chuyển đến huyện Uiryeong và các chính sách dân số khác
+w: Hộ gia đình đã chuyển đến Uiryeong
+m: Nếu đã sống ở thành phố/huyện khác từ 1 năm, chuyển đến huyện Uiryeong và sống từ 6 tháng, bạn nhận tiền định cư chia nhiều đợt theo số người trong hộ. Còn có hỗ trợ thuế cư trú, túi rác, tiền thưởng sinh con và hỗ trợ cải tạo nhà trống cho cư dân về quê làm nông.
+@gn-changnyeong-smallschool-housing
+s: Nhà thuê cho gia đình học trường này
+t: Huyện Changnyeong: nhà thuê cho gia đình chuyển đến (duy trì trường nhỏ)
+w: Gia đình chuyển đến trường được chọn
+m: Theo dự án duy trì trường nhỏ của Gyeongnam, nhà thuê cho gia đình chuyển đến đã hoặc đang được xây gần trường nhỏ ở Huyện Changnyeong. Gia đình chuyển đến và cho con học trường đó là đối tượng được vào ở.
+@gn-changnyeong-movein
+s: Tiền định cư khi chuyển đến và vốn jeonse
+t: Quy định của huyện Changnyeong về hỗ trợ tăng dân số (tiền định cư, vốn jeonse, v.v.)
+w: Hộ gia đình đã chuyển đến Changnyeong
+m: Theo quy định, huyện Changnyeong có thể hỗ trợ hộ chuyển đến bằng tiền định cư, túi rác, thuế cư trú và thuế tài sản nhà ở, vốn jeonse. Cùng quy định còn có tiền thưởng sinh con, trợ cấp nuôi con và sửa nhà trống cho cư dân về quê làm nông.
+@gn-changwon-school-prep
+s: Tối đa 500.000 won khi nhập học
+t: Tiền chuẩn bị nhập học cho học sinh mới tiểu học, THCS, THPT ở Changwon (tối đa 500.000 won mỗi em, từ 2027)
+w: Học sinh mới có hộ khẩu ở Changwon
+m: Changwon thông báo từ năm 2027 sẽ trao cho học sinh mới tiểu học, THCS, THPT tối đa 500.000 won mỗi em bằng phiếu di động Changwon (Nubijeon). Quy định đã được hội đồng thành phố thông qua; các khoản hỗ trợ chuẩn bị nhập học khác đã nhận sẽ được trừ ra.
+@gn-tongyeong-yokji-vacant-house
+s: Nhà trống trên đảo miễn tiền thuê 3 năm
+t: Dự án nhà trống của Tongyeong cho hộ muốn chuyển ra đảo (đảo Yokji)
+w: Gia đình chuyển con đến trường nhỏ trên đảo Yokji
+m: Để giữ trường tiểu học Yokji ở Tongyeong chỉ có 7 học sinh, thành phố đã sửa nhà trống trên đảo Yokji, ký hợp đồng thuê với chủ nhà và trả tiền thuê thay cho gia đình chuyển đến. Được biết gia đình có thể ở miễn phí 3 năm.
+@gn-hadong-movein
+s: Tiền hỗ trợ chuyển đến theo số người trong gia đình
+t: Tiền hỗ trợ hộ chuyển đến huyện Hadong và hỗ trợ học sinh chuyển trường
+w: Hộ gia đình đã chuyển đến Hadong
+m: Bảng chính sách dân số của huyện Hadong ghi tiền hỗ trợ theo số người cho hộ chuyển từ vùng khác đến, và tiền hỗ trợ học sinh THCS, THPT chuyển đến cùng cha mẹ. Tuy nhiên bảng được sửa lần cuối năm 2021, nên hãy kiểm tra số tiền hiện tại.
+@gn-haman-movein
+s: 100.000 won mỗi người khi chuyển đến
+t: Tiền hỗ trợ chuyển đến huyện Haman (100.000 won mỗi người) và sửa nhà trống cho người chuyển đến (tối đa 5 triệu won)
+w: Người đã chuyển đến Haman
+m: Nếu chuyển đến huyện Haman và sống từ 6 tháng, mỗi người nhận 100.000 won. Hộ từ 2 người lập gia đình trong căn nhà bỏ trống từ 1 năm có thể được hỗ trợ sửa chữa tối đa 5 triệu won (tự trả 50%). Trẻ lần đầu vào tiểu học trong huyện còn nhận quà mừng nhập học 200.000 won.
+@gn-hamyang-smallschool-housing
+s: Nhà thuê cho gia đình học trường này
+t: Huyện Hamyang: nhà thuê cho gia đình chuyển đến (duy trì trường nhỏ)
+w: Gia đình chuyển đến trường được chọn
+m: Theo dự án duy trì trường nhỏ của Gyeongnam, nhà thuê cho gia đình chuyển đến đã hoặc đang được xây gần trường nhỏ ở Huyện Hamyang. Gia đình chuyển đến và cho con học trường đó là đối tượng được vào ở.
+@gn-hamyang-movein
+s: Quà chuyển đến theo số người trong gia đình
+t: Quà chuyển đến huyện Hamyang, ưu đãi thuế cho người chuyển đến và hỗ trợ sửa nhà trống
+w: Hộ gia đình đã chuyển đến Hamyang
+m: Nếu đã sống ở thành phố/huyện khác từ 1 năm, chuyển đến huyện Hamyang và sống từ 6 tháng, bạn nhận quà chuyển đến theo số người trong hộ. Hộ từ 2 người được ưu đãi thuế cư trú và thuế tài sản nhà ở trong 2 năm; nếu sửa nhà trống để ở sẽ được hỗ trợ chi phí sửa chữa và thiết kế.
+@gn-hapcheon-smallschool-housing
+s: Nhà thuê cho gia đình học trường này
+t: Huyện Hapcheon: nhà thuê cho gia đình chuyển đến (duy trì trường nhỏ)
+w: Gia đình chuyển đến trường được chọn
+m: Theo dự án duy trì trường nhỏ của Gyeongnam, nhà thuê cho gia đình chuyển đến đã hoặc đang được xây gần trường nhỏ ở Huyện Hapcheon. Gia đình chuyển đến và cho con học trường đó là đối tượng được vào ở.
+@jj-rural-study
+s: 600.000–1.200.000 won mỗi tháng cho du học nông thôn
+t: Du học nông thôn Jeju "Hamkke-on" (học kỳ 1 năm học 2027)
+w: Gia đình có học sinh từ lớp 1 đến lớp 8 ở ngoài Jeju
+m: Học sinh ngoài Jeju chuyển đến trường nông thôn ở Jeju có từ 60 học sinh trở xuống. Theo thông báo tuyển học kỳ 1 năm 2027 của sở giáo dục (24/11/2026), mỗi hộ được hỗ trợ 600.000–1.200.000 won mỗi tháng tiền sinh hoạt và học tập, tối đa 2 năm.
+@jj-small-school-village-housing
+s: Nhà cho thuê ở làng có trường nhỏ
+t: Hỗ trợ nhà ở cho làng thuộc khu học trường nhỏ (quy định)
+w: Gia đình chuyển đến làng có trường nhỏ
+m: Theo quy định, Jeju hỗ trợ nhà ở như nhà cho thuê để gia đình có con có thể sống ở làng có trường nhỏ. Quy định được sửa ngày 30/6/2026, nay hỗ trợ không chỉ xây mới mà cả mở rộng, cải tạo, sửa chữa nhà trống hoặc nhà cũ.
+@jj-closed-school-public-housing
+s: Nhà thuê công cộng cạnh trường nhỏ (đang thực hiện)
+t: Nhà thuê công cộng ở làng có trường nhỏ trên đất trường đã đóng (Songdang-ri, Mureung-ri; đang thực hiện)
+w: Hộ đông con và vợ chồng mới cưới
+m: Tỉnh Jeju và Sở giáo dục Jeju đang xây nhà thuê công cộng gần trường nhỏ, dùng đất trường đã đóng và đất khác. Dự kiến khoảng 60 căn ở Songdang-ri (Gujwa-eup, thành phố Jeju) và Mureung-ri (Daejeong-eup, Seogwipo), mục tiêu hoàn thành tháng 12/2028.
+@jj-school-district-transfer
+s: Học trường nhỏ mà không cần chuyển hộ khẩu
+t: Học sinh trường lớn được chuyển đến trường nhỏ hoặc trường khu phố cũ (khu học thành phố Jeju)
+w: Học sinh ở khu học của trường lớn tại thành phố Jeju
+m: Phòng giáo dục thành phố Jeju cho phép học sinh sống ở khu học của trường lớn nhập học hoặc chuyển đến trường nhỏ hoặc trường khu phố cũ bất kể nơi ở. Điều này được thông báo cho năm học 2026.
