@@ -25,13 +25,13 @@ export default async function Home() {
   const pin = schools.find((s) => s.name === PINNED);
   if (pin) recent.splice(Math.floor(Math.random() * (recent.length + 1)), 0, pin);
   const counts: Record<string, number> = {};
-  schools.forEach((s) => { const g = groupOf(s.region_sido); const k = g + '|' + s.region_sigungu; counts[k] = (counts[k] || 0) + 1; counts[g] = (counts[g] || 0) + 1; });
+  schools.forEach((s) => { if (s.special_add) return; const g = groupOf(s.region_sido); const k = g + '|' + s.region_sigungu; counts[k] = (counts[k] || 0) + 1; counts[g] = (counts[g] || 0) + 1; });
   return (
     <>
       <section className="hero hero-min"><div className="hero-card hero-navy">
         <HeroArt>
           <div className="hero-copy">
-            <p className="hero-area"><b>{schools.some((x) => !['광주권', '전남권'].includes(x.region_sido)) ? '전국' : '전남광주'}</b> 작은학교 {schools.length.toLocaleString('ko-KR')}곳</p>
+            <p className="hero-area"><b>{schools.some((x) => !['광주권', '전남권'].includes(x.region_sido)) ? '전국' : '전남광주'}</b> 작은학교 {schools.filter((x) => !x.special_add).length.toLocaleString('ko-KR')}곳</p>
             <h1>작아서 <em>더 크게</em> 자라는 학교</h1>
             <p className="hero-sub">작은학교를 찾는 가족과<br />아이를 기다리는 학교를 잇습니다</p>
           </div>

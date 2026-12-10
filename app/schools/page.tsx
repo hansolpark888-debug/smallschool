@@ -5,7 +5,7 @@ import { AREAS } from '@/lib/regions';
 import { toLite } from '@/lib/lite';
 import { SCHOOL_TYPES } from '@/lib/school-types';
 import { isDemoMode, useSampleSchools } from '@/lib/config';
-import { REAL_META } from '@/lib/real-schools';
+import { REAL_META, isStandard } from '@/lib/real-schools';
 import Link from 'next/link';
 import { areaPath } from '@/lib/seo';
 import { groupOf } from '@/lib/regions';
@@ -16,8 +16,9 @@ export const metadata = { title: '학교 찾기', description: '전국 전교생
 export default async function SchoolsPage() {
   const schools = await getSchools();
   // 첫 화면에서 옮겨 온 숫자 한 줄 (2026-12-06)
-  const total = schools.reduce((a, s) => a + (s.total_students || 0), 0);
-  const stats = `작은 초등학교 ${schools.length}곳 · 학생 ${total.toLocaleString('ko-KR')}명` + (isDemoMode && useSampleSchools ? ' · 가상 예시' : ` · 전교생 ${REAL_META.max_students}명 이하`);
+  const std = schools.filter(isStandard);
+  const total = std.reduce((a, s) => a + (s.total_students || 0), 0);
+  const stats = `작은 초등학교 ${std.length}곳 · 학생 ${total.toLocaleString('ko-KR')}명` + (isDemoMode && useSampleSchools ? ' · 가상 예시' : ` · 전교생 ${REAL_META.max_students}명 이하`);
   return (
     <>
       {/* Suspense 로 감싸면 React 가 큰 목록을 '나중에 끼워 넣기'로 따로 보내, 휴대폰에서 아래 링크 묶음만 먼저 보이는 일이 있어(2026-12-08) 첫 화면에 바로 그립니다 */}

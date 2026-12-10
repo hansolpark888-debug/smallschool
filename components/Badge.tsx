@@ -1,6 +1,7 @@
 import type { School } from '@/lib/types';
 
-export function SchoolBadge({ s }: { s: Pick<School, 'verification_status'> }) {
+export function SchoolBadge({ s }: { s: Pick<School, 'verification_status' | 'special_add'> }) {
+  if (s.special_add) return <span className="badge special" title={s.special_add}>특별 추가</span>;
   switch (s.verification_status) {
     case 'sample': return <span className="badge sample" title="화면 시연용으로 만든 가상의 학교입니다">가상 예시</span>;
     case 'school_submitted': return <span className="badge submitted" title="학교 담당자가 제출하고 관리자가 승인한 정보입니다">학교 제출 · 관리자 승인</span>;

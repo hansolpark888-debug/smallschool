@@ -5,6 +5,7 @@ import AskBox from '@/components/AskBox';
 import { adFor, dailyIntros, mixDaily, shuffle, withDailyIntros, type NewsItem } from '@/lib/news';
 import { listNews } from '@/lib/lists';
 import { groupOf } from '@/lib/regions';
+import { cardNews } from '@/lib/cardnews';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: '작은학교 소식', description: '전국 작은학교가 새로 알린 특색교육·홍보영상 소식과 날마다 바뀌는 오늘의 작은학교 소개를 모아 봅니다.', alternates: { canonical: '/news' } };
@@ -19,6 +20,10 @@ export default async function NewsPage() {
   const intros = dailyIntros(schools, groupOf, { perGroup: 2, skip: new Set(news.flatMap((n) => (n.school ? [n.school.slug] : []))) });
   // 묻고 답하기(2026-12-09 사용자: 소식 목록에 바로 섞기): 최근 14일 글은 학교 소식과 함께 맨 앞쪽, 오래된 글은 뒤쪽에 날짜순
   const items = withDailyIntros([...news, ...qna], mixDaily(intros, listNews(schools), pol));
+  // 카드뉴스(2026-12-10): 올린 뒤 14일 동안은 소식 목록 맨 위 첫 번째 칸, 그 뒤엔 날짜순 뒤쪽
+  const cut = Date.now() - 14 * 86400_000, cards = cardNews();
+  items.unshift(...cards.filter((c) => Date.parse(c.created_at) >= cut));
+  items.push(...cards.filter((c) => Date.parse(c.created_at) < cut));
   const ads = shuffle(promos).map(adFor);
   return (
     <>

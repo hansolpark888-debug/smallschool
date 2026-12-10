@@ -9,7 +9,7 @@ export type NewsKind = 'new' | 'program' | 'profile' | 'care' | 'consult' | 'sta
 export interface NewsItem {
   id: string;
   school_id: string;
-  kind: NewsKind | 'policy' | 'intro' | 'collection' | 'qna';
+  kind: NewsKind | 'policy' | 'intro' | 'collection' | 'qna' | 'cards';
   title: string;
   summary: string;
   tags: string[];
@@ -17,6 +17,7 @@ export interface NewsItem {
   school?: { slug: string; name: string; region_sido: string; region_sigungu: string } | null;
   href?: string; // 정책 소식처럼 학교가 아닌 곳으로 가는 경우
   qna?: { nickname: string; answer: string | null }; // 묻고 답하기: title = 질문, qna.answer = 운영자 답변
+  cards?: { src: string; alt: string }[]; // 카드뉴스: 옆으로 넘겨 보는 그림들(lib/cardnews.ts)
 }
 
 export interface PromoSchool {
