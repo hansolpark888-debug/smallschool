@@ -7,6 +7,13 @@
      board.show(점수, { name: '도암초등학교', sido: '전남', sg: '강진군' });   // sido 는 '전남'·'광주'도 됨(전남광주로 묶음)
    게임 이름(game)은 app/api/game/route.ts 의 GAMES 에 등록돼 있어야 합니다. */
 (() => {
+  // 사이트 전체 방문 세기(2026-12-10): 게임 화면이 열릴 때마다 1 (중복 포함, 출처 종류만)
+  try {
+    const r = document.referrer ? new URL(document.referrer).hostname : '';
+    const source = !r ? 'direct' : r === location.hostname ? 'internal' : /(naver|google|daum|bing)\./.test(r) ? 'search' : /(instagram|facebook|kakao|band|youtube|threads)/.test(r) ? 'sns' : 'other';
+    const body = JSON.stringify({ page: 'games', source });
+    if (!(navigator.sendBeacon && navigator.sendBeacon('/api/visit', new Blob([body], { type: 'text/plain' })))) fetch('/api/visit', { method: 'POST', body, keepalive: true }).catch(() => null);
+  } catch (e) { /* */ }
   if (window.IeumBoard) return;
   // 응원 점수 배율: app/api/game/route.ts 의 GAMES rate 와 같아야 함 (서버가 최종 계산). 잘한 한 판이 어느 게임이든 비슷하게 쌓이도록.
   const RATE = { bus: 1, hop: 2, bak: 1, star: 1 }, CHEER_MAX = 10000;

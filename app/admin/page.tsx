@@ -4,7 +4,8 @@ import AutoDraftAdmin from '@/components/AutoDraftAdmin';
 import ReviewPanel from '@/components/ReviewPanel';
 import PolishHelper from '@/components/PolishHelper';
 import ViewPinSetup from '@/components/ViewPinSetup';
-import { getViewSnapshot } from '@/lib/admin-view';
+import { getSiteVisits, getViewSnapshot } from '@/lib/admin-view';
+import SiteVisits from '@/components/SiteVisits';
 import { closeView } from './pin/actions';
 import NewsAdmin from '@/components/NewsAdmin';
 import QuestionAdmin from '@/components/QuestionAdmin';
@@ -108,6 +109,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     if (ps) pinStatus = { set: !!(ps as any).set, locked: !!(ps as any).locked_until && Date.parse((ps as any).locked_until) > Date.now() || (ps as any).fails_total >= 20 };
   }
   const readOnly = !isAdmin;
+  const siteVisits = await getSiteVisits();
   const byId = new Map((targets || []).map((t: any) => [t.id, t]));
   // '지금 공개' 칸은 실제 공개 화면과 같은 값(앱 안 자료 + DB 수정 합친 값)으로 보여 줌
   const shownBy = new Map<string, any>();
@@ -164,6 +166,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <section className="section" id="news"><h2>학교 소식·영상</h2>
         <p className="meta">학교 수정을 승인하면 소식과 2주 무료 홍보(선한 광고)가 저절로 생깁니다. 신고가 들어온 소식은 숨기고, 영상은 내릴 수 있어요.</p>
         {newsRows.length ? <ul className="plain-list">{newsRows.map((n) => readOnly ? <li key={n.id} className="row"><span><b>{n.schools?.name || ''}</b> · {n.title} <span className="meta">{new Date(n.created_at).toLocaleDateString('ko-KR')}{n.is_public ? '' : ' · 숨김'}</span></span></li> : <NewsAdmin key={n.id} n={{ id: n.id, title: n.title, kind: n.kind, is_public: n.is_public, created_at: n.created_at, school_id: n.school_id, school: n.schools?.name || '', hasVideo: !!n.schools?.youtube_id }} />)}</ul> : <p className="meta">아직 소식이 없습니다. (소식 표가 없으면 supabase/migrations/0007_news.sql 을 먼저 실행해 주세요.)</p>}
+      </section>
+      <section className="section" id="site-visits"><h2>사이트 전체 방문</h2>
+        <SiteVisits rows={siteVisits} />
       </section>
       <section className="section" id="visits"><h2>최근 30일 학교 화면 방문 (출처별)</h2>
         {visitBy.size ? <p>{[...visitBy].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(' · ')}</p> : <p className="meta">기록이 아직 없습니다. (supabase/migrations/0008_visits.sql 실행 필요)</p>}
