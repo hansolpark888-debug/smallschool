@@ -19,3 +19,14 @@ export async function getViewSnapshot(status: string): Promise<AdminSnapshot | n
   if (error || !data) return null;
   return data as AdminSnapshot;
 }
+
+export type SiteVisitRow = { day: string; section: string; source: string; count: number };
+/** 사이트 전체 방문 숫자(0014). 관리자 로그인 또는 PIN 보기 열쇠가 있을 때만. 표가 없으면 null. */
+export async function getSiteVisits(): Promise<SiteVisitRow[] | null> {
+  const sb = await supabaseServer();
+  if (!sb) return null;
+  const token = (await cookies()).get(VIEW_COOKIE)?.value;
+  const { data, error } = await sb.rpc('site_visit_stats', { token: token && /^[0-9a-f]{64}$/.test(token) ? token : null });
+  if (error || !data) return null;
+  return data as SiteVisitRow[];
+}

@@ -9,6 +9,7 @@ import { isDemoMode, SITE_URL, useSampleSchools } from '@/lib/config';
 import { REAL_META } from '@/lib/real-schools';
 import TabBar from '@/components/TabBar';
 import Toast from '@/components/Toast';
+import SitePing from '@/components/SitePing';
 import { jsonLdString } from '@/lib/seo';
 
 const SITE_LD = [
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </footer>
         <TabBar />
         <Toast />
+        <SitePing />
       </body>
     </html>
   );
