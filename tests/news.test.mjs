@@ -80,3 +80,13 @@ test('오늘의 작은학교 섞기: 모아보기는 소개 2곳마다, 정책�
   const out = mixDaily(mk('i', 6), mk('l', 2), mk('p', 2));
   assert.deepEqual(out.map((x) => x.id), ['l0', 'i0', 'i1', 'l1', 'i2', 'i3', 'p0', 'i4', 'i5', 'p1']);
 });
+
+test('카드뉴스는 다른 소식과 날짜순, 14일 지나면 오늘의 작은학교 뒤로 밀림', () => {
+  const now = new Date('2026-12-30T00:00:00Z');
+  const cards = { id: 'cards-a', kind: 'cards', created_at: '2026-12-10T09:00:00Z' };
+  const fresh = { id: 'news-b', created_at: '2026-12-28T00:00:00Z' };
+  const intro = [{ id: 'intro-1' }];
+  assert.deepEqual(withDailyIntros([cards, fresh], intro, now).map((x) => x.id), ['news-b', 'intro-1', 'cards-a']);
+  const early = new Date('2026-12-12T00:00:00Z');
+  assert.deepEqual(withDailyIntros([cards, { id: 'old', created_at: '2026-11-01T00:00:00Z' }], intro, early).map((x) => x.id), ['cards-a', 'intro-1', 'old']);
+});
