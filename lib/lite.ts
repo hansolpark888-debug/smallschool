@@ -12,6 +12,7 @@ export function toLite(s: School, opts: { care?: boolean } = {}): School {
   if (s.activities?.length) o.activities = s.activities;
   if (s.special_programs?.length) o.special_programs = [{ title: s.special_programs[0].title, url: '', kind: s.special_programs[0].kind }];
   if (s.school_edited_at) o.school_edited_at = s.school_edited_at;
+  if (s.special_add) o.special_add = s.special_add;
   if (opts.care) { o.care = s.care; o.transport = s.transport; }
   return o as unknown as School;
 }

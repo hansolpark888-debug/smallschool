@@ -16,7 +16,7 @@ const KO = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/i18n/policy-ko.json'
 const TAGS = fs.readFileSync(path.join(ROOT, 'data/i18n/src/policy-tags.tsv'), 'utf8').split('\n').filter(Boolean).map((l) => l.split('\t'));
 const TAG_COL = { en: 1, zh: 2, ru: 3, vi: 4 };
 // 학교 이름·시군구: 로마자/키릴 음역 + 'Elementary School' 등 (scripts/romanize.mjs). 새 학교도 저절로.
-const SCHOOLS = ['data/real-schools.json', 'data/national-schools.json'].flatMap((f) => {
+const SCHOOLS = ['data/real-schools.json', 'data/national-schools.json', 'data/special-schools.json'].flatMap((f) => {
   const d = JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
   return Array.isArray(d) ? d : d.schools || Object.values(d)[0];
 });

@@ -212,6 +212,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 .badge.pending { background: var(--surface-2); color: var(--muted); }
 .badge.danger { background: var(--surface-2); color: var(--danger); }
 .badge.new { background: var(--info-soft); color: var(--info); }
+.badge.special { background: #fff3c4; color: #7a5200; }
+.special-note { margin: 6px 0 0; padding: 8px 10px; border-radius: 10px; background: #fff8dc; color: #5c4300; font-size: .8125rem; line-height: 1.5; }
 .polish-helper { margin: 12px 0; padding: 12px; border: 1px solid var(--line, #e5e5e5); border-radius: 12px; background: var(--surface-2); }
 .polish-helper summary { cursor: pointer; }
 .polish-helper ol { padding-left: 1.2em; }

@@ -632,3 +632,6 @@
 633|Saved · Small School Ieum
 634|Games · Small School Ieum
 635|Find small elementary schools with {n} or fewer students across Korea by region, interest or map.
+636|Special addition
+637|It has more than 60 students (72 in the 2026 disclosure), but we introduce it specially to share its story of keeping a small school alive.
+638|It is not counted in school numbers or statistics.

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { getSchools } from '@/lib/data';
-import { REAL_META } from '@/lib/real-schools';
+import { REAL_META, isStandard } from '@/lib/real-schools';
 import { groupOf, SIDO_ORDER } from '@/lib/regions';
 import { areaPath } from '@/lib/seo';
 import { LISTS } from '@/lib/lists';
@@ -14,7 +14,7 @@ export const metadata = {
 
 // 전국 작은학교 통계: 앱 안 학교알리미 공시 자료만으로 계산(추정·전망 없음)
 export default async function StatsPage() {
-  const all = (await getSchools()).filter((s) => s.verification_status !== 'sample');
+  const all = (await getSchools()).filter((s) => s.verification_status !== 'sample' && isStandard(s));
   const sum = (xs: typeof all) => xs.reduce((a, s) => a + (s.total_students || 0), 0);
   const total = sum(all);
   const rows = SIDO_ORDER.map((a) => { const xs = all.filter((s) => groupOf(s.region_sido) === a); return { a, n: xs.length, st: sum(xs), city: xs.filter((s) => s.type === '동 지역').length }; }).filter((r) => r.n).sort((x, y) => y.n - x.n);

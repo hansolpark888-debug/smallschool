@@ -58,6 +58,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         <div className="card-head"><h1>{s.name}</h1><FavButton slug={s.slug} name={s.name} /></div>
         <p className="i18n-only ko-name" data-no-i18n lang="ko">{s.name}</p>
         {s.slogan ? <p className="slogan">{s.slogan}</p> : null}
+        {s.special_add ? <p className="special-note"><b>특별 추가</b> · {s.special_add} 학교 수·통계에는 넣지 않았어요.</p> : null}
         {isSample ? <p className="meta warn-text">가상 예시 학교 · 연락처 연결 안 됨</p> : null}
         {s.verification_status === 'school_submitted' ? <p className="meta">학교 제출 정보(관리자 승인)</p> : null}
         <SchoolSummary s={s} matches={matches} />

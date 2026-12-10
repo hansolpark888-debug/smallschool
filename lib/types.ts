@@ -57,6 +57,7 @@ export interface School {
   youtube_title?: string | null;
   promotion_until?: string | null; // 선한 광고 종료 시각
   last_verified_at?: string | null;
+  special_add?: string; // '특별 추가' 학교: 전교생 60명 기준 밖이지만 특별히 소개(이유 한 줄). 통계·학교 수에서는 뺌
 }
 
 export interface PolicySource { title: string; publisher: string; date: string; url: string }
