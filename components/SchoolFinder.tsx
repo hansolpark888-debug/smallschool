@@ -58,19 +58,20 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
   }
   function update(p: Partial<F>) { setShown(PAGE); if (p.area) setMe(null); const n = { ...f, ...p }; if (p.area !== undefined && n.sigungu && !(regions[n.area] || []).includes(n.sigungu) && n.area) n.sigungu = ''; setF(n); lsSet(K.filters, n); }
 
-  const list = useMemo(() => {
+  // 지도에는 시·군·구 선택과 상관없이 같은 시·도 학교를 모두(고른 곳 밖은 흐리게) 보여 줌
+  const mapList = useMemo(() => {
     const q = f.q.trim().toLowerCase();
     const sz = SIZE.find((s) => s.v === f.size)!;
     return schools.filter((s) => {
       if (f.area && groupOf(s.region_sido) !== f.area) return false;
-      if (f.sigungu && s.region_sigungu !== f.sigungu) return false;
       if (f.type && s.type !== f.type) return false;
       if (f.size && !(s.total_students != null && sz.t(s.total_students))) return false;
       if (f.tags.some((t) => !s.tags.includes(t))) return false;
       if (q && ![s.name, groupOf(s.region_sido), s.region_sigungu, s.type, s.intro_title, s.slogan, s.tags.join(' '), (s.activities || []).join(' '), (s.special_programs || []).map((x) => x.title).join(' ')].join(' ').toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [f, schools]);
+  }, [f.q, f.size, f.area, f.type, f.tags, schools]);
+  const list = useMemo(() => f.sigungu ? mapList.filter((s) => s.region_sigungu === f.sigungu) : mapList, [mapList, f.sigungu]);
   // 내 위치를 켜면 가까운 순으로 정렬(좌표 없는 학교는 맨 뒤)
   const dist = useMemo(() => {
     if (!me) return null;
@@ -95,7 +96,13 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
       <div className="search find-search" role="search">
         <input id="f-q" type="search" aria-label="학교 검색" placeholder="학교 이름·지역·활동(승마 등)" value={f.q} onChange={(e) => update({ q: e.target.value })} />
       </div>
-      {f.view === 'map' ? <div id="map-slot"><KrMap schools={list} favs={favs} area={f.area} sel={f.sigungu} me={me} onPick={(p) => update({ area: p.area, sigungu: p.sigungu || '' })} />{f.area || me ? <button type="button" className="btn ghost small map-back" onClick={() => { setMe(null); update({ area: '', sigungu: '' }); }}>← 전국 보기</button> : null}</div> : null}
+      {f.view === 'map' ? <div id="map-slot"><KrMap schools={me ? list : mapList} favs={favs} area={f.area} sel={f.sigungu} me={me} onPick={(p) => update({ area: p.area, sigungu: p.sigungu || '' })} />
+        {f.area || me ? <nav className="map-crumb" aria-label="지도 위치">
+          <button type="button" onClick={() => { setMe(null); update({ area: '', sigungu: '' }); }}>전국</button>
+          {me ? <><i aria-hidden="true">›</i><b>내 위치 주변</b></> : null}
+          {f.area ? <><i aria-hidden="true">›</i>{f.sigungu ? <button type="button" onClick={() => update({ sigungu: '' })}>{f.area}</button> : <b>{f.area}</b>}</> : null}
+          {f.sigungu ? <><i aria-hidden="true">›</i><b>{f.sigungu}</b></> : null}
+        </nav> : null}</div> : null}
       <div className="near-row">
         {me
           ? <><span className="near-on">내 위치에서 가까운 순으로 보는 중</span><button type="button" className="btn ghost small" onClick={() => setMe(null)}>내 위치 끄기</button></>
