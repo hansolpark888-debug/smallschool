@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory() as tmp:
     out = os.path.join(tmp, 'all.json')
     a = lambda n: os.path.join(raw, n + '.json')
     subprocess.run(['node', 'scripts/import-national.mjs', '--students', a('students'), '--basic', a('basic'), '--care', a('care'), '--clubs', a('clubs'),
-                    '--special', a('special'), '--skip', 'data/real-schools.json', '--year', '2026', '--downloaded', '2026-12-06', '--max', '100000', '--out', out],
+                    '--special', a('special'), '--skip', 'data/real-schools.json', '--hakgu', 'data/hakgu/national-zones.json', '--year', '2026', '--downloaded', '2026-12-06', '--max', '100000', '--out', out],
                    cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
     allx = {s['schoolinfo_code']: s for s in json.load(open(out, encoding='utf-8'))['schools']}
 schools = []

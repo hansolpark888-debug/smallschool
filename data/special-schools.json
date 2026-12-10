@@ -71,7 +71,7 @@
    "transport": "",
    "consultation": "",
    "housing_note": null,
-   "catchment": "",
+   "catchment": "이 학교 구역(통학구역)에 사는 아이가 다니는 학교예요. 학구도 공공데이터에는 다른 학교와 함께 쓰는 구역이나 이사 없이 올 수 있는 구역이 없어요.",
    "slogan": "",
    "programs": [],
    "last_checked": "2026-12-10",
@@ -112,6 +112,7 @@
      "source": "학교알리미 2026년 공시"
     }
    ],
+   "catchment_source": "학구도 공공데이터 2026.9 기준",
    "special_add": "전교생 60명 기준을 넘지만(2026년 공시 72명), 작은학교를 지켜 온 이야기를 함께 나누고 싶어 특별히 소개하는 학교예요.",
    "intro_title": "폐교 위기를 마을과 학부모가 함께 넘은, 아이들이 꾸려 가는 학교",
    "activities": [
