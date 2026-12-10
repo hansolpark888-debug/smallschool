@@ -18,12 +18,9 @@ export default async function NewsPage() {
     .map((p) => ({ id: 'policy-' + p.id, school_id: '', kind: 'policy', title: p.title, summary: `${p.agency} · ${p.summary}`.slice(0, 120), tags: [p.category], created_at: p.checked_at!, school: null, href: `/support#policy-${p.id}` }));
   // 학교가 아직 고치지 않았어도: 지역마다 2곳씩 날마다 바뀌는 '오늘의 작은학교'(이미 정리된 소개글)
   const intros = dailyIntros(schools, groupOf, { perGroup: 2, skip: new Set(news.flatMap((n) => (n.school ? [n.school.slug] : []))) });
+  // 카드뉴스(2026-12-10): 학교 소식·묻고 답하기와 같이 날짜순 → 새 소식이 오면 자연스럽게 뒤로 밀림
   // 묻고 답하기(2026-12-09 사용자: 소식 목록에 바로 섞기): 최근 14일 글은 학교 소식과 함께 맨 앞쪽, 오래된 글은 뒤쪽에 날짜순
-  const items = withDailyIntros([...news, ...qna], mixDaily(intros, listNews(schools), pol));
-  // 카드뉴스(2026-12-10): 올린 뒤 14일 동안은 소식 목록 맨 위 첫 번째 칸, 그 뒤엔 날짜순 뒤쪽
-  const cut = Date.now() - 14 * 86400_000, cards = cardNews();
-  items.unshift(...cards.filter((c) => Date.parse(c.created_at) >= cut));
-  items.push(...cards.filter((c) => Date.parse(c.created_at) < cut));
+  const items = withDailyIntros([...cardNews(), ...news, ...qna], mixDaily(intros, listNews(schools), pol));
   const ads = shuffle(promos).map(adFor);
   return (
     <>

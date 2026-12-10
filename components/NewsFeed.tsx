@@ -61,7 +61,7 @@ function CardStory({ n }: { n: NewsItem }) {
       </div>
       <div className="cards-dots" aria-hidden="true">{cards.map((c, k) => <i key={c.src} className={k === i ? 'on' : ''} />)}</div>
       {n.summary ? <p className="news-sum">{n.summary}</p> : null}
-      {n.href ? <Link className="news-go" href={n.href}>지원정책 모아 보기 ›</Link> : null}
+      {n.href ? <Link className="news-go" href={n.href}>{n.link_label || '자세히 보기'} ›</Link> : null}
     </article>
   );
 }
