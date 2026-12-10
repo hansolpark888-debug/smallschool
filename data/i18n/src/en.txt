@@ -1,0 +1,634 @@
+0|% are in towns and villages, but there are small schools right in the city too.
+1|(officially confirmed:
+2|(checked
+3|). If you move to that neighborhood, you can choose
+4|. Of all small schools,
+5|AI & digital
+6|Save QR image
+7|QR code
+8|{n} school data
+9|Pick {n}–{n} schools
+10|{n}–{n} students
+11|{n}–{n} (month)
+12|{n}
+13|{n} cities/counties
+14|{n}
+15|{n}
+16|Within {n} years
+17|{n}
+18|Under {n}
+19|{n} or fewer
+20|Until {n}/{n}
+21|{n} days ago
+22|{n}s
+23|Grade {n}
+24|Grade {n}: {n}
+25|Grade {n}: under {n}
+26|{n} times
+27|© Small School Ieum · Copying text or photos and automated collection, including AI training, is prohibited.
+28|· List not fully confirmed
+29|· Town/village area
+30|· Only schools with {n} or fewer students are shown
+31|· Confirm exact assignment with the district education office
+32|· Final assignment is decided by the district education office
+33|· Ask the school about school bus or taxi service
+34|· Updated by school {n} {n} {n}
+35|· {n} per class
+36|· Avg. {n} per class
+37|· Students
+38|› Promo materials
+39| is on the list.
+40| is on the list for these.
+41|Whole family moving
+42|Considering a family move
+43| questions
+44|Gangwon
+45| cities/districts
+46|Privacy
+47|Privacy policy
+48|Small schools that learn on tidal flats
+49|
+50| ·
+51|
+52| of these:
+53|Game:
+54|Play one round and your score adds to
+55|Play a game and cheer ›
+56|Play a game and cheer ›
+57|Boundaries: Statistics Korea ({n})
+58|Gyeonggi
+59|Gyeongnam
+60|Gyeongbuk
+61|Golf
+62|Golf, riding, skiing
+63|Small schools that teach golf & park golf
+64| schools
+65| schools ·
+66| more schools
+67| schools
+68|joint school zone
+69|school data
+70|Student numbers may differ now due to transfers and enrollment after the disclosure.
+71|Schools where the number of teachers is equal to or greater than the number of students.
+72|Officially confirmed
+73|Show only items confirmed by official notices or ordinances
+74|Share card (square)
+75|Share
+76|all areas
+77|Admin
+78|Educational interests
+79|Interests
+80|Saved
+81|Compare saved schools, my preferences (stored on this device only)
+82|Saved. You can compare schools side by side in the Saved tab.
+83|Removed from saved schools.
+84|district education office
+85|Gwangju
+86|Park Hansol, teacher at Gwangju Jungang Elementary School ·
+87|Teachers
+88|Teacher numbers are from the official disclosure and may differ now.
+89|Education areas
+90|Education areas (shows only schools that have all)
+91|Activities
+92|Education & care
+93|Education costs
+94|On the education office / city list:
+95|Korean traditional music
+96|Small schools with Korean traditional music & samulnori
+97|Korean music & tradition
+98|Leave a question and it will be posted in News with an answer
+99|Picture books
+100|Basis:
+101|Basis: school zone public data ·
+102|Writing & bookmaking
+103|We record agency notices and news reports with the date checked and attach the original link to each item. Always check the original notice before applying.
+104|Basis
+105|Basic skills & individual support
+106|Climate & environment
+107|Press, hold, release to hop
+108|Press, hold and release to hop! Cross the stepping stones to school
+109|Compare side by side
+110|My preferences
+111|Nanta drumming
+112|Show schools near me
+113| figures
+114|Play and cheer for small schools
+115|Games
+116|Each game round adds cheer points for your region and your school. Scores reset every Monday.
+117|Cheer points by region and school from the games can be seen on the
+118|Rural study schools
+119|Rural study program
+120|Rural study living costs, joint school zones, city/county move-in support · sources and check dates shown
+121|Steer toward the side you hold
+122|Tap to choose
+123| is not eligible for
+124|Other lists:
+125|Other regions:
+126|Multicultural & global citizenship
+127|Next semester
+128|Close
+129|Daegu
+130|Eligible
+131|Target cities/counties
+132|Eligible:
+133|Daejeon
+134|bigger
+135|Within {n} min on foot
+136|Small schools that run a rural study program, where city students transfer for a period and learn in nature. Where housing or living-space information is confirmed, we include it.
+137|City (dong area)
+138|Elementary schools in a city (dong area) with {n} or fewer students. You get city convenience and the close-knit classes of a small school.
+139|City and countryside
+140|City small schools
+141|Reading & debate
+142|Financial support
+143|After-school care
+144|After-school care available
+145|Until what time does after-school care run? Does it run during vacations?
+146|Dong (city) area
+147|. Please do not write names, phone numbers or student information. Only posts checked by the operator are published.
+148|Schools to explore
+149|Small schools that fly drones
+150|Not registered
+151|Digital & global
+152|: support to check when moving here
+153|Robotics
+154|.
+155| to be told which school your child will attend.
+156|Village & life
+157|Community-linked
+158|Last checked
+159|find the right school
+160|Email
+161|
+162| ·
+163| or fewer students · Students
+164| or fewer students (incl. branch schools) ·
+165|Rice planting
+166|Small schools that plant rice & make kimchi
+167|public to everyone
+168|View all
+169|Only during recruitment
+170|Woodworking
+171|Small schools that teach woodworking
+172|List
+173|Body & movement
+174|Dance
+175|Contact
+176|Musical
+177|Can we visit the school or observe a class in advance?
+178|Art
+179|Art & crafts
+180|Cross the stepping stones over the sea to the school island. Each visit to the island, you grow one grade; after grade {n}, you graduate.
+181|Sea & ocean
+182|Each star in the night sky is a real student. Connect the stars into grade constellations to light up the classrooms; each link plays one note of a lullaby.
+183|What after-school programs are there, and do they cost money?
+184|Set a visit date, and ask the school and the
+185|Visit & consultation inquiries
+186|Save banner
+187|Band
+188|Copy number
+189|Nickname
+190|Star Links
+191|Small schools that observe the stars
+192|View
+193|Based on news reports
+194|Skip to content
+195|Changes each time · not a ranking
+196|Busan
+197|Category
+198|Samulnori percussion
+199|No preference
+200|New game
+201|Darker color = more small schools
+202|Daily life & commuting
+203|Seoul
+204|Small schools that teach surfing, sailing & canoeing
+205|Small schools with as many teachers as students
+206|Not selected
+207|Island
+208|Sejong
+209|Sound on
+210|Sound on (animal sounds, gentle music)
+211|News
+212|Filter news
+213|Connect without lifting your finger
+214|Swimming
+215|Forest & ecology
+216|Take a break: small school games ›
+217|Small schools that ski & skate
+218|Horse riding
+219|Small schools that teach horse riding
+220|City/County/District
+221|Province/City
+222|Choose a province/city
+223|Choose a province/city to see its policies. Now showing nationwide:
+224|Tap a province/city to zoom into its districts
+225|Choose a province/city first
+226|Lists by province/city:
+227|Small schools by province/city
+228|School lists by province/city
+229|Application period
+230|Check the agency notice before applying ·
+231|Check the agency notice before applying · eligibility is decided by the agency
+232|Use the map below or the School Zone Information Service to see which school zone your home is in.
+233|with schools waiting for children
+234|Considering sending only the child (homestay)
+235|Not decided yet
+236|Info
+237|This is an information service, not an agency that approves transfers ·
+238|Guide
+239|Linked to contact office · content not verified
+240|Good to know
+241|Camping
+242|Small schools that go camping
+243|Small schools that teach archery
+244|Where are you moving?
+245|Confirmed by news reports · check against the original
+246|Confirmed by news reports. Compare with the agency's original notice before applying
+247| about the documents you need.
+248|: available if you come here
+249|: if you move here (any school)
+250|.
+251|.
+252| to fill this in
+253|No news here yet.
+254|History & heritage
+255|Theater & musical
+256|Small schools that do theater & musicals
+257|English & foreign languages
+258|Small schools that go to English camp
+259|Film
+260|Film & video making
+261|e.g., a mom considering a transfer
+262|Arts
+263|Today's small school
+264|Throw beanbags and pop the ball hanging on the pole! Hit it as many times as the real number of students in that grade, and friends rush out as cheerleaders.
+265|Orchestra
+266|Small schools with orchestra / one instrument per child
+267|Online consultation requests or collecting parents' personal information
+268|How many students are in my child's grade, and are there combined-grade classes?
+269|For my child:
+270|Our region
+271|Check our school zone
+272|Promote
+273|Promote our school ›
+274|Tell us your school's story.
+275|You can also see your school's score at the bottom of the school page.
+276|Our school's zone
+277|Sports Day Ball Pop
+278|Ask the operator
+279|Ulsan
+280|uses the data above (school and students per grade) as the game stage.
+281|Swipe up to throw
+282|Location access is not allowed. Allow location from the lock icon next to the address bar (or settings), then tap again.
+283|Your location is not stored.
+284|For reference when checking target grades by study-program type.
+285|.
+286|Music
+287|Music & orchestra
+288|Town/village area
+289|'s cheer points.
+290|Cheer scoreboard
+291|Cheer for
+292|Saved on this device only.
+293|Small schools on this list:
+294|About this service
+295|. If you live in the designated neighborhood,
+296|Of these,
+297|Promote this school
+298|This school has a
+299|This school shares its school zone with a neighboring school in some neighborhoods (
+300|To transfer to this school
+301|Support to check when transferring or moving to this school
+302|Contact this school
+303|This week's cheer scoreboard
+304|During this semester
+305|Moving plans
+306|Considering moving
+307|Areas you can come from without moving
+308|Transfer possible without moving
+309|Commute without moving
+310|Move confirmed
+311|Moving and registering your address
+312|Shares zone with neighboring school
+313|Shares its school zone with a neighboring school
+314|Load earlier news
+315|Character & mind
+316|Instagram
+317|Great for Instagram, Band and KakaoTalk. Scan the QR in the card to open the school page.
+318|Incheon
+319|Use the QR code on admission notices, newsletters and banners, and the address in text messages. Main address
+320|Child's grade
+321|growth
+322|Data sources
+323|Nature
+324|Cycling
+325|Cycling & challenge activities
+326|Small school,
+327|Small school, bigger growth
+328|A small island village school. A school bus and a puppy run along, with a cat on the roof and a family of ducks on the sea.
+329|small elementary schools
+330|Small schools
+331|Small school games
+332|Small school kids going abroad for field trips?
+333|Small School Ieum
+334|Small School Ieum home
+335|Small School Ieum connects small schools across Korea with families interested in small-school education. Starting in Jeonnam and Gwangju, we have detailed school introductions, special programs and support policies; other regions start with official school disclosure data and are being filled in step by step. It is a non-profit service made by a working elementary school teacher, not an official education office service.
+336|Small school statistics
+337|Small School Bus
+338|Small School Hop to School
+339|Write any questions about small schools, transfers or using this site.
+340|Connecting families looking for small schools
+341|We are looking for teachers, parents and developers to help spread the word about small schools.
+342|News from small schools
+343|New stories from small schools
+344|A school where kids put on boots and go to the tidal flats for class?
+345|Current students (not openings)
+346|Saved preferences cleared.
+347|Saved schools
+348|Total students
+349|{n} students in total
+350|The {n} elementary schools (incl. branch schools) with the fewest students.
+351|Nationwide
+352|Nationwide
+353|National small school statistics
+354|Small schools with the fewest students in Korea
+355|Jeonnam-Gwangju
+356|Jeonnam Office of Education rural study website list of schools and living spaces, city/county housing support reports (checked {n}-{n}-{n})
+357|Jeonbuk
+358|Moving in
+359|Moving in & settling
+360|All
+361|View all
+362|All categories
+363|All types
+364|Total students
+365|Total students
+366|Total students
+367|Transfer
+368|Approving transfers or assigning schools (done by the district education office)
+369|How do you help transferred children adjust well?
+370|Transfer & settlement support policies
+371|Transfer & settlement support
+372|Check transfer & settlement support policies (with sources and check dates)
+373|Transfer & commuting
+374|you can apply for a transfer without changing your address. Ask the
+375|Call
+376|Questions to ask by phone or visit:
+377|View scoreboard
+378|Edit info
+379|Settlement
+380|Policies
+381|View policies ›
+382|Tap a title to see details and sources.
+383|Jeju
+384|limited joint school zone
+385|Save preferences and see schools
+386|Clear preferences
+387|Matching schools
+388|No schools match. Try fewer filters or a different region.
+389|Ordinance
+390|Housing support
+391|Agency
+392|Address
+393|Apply without changing address
+394|Copy address
+395|Do we have to change our address to transfer?
+396|without changing your address
+397|Main menu
+398|Cheer scores can't be loaded right now. Please try again later.
+399|Only Jeonnam-Gwangju has been checked so far. Rural study schools in other regions will be added in turn. Not being on the list does not mean a school doesn't run the program.
+400|Map
+401|Zoom map
+402|View on map
+403|Region
+404|Find schools by region, education area or map; share link for each school
+405|Cheer points by region
+406|Find by region
+407|Support
+408|Benefits
+409|Support policies:
+410|Career
+411|Question
+412|Send question
+413|Copy questions
+414|Questions and answers are
+415|Home
+416|Scan to open this school's page.
+417|Within {n} min by car
+418|Page not found. The address may have changed, or the school may no longer be listed.
+419|Books & writing
+420|Sports & play
+421|Enforcement Decree of the Elementary and Secondary Education Act, Article {n} (Transfer)
+422|Up to {n} years
+423|Zoom out
+424|Sources
+425|Source:
+426|Chungnam
+427|Chungbuk
+428|A night in tents with friends: school camping
+429|The more friends you pick up, the longer the bus gets. Drop them at the stop in front of the school and the classrooms light up by grade.
+430|Save card
+431|View code
+432|Coding
+433|Coding & robotics
+434|Small schools that go climbing
+435|School garden
+436|Gardening & farming
+437|The number of schools may change due to mergers or closures.
+438|Commuting
+439|Commute distance calculation will be added after map integration. It is not reflected in results yet.
+440|Commute range
+441|School bus
+442|Does the school bus or taxi come to our neighborhood? What time?
+443|Commuting support
+444|Special
+445|Hop to School
+446|Reset filters
+447|Play ›
+448|What we don't do
+449|Schools you heart will appear here.
+450|School
+451|Search schools
+452|School's official phone
+453|Call the school office to set a visit date.
+454|School size (total students)
+455|School basic info & student numbers:
+456|For schools
+457|School staff: edit info
+458|When school staff edit school info and an admin approves it, news is posted automatically.
+459|If you are school staff, use
+460|See all schools ›
+461|School introduction & special programs:
+462|School introductions and special programs are being added step by step.
+463|School news: when a school updates its info, news and free promotion are created automatically; school's featured YouTube video
+464|Edited by school · public data value
+465|Promote a school ›
+466|School type
+467|School name, region, activity (e.g., horse riding)
+468|Register school info
+469|View school info ›
+470|Generated automatically from school info. If the school info changes, the image changes too (may take about a day). No photos are used.
+471|When a school updates its info, it appears in News and Small School Ieum promotes it free for {n} weeks.
+472|When a school updates its info, it appears in News and Small School Ieum promotes it for free.
+473|Share school link · save QR code
+474|School link & QR code
+475|Find schools
+476|Find schools ›
+477|Go to school search
+478|Summarized from public posts on the school website. The original text is not stored.
+479|Put it on your school website's front page or notice board, and visitors will come to your school's page on Small School Ieum.
+480|Includes info edited by school
+481|News posted by schools and a daily-changing "today's small school" ·
+482|Average per school
+483|Each school's zone and areas you can transfer from without moving
+484|School Info {n} disclosure: location type (dong area)
+485|School Info {n} disclosure: students per grade
+486|School Info {n} disclosure: students per grade & teachers
+487|School Info {n} disclosure (elementary schools with {n} or fewer students). Values edited by schools are marked separately.
+488|Please ask the school
+489|Contact school
+490|Call the school
+491|School video
+492|Must move into the zone
+493|After moving into the zone of
+494|You need to move into the school zone
+495|School zone:
+496|School zone
+497|School zone & transfer
+498|School zone public data, as of {n}
+499|School zone public data and district education office notices. Confirm exact assignment with the district education office.
+500|See details on the School Zone Information Service ↗
+501|Classes
+502|Classes
+503|{n}–{n} per class
+504|{n} or fewer per class
+505|Avg. per class
+506|Grade
+507|Students per grade
+508|Students per grade are values edited by the school.
+509|We do not collect parents' information. For school staff, we store only a login email and job title. If the curriculum AI summary is used, text extracted from the document (excluding lines with phone numbers or emails) is sent to Anthropic's Claude API for summarizing, and this service does not store the original file. For details, see the
+510|Parents & students
+511|Students
+512|Students
+513|Students & classes
+514|Student council
+515|{n}–{n} min per round
+516|About {n} min per round
+517|Play a round and get to know today's small school. Every day, a real small school becomes the game stage.
+518|At a glance
+519|What we do
+520|Shared school zone
+521|Abroad
+522|Small schools that take field trips abroad
+523|register your move at the community center (주민센터)
+524|Home
+525|Website
+526|Please pass this to the teacher in charge of the website
+527|Website banner (horizontal)
+528|Copy code for your website
+529|Promo materials
+530|Promo cards & banners
+531|our school
+532|A non-profit service made by a working elementary school teacher to connect families looking for schools with small schools whose teachers have no time to promote them. It is run personally and is not an official education office service.
+533|Zoom in
+534|Needs checking
+535|Support to check
+536|Preferred city/county/district
+537|Preferred province/city
+538|Preferred timing
+539|Preferred class size
+540|This page is an automatic translation for reference. Some content, such as school introductions, stays in Korean. For applying for support or transferring, the Korean original and official agency guidance are what count.
+541|Only the titles and summaries of support policies are translated. Details such as amounts, eligibility and deadlines remain in Korean; always check the official source and the agency before applying. Multilingual help: Danuri Call Center {n}-{n} ({n} days, {n} hours)
+542|View Korean original
+543|Location isn't available in this browser. Please choose a province/city.
+544|You're not in Korea right now, so we can't show nearby schools.
+545|Finding your location is taking a long time. Please tap again shortly.
+546|We can't find your location right now. Please tap again shortly.
+547|Near me
+548|Sorted by distance from you
+549|Turn off my location
+550|Finding location…
+551|All cities/counties/districts
+552|· nearest first
+553|Showing matches with my preferences ·
+554|Preferences
+555|Please write a nickname of {n}–{n} characters.
+556|Please write a question of {n}–{n} characters.
+557|Please remove phone numbers or emails before sending. Questions are public.
+558|You just sent a question. Please try again in {n} minute(s).
+559|Too many questions right now. Please try again shortly.
+560|We can't take questions right now. Please try again later.
+561|Question sent. Thank you!
+562|When the operator checks it and answers, it will appear in this news list.
+563|Sending…
+564|This week's cheers
+565|Send the first cheer of the week!
+566|View school
+567|Tap a city/county/district
+568|See the full cheer scoreboard
+569|View all ›
+570|Waiting for the first cheer of the week.
+571|None yet
+572|(straight-line distance)
+573|Matches my preferences:
+574|No matches with my preferences
+575|How to contact
+576|Questions copied. Paste them into your notes.
+577|Possible without moving
+578|Loading…
+579|School list
+580|Partial
+581|Special programs
+582|Admission & transfer info
+583|Meet the school ›
+584|Free promotion given to the school for sharing up-to-date education information.
+585|Free promotion:
+586|Couldn't copy. Long-press to copy it yourself:
+587|Tap to load the video from YouTube (youtube-nocookie.com)
+588|Preferences saved in this browser.
+589|{n}-minute game
+590|Pick up friends and head to today's small school!
+591|Throw beanbags and pop the ball! Friends rush out
+592|Small School Star Links
+593|One star is one student! Connect the stars to light up the classrooms
+594|Sound off
+595|New school
+596|Special programs updated
+597|School introduction updated
+598|Care & commuting updated
+599|Student numbers updated
+600|New school video
+601|Q&A
+602|Today
+603|Yesterday
+604|Operator
+605|answer
+606|The operator is preparing an answer.
+607|Choose a region in Find schools, or
+608|enter your preferred region in it to see news only from that region.
+609|Tap the heart on a school page to see news only from that school.
+610|No school news yet.
+611|School link copied.
+612|Gwangju area
+613|Jeonnam area
+614|Promote our school
+615|{n} transfer & settlement support policies
+616|Small school news
+617|Small school cheer scoreboard
+618| pts
+619|No school has been cheered yet.
+620|School not found
+621|Region not found
+622|List not found
+623|Report video
+624|· Fictional example
+625|Fictional example
+628|Boundaries: Statistics Korea ({n}) · locations are approximate
+629|Small schools nationwide
+630|Transfer & settlement support · Small School Ieum
+631|Find schools · Small School Ieum
+632|News · Small School Ieum
+633|Saved · Small School Ieum
+634|Games · Small School Ieum
+635|Find small elementary schools with {n} or fewer students across Korea by region, interest or map.

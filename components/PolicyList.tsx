@@ -71,6 +71,7 @@ export default function PolicyList({ policies, regions, schoolNames = {} }: { po
   const sgList = area ? regions[area] || [] : Object.values(regions).flat();
   return (
     <>
+      <p className="i18n-only i18n-bar" role="note">지원정책의 제목·요약만 번역했어요. 금액·자격·신청 기간 등 자세한 내용은 한국어 원문 그대로이며, 신청 전에 꼭 공식 출처와 담당 기관에 확인하세요. 다국어 상담: 다누리콜센터 1577-1366 (365일 24시간)</p>
       <p className="pol-ask"><label htmlFor="pf-area">어디로 이사 가세요?</label></p>
       <form id="pol-form" className="filters" onSubmit={(e) => e.preventDefault()}>
         <div><label htmlFor="pf-area">시·도</label><select id="pf-area" value={area} onChange={(e) => { setArea(e.target.value); setSg(''); }}><option value="">시·도 고르기</option>{Object.keys(regions).map((a) => <option key={a} value={a}>{a}{countBy[a] ? ` (${countBy[a]})` : ' (정리 전)'}</option>)}</select></div>
@@ -93,6 +94,7 @@ export default function PolicyList({ policies, regions, schoolNames = {} }: { po
             </summary>
             <dl className="kv"><dt>주관</dt><dd>{p.agency}</dd><dt>대상</dt><dd>{p.who ? <><b>{p.who}</b><br /></> : null}{p.target}</dd></dl>
             <p>{p.summary}</p>
+            <details className="i18n-only i18n-orig"><summary>한국어 원문 보기</summary><p data-no-i18n lang="ko">{p.summary}</p></details>
             {p.details.length ? <ul>{p.details.map((d, i) => <li key={i}>{d}</li>)}</ul> : null}
             <Targets p={p} names={schoolNames} />
             {p.caution ? <p className="caution">{p.caution}</p> : null}
