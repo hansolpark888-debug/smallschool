@@ -633,5 +633,5 @@
 634|Trò chơi · Small School Ieum
 635|Tìm trường tiểu học nhỏ (tối đa {n} học sinh) trên toàn Hàn Quốc theo khu vực, lĩnh vực quan tâm hoặc bản đồ.
 636|Bổ sung đặc biệt
-637|Trường có hơn 60 học sinh (72 em theo công bố năm 2026), nhưng được giới thiệu đặc biệt để chia sẻ câu chuyện gìn giữ trường nhỏ.
+637|Trường có hơn {n} học sinh (công bố năm {n}: {n} em), nhưng được giới thiệu như một bổ sung đặc biệt.
 638|Không tính vào số trường và thống kê.
