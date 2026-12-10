@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { interleave, isAd, type Ad, type NewsItem } from '@/lib/news';
 import { groupOf, sidoLabel } from '@/lib/regions';
 import { K, lsGet } from './local';
@@ -8,7 +8,7 @@ import GoodAd from './GoodAd';
 import GamePromo from './GamePromo';
 
 type Filter = 'all' | 'area' | 'fav' | 'video';
-const KIND_LABEL: Record<string, string> = { new: '새 학교', program: '특색교육 갱신', profile: '학교 소개 갱신', care: '돌봄·통학 갱신', consult: '입학·전학 안내', stats: '학생 현황 갱신', video: '새 학교영상', policy: '지원정책', intro: '오늘의 작은학교', collection: '모아보기', qna: '묻고 답하기' };
+const KIND_LABEL: Record<string, string> = { new: '새 학교', program: '특색교육 갱신', profile: '학교 소개 갱신', care: '돌봄·통학 갱신', consult: '입학·전학 안내', stats: '학생 현황 갱신', video: '새 학교영상', policy: '지원정책', intro: '오늘의 작은학교', collection: '모아보기', qna: '묻고 답하기', cards: '카드뉴스' };
 const PAGE = 10;
 
 function when(iso: string) {
@@ -27,6 +27,7 @@ export function NewsCard({ n }: { n: NewsItem }) {
       ) : <p className="meta qna-wait">운영자가 답변을 준비하고 있어요.</p>}
     </article>
   );
+  if (n.cards) return <CardStory n={n} />;
   const href = n.href || (n.school ? `/schools/${n.school.slug}?utm_source=ieum&utm_medium=feed` : '/');
   return (
     <article className={`news-card news-${n.kind}`}>
@@ -36,6 +37,31 @@ export function NewsCard({ n }: { n: NewsItem }) {
       {n.summary ? <p className="news-sum">{n.summary}</p> : null}
       {n.tags.length ? <div className="tags">{n.tags.map((t) => <span className="tag" key={t}>{t}</span>)}</div> : null}
       <Link className="news-go" href={href}>{n.kind === 'policy' ? '정책 보기 ›' : n.kind === 'collection' ? '학교 모두 보기 ›' : n.kind === 'video' ? '영상 보러 가기 ›' : '학교 정보 보기 ›'}</Link>
+    </article>
+  );
+}
+
+// 카드뉴스: 옆으로 밀어 넘기는 그림 + 쪽 번호·이전/다음 단추
+function CardStory({ n }: { n: NewsItem }) {
+  const cards = n.cards || [];
+  const [i, setI] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const go = (k: number) => { const el = ref.current; if (!el) return; const t = Math.max(0, Math.min(cards.length - 1, k)); el.scrollTo({ left: t * el.clientWidth, behavior: 'smooth' }); };
+  return (
+    <article className="news-card news-cards">
+      <p className="news-meta"><span className="news-kind">카드뉴스</span> · <time dateTime={n.created_at} suppressHydrationWarning>{when(n.created_at)}</time></p>
+      <h3 className="news-title">{n.title}</h3>
+      <div className="cards-wrap">
+        <div className="cards-track" ref={ref} onScroll={(e) => { const el = e.currentTarget; setI(Math.round(el.scrollLeft / Math.max(1, el.clientWidth))); }} aria-label={`${n.title} 카드 ${cards.length}장`}>
+          {cards.map((c, k) => <img key={c.src} src={c.src} alt={c.alt} width={1080} height={1350} loading={k < 2 ? 'eager' : 'lazy'} decoding="async" />)}
+        </div>
+        <span className="cards-count" aria-hidden="true">{i + 1} / {cards.length}</span>
+        {i > 0 ? <button type="button" className="cards-nav prev" onClick={() => go(i - 1)} aria-label="이전 카드">‹</button> : null}
+        {i < cards.length - 1 ? <button type="button" className="cards-nav next" onClick={() => go(i + 1)} aria-label="다음 카드">›</button> : null}
+      </div>
+      <div className="cards-dots" aria-hidden="true">{cards.map((c, k) => <i key={c.src} className={k === i ? 'on' : ''} />)}</div>
+      {n.summary ? <p className="news-sum">{n.summary}</p> : null}
+      {n.href ? <Link className="news-go" href={n.href}>지원정책 모아 보기 ›</Link> : null}
     </article>
   );
 }

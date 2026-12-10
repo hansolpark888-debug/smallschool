@@ -1391,3 +1391,16 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .map-crumb { overflow: hidden; }
 .map-crumb button { white-space: nowrap; flex: none; }
 .map-crumb b { min-width: 0; }
+
+/* 카드뉴스 소식(2026-12-10): 옆으로 넘기는 4:5 그림 */
+.news-cards { gap: 10px; }
+.cards-wrap { position: relative; margin: 2px -4px 0; }
+.cards-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 14px; background: #fffaf0; -webkit-overflow-scrolling: touch; }
+.cards-track::-webkit-scrollbar { display: none; }
+.cards-track img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 4 / 5; scroll-snap-align: start; display: block; }
+.cards-count { position: absolute; top: 10px; right: 10px; background: rgba(23, 33, 63, .72); color: #fff; font-size: .75rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; }
+.cards-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); color: #1b3a8c; font-size: 1.5rem; line-height: 1; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); cursor: pointer; }
+.cards-nav.prev { left: 8px; } .cards-nav.next { right: 8px; }
+.cards-dots { display: flex; justify-content: center; gap: 5px; }
+.cards-dots i { width: 6px; height: 6px; border-radius: 50%; background: #cfd6e8; }
+.cards-dots i.on { background: #1b3a8c; width: 16px; border-radius: 3px; }
