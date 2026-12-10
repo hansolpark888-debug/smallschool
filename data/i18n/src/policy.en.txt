@@ -1,0 +1,875 @@
+@kr-rural-basic-income
+s: KRW 150,000 per person per month if you live in a target county
+t: Rural Basic Income pilot project (36 counties in 2027)
+w: All residents of target counties (including children)
+m: A pilot project by the Ministry of Agriculture giving residents of depopulating counties KRW 150,000 per person per month in local gift vouchers. It started in 17 counties in 2026; 19 more counties were selected on December 3, 2026, so it will run in 36 counties in 2027. Families who newly move in can also receive it once actual residence for a set period is confirmed.
+@kr-education-innovation-zone
+s: Designated regions for small-school innovation
+t: Education Innovation Leading Regions (43 regions, November 2026)
+w: Schools in designated regions
+m: On November 3, 2026, the Ministry of Education designated 43 Education Innovation Leading Regions. In depopulating areas (32 Type 1 regions), small-school innovation is a required task, with KRW 2 billion per region per year. Changes such as joint curricula among small schools, school vehicles and stronger after-school care may follow.
+@kr-transfer-law
+s: How elementary school transfers work
+t: Elementary transfer procedure and school zones (Enforcement Decree of the Elementary and Secondary Education Act, Articles 16, 17, 21)
+w: All families transferring because of a move
+m: When an elementary student transfers because of a move, the head of the community center (eup/myeon/dong) of the new address assigns the school, and the parent informs the old and new schools. The assigned school depends on the school zone set by the superintendent. Special rules such as joint school zones or small-school transfers are set separately by each education office, so check with the district education office.
+@integration
+s: School zones in Jeonnam-Gwangju stay the same
+t: Launch of Jeonnam-Gwangju Integrated Special City and integrated education office, and school zones
+w: Families moving to Jeonnam-Gwangju
+m: On July 1, 2026, the Gwangju and Jeonnam education offices merged into the Jeonnam-Gwangju Integrated Special City Office of Education. According to reports before the launch, the existing school zone system is kept in principle, and wider school choice was mentioned only as a long-term review item.
+@rural-ordinance
+s: Rural study in Jeonnam-Gwangju is only for students from outside
+t: Ordinance on promoting rural study (for students from outside the integrated city)
+w: Students from outside the integrated special city
+m: On October 23, 2026, the ordinance on promoting rural study of the Jeonnam-Gwangju Integrated Special City Office of Education passed the plenary session. It limits rural study to students from outside the integrated city; the 73 Gwangju students already participating continue to be supported under a transitional measure.
+@se-rural-study
+s: Seoul students: about KRW 300,000 a month for rural study
+t: Seoul Office of Education rural study (recruiting for semester 1 of the 2027 school year)
+w: Seoul public elementary students, grades 1–6
+m: Seoul students move to a rural school in another region for 6 months or 1 year. The Seoul Office of Education and the host region's education office and local government jointly support monthly study costs. From the 2027 school year, Gyeongnam also runs a long-term (6+ months) type.
+@bs-smallschool-ordinance
+s: Legal basis for supporting small schools in Busan
+t: Busan Office of Education ordinance on supporting small schools (enacted and in effect December 31, 2025)
+w: Small schools in Busan
+m: An ordinance on supporting small schools, made by the Busan City Council, was enacted and took effect on December 31, 2025. It lets the superintendent make support plans for small schools and set up systems such as joint school zones to keep small schools alive.
+@bs-small-school-free-zone
+s: Go to a small school without changing your address
+t: Busan small-school free zone / expanded school zone (to a small school without moving your address)
+w: Students of large schools in Gijang, Gangseo, Saha and Buk-gu
+m: Students living in a large school's zone can enroll in or transfer to a designated small school without changing their address. It began in 2022 at six rural elementary schools in Gijang-gun and was reported to expand to Gangseo-gu, Saha-gu and Buk-gu from the 2025 school year.
+@bs-gijang-school-entry
+s: KRW 100,000 when starting elementary school
+t: Gijang-gun school entry gift for elementary, middle and high school (KRW 100,000 per student)
+w: New students registered in Gijang-gun
+m: New elementary, middle and high school students (including alternative education institutions) registered as residents of Gijang-gun receive KRW 100,000 each. You can receive it if you move to Gijang-gun and register your address before school starts.
+@dg-two-way-common-zone
+s: Choose a school within the zone
+t: Daegu two-way joint school zone (choice among small elementary schools)
+w: Elementary students living in the zone
+m: The Daegu Office of Education groups the zones of 3–4 schools in areas with many small elementary schools, so students can choose a school within the group without changing their address. A pilot plan was reported in 2024, and it was reported to be still running in 2026.
+@ic-rural-study
+s: Ganghwa/Ongjin rural study: KRW 600,000 a month
+t: Incheon family-stay rural study "Mallang Gaetti School" (Ganghwa, Ongjin)
+w: Families of elementary and middle school students from outside Ganghwa/Ongjin
+m: City students move with their families to small elementary or middle schools in Ganghwa or Ongjin for 6 months to 1 year. According to reports from the first year (2025), each student received KRW 600,000 a month, shared equally by the education office and the county. Recruitment is split into a short-term experience type in May and a long-term stay type for semester 2.
+@ic-child-dream-allowance
+s: Child dream allowance KRW 50,000 a month
+t: Incheon Child Dream Allowance (KRW 50,000 a month)
+w: Children of specified ages living in Incheon
+m: As a low-birth-rate measure, Incheon gives children of specified ages KRW 50,000 a month as Incheon e-Eum card points. Families who move to Incheon can also receive it; if you apply within 30 days of moving in, you receive it from the month you moved.
+@ic-island-ferry-pass
+s: Island ferry KRW 1,500 one way
+t: Incheon i-Sea Pass: ferry KRW 1,500 one way for island residents and Incheon citizens
+w: Ganghwa/Ongjin island residents and Incheon citizens
+m: Incheon supports ferry fares to 22 islands without bridges (17 in Ongjin, 5 in Ganghwa). Island residents and Incheon citizens pay only KRW 1,500 one way, and the city pays the rest. This greatly reduces travel costs for families who moved to an island school.
+@ic-elementary-entry-allowance
+s: KRW 200,000 when starting elementary school
+t: Incheon elementary school new student entry allowance KRW 200,000
+w: New elementary students in Incheon
+m: In Incheon, each new elementary school student receives KRW 200,000. According to 2026 reports, it is paid at the end of March to the account registered with the school, without a separate application.
+@ic-multichild-learning-prep
+s: KRW 200,000 learning prep from the third child
+t: Incheon multi-child learning preparation fund (KRW 200,000 from the third child)
+w: Third and later children in Incheon schools
+m: The Incheon Office of Education gives elementary, middle and high school students who are the third or later child KRW 200,000 each as a Zero Pay voucher. It continues in the 2026 school year, with applications planned for May.
+@ic-ganghwa-neighborhood-guide
+s: Local guide when you move to Ganghwa
+t: Ganghwa-gun neighborhood guide matching (settlement helper for newcomers)
+w: People moving into Ganghwa-gun
+m: Started by Ganghwa-gun in 2026, this matches newcomers one-on-one with village heads or experienced return-to-farm residents. They explain local facilities, culture, administrative services and neighbor relations to help you settle. It does not give money.
+@ic-seohae5-settlement-allowance
+s: KRW 120,000 a month for living on the West Sea Five Islands
+t: West Sea Five Islands settlement allowance (KRW 120,000 a month after 6+ months of residence)
+w: Residents of Baengnyeong, Daecheong, Yeonpyeong for 6+ months
+m: Residents of the West Sea Five Islands near North Korea receive a monthly living allowance. According to 2026 reports, residents of 6 months to under 10 years receive KRW 120,000 a month, and 10+ years KRW 200,000. Families who moved to a small school on Baengnyeong, Daecheong or Yeonpyeong may want to check whether they qualify after 6 months.
+@gwangju-entry
+s: KRW 100,000 for new elementary students in Gwangju
+t: Gwangju entry allowance for new elementary, middle and high school students
+w: New elementary students in Gwangju
+m: For the 2026 school year, new elementary students in Gwangju received KRW 100,000 and new middle and high school students KRW 300,000 in March. The program has continued since 2022.
+@dj-school-commute-ordinance
+s: School buses and commuting costs for small schools
+t: Daejeon Office of Education ordinance on student commuting support (basis for small-school buses and commuting costs)
+w: Students at small schools or in hard-to-commute areas in Daejeon
+m: Made in June 2025, this ordinance lets the superintendent designate students at small schools or in hard-to-commute areas for commuting support, either by running school buses (owned or rented) or by covering commuting costs.
+@dj-small-school-joint-zone
+s: Go to a small school with your current address
+t: Daejeon small-school joint (one-way) school zone and small-school support
+w: Students living in a large school's zone
+m: The Daejeon Office of Education expanded joint (one-way) school zones around model small schools, so students of large schools can enroll in or transfer to a nearby small school without changing their address. For the 2026 school year, supported schools were reported to increase from 3 to 5 elementary schools.
+@us-ulju-oneway-common-district
+s: Go to a small school with your current address
+t: Ulsan one-way joint school zone (large school → small school, without moving your address)
+w: Students in designated large school zones
+m: School zones were expanded so that students living in a large school's zone can enroll in or transfer to a designated small school or branch school without moving. The measure aims to keep small and branch schools alive.
+@sj-multichild-school-entry
+s: KRW 200,000 when the third child starts elementary school
+t: Sejong multi-child family elementary entry grant (KRW 200,000 from the third child)
+w: Third or later children entering elementary school in Sejong
+m: Sejong gives KRW 200,000 in local currency "Yeominjeon" when the third or later child of a multi-child family enters elementary school. You must be registered in Sejong on the entry date (early March), so it is best to finish moving before school starts.
+@sj-myeon-small-school-common-zone
+s: Joint school zone for small schools in myeon areas
+t: Sejong joint school zone and school buses for small schools in myeon areas
+w: Students from dong (urban) areas and others
+m: According to a November 2025 report of remarks at the city council, the Sejong Office of Education has run a joint school zone system, funded special curricula and operated school buses to keep small schools in myeon areas alive. Suwang and Gamseong elementary schools were introduced as schools that parents from urban areas seek out.
+@gg-circular-school-bus
+s: School bus that goes around several schools
+t: Gyeonggi student circulating bus "Limited-license Safe Edu Bus" (in 9 cities/counties)
+w: Students with inconvenient commutes (9 cities/counties)
+m: Instead of each school having its own bus, one bus goes around several schools in an area to pick up students. The Gyeonggi Office of Education said it plans to expand this bus to all 31 cities and counties in Gyeonggi.
+@gg-gapyeong-entrance
+s: KRW 300,000 when starting elementary school
+t: Gapyeong-gun elementary school entry grant (KRW 300,000)
+w: New elementary students living in Gapyeong
+m: Under Gapyeong-gun's population policy ordinance, students registered in Gapyeong-gun receive a one-time KRW 300,000 when they first enter an elementary school in the county. Families moving to Gapyeong before school starts can receive it.
+@gg-namyangju-entrance-gift
+s: KRW 100,000 when entering grade 1
+t: Namyangju elementary school entry gift (KRW 100,000)
+w: Grade 1 entrants living in Namyangju
+m: Namyangju was reported to give new grade 1 elementary students KRW 100,000 in Namyangju gift vouchers. You must be registered in Namyangju on the entry date.
+@gg-yangju-entrance-gift
+s: KRW 200,000 when entering grade 1
+t: Yangju elementary school entry gift (KRW 200,000)
+w: Grade 1 entrants living in Yangju
+m: Yangju was reported to give KRW 200,000 per new elementary student. You can choose the Yangju Love Card (local currency) or a bank transfer.
+@gg-yeoncheon-basic-income
+s: KRW 150,000 per person per month if you live here
+t: Yeoncheon-gun Rural Basic Income (KRW 150,000 per resident per month)
+w: All Yeoncheon residents (including children)
+m: Yeoncheon-gun is a government Rural Basic Income pilot area: in 2026–2027 each resident receives KRW 150,000 a month in local gift vouchers. If the family moves together, each family member receives it, so it is worth noting when moving to Yeoncheon, which has 9 of Gyeonggi's small schools.
+@gg-yongin-entrance-gift
+s: KRW 100,000 when entering grade 1
+t: Yongin entry allowance for new elementary, middle and high school students (KRW 100,000)
+w: New elementary, middle and high school students in Yongin
+m: Yongin gives first-year elementary, middle and high school students KRW 100,000 each on the Yongin Y-Pay card. You must be registered in Yongin from the entry date until you apply; in 2026, applications were accepted from March 3 to 31.
+@gg-paju-entrance-gift
+s: KRW 100,000 when entering grade 1
+t: Paju elementary school entry gift (KRW 100,000)
+w: Grade 1 entrants living in Paju
+m: Paju gives a one-time KRW 100,000 in Paju Pay to new students entering elementary school (including elementary courses at alternative education institutions). You must be registered in Paju as of March 1.
+@gg-paju-school-vehicle
+s: Student buses and school vehicle support
+t: Paju student bus "Paprika" and school vehicle support
+w: Students in Paju
+m: Through its education development zone project, Paju is expanding the student-only bus "Paprika" to the Unjeong, Geumchon and Munsan areas and supports school vehicles for 28 schools in areas Paprika does not serve.
+@gg-pocheon-pouri
+s: Safe shuttle and edu-taxi for elementary students
+t: Pocheon smart safe shuttle "Pouri" and edu-taxi for elementary students
+w: Elementary students with poor transport access
+m: Pocheon runs the smart safe shuttle "Pouri" so elementary students in areas with poor public transport can travel to after-school education facilities. In July 2026 it expanded to Soheul, Yeongbuk and Ildong, and an "edu-taxi" for students in hard-to-reach areas was also reported.
+@gg-hwaseong-entrance-gift
+s: KRW 200,000 when entering grade 1
+t: Hwaseong elementary school entry gift (KRW 200,000)
+w: Families of grade 1 entrants living in Hwaseong
+m: Hwaseong gives one guardian of each grade 1 entrant a one-time KRW 200,000 in Hwaseong local currency. You must be registered in Hwaseong on the day of the entrance ceremony, so you can receive it if you move to Hwaseong before school starts.
+@gg-hwaseong-schoolbus-rent
+s: Support for school bus costs
+t: Hwaseong support for elementary and middle school bus rental costs
+w: Elementary and middle school students in Hwaseong
+m: Hwaseong was reported to support the cost of 107 rented school buses run by 50 elementary and middle schools. Useful when checking whether the small school you want runs a school bus.
+@gw-rural-study
+s: KRW 600,000–1,000,000 a month for rural study
+t: Gangwon On-Maeul Rural Study (Gangwon rural study, semester 1 of the 2027 school year)
+w: Families of grade 1 to middle school grade 2 students from outside Gangwon
+m: Students from outside Gangwon transfer to small schools in Gangwon towns and villages; from the 2027 school year it is called "Gangwon On-Maeul Rural Study." According to the education office website, the family-stay type supports housing costs of KRW 600,000 a month for 1 student, 800,000 for 2, and 1,000,000 for 3 or more, for up to 2 years.
+@gw-gangneung-school-prep
+s: KRW 200,000 elementary entry allowance
+t: Gangneung entry allowance for elementary, middle and high school (KRW 200,000 for elementary)
+w: Entrants registered in Gangneung
+m: Entrants to elementary, middle and high schools who are registered in Gangneung receive an entry allowance in local currency: KRW 200,000 for elementary and KRW 300,000 for middle and high school students, even if they enter a school in another region.
+@gw-yanggu-move-in
+s: KRW 300,000 per person when you move in
+t: Yanggu-gun move-in grant (KRW 300,000 per person) and incentives for newcomers
+w: People moving in from other regions
+m: If you register a move to Yanggu-gun, you receive KRW 300,000 per person (KRW 1,200,000 for a family of four). Each household also gets a KRW 50,000 local specialty voucher and a 1-year public parking pass, and each person gets 2 movie tickets.
+@gw-chuncheon-school-entry
+s: KRW 100,000 voucher when starting elementary school
+t: Chuncheon elementary school entry gift (KRW 100,000 Chuncheon Love vouchers)
+w: New grade 1 students living in Chuncheon
+m: New grade 1 students registered in Chuncheon receive KRW 100,000 in Chuncheon Love vouchers. You can receive it if you move to Chuncheon around school entry and keep your registration there from the entry date.
+@gw-taebaek-move-in
+s: KRW 100,000 per person when you move in
+t: Taebaek support for households moving in (KRW 100,000 per person)
+w: People moving in from other regions
+m: If you move to Taebaek and live there for more than 30 days, each person receives a one-time KRW 100,000 (Taebaek Love voucher, Tantan Pay).
+@gw-hongcheon-move-in
+s: KRW 50,000 per person when you move in
+t: Hongcheon-gun newcomer support (KRW 50,000 per person)
+w: People moving in from other regions
+m: If you register a move to Hongcheon-gun, each person receives KRW 50,000, plus 10 pay-as-you-throw garbage bags and 1 small cinema ticket. Apply within 1 year of moving in.
+@gw-hongcheon-samsaeng-housing
+s: Family housing for Samsaeng Elementary, KRW 300,000 a month
+t: Hongcheon Samsaeng rural study village family housing
+w: Families coming to Samsaeng Elementary School
+m: Detached houses for rural study and newcomer families were prepared in Samsaeng rural study village, Saenggok-ri, Seoseok-myeon, Hongcheon-gun. Families can move into a furnished house of about 66 m² with appliances for KRW 300,000 a month.
+@gw-hwacheon-move-in
+s: KRW 200,000 per person when you move in
+t: Hwacheon-gun population measures (move-in grant KRW 200,000 per household member, home repair KRW 1,500,000)
+w: Newcomers who live there for more than a year
+m: If you move to Hwacheon-gun and live there for at least a year, each household member receives a KRW 200,000 move-in grant (KRW 800,000 for a family of four). Newcomer households who buy and repair a house can receive KRW 1,500,000 for repairs.
+@cb-small-school-ordinance
+s: Go to a small school with your current address (selected schools)
+t: Chungbuk Office of Education small-school ordinance and joint (one-way) school zone for "small schools worth visiting"
+w: Students living in a large school's zone
+m: In April 2025, the Chungbuk Office of Education made an ordinance on supporting small schools and, based on it, expanded its "rural special schools worth visiting" program to all small schools in the province. Schools selected for this program can run a joint (one-way) school zone, so students living in a large school's zone can enroll in or transfer to that small school without changing their address.
+@cb-rural-basic-income
+s: KRW 150,000+ per person per month if you live here
+t: Rural Basic Income (Boeun, Okcheon, Yeongdong, Goesan, Danyang)
+w: All residents of target counties (including children)
+m: In Chungbuk, Boeun and Okcheon are Rural Basic Income pilot areas, and Yeongdong, Goesan and Danyang join from 2027. The counties add their own funds on top of the government's basic KRW 150,000 a month in local gift vouchers.
+@cb-goesan-iyuhak
+s: 6-month rural study in Goesan, housing provided
+t: Goesan Child Rural Study (family-stay type, February–August 2027)
+w: City families with kindergarten or elementary children
+m: City families study for 6 months at one of 8 small elementary schools in Goesan. The county provides housing near the school and runs a free family pre-camp and local experience programs.
+@cb-danyang-move-in-grant
+s: KRW 500,000 per household when you move in
+t: Danyang-gun move-in gift (KRW 500,000) and multi-child household move-in bonus (KRW 300,000)
+w: Households moving in from other regions
+m: From 2026, a new household formed by moving to Danyang-gun receives KRW 500,000. Moving with two or more children aged 18 or under adds KRW 300,000.
+@cb-danyang-school-housing
+s: Priority for school-linked rental housing
+t: Danyang "To School" public rental housing linked to small schools
+w: Families coming to Gapyeong or Eosangcheon Elementary
+m: Danyang-gun is supplying 33 public rental units to support small schools and return-to-farm residents. Of these, 23 school-linked units give priority to newcomer households sending children to Gapyeong or Eosangcheon Elementary School.
+@cb-boeun-multichild-move-in
+s: Extra KRW 500,000 for multi-child families
+t: Boeun-gun extra support for multi-child households moving in (KRW 500,000 per household) and housing costs
+w: Families with two or more children moving in
+m: Families with two or more children who move to Boeun-gun and live there for 6+ months get an extra KRW 500,000 per household on top of the move-in bonus. Homeless multi-child households at or below 120% of median income can get loan interest or rent support for 2 years.
+@cb-yeongdong-move-in
+s: KRW 250,000 when a family moves in
+t: Yeongdong-gun support for households moving in (KRW 250,000) and return-to-farm moving and repair costs
+w: Households of 2+ people moving in together
+m: When 2 or more family members move to Yeongdong-gun, the household receives Yeongdong Love vouchers worth KRW 250,000. Return-to-farm households can also apply for moving, housewarming and home repair costs.
+@cb-okcheon-move-in
+s: KRW 200,000 per person when you move in
+t: Okcheon-gun move-in bonus (KRW 200,000 per person; students get KRW 100,000 more each year for 3 years)
+w: Newcomers who live there 6+ months
+m: If you move to Okcheon-gun and live there 6+ months, each person receives KRW 200,000 in local currency, and students get KRW 100,000 more each year for 3 years. Households also get a KRW 100,000 transport card and garbage bags. For parents with 2 elementary children: KRW 800,000 + transport card in year 1, then KRW 200,000 a year for 2 years.
+@cb-okcheon-school-commute
+s: Elementary commuting cost KRW 1,600 a day
+t: Okcheon-gun commuting cost support for elementary, middle and high school (KRW 1,600 a day for elementary)
+w: Students in Okcheon
+m: Okcheon-gun supports commuting costs for students in the county: KRW 1,600 a day for elementary and KRW 2,600 for middle and high school. Students living within 2 km in a straight line, among others, are excluded.
+@cb-eumseong-move-in
+s: KRW 100,000 when you move in, KRW 200,000 for students
+t: Eumseong-gun move-in support (KRW 100,000 per person, KRW 200,000 per transferring student, KRW 200,000 move-in scholarship)
+w: Newcomers and students in Eumseong
+m: Moving to Eumseong-gun gives each person KRW 100,000 in Eumseong Happy Pay right away. Children attending schools in the county get a separate KRW 200,000 student move-in support, and a KRW 200,000 move-in scholarship is also offered. These can be combined.
+@cb-jincheon-move-in
+s: KRW 200,000 for transferring students
+t: Jincheon-gun 2026 move-in incentives (KRW 400,000 for moving with multiple children, KRW 200,000 per transferring student)
+w: Households and students moving to Jincheon
+m: If parents and 2+ children under 18 move to Jincheon-gun on the same day, they receive KRW 400,000. Students attending schools in the county (including Chungbuk Innovation City) receive KRW 200,000 (for those moving in after September 18, 2026).
+@cb-chungju-multichild-school-entry
+s: KRW 300,000 when the second child starts elementary school
+t: Chungju multi-child family entry grant (KRW 300,000 for second or later child entering elementary school)
+w: Families with two or more children living in Chungju
+m: In Chungju families with 2+ children, a one-time KRW 300,000 is given when the second or later child enters elementary school. By ordinance, you must be registered and actually living in Chungju for 6+ months before the entry date, so plan your move timing.
+@cn-rural-study
+s: Up to KRW 600,000 a month for rural study
+t: Chungnam rural study (family-stay type, 2027 school year)
+w: Families of students from other provinces or large schools in Chungnam
+m: Students from other provinces or from large schools in Chungnam transfer with a guardian to a small rural school in Chungnam for a year at a time. In the 2027 school year, participating schools increase from 8 to 15, and the Chungnam Office of Education supports monthly living costs per household.
+@cn-small-school-ordinance
+s: Easier transfers to small schools
+t: Chungnam small-school support ordinance and easier transfers to small schools
+w: Families wanting to move to a small school
+m: Since 2015 Chungnam has had a small-school support ordinance giving priority support for commuting, after-school care and special curricula to schools with 60 or fewer students. The education office has eased transfer limits so students from outside the zone can move to small schools.
+@cn-gongju-move-in
+s: KRW 30,000 voucher when you move in
+t: Gongju common newcomer support (KRW 30,000 Onnuri voucher, etc.) and support for high school students moving in
+w: People moving to Gongju
+m: Moving to Gongju gives a KRW 30,000 Onnuri voucher, garbage bags and one free course at the community welfare center. If a child attending (or about to enter) a high school in the city moves in too, they get KRW 200,000 per round, up to KRW 800,000, in Gongju Pay.
+@cn-geumsan-move-in
+s: KRW 100,000 for the head of household
+t: Geumsan-gun newcomer support (KRW 100,000 for head of household, KRW 50,000 per member)
+w: Families moving to Geumsan
+m: Families moving to Geumsan-gun receive a one-time KRW 100,000 for the head of household and KRW 50,000 per member in Geumsan Love vouchers. A family of four gets KRW 250,000.
+@cn-boryeong-move-in
+s: Welcome gifts and student support when you move in
+t: Boryeong move-in benefits (welcome gifts, support for students moving in)
+w: People moving to Boryeong
+m: Moving to Boryeong gives welcome gifts such as Boryeong Love vouchers, a free sky bike pass and support for students moving to local schools, plus discounts on sports facilities.
+@cn-buyeo-move-in
+s: KRW 50,000 per household when you move in
+t: Buyeo-gun move-in support (KRW 50,000 per household, daily necessities for middle/high school students)
+w: Households moving to Buyeo
+m: Heads of households newly moving to Buyeo-gun receive KRW 50,000 in local currency. If siblings attending local middle or high schools move in too, they get daily-necessities costs in several installments. No separate support for elementary students alone is listed.
+@cn-seocheon-rural-housing
+s: Housing for rural study families
+t: Seocheon-gun rural study family homes and empty-house remodeling
+w: Rural study families in Seocheon
+m: Seocheon-gun has the most rural study schools in Chungnam (8 in the 2027 school year). The county prepared homes for rural study families and in 2026 renovated empty houses for them to move into, according to reports.
+@cn-yesan-move-in
+s: KRW 50,000 per person when you move in
+t: Yesan-gun move-in expenses (KRW 50,000 per person)
+w: People moving to Yesan
+m: Moving to Yesan-gun gives each person a one-time KRW 50,000 in Yesan Love vouchers (KRW 200,000 for a family of four). Children attending local high schools can get separate daily-necessities costs.
+@cn-cheongyang-10k-house
+s: Empty house for KRW 10,000 a month
+t: Cheongyang-gun "Empty House Connection" homes (KRW 10,000 a month, no deposit)
+w: Young, newlywed and return-to-farm households coming to Cheongyang
+m: Cheongyang-gun repairs rural empty houses and rents them for KRW 10,000 a month with no deposit. You pay one year's rent (KRW 120,000) in advance and can renew for up to 3 years. In 2026, recruitment was held twice: January (3 houses) and October (5 houses).
+@cn-cheongyang-return-farm
+s: Empty-house repair support for return-to-farm families
+t: Cheongyang-gun home repair support and "Return-to-Farm House" (based on ordinance)
+w: Return-to-farm families moving to Cheongyang
+m: Cheongyang-gun's ordinance provides for home (empty house) repair support, settlement support and a temporary "Return-to-Farm House." Worth asking about if your family plans to farm there with children.
+@cn-taean-return-farm
+s: Home purchase and empty-house matching for return-to-farm families
+t: Taean-gun home purchase support and empty-house matching for return-to-farm/fishing residents (based on ordinance)
+w: Return-to-farm families moving to Taean
+m: Taean-gun's ordinance allows subsidies or loans for buying, building or repairing homes for return-to-farm/fishing residents, and matching of rural empty houses. Worth asking about if you want to live near a seaside small school.
+@cn-hongseong-return-farm
+s: KRW 4 million empty-house repair if you farm
+t: Hongseong-gun empty-house repair for return-to-farm residents (KRW 4 million) and youth settlement bonus (KRW 5 million)
+w: Return-to-farm families moving to Hongseong
+m: Under Hongseong-gun's ordinance, families who move there to start farming or fishing can receive empty-house repair costs and a youth settlement bonus, easing housing costs for young families farming with children.
+@jb-rural-study
+s: KRW 500,000–700,000 a month for rural study
+t: Jeonbuk Rural Study (recruiting for the 2027 school year)
+w: Families of grade 1 to middle school grade 3 students from outside Jeonbuk
+m: Students from other provinces transfer to small rural schools in Jeonbuk. According to the 2027 recruitment notice (2026-11-24, updated 12-01), for family-stay and hometown types the education office gives KRW 300,000–500,000 per household per month (up to 9 years), and the province and city/county give KRW 200,000 per student per month (up to 3 years). A new "hometown type," living with grandparents in a parent's hometown, starts in 2027.
+@jb-eoulim-school
+s: Go to a small school with your current address
+t: Jeonbuk Eoulim School joint school zone (to a small school without moving your address)
+w: Students in linked large school zones
+m: The Jeonbuk Office of Education designates small schools with 100 or fewer students as Eoulim Schools; at joint-zone-type schools, students living in the linked large school's zone can enroll or transfer without changing their address. The list of designated schools by type (150 schools) is on the office's website.
+@jb-edupay-entrance
+s: KRW 200,000 when starting elementary school
+t: Jeonbuk Edu-Pay entry grant (KRW 200,000 for grade 1)
+w: Grade 1 students in Jeonbuk
+m: The Jeonbuk Office of Education gives every first-year student an entry grant. As of 2026 it is KRW 200,000 for elementary school, paid in cash to the account the parent applies with.
+@jb-gochang-move-in
+s: KRW 150,000 per person when you move in
+t: Gochang-gun move-in bonus (KRW 150,000 per household member)
+w: People moving in from other regions
+m: Since 2024, Gochang-gun gives residents who moved from other regions a move-in bonus in Gochang Love vouchers: KRW 150,000 per household member. Apply at the community center 6 months after moving in.
+@jb-gunsan-first-grade-arts
+s: Arts/sports lessons for grade 1: KRW 100,000 a month
+t: Gunsan "Our Child's Dream Exploration" (KRW 100,000 a month for grade 1 arts and sports)
+w: Grade 1 students living in Gunsan
+m: Every grade 1 student living in Gunsan can receive KRW 100,000 a month for a year for arts and sports education. You become eligible once you move to Gunsan and register your address.
+@jb-gimje-moving-cost
+s: KRW 300,000 moving cost + KRW 200,000 per person
+t: Gimje moving cost (KRW 300,000 per household) and move-in bonus (KRW 200,000 per person)
+w: Families moving to Gimje together
+m: Gimje gives households who move together KRW 300,000 for moving. People who lived in another city/county for 3+ years before moving to Gimje can also get KRW 200,000 per person.
+@jb-namwon-return-farm
+s: KRW 500,000 per child for return-to-farm families
+t: Namwon settlement money for children of return-to-farm/village residents (KRW 500,000 per child)
+w: Children of return-to-farm/village families moving to Namwon towns and villages
+m: If you lived elsewhere for 1+ years, move to a town or village area of Namwon and send your children to school in Namwon, each child gets a one-time KRW 500,000 (KRW 600,000 for families returning to their Namwon hometown). Namwon was also reported to support moving and home repair costs.
+@jb-namwon-samae-housing
+s: Rental housing near Samae Elementary for multi-child families
+t: Namwon Samae Rural Utopia LH rental housing (small-school revival, multi-child)
+w: Homeless households with two or more children
+m: Rental housing built by Namwon with LH near Samae Elementary and Yongbok Middle School to revive small schools. In 2022, 10 multi-child units were offered at 30–40% of market deposit and rent; you can stay up to 20 years while eligible.
+@jb-muju-moving-cost
+s: KRW 500,000 moving cost for return-to-farm residents
+t: Muju-gun moving cost support for return-to-farm/village residents (KRW 500,000)
+w: People who moved to Muju to farm or live in the countryside
+m: Muju-gun was reported to cover actual moving costs up to KRW 500,000 for return-to-farm/village residents. Those living in short-term monthly rentals can also apply.
+@jb-buan-hope-house
+s: Empty house rent-free for 4 years
+t: Buan-gun Hope House empty-house regeneration (rent-free for 4 years)
+w: Return-to-farm residents, young people and others
+m: Buan-gun repairs empty houses and lends them rent-free for 4 years to low-income households, people with disabilities, return-to-farm residents and young people. In 2026, residents for 11 houses were recruited in June.
+@jb-sunchang-rural-study
+s: 12 rural study schools in Sunchang
+t: Sunchang rural study schools: 12 (the largest rural study area in Jeonbuk)
+w: Families of elementary and middle school students from outside Jeonbuk
+m: Sunchang has the most Jeonbuk rural study students: 99 attend schools there in 2026. According to the Sunchang education office (2025 school year), 12 elementary schools, including Gurim and Ingye, run rural study.
+@jb-sunchang-settle
+s: KRW 500,000 for return-to-farm households with children
+t: Sunchang-gun settlement support for return-to-farm residents (moving/settlement costs, home repair)
+w: Return-to-farm households moving to Sunchang
+m: Sunchang-gun supports moving/settlement costs and home repair or construction costs for return-to-farm households from other regions. Households of 3+ with children were reported to receive KRW 500,000 for moving and settling.
+@jb-wanju-rural-center
+s: Live at a rural study center and attend school
+t: Wanju-gun rural study centers (Unju, Dongsang; center type)
+w: Grade 1 to middle school grade 2 students from outside Jeonbuk
+m: In Wanju-gun, students can live at a rural study center and attend a nearby school. Unju Rural Study Center (Unju Elementary/Middle) and Yeollin Maeul Rural Study Center in Dongsang-myeon recruit students every semester.
+@jb-wanju-move-in-gift
+s: Local food package when you move in
+t: Wanju-gun move-in support (local food package per household)
+w: Households moving to Wanju
+m: Wanju-gun was reported to give households moving in a local food package worth KRW 50,000 and 10 pay-as-you-throw garbage bags.
+@jb-iksan-rural-study
+s: Family rural study at Ungpo and Hamra Elementary
+t: Iksan-style rural study (Ungpo and Hamra Elementary, family housing)
+w: Families with grade 1–5 children from the Seoul metropolitan area
+m: Iksan designated Ungpo and Hamra Elementary as rural study schools and remodeled family housing in Jinso and Seosandong villages to welcome city families. The education development zone team runs family camps and more.
+@jb-imsil-rural-housing
+s: Housing for Jisa Elementary rural study families
+t: Imsil rural study family-stay housing (12 units in Jisa-myeon)
+w: Families coming to Jisa Elementary for rural study
+m: Jeonbuk and Imsil-gun built a 12-unit multi-family house near Jisa Elementary/Middle School for rural study families, completed in September 2025. Similar housing was also completed in Jinan and Sunchang the same year, according to reports.
+@jb-imsil-academy-fee
+s: Elementary academy fees KRW 120,000 a month
+t: Imsil-gun academy fee support for elementary and middle school students (KRW 120,000 a month for elementary)
+w: Elementary and middle school students in Imsil (selected)
+m: Imsil-gun supports academy (hagwon) fees for a year for selected elementary and middle school students: KRW 120,000 a month for elementary. Applications for 2027 are taken in person December 14–17, 2026.
+@jb-jangsu-move-in
+s: KRW 100,000 per person when you move to Jangsu
+t: Jangsu-gun support for household members moving in (KRW 100,000 per member)
+w: Families moving to Jangsu from other regions
+m: If you move to Jangsu-gun from another region and live there 6+ months, each household member receives KRW 100,000 in Jangsu Love vouchers. A family gets it for each person.
+@jb-jangsu-return-farm-housing
+s: Up to KRW 5 million for home repairs
+t: Jangsu-gun home repair for return-to-farm residents (up to KRW 5 million) and temporary housing
+w: Households that moved to Jangsu less than 5 years ago
+m: Return-to-farm households that moved to Jangsu-gun less than 5 years ago get half of home repair costs, up to KRW 5 million. There is also a Return-to-Farm House and temporary housing to stay in before finding a home.
+@jb-jangsu-hope-house
+s: Repaired empty house rent-free for 4 years
+t: Jangsu-gun Hope House empty-house rental (rent-free for 4 years)
+w: Return-to-farm families coming to Jangsu
+m: Jangsu-gun repairs empty houses and lends them rent-free for 4 years. Return-to-farm residents are eligible, so it is worth checking when looking for a home in Jangsu.
+@jb-jeongeup-move-in
+s: Up to KRW 500,000 per person when you move in
+t: Jeongeup move-in grant (up to KRW 500,000 per person)
+w: People who moved to Jeongeup
+m: If you move to Jeongeup and register your address, each person can receive up to KRW 500,000 in Jeongeup Love vouchers: KRW 200,000 after 6 months and KRW 300,000 after another 6 months.
+@jb-jeongeup-rural-housing
+s: Housing for rural study families in Chilbo-myeon
+t: Jeongeup Chilbo-myeon rural study family housing (10 detached houses)
+w: Families coming to Jeongeup for rural study
+m: Jeonbuk and Jeongeup built 10 detached houses for rural study families in Sisan-ri, Chilbo-myeon, completed in June 2026, with move-ins from August. Each house reportedly has a garden plot, furniture and appliances.
+@jb-jinan-lh-housing
+s: Rental housing for Ocheon Elementary rural study families
+t: Jinan-gun and LH custom rental housing, 30 units (including 10 for rural study families)
+w: Ocheon Elementary rural study families and return-to-farm families
+m: Jinan-gun agreed with LH to supply 30 rental units in Jinan-eup: 10 for Ocheon Elementary rural study families and 20 for return-to-farm/village residents.
+@rural-study
+s: KRW 300,000–500,000 a month for rural study
+t: Jeonnam-Gwangju rural study (family-stay, farm homestay, center types)
+w: Families of elementary and middle school students from outside Jeonnam-Gwangju
+m: Students living outside Jeonnam-Gwangju move to a small school in the Jeonnam area for at least one semester. The education office website has the recruitment notice for semester 1 of the 2027 school year and the guidelines (6th revision, 2026-11-10). The education office supports monthly living costs, and some cities/counties add their own support.
+@seoul-rural
+s: Rural study for Seoul students (this round closed)
+t: Seoul student rural study, semester 1 of 2027 (closed)
+w: Seoul public elementary students, grades 1–6
+m: The Seoul Office of Education recruited participants for semester 1 of the 2027 school year from November 26 to December 2, 2026. Jeonnam is among the host regions; participation is for 6 months or 1 year.
+@jn-basic-income
+s: KRW 150,000+ per person per month if you live here
+t: Rural Basic Income pilot project (12 counties, 2027)
+w: Residents of the 12 target counties (including children)
+m: 12 counties in the Jeonnam area were selected for the Ministry of Agriculture pilot; in 2027 each resident receives local gift vouchers every month. The base amount is KRW 150,000 a month, and some counties add more.
+@return-farm
+s: Where to find return-to-farm support
+t: Contacts for return-to-farm/village housing and settlement support
+w: Families moving to the countryside
+m: Housing and settlement support for return-to-farm/village residents differs by city and county. You can find each area's programs on the integrated support center website.
+@jn-gangjin-childcare
+s: KRW 600,000 a month per child
+t: Gangjin-gun childcare allowance (KRW 600,000 a month per child)
+w: Gangjin families meeting residence requirements
+m: Gangjin-gun gives families meeting residence requirements KRW 600,000 a month per child for 7 years, up to KRW 50.4 million. It has been reported as a flagship policy that raised the birth rate and helped settlement.
+@jn-gangjin-birthincome
+s: Up to KRW 100,000 a month per child
+t: Gangjin-gun birth basic income (ordinance)
+w: Children born in Jeonnam-Gwangju
+m: Under its ordinance, Gangjin-gun gives up to KRW 100,000 a month in cash or Gangjin Love vouchers from the month of the child's first birthday until the month before their 19th birthday. However, children born outside Jeonnam-Gwangju who moved in are not eligible under the ordinance.
+@jn-gangjin-house
+s: Empty house for KRW 10,000 a month
+t: Gangjin-gun remodeled empty houses for KRW 10,000 (Gangjin Pumae)
+w: Homeless households moving to Gangjin
+m: Gangjin-gun repairs empty houses and rents them for KRW 10,000 a month ("Gangjin Pumae"). So far 121 households (341 people) have moved in or are scheduled to; in the third round of 2026, 61 households applied for 8 homes.
+@jn-gangjin-rural-extra
+s: County adds KRW 300,000–600,000 a month for rural study
+t: Gangjin-gun extra rural study cost support (2027 school year)
+w: Rural study students and families in Gangjin
+m: On top of the education office's support, Gangjin-gun adds KRW 300,000–600,000 a month per student for the family-stay type and KRW 300,000 per student for farm and center types. These amounts are from the education office's 2027 cost support table (attached to the official notice).
+@jn-goheung-rural-extra
+s: County adds KRW 300,000 a month for rural study
+t: Goheung-gun extra rural study cost support (2027 school year)
+w: Rural study families in Goheung
+m: On top of the education office's support, Goheung-gun adds KRW 300,000 a month per family-stay household. The amount is from the education office's 2027 cost support table (attached to the official notice).
+@jn-goheung-housing
+s: Public rental and rural study family housing
+t: Goheung-gun public rental housing (youth, return-to-farm, rural study facilities)
+w: Young people, return-to-farm and rural study families
+m: Goheung-gun aims to supply 500 public rental units and has supplied or confirmed 464. It built 6 rural study units in 2022–2025 and plans 50 "Jeonnam-style KRW 10,000 homes" in 2027.
+@jn-goheung-entrance
+s: KRW 100,000 when starting elementary school
+t: Goheung-gun school entry gift (KRW 100,000 for elementary; second application after moving in)
+w: New elementary students in Goheung
+m: Goheung-gun gives an entry gift to new students entering schools in the county: KRW 100,000 for elementary. Even if you weren't registered in Goheung at entry, you can reportedly apply in a second round through the school 6 months after moving in.
+@jn-goksong-dorawoji
+s: Family housing to try living for up to 3 years
+t: Gokseong-gun "Dorawoji Village" temporary housing (family homes, up to 3 years)
+w: Families preparing to move to Gokseong
+m: In Ogok-myeon, Gokseong-gun, there is temporary housing, "Dorawoji Village," where families and young people preparing to farm or live in the countryside can stay up to 3 years: 4 family units and 3 youth units. The first residents moved in by May 2025.
+@jn-gwangyang-rural-extra
+s: City adds KRW 300,000 a month for rural study
+t: Gwangyang extra rural study cost support (2027 school year)
+w: Rural study families in Gwangyang
+m: On top of the education office's support, Gwangyang adds KRW 300,000 a month per family-stay household. The amount is from the education office's 2027 cost support table (attached to the official notice).
+@jn-gwangyang-entrance
+s: KRW 200,000 when starting elementary school
+t: Gwangyang elementary school entry gift (KRW 200,000)
+w: Grade 1 entrants in Gwangyang
+m: Gwangyang gives each grade 1 entrant in the 2026 school year KRW 200,000 on the Gwangyang Love voucher card. You must be registered in Gwangyang from the entry date to the application date.
+@jn-gurye-rural-extra
+s: County adds KRW 400,000 a month for rural study
+t: Gurye-gun extra rural study cost support (2027 school year)
+w: Rural study families in Gurye
+m: On top of the education office's support, Gurye-gun adds KRW 400,000 a month per family-stay household. The amount is from the education office's 2027 cost support table (attached to the official notice).
+@gurye
+s: Gurye rural study schools and preview camp
+t: Gurye rural study (2027 prospective family camp)
+w: Families preparing for rural study in Gurye
+m: Gurye was reported to host about 110 of the 426 rural study students in Jeonnam-Gwangju. A camp for prospective 2027 families was held October 23–24, 2026; 115 households applied and 24 households (87 people) were selected.
+@jn-damyang-rural-extra
+s: County adds KRW 300,000 a month for rural study
+t: Damyang-gun extra rural study cost support (2027 school year)
+w: Rural study families in Damyang
+m: On top of the education office's support, Damyang-gun adds KRW 300,000 a month per family-stay household. The amount is from the education office's 2027 cost support table (attached to the official notice).
+@jn-damyang-entrance
+s: KRW 100,000 when starting elementary school
+t: Damyang-gun elementary school entry gift (KRW 100,000)
+w: New elementary students in Damyang
+m: Damyang-gun was reported to give new elementary students in the 2026 school year a KRW 100,000 entry gift. The article summarized several regions and did not give application methods or residence requirements.
+@jn-mokpo-entrance
+s: KRW 100,000 when starting elementary school
+t: Mokpo elementary school entry gift (KRW 100,000)
+w: New elementary students in Mokpo
+m: Mokpo gives each new elementary student in the 2026 school year KRW 100,000 on the Mokpo Love voucher card regardless of income. Applications were taken at the local community center from March 30 to November 30.
+@muan
+s: Collection of 63 move-in supports
+t: Muan-gun 2026 move-in support guide
+w: Residents moving to Muan
+m: Muan-gun published a "2026 Move-in Support Guide" collecting 63 programs in 11 areas.
+@jn-boseong-rural-extra
+s: County adds KRW 300,000 a month for rural study
+t: Boseong-gun extra rural study cost support (2027 school year)
+w: Rural study families in Boseong
+m: On top of the education office's support, Boseong-gun adds KRW 300,000 a month per family-stay household. The amount is from the education office's 2027 cost support table (attached to the official notice).
+@jn-shinan-birth
+s: From KRW 2.4 million for having a baby
+t: Sinan-gun childbirth bonus (ordinance)
+w: Families having a baby in Sinan
+m: If you live in Sinan-gun and have a baby, you receive in installments from KRW 2.4 million for the first child up to KRW 9.7 million for the fourth or later. Parents and child must keep living in Sinan until the support ends.
+@jn-shinan-sunlight-child
+s: Child sunlight allowance about KRW 1.2 million a year
+t: Sinan-gun Sunlight Child Allowance (children under 18)
+w: Children under 18 in Sinan
+m: Sinan-gun uses its "sunlight pension," which shares solar power profits with residents, to give children under 18 a sunlight child allowance in local vouchers. In 2025 it was reported at about KRW 1.2 million per child per year.
+@jn-yeosu-jeonse
+s: Jeonse loan interest up to KRW 200,000 a month
+t: Yeosu jeonse (lump-sum lease) loan interest support (extra for families with children)
+w: Homeless young people and families with children in Yeosu
+m: Yeosu supports jeonse loan interest up to KRW 200,000 a month for a basic 2 years, adds up to KRW 100,000 a month depending on the number of children, and extends the period. Families with 3 children can receive KRW 300,000 a month for 5 years, up to KRW 18 million in total.
+@jn-yeosu-entrance
+s: KRW 100,000 when starting elementary school
+t: Yeosu elementary school entry gift (KRW 100,000)
+w: New elementary students in Yeosu
+m: Yeosu was reported to give new elementary students in the 2026 school year a KRW 100,000 entry gift. The article summarized several regions and did not give application methods or residence requirements.
+@jn-yeonggwang-rural-village
+s: Housing for Gunnam Elementary rural study families
+t: Yeonggwang-gun rural study village (family-stay housing for Gunnam Elementary)
+w: Families coming to Gunnam Elementary for rural study
+m: Yeonggwang-gun built 4 houses (58 m² each), "Gunnam Rural Study Village," near Gunnam Elementary; in February 2025, 4 households (13 people) from Seoul and Gyeonggi moved in. 3 houses in Myoryang Rural Study Village were also planned for the second half of 2025, according to reports.
+@jn-yeongam-rural-extra
+s: County adds KRW 300,000 a month for rural study
+t: Yeongam-gun extra rural study cost support (2027 school year)
+w: Rural study families in Yeongam
+m: On top of the education office's support, Yeongam-gun adds KRW 300,000 a month per family-stay household. The amount is from the education office's 2027 cost support table (attached to the official notice).
+@jn-yeongam-interest
+s: Home loan interest up to KRW 150,000 a month
+t: Yeongam-gun "Our Home Interest Relief" (home purchase or jeonse loan interest)
+w: Newlywed and multi-child families
+m: For newlyweds and multi-child families who buy a home or rent on jeonse in Yeongam, the county pays loan interest up to KRW 150,000 a month for up to 3 years, up to KRW 5.4 million per household.
+@jn-wando-rural-extra
+s: County adds KRW 400,000 a month for rural study
+t: Wando-gun extra rural study cost support (2027 school year)
+w: Rural study families in Wando
+m: On top of the education office's support, Wando-gun adds KRW 400,000 a month per family-stay household. The amount is from the education office's 2027 cost support table (attached to the official notice).
+@jn-wando-entrance
+s: KRW 100,000 when starting elementary school
+t: Wando-gun school entry gift (KRW 100,000 for elementary)
+w: New elementary students in Wando
+m: Wando-gun gives new elementary, middle and high school students registered in Wando on the entry date an entry gift in Wando Love vouchers: KRW 100,000 for elementary.
+@jn-jangseong-rural-extra
+s: County adds KRW 300,000 a month for rural study
+t: Jangseong-gun extra rural study cost support (2027 school year)
+w: Rural study families in Jangseong
+m: On top of the education office's support, Jangseong-gun adds KRW 300,000 a month per family-stay household. The amount is from the education office's 2027 cost support table (attached to the official notice).
+@jn-jangseong-movein
+s: Move-in bonus (amount to be confirmed)
+t: Jangseong-gun move-in bonus (ordinance on responding to population decline)
+w: Residents moving to Jangseong
+m: Under its ordinance on responding to population decline, Jangseong-gun can give a move-in bonus within its budget, and its 2026 work plan includes budgets for bonuses in 4 areas, including move-in and marriage. However, the amounts and conditions per person or household are in an annex we could not check.
+@jn-jangheung-rural-extra
+s: County adds KRW 300,000 a month for rural study
+t: Jangheung-gun extra rural study cost support (2027 school year)
+w: Rural study families in Jangheung
+m: On top of the education office's support, Jangheung-gun adds KRW 300,000 a month per family-stay household. The amount is from the education office's 2027 cost support table (attached to the official notice).
+@jn-jangheung-repair
+s: Up to KRW 5 million to repair your home after moving in
+t: Jangheung-gun home repair support for households moving in
+w: Households moving to Jangheung (own home)
+m: Households that move to Jangheung and actually live in an old house owned by themselves or a household member can receive up to KRW 5 million per household for repairs.
+@jn-jindo-2026
+s: Return-to-Farm House to try living for 6 months
+t: Jindo-gun Return-to-Farm House (Bobaeseom House) and childbirth/childcare support (2026 changes)
+w: Families preparing to move to Jindo
+m: Jindo-gun's "2026 Changes" include a Return-to-Farm House where city dwellers planning to move can live cheaply for 6 months, as well as childbirth and childcare support.
+@jn-jindo-manwon
+s: Housing for KRW 10,000 monthly rent
+t: Jindo Youth Dream KRW 10,000 homes (young people and newlyweds, KRW 10,000 monthly rent)
+w: Young people and newlyweds (priority for those with children)
+m: In Jindo-eup, rental homes for KRW 10,000 a month are being built: 30 for young people (59 m²) and 30 for newlyweds (84 m²), with move-ins from March 2027. Some units are open to people living in other regions, and newlyweds with children get priority.
+@hampyeong
+s: County adds KRW 200,000 a month for rural study
+t: Hampyeong-gun extra support for rural study households
+w: Rural study households in Hampyeong
+m: Hampyeong-gun said it gives households selected for rural study in semester 2 of the 2025 school year KRW 200,000 a month in addition to the education office's support. It is also building 10 family-stay rental houses (4 in Eomda-myeon, 6 in Haebo-myeon), according to reports.
+@jn-haenam-rural-extra
+s: County adds KRW 400,000 a month for rural study
+t: Haenam-gun extra rural study cost support (2027 school year)
+w: Rural study families in Haenam
+m: On top of the education office's support, Haenam-gun adds KRW 400,000 a month per family-stay household and KRW 400,000 per farm-type student. The amounts are from the education office's 2027 cost support table (attached to the official notice).
+@jn-haenam-vacant-house
+s: Empty house for KRW 10,000 a month
+t: Haenam-gun "KRW 10,000 rent" empty-house regeneration project
+w: Households coming from outside Haenam
+m: Haenam-gun recruited residents for repaired empty houses rented at KRW 10,000 a month. It is for people who have been registered and living outside Haenam for 1+ years; 5 households were finally selected in 2025.
+@jn-hwasun-housing
+s: KRW 10,000 monthly rental housing for young people
+t: Hwasun-gun KRW 10,000 rental housing (KRW 10,000 monthly rent)
+w: Young people in Hwasun (ages 18–49)
+m: Hwasun-gun leases public rental housing and sublets it to young people for KRW 10,000 a month. In 2026 the first round recruited 23 households, and newlyweds also live there, according to reports.
+@jn-hwasun-entrance
+s: KRW 200,000 when starting elementary school
+t: Hwasun-gun elementary school entry gift (KRW 200,000)
+w: New elementary students in Hwasun
+m: Hwasun-gun was reported to give new elementary students in the 2026 school year a KRW 200,000 entry gift. The article summarized several regions and did not give application methods or residence requirements.
+@gb-small-school-free-zone
+s: Go to a small school with your current address
+t: Gyeongbuk small-school free school zone (transfer to a small school without moving your address)
+w: Students in large school zones within the free zone
+m: The Gyeongbuk Office of Education groups a large school and nearby small schools into a "free school zone," so students living in the large school's zone can enroll in or transfer to the small school without changing their address. It was piloted in 2019 and reportedly continues. Moving the other way, from a small school to a large one, is restricted.
+@gb-dream-small-school
+s: Excellent small schools certified by the education office
+t: Gyeongbuk "Dream-Growing Small School" certification (5 schools selected in 2026)
+w: Families choosing a school
+m: Since 2020, the Gyeongbuk Office of Education has certified 5 well-run small schools each year as "Dream-Growing Small Schools." It does not give money to families directly, but it is useful when choosing a school with strong special programs and after-school care.
+@gb-gyeongju-school-entry
+s: KRW 100,000 when starting elementary school
+t: Gyeongju elementary school entry gift (KRW 100,000 per student)
+w: New elementary students registered in Gyeongju
+m: New elementary students registered in Gyeongju receive a KRW 100,000 entry gift. You can receive it if you move to Gyeongju and register your address before school starts.
+@gb-goryeong-purchase-rental
+s: Housing at KRW 90,000–180,000 a month
+t: Goryeong-gun purchased rental housing (youth, newlywed/newborn types, Gyeongbuk Development Corporation)
+w: Homeless young people, newlyweds and others
+m: In April 2026, the Gyeongbuk Development Corporation was reported to be recruiting residents for 48 purchased rental units in Goryeong-gun with funding from the province and county. Rent is 30–50% of the local market rate; with extra county support it is about KRW 90,000–180,000 a month.
+@gb-mungyeong-nongam-free-zone
+s: Go to Nongam Elementary with your current address
+t: Mungyeong Nongam Elementary designated as a small-school free zone (2026 school year)
+w: Elementary students in the free zone area
+m: The Mungyeong education office gave advance notice of a school zone adjustment designating Nongam Elementary as a "small-school free zone" from the 2026 school year. Students in the linked area can enroll in or transfer to Nongam Elementary without changing their address.
+@gb-mungyeong-move-in
+s: KRW 300,000 per person for moving costs
+t: Mungyeong move-in support (moving costs KRW 300,000 per person, home repair KRW 2 million)
+w: Households of 2+ people moving in together
+m: If 2 or more people move to Mungyeong together, each receives KRW 300,000 for moving, and the household can get KRW 2 million for home repairs and part of jeonse loan interest. Apply at the community center within 1 year of registering the move.
+@gb-bonghwa-rental-housing
+s: Rental housing complexes
+t: Bonghwa-gun custom rental housing (Gyeongbuk-style Small Garden in Mulya-myeon, Bonghwa-eup, Chunyang-myeon)
+w: People moving to Bonghwa
+m: Bonghwa-gun was reported in April 2026 to have supplied 51 rental houses through the Gyeongbuk-style Small Garden in Mulya-myeon and living-condition projects in Bonghwa-eup and Chunyang-myeon. They are complex-type houses with a community center and weekend farm plots.
+@gb-sangju-move-in
+s: KRW 200,000 per person when you move in
+t: Sangju general move-in grant (KRW 200,000 per person)
+w: Newcomers who live there 6+ months
+m: If you move to Sangju and live there for more than 6 months, each person receives KRW 200,000 in Sangju currency. Heads of newly formed households also get welcome gifts such as garbage bags.
+@gb-seongju-settlement
+s: Up to KRW 1 million when you move in
+t: Seongju-gun move-in settlement grant (up to KRW 1 million) and home repair costs
+w: People who moved to Seongju
+m: If you move to Seongju-gun, you receive a settlement grant in installments of up to KRW 1 million (Seongju Love vouchers) depending on how long you keep your address. Households who received it can also get support for repairing a detached house.
+@gb-seongju-stay-garden
+s: Housing to try living for up to 2 years
+t: Seongju-gun stay-type Small Garden (housing to try living for up to 2 years)
+w: People who lived outside Seongju
+m: 19 stay units were built on the site of the former Baegun branch school in Suryun-myeon, Seongju-gun, reportedly opening in spring 2026. You can live there for up to 2 years to prepare to settle in Seongju.
+@gb-andong-move-in
+s: KRW 100,000 per person when you move in
+t: Andong "Get an Andong Address" newcomer support (KRW 100,000 per person)
+w: People who moved to Andong
+m: Moving to Andong gives each person a one-time KRW 100,000 voucher. If the family moves together, each family member receives it.
+@gb-yeongju-move-in
+s: KRW 300,000 per person when you move in
+t: Yeongju move-in grant (KRW 300,000 Yeongju Love vouchers)
+w: Newcomers who live there 6+ months
+m: If you move to Yeongju and live there for at least 6 months, you receive a one-time KRW 300,000 in Yeongju Love vouchers. Apply with your ID at the community center between 6 months and 2 years after registering the move.
+@gb-yeongcheon-school-entry
+s: KRW 200,000 when starting elementary school
+t: Yeongcheon elementary school entry gift (KRW 200,000 per student)
+w: New elementary students registered in Yeongcheon
+m: New elementary students registered in Yeongcheon receive KRW 200,000 on the Yeongcheon Love card. It was reported to continue in 2026 after 2025.
+@gb-yecheon-return-farm
+s: Up to KRW 1 million moving costs for return-to-farm families
+t: Yecheon-gun return-to-farm moving costs (up to KRW 1 million), settlement and home repair support
+w: Families moving from cities to farm in Yecheon
+m: Families who move from a city to Yecheon-gun to farm receive up to KRW 1 million per household for renting a moving truck. Return-to-farm households who moved in together can also apply for settlement support and farmhouse repair (80% subsidy).
+@gb-yecheon-school-entry
+s: KRW 100,000 when starting elementary school
+t: Yecheon-gun elementary school entry gift (KRW 100,000)
+w: New elementary students in Yecheon
+m: Yecheon-gun was reported to give elementary school entrants KRW 100,000 in local currency.
+@gb-uljin-school-entry
+s: KRW 100,000 when starting elementary school
+t: Uljin-gun new student entry gift (KRW 100,000 for grade 1)
+w: New elementary students registered in Uljin
+m: New students registered in Uljin-gun receive an entry gift: KRW 100,000 for grade 1 elementary, KRW 200,000 for middle school grade 1, and KRW 300,000 for high school grade 1.
+@gb-uiseong-settlement
+s: KRW 200,000 per person when you move in
+t: Uiseong-gun move-in settlement grant (KRW 200,000 per person) and benefits
+w: People who moved to Uiseong
+m: Moving to Uiseong-gun gives each family member a KRW 200,000 settlement grant (Uiseong Love vouchers). Students entering or transferring to schools in the county can separately apply for a student tuition grant.
+@gn-local-study
+s: Rental housing for relocating families next to small schools
+t: Gyeongnam small-school revival (Gyeongnam-style local study) rental housing and support for relocating families
+w: Families moving to a selected school
+m: Gyeongnam Province, the Gyeongnam Office of Education and LH build rental housing for relocating families near small schools and repair empty houses to welcome families moving with children. Schools have been selected since 2020, and new sites were invited again in 2026.
+@gn-rural-study
+s: Seoul students' rural study in Gyeongnam
+t: Gyeongnam rural study (agreement with Seoul Office of Education; long-term type from semester 1 of 2027)
+w: Seoul public elementary students, grades 1–6
+m: The Seoul and Gyeongnam education offices signed a rural study agreement on October 16, 2026, so from semester 1 of 2027 Seoul students can study at Gyeongnam rural schools for 6 months or 1 year. Gyeongnam prepares schools and housing; Seoul recruits students and covers part of the living costs.
+@gn-geoje-school-entry
+s: KRW 100,000 when starting elementary school
+t: Geoje first-time entry gift for kindergarten and elementary school (KRW 100,000 per elementary student)
+w: New elementary students registered in Geoje before entry
+m: Children registered in Geoje who enter elementary school for the first time receive KRW 100,000 regardless of income (KRW 95,000 for kindergarten). Parents and child must move their address to Geoje before the entry date; you can't receive it if you move in after entering school elsewhere.
+@gn-geochang-smallschool-housing
+s: Rental housing for families of this school
+t: Geochang-gun small-school revival rental housing for relocating families
+w: Families moving to a selected school
+m: Under Gyeongnam's small-school revival project, rental housing for relocating families has been or is being built near small schools in Geochang-gun. Families who move in and send their children to that school are eligible.
+@gn-geochang-movein
+s: KRW 1 million when a family of four moves in
+t: Geochang-gun move-in settlement grant (KRW 1 million for households of 4+)
+w: Households that moved to Geochang
+m: Geochang-gun gives households that move in a settlement grant based on household size. Since October 2021 it has been KRW 1 million for households of 4 or more, according to reports.
+@gn-goseong-smallschool-housing
+s: Rental housing for families of this school
+t: Goseong-gun small-school revival rental housing for relocating families
+w: Families moving to a selected school
+m: Under Gyeongnam's small-school revival project, rental housing for relocating families has been or is being built near small schools in Goseong-gun. Families who move in and send their children to that school are eligible.
+@gn-goseong-movein
+s: Move-in bonus and tax refunds
+t: Goseong-gun move-in bonus, local tax refunds and other population measures
+w: Households moving to Goseong
+m: Households that lived elsewhere for 2+ years and move to Goseong-gun receive a move-in bonus in installments. Households of 2+ can get resident tax and housing property tax refunded for 2 years; childbirth, marriage and housing support are also listed.
+@gn-gimhae-multichild-jeonse
+s: Jeonse interest up to KRW 1.5 million a year
+t: Gimhae jeonse loan interest support for multi-child households (up to KRW 1.5 million a year)
+w: Homeless families with two or more children renting on jeonse in Gimhae
+m: For multi-child households renting on jeonse in Gimhae, the city supports loan interest at 1.5% of the balance, up to KRW 1.5 million a year for up to 5 years. Families with 2+ children who moved to Gimhae and rent on jeonse can apply if they meet the requirements as of the notice date.
+@gn-namhae-smallschool-housing
+s: Rental housing for families of this school
+t: Namhae-gun small-school revival rental housing for relocating families
+w: Families moving to a selected school
+m: Under Gyeongnam's small-school revival project, rental housing for relocating families has been or is being built near small schools in Namhae-gun. Families who move in and send their children to that school are eligible.
+@gn-namhae-vacant-house-repair
+s: Up to KRW 10 million to repair an empty house
+t: Namhae-gun empty-house repair for households moving in (up to KRW 10 million per household)
+w: Households moving to Namhae
+m: If you move to Namhae-gun and live in a repaired empty house, you can get up to KRW 10 million per household for repairs. Households within 2 years of moving in and those planning to move can apply; the subsidy is paid after registering the move and finishing the work. Tenants can apply with the owner's consent.
+@gn-miryang-movein
+s: KRW 200,000 per person when you move in
+t: Miryang move-in gift and support for middle/high school students moving in
+w: People who moved to Miryang
+m: If you lived in another city/county for 1+ years and move to Miryang, each person gets KRW 200,000 on the Miryang Love card. Students moving to Miryang middle or high schools can receive KRW 200,000 per grade, and building a new detached house and moving in gives KRW 1 million.
+@gn-sacheon-school-entry
+s: KRW 100,000 when starting elementary school
+t: Sacheon elementary school entry gift (KRW 100,000 per student)
+w: New elementary students registered in Sacheon before entry
+m: Children registered in Sacheon who enter an elementary school in the city for the first time receive KRW 100,000. Children who lived elsewhere must register the move to Sacheon by the entry date.
+@gn-sancheong-movein
+s: KRW 300,000 per transferring student + KRW 200,000 per person
+t: Sancheong-gun newcomer support (KRW 200,000 per person) and student support (KRW 300,000 per student)
+w: Families and students who moved to Sancheong
+m: If you move to Sancheong from another city/county and live there for more than 6 months, each person receives KRW 200,000 in Sancheong Love vouchers. Students who moved with their parents and transferred to a school in Sancheong get a separate KRW 300,000 each.
+@gn-uiryeong-smallschool-housing
+s: Rental housing for families of this school
+t: Uiryeong-gun small-school revival rental housing for relocating families
+w: Families moving to a selected school
+m: Under Gyeongnam's small-school revival project, rental housing for relocating families has been or is being built near small schools in Uiryeong-gun. Families who move in and send their children to that school are eligible.
+@gn-uiryeong-movein
+s: Settlement grant based on family size
+t: Uiryeong-gun settlement grant for households moving in and other population measures
+w: Households that moved to Uiryeong
+m: If you lived in another city/county for 1+ years, move to Uiryeong-gun and live there 6+ months, you receive a settlement grant in installments based on household size. Resident tax support, garbage bags, childbirth bonuses and empty-house improvement support for return-to-farm residents are also listed.
+@gn-changnyeong-smallschool-housing
+s: Rental housing for families of this school
+t: Changnyeong-gun small-school revival rental housing for relocating families
+w: Families moving to a selected school
+m: Under Gyeongnam's small-school revival project, rental housing for relocating families has been or is being built near small schools in Changnyeong-gun. Families who move in and send their children to that school are eligible.
+@gn-changnyeong-movein
+s: Move-in settlement grant and jeonse funds
+t: Changnyeong-gun ordinance on support for population growth (settlement grant, jeonse funds, etc.)
+w: Households that moved to Changnyeong
+m: By ordinance, Changnyeong-gun can support households moving in with a settlement grant, garbage bags, resident and housing property taxes, and jeonse funds. The same ordinance includes childbirth bonuses, child-rearing allowances and empty-house repair for return-to-farm residents.
+@gn-changwon-school-prep
+s: Up to KRW 500,000 when entering school
+t: Changwon entry preparation money for new elementary, middle and high school students (up to KRW 500,000 per student, from 2027)
+w: New students registered in Changwon
+m: Changwon announced that from 2027 it will give new elementary, middle and high school students up to KRW 500,000 each in mobile Changwon Love vouchers (Nubijeon). The ordinance passed the city council; other entry-preparation support received is deducted from the amount.
+@gn-tongyeong-yokji-vacant-house
+s: Island empty house rent-free for 3 years
+t: Tongyeong custom empty-house project for households wishing to move to an island (Yokjido)
+w: Families transferring to the small school on Yokjido
+m: To save Yokji Elementary in Tongyeong, which has 7 students, the city repaired empty houses on Yokjido, signed leases with owners and paid the rent on behalf of transferring families. Families can reportedly live there rent-free for 3 years.
+@gn-hadong-movein
+s: Move-in grant based on family size
+t: Hadong-gun grant for households moving in and support for transferring students
+w: Households that moved to Hadong
+m: Hadong-gun's population policy table lists grants by household size for households moving from other regions, and a grant for middle and high school students who move in with their parents. However, it was last revised in 2021, so be sure to check the current amounts.
+@gn-haman-movein
+s: KRW 100,000 per person when you move in
+t: Haman-gun move-in grant (KRW 100,000 per person) and empty-house repair for newcomers (up to KRW 5 million)
+w: People who moved to Haman
+m: If you move to Haman-gun and live there 6+ months, each person receives KRW 100,000. Households of 2+ forming a home in a house empty for 1+ years can get repair support up to KRW 5 million (50% self-payment). Children entering elementary school in the county for the first time also get a KRW 200,000 entry gift.
+@gn-hamyang-smallschool-housing
+s: Rental housing for families of this school
+t: Hamyang-gun small-school revival rental housing for relocating families
+w: Families moving to a selected school
+m: Under Gyeongnam's small-school revival project, rental housing for relocating families has been or is being built near small schools in Hamyang-gun. Families who move in and send their children to that school are eligible.
+@gn-hamyang-movein
+s: Move-in gift based on family size
+t: Hamyang-gun move-in gift, tax benefits for newcomers and empty-house repair support
+w: Households that moved to Hamyang
+m: If you lived in another city/county for 1+ years, move to Hamyang-gun and live there 6+ months, you receive a move-in gift based on household size. Households of 2+ get resident tax and housing property tax benefits for 2 years, and repair and design costs are supported if you repair and live in an empty house.
+@gn-hapcheon-smallschool-housing
+s: Rental housing for families of this school
+t: Hapcheon-gun small-school revival rental housing for relocating families
+w: Families moving to a selected school
+m: Under Gyeongnam's small-school revival project, rental housing for relocating families has been or is being built near small schools in Hapcheon-gun. Families who move in and send their children to that school are eligible.
+@jj-rural-study
+s: KRW 600,000–1,200,000 a month for rural study
+t: Hamkke-on Jeju rural study (semester 1 of the 2027 school year)
+w: Families of grade 1 to middle school grade 2 students from outside Jeju
+m: Students from outside Jeju transfer to rural schools in Jeju with 60 or fewer students. According to the education office's recruitment notice for semester 1 of 2027 (2026-11-24), living and education costs of KRW 600,000–1,200,000 per household per month are supported for up to 2 years.
+@jj-small-school-village-housing
+s: Rental housing in small-school villages
+t: Housing support for villages in small-school zones (ordinance)
+w: Families coming to small-school villages
+m: Under its ordinance, Jeju supports housing such as rental homes so families with children can live in villages with small schools. The ordinance was amended on June 30, 2026, so support now covers not only new buildings but also extending, renovating and remodeling empty or old houses.
+@jj-closed-school-public-housing
+s: Public rental next to small schools (in progress)
+t: Public rental housing in small-school villages on closed school sites (Songdang-ri, Mureung-ri; in progress)
+w: Multi-child and newlywed households
+m: Jeju Province and the Jeju Office of Education are building public rental housing near small schools, using closed school sites and other land. About 60 units are planned in Songdang-ri (Gujwa-eup, Jeju City) and Mureung-ri (Daejeong-eup, Seogwipo), with completion targeted for December 2028.
+@jj-school-district-transfer
+s: Go to a small school with your current address
+t: Students of large schools allowed to transfer to small or old-downtown schools (Jeju City school zones)
+w: Students in large school zones in Jeju City
+m: The Jeju City education office lets students living in zones of large schools enroll in or transfer to small schools or old-downtown schools regardless of where they live. This was reported for the 2026 school year.

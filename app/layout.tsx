@@ -5,11 +5,15 @@ import Link from 'next/link';
 import './globals.css';
 import './tidy.css';
 import './guide.css';
+import './i18n.css';
 import { isDemoMode, SITE_URL, useSampleSchools } from '@/lib/config';
 import { REAL_META } from '@/lib/real-schools';
 import TabBar from '@/components/TabBar';
 import Toast from '@/components/Toast';
 import SitePing from '@/components/SitePing';
+import LangMenu from '@/components/LangMenu';
+import I18nRuntime from '@/components/I18nRuntime';
+import { HEAD_SCRIPT } from '@/lib/i18n/langs';
 import { jsonLdString } from '@/lib/seo';
 
 const SITE_LD = [
@@ -36,8 +40,10 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, view
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" data-theme="light">
+    <html lang="ko" data-theme="light" suppressHydrationWarning>
       <head>
+        {/* 고른 언어가 있으면 사전을 먼저 받기 시작 (lib/i18n/langs.ts) */}
+        <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
@@ -54,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <BusParade />
             <BgmToggle />
+            <LangMenu />
             <Link className="topbar-link" href="/school">학교 담당자</Link>
           </div>
         </header>
@@ -64,7 +71,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
         ) : null}
-        <main id="view" className="wrap" tabIndex={-1}>{children}</main>
+        <main id="view" className="wrap" tabIndex={-1}>
+          <p className="i18n-only i18n-bar" role="note">이 화면은 참고용 자동 번역입니다. 학교 소개글 등 일부는 한국어 그대로 보입니다. 지원정책 신청과 전학은 한국어 원문과 공식 기관 안내가 기준입니다.</p>
+          {children}
+        </main>
         <footer className="site-foot wrap">
           <div className="foot-why">
             <p className="foot-why-title">작아서 더 크게 자라는 학교</p>
@@ -79,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <TabBar />
         <Toast />
         <SitePing />
+        <I18nRuntime />
       </body>
     </html>
   );

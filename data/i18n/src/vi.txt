@@ -1,0 +1,634 @@
+0|% nằm ở thị trấn và xã, nhưng ngay giữa thành phố cũng có trường nhỏ.
+1|(đã xác nhận theo thông báo chính thức:
+2|(ngày kiểm tra
+3|). Nếu chuyển đến khu đó, có thể chọn học
+4|. Trong các trường nhỏ,
+5|AI và kỹ thuật số
+6|Lưu ảnh mã QR
+7|Mã QR
+8|công bố năm {n}
+9|Chọn {n}–{n} trường
+10|{n}–{n} học sinh
+11|Tháng {n}–{n}
+12|{n}
+13|{n} thành phố/huyện
+14|{n}
+15|Năm {n}
+16|Trong vòng {n} năm
+17|{n} học sinh
+18|Dưới {n} học sinh
+19|Tối đa {n} học sinh
+20|Đến ngày {n}/{n}
+21|{n} ngày trước
+22|{n} giây
+23|Lớp {n}
+24|Lớp {n}: {n} em
+25|Lớp {n}: dưới {n} em
+26|{n} lần
+27|© Small School Ieum (작은학교 이음) · Nghiêm cấm sao chép bài viết, ảnh và thu thập tự động, kể cả để huấn luyện AI.
+28|· Danh sách chưa được xác nhận đầy đủ
+29|· Khu vực thị trấn/xã
+30|· Chỉ hiển thị trường có tối đa {n} học sinh
+31|· Hãy xác nhận việc phân trường chính xác với Sở Giáo dục quận/huyện
+32|· Việc phân trường cuối cùng do Sở Giáo dục quận/huyện quyết định
+33|· Hãy hỏi trường về xe buýt hoặc taxi đưa đón
+34|· Trường sửa {n} {n} {n}
+35|· {n} em/lớp
+36|· Trung bình {n} em/lớp
+37|· Học sinh
+38|› Tài liệu quảng bá
+39| có trong danh sách.
+40| có trong danh sách hỗ trợ.
+41|Cả gia đình chuyển đến
+42|Đang cân nhắc cả gia đình chuyển đến
+43| câu hỏi
+44|Gangwon
+45| thành phố/quận/huyện
+46|Thông tin cá nhân
+47|Chính sách bảo vệ thông tin cá nhân
+48|Trường nhỏ học tập trên bãi bùn ven biển
+49|
+50| ·
+51|
+52| trong số đó:
+53|Trò chơi:
+54|Chơi một ván, điểm sẽ được cộng vào điểm cổ vũ của
+55|Chơi game và cổ vũ ›
+56|Chơi game và cổ vũ ›
+57|Ranh giới: Cục Thống kê Hàn Quốc ({n})
+58|Gyeonggi
+59|Gyeongnam
+60|Gyeongbuk
+61|Golf
+62|Golf, cưỡi ngựa, trượt tuyết
+63|Trường nhỏ dạy golf và park golf
+64| trường
+65| trường ·
+66| trường – xem thêm
+67| trường – xem
+68|khu học chung
+69|theo số liệu công bố
+70|Sau khi công bố, số học sinh hiện tại có thể khác do chuyển trường và nhập học.
+71|Trường có số giáo viên bằng hoặc nhiều hơn số học sinh.
+72|Đã xác nhận thông báo chính thức
+73|Chỉ xem mục đã xác nhận bằng thông báo chính thức hoặc quy định
+74|Thẻ chia sẻ (hình vuông)
+75|Chia sẻ
+76|chung
+77|Quản trị viên
+78|Lĩnh vực giáo dục quan tâm
+79|Lĩnh vực quan tâm
+80|Trường quan tâm
+81|So sánh trường quan tâm, điều kiện của tôi (chỉ lưu trên thiết bị này)
+82|Đã thêm vào trường quan tâm. Có thể so sánh song song ở thẻ Trường quan tâm.
+83|Đã bỏ khỏi trường quan tâm.
+84|Sở Giáo dục quận/huyện phụ trách
+85|Gwangju
+86|Park Hansol, giáo viên Trường Tiểu học Trung tâm Gwangju ·
+87|Số giáo viên
+88|Số giáo viên theo số liệu công bố, có thể khác hiện tại.
+89|Lĩnh vực giáo dục
+90|Lĩnh vực giáo dục (chỉ hiện trường có tất cả)
+91|Hoạt động giáo dục
+92|Giáo dục và chăm sóc
+93|Chi phí giáo dục
+94|Trong danh sách của Sở Giáo dục/thành phố,
+95|Gugak (âm nhạc truyền thống Hàn Quốc)
+96|Trường nhỏ học gugak và samulnori
+97|Gugak và truyền thống
+98|Để lại câu hỏi, câu trả lời sẽ được đăng ở mục Tin tức
+99|Sách tranh
+100|Căn cứ:
+101|Căn cứ: dữ liệu công khai về khu học ·
+102|Viết văn và làm sách
+103|Chúng tôi ghi lại thông báo của cơ quan và tin báo chí kèm ngày kiểm tra, mỗi mục đều có đường dẫn đến bản gốc. Hãy kiểm tra thông báo gốc trước khi nộp đơn.
+104|Căn cứ
+105|Học lực cơ bản và hỗ trợ riêng
+106|Khí hậu và môi trường
+107|Nhấn giữ rồi thả để nhảy
+108|Nhấn giữ rồi thả là nhảy! Bước qua đá để đến trường
+109|So sánh song song
+110|Điều kiện của tôi
+111|Nanta (gõ trống)
+112|Xem trường gần tôi
+113| (năm)
+114|Vừa chơi vừa cổ vũ trường nhỏ
+115|Sân chơi
+116|Mỗi ván game ở Sân chơi được cộng vào điểm cổ vũ cho khu vực và trường của bạn. Điểm làm mới vào mỗi thứ Hai.
+117|Điểm cổ vũ theo khu vực và trường từ các trò chơi có thể xem ở
+118|Trường có chương trình du học nông thôn
+119|Du học nông thôn
+120|Chi phí lưu trú du học nông thôn, khu học chung, hỗ trợ chuyển đến thành phố/huyện · có ghi nguồn và ngày kiểm tra
+121|Lái về phía bạn đang giữ
+122|Nhấn để chọn
+123| không thuộc diện hỗ trợ
+124|Danh sách khác:
+125|Khu vực khác:
+126|Đa văn hóa và công dân toàn cầu
+127|Học kỳ sau
+128|Đóng
+129|Daegu
+130|Đối tượng
+131|Thành phố/huyện áp dụng
+132|Đối tượng:
+133|Daejeon
+134|các em
+135|Đi bộ trong vòng {n} phút
+136|Trường nhỏ có chương trình du học nông thôn: học sinh thành phố chuyển đến học một thời gian và học giữa thiên nhiên. Nơi đã xác nhận thông tin chỗ ở thì được ghi kèm.
+137|Thành phố (khu vực phường)
+138|Trường tiểu học ở thành phố (khu vực phường) có tối đa {n} học sinh. Vừa có tiện ích đô thị, vừa có lớp học nhỏ gần gũi.
+139|Thành phố và nông thôn
+140|Trường nhỏ ở thành phố
+141|Đọc sách và thảo luận
+142|Hỗ trợ tiền
+143|Chăm sóc sau giờ học
+144|Có lớp chăm sóc sau giờ học
+145|Lớp chăm sóc sau giờ học đến mấy giờ? Kỳ nghỉ có không?
+146|Khu vực phường (thành phố)
+147|. Vui lòng không ghi tên, số điện thoại hay thông tin học sinh. Chỉ bài đã được người quản lý kiểm tra mới được đăng.
+148|Trường để tham khảo
+149|Trường nhỏ cho học sinh bay drone
+150|Chưa đăng ký
+151|Kỹ thuật số và thế giới
+152|: hỗ trợ cần xem khi chuyển đến đây
+153|Robot
+154|.
+155| để được hướng dẫn trường con sẽ học.
+156|Làng quê và cuộc sống
+157|Gắn kết với làng
+158|Ngày kiểm tra gần nhất
+159|tìm trường phù hợp
+160|Email
+161|
+162| ·
+163| học sinh trở xuống · Học sinh
+164| học sinh trở xuống (gồm phân hiệu) ·
+165|Cấy lúa
+166|Trường nhỏ cấy lúa và làm kimchi
+167|công khai cho mọi người
+168|Xem tất cả
+169|Chỉ khi tuyển sinh
+170|Mộc
+171|Trường nhỏ dạy làm mộc
+172|Danh sách
+173|Cơ thể
+174|Múa và nhảy
+175|Nơi liên hệ
+176|Nhạc kịch
+177|Có thể tham quan trường hoặc dự giờ trước không?
+178|Mỹ thuật
+179|Mỹ thuật và thủ công
+180|Bước qua những hòn đá trên biển để đến đảo trường học. Mỗi lần đến đảo là lên một lớp, qua lớp {n} là tốt nghiệp.
+181|Biển và đại dương
+182|Mỗi ngôi sao trên trời đêm là một học sinh thật. Nối sao thành chòm sao của từng lớp thì đèn lớp học sẽ sáng, mỗi lần nối vang lên một nốt nhạc ru.
+183|Có những chương trình sau giờ học nào, có tốn phí không?
+184|Hãy hẹn ngày tham quan, còn giấy tờ cần thiết thì hỏi trường và
+185|Hỏi về tham quan và tư vấn
+186|Lưu banner
+187|Ban nhạc
+188|Sao chép số
+189|Biệt danh
+190|Nối sao
+191|Trường nhỏ quan sát sao
+192|Cách xem
+193|Theo báo chí
+194|Đến nội dung chính
+195|Thay đổi mỗi lần xem · không phải xếp hạng
+196|Busan
+197|Phân loại
+198|Samulnori (trống truyền thống)
+199|Không quan trọng
+200|Ván mới
+201|Màu càng đậm càng nhiều trường nhỏ
+202|Thông tin sinh hoạt và đi học
+203|Seoul
+204|Trường nhỏ dạy lướt sóng, thuyền buồm, ca nô
+205|Trường nhỏ có số giáo viên bằng số học sinh
+206|Không chọn
+207|Đảo
+208|Sejong
+209|Bật âm thanh
+210|Bật âm thanh (tiếng động vật, nhạc nhẹ)
+211|Tin tức
+212|Lọc tin tức
+213|Nối liền tay không nhấc ngón
+214|Bơi lội
+215|Rừng và sinh thái
+216|Nghỉ một chút: trò chơi trường nhỏ ›
+217|Trường nhỏ trượt tuyết và trượt băng
+218|Cưỡi ngựa
+219|Trường nhỏ dạy cưỡi ngựa
+220|Thành phố/Huyện/Quận
+221|Tỉnh/Thành phố
+222|Chọn tỉnh/thành phố
+223|Chọn tỉnh/thành phố để xem chính sách nơi đó. Hiện đang hiển thị chính sách toàn quốc:
+224|Nhấn vào tỉnh/thành phố để phóng to các quận/huyện
+225|Hãy chọn tỉnh/thành phố trước
+226|Danh sách theo tỉnh/thành phố:
+227|Trường nhỏ theo tỉnh/thành phố
+228|Danh sách trường theo tỉnh/thành phố
+229|Thời gian nộp đơn
+230|Kiểm tra thông báo của cơ quan trước khi nộp ·
+231|Kiểm tra thông báo của cơ quan trước khi nộp · cơ quan sẽ xét điều kiện
+232|Xem bản đồ bên dưới hoặc dịch vụ tra cứu khu học để biết nhà mình thuộc khu học của trường nào.
+233|với những ngôi trường đang chờ các em
+234|Cân nhắc chỉ cho con đi du học (ở nhà dân)
+235|Chưa quyết định
+236|Hướng dẫn
+237|Đây là dịch vụ thông tin, không phải cơ quan phê duyệt chuyển trường ·
+238|Sổ tay hướng dẫn
+239|Đã kết nối nơi liên hệ · nội dung chưa xác nhận
+240|Thông tin nên biết
+241|Cắm trại
+242|Trường nhỏ đi cắm trại
+243|Trường nhỏ dạy bắn cung
+244|Bạn sẽ chuyển đến đâu?
+245|Theo báo chí · cần đối chiếu bản gốc
+246|Xác nhận qua báo chí. Hãy đối chiếu với thông báo gốc của cơ quan trước khi nộp
+247| phụ trách.
+248|: được nhận nếu học ở trường này
+249|: nếu chuyển đến đây (trường nào cũng được)
+250|.
+251|.
+252| để điền thông tin
+253|Chưa có tin nào ở đây.
+254|Lịch sử và di sản văn hóa
+255|Kịch và nhạc kịch
+256|Trường nhỏ diễn kịch và nhạc kịch
+257|Tiếng Anh và ngoại ngữ
+258|Trường nhỏ đi trại tiếng Anh
+259|Phim
+260|Làm phim và video
+261|VD: mẹ đang cân nhắc chuyển trường
+262|Nghệ thuật
+263|Trường nhỏ hôm nay
+264|Ném túi đậu làm vỡ quả cầu treo trên cột! Ném trúng bằng số học sinh thật của lớp đó, các bạn sẽ chạy ra cổ vũ.
+265|Dàn nhạc
+266|Trường nhỏ có dàn nhạc / mỗi em một nhạc cụ
+267|Nhận đăng ký tư vấn trực tuyến hoặc thu thập thông tin cá nhân phụ huynh
+268|Lớp của con tôi có bao nhiêu em, có lớp ghép hai khối không?
+269|Cho con tôi:
+270|Khu vực của tôi
+271|Kiểm tra khu học của nhà tôi
+272|Quảng bá
+273|Quảng bá trường chúng tôi ›
+274|Hãy kể câu chuyện về trường của bạn.
+275|Điểm của trường bạn cũng xem được ở cuối trang trường.
+276|Khu học của trường
+277|Ngày hội thể thao: ném vỡ quả cầu
+278|Hỏi người quản lý
+279|Ulsan
+280|dùng dữ liệu trên (trường và số học sinh từng lớp) làm sân khấu trò chơi.
+281|Vuốt lên để ném
+282|Chưa cho phép dùng vị trí. Hãy cho phép vị trí ở biểu tượng ổ khóa cạnh thanh địa chỉ (hoặc trong cài đặt) rồi nhấn lại.
+283|Không lưu vị trí của bạn.
+284|Chỉ để tham khảo khi xem lớp đối tượng theo loại chương trình du học.
+285|.
+286|Âm nhạc
+287|Âm nhạc và dàn nhạc
+288|Khu vực thị trấn/xã
+289|.
+290|Bảng điểm cổ vũ
+291|Cổ vũ
+292|Chỉ lưu trên thiết bị này.
+293|Các trường nhỏ trong danh sách:
+294|Giới thiệu dịch vụ
+295|. Nếu sống ở khu vực quy định,
+296|Trong số này,
+297|Quảng bá trường này
+298|Trường này có
+299|Trường này có khu dân cư dùng chung khu học với trường bên cạnh (
+300|Để chuyển đến trường này
+301|Hỗ trợ cần xem khi chuyển trường hoặc chuyển nhà đến trường này
+302|Liên hệ trường này
+303|Bảng điểm cổ vũ tuần này
+304|Trong học kỳ này
+305|Kế hoạch chuyển nhà
+306|Đang cân nhắc chuyển nhà
+307|Nơi có thể đến học mà không cần chuyển nhà
+308|Chuyển trường không cần chuyển nhà
+309|Đi học không cần chuyển nhà
+310|Đã quyết định chuyển nhà
+311|Chuyển nhà và khai báo chuyển đến
+312|Dùng chung khu học với trường bên cạnh
+313|Dùng chung khu học với trường bên cạnh
+314|Xem tin cũ hơn
+315|Nhân cách và tâm hồn
+316|Instagram
+317|Phù hợp để đăng Instagram, Band, KakaoTalk. Quét mã QR trên thẻ để mở trang của trường.
+318|Incheon
+319|Dùng mã QR trên giấy báo nhập học, thư gửi phụ huynh và băng rôn, còn tin nhắn thì dùng địa chỉ. Địa chỉ chính
+320|Lớp con sẽ học
+321|lớn khôn
+322|Nguồn dữ liệu
+323|Thiên nhiên
+324|Xe đạp
+325|Xe đạp và hoạt động thử thách
+326|Trường nhỏ,
+327|Ngôi trường nhỏ giúp các em lớn lên nhiều hơn
+328|Ngôi trường nhỏ ở làng đảo. Xe buýt trường và chú cún chạy, có mèo trên mái nhà và gia đình vịt trên biển.
+329|trường tiểu học nhỏ
+330|Trường nhỏ
+331|Trò chơi trường nhỏ
+332|Học sinh trường nhỏ đi trải nghiệm ở nước ngoài?
+333|Small School Ieum (작은학교 이음)
+334|Trang chủ Small School Ieum
+335|Small School Ieum (작은학교 이음) là dịch vụ kết nối các trường nhỏ trên khắp Hàn Quốc với những gia đình quan tâm đến giáo dục ở trường nhỏ. Bắt đầu từ Jeonnam và Gwangju, chúng tôi đã tổng hợp chi tiết giới thiệu trường, chương trình đặc sắc và chính sách hỗ trợ; các khu vực khác được mở trước bằng thông tin công bố chính thức của trường rồi bổ sung dần. Đây là dịch vụ phi lợi nhuận do một giáo viên tiểu học đang công tác thực hiện, không phải dịch vụ chính thức của Sở Giáo dục.
+336|Thống kê trường nhỏ
+337|Xe buýt trường nhỏ
+338|Nhảy đến trường nhỏ
+339|Hãy viết thắc mắc về trường nhỏ, chuyển trường hoặc cách dùng trang web.
+340|Kết nối những gia đình đang tìm trường nhỏ
+341|Chúng tôi tìm giáo viên, phụ huynh và lập trình viên cùng giới thiệu trường nhỏ.
+342|Tin mới của trường nhỏ
+343|Câu chuyện mới của trường nhỏ
+344|Trường học mà các em mang ủng ra bãi bùn để học?
+345|Số học sinh đang học (không phải chỉ tiêu tuyển)
+346|Đã xóa điều kiện đã lưu.
+347|Trường đã lưu
+348|Toàn trường
+349|Toàn trường {n} học sinh
+350|{n} trường tiểu học (gồm phân hiệu) có ít học sinh nhất.
+351|Toàn quốc
+352|Chung toàn quốc
+353|Thống kê trường nhỏ toàn quốc
+354|Trường nhỏ có ít học sinh nhất Hàn Quốc
+355|Jeonnam-Gwangju
+356|Danh sách trường và nơi ở trên trang du học nông thôn của Sở Giáo dục Jeonnam, tin hỗ trợ nhà ở của thành phố/huyện (kiểm tra {n}-{n}-{n})
+357|Jeonbuk
+358|Chuyển đến
+359|Chuyển đến và định cư
+360|Tất cả
+361|Xem tất cả
+362|Tất cả phân loại
+363|Tất cả loại
+364|Tổng số học sinh
+365|Tổng số học sinh
+366|Tổng số học sinh (em)
+367|Chuyển trường
+368|Phê duyệt chuyển trường hoặc phân trường (do Sở Giáo dục quận/huyện thực hiện)
+369|Trường giúp học sinh chuyển đến thích nghi như thế nào?
+370|Chính sách hỗ trợ chuyển trường và định cư
+371|Chính sách hỗ trợ chuyển trường và định cư
+372|Xem chính sách hỗ trợ chuyển trường và định cư (có nguồn và ngày kiểm tra)
+373|Chuyển trường và đi học
+374|có thể xin chuyển trường mà không cần chuyển hộ khẩu. Nhà bạn có thuộc khu đó không, hãy hỏi
+375|Gọi điện
+376|Câu hỏi khi gọi điện hoặc đến thăm:
+377|Xem bảng điểm
+378|Sửa thông tin
+379|Định cư
+380|Chính sách
+381|Xem chính sách ›
+382|Nhấn vào tiêu đề để xem chi tiết và nguồn.
+383|Jeju
+384|khu học chung có giới hạn
+385|Lưu điều kiện và xem trường
+386|Xóa điều kiện
+387|Trường phù hợp điều kiện
+388|Không có trường phù hợp. Hãy bớt bộ lọc hoặc chọn khu vực khác.
+389|Quy định địa phương
+390|Hỗ trợ nhà ở
+391|Cơ quan chủ quản
+392|Địa chỉ
+393|Nộp đơn giữ nguyên địa chỉ
+394|Sao chép địa chỉ
+395|Có phải chuyển hộ khẩu mới được chuyển trường không?
+396|không cần chuyển hộ khẩu
+397|Menu chính
+398|Hiện không tải được điểm cổ vũ. Vui lòng mở lại sau.
+399|Hiện mới kiểm tra Jeonnam-Gwangju. Các trường du học nông thôn ở tỉnh/thành khác sẽ lần lượt được bổ sung. Không có trong danh sách không có nghĩa là trường không thực hiện.
+400|Bản đồ
+401|Phóng to/thu nhỏ bản đồ
+402|Xem trên bản đồ
+403|Khu vực
+404|Tìm trường theo khu vực, lĩnh vực giáo dục, bản đồ; địa chỉ chia sẻ của từng trường
+405|Điểm cổ vũ theo khu vực
+406|Tìm theo khu vực
+407|Hỗ trợ
+408|Chính sách hỗ trợ
+409|Chính sách hỗ trợ:
+410|Hướng nghiệp
+411|Câu hỏi
+412|Gửi câu hỏi
+413|Sao chép câu hỏi
+414|Câu hỏi và câu trả lời được
+415|Nhà
+416|Quét để mở trang của trường này.
+417|Đi xe trong vòng {n} phút
+418|Không tìm thấy trang. Có thể địa chỉ đã thay đổi hoặc trường đã ngừng công khai.
+419|Sách và viết
+420|Thể dục và vui chơi
+421|Nghị định thi hành Luật Giáo dục Tiểu học và Trung học, Điều {n} (Chuyển trường)
+422|Tối đa {n} năm
+423|Thu nhỏ
+424|Nguồn
+425|Nguồn:
+426|Chungnam
+427|Chungbuk
+428|Một đêm trong lều với bạn bè: cắm trại ở trường
+429|Càng đón nhiều bạn, xe buýt càng dài. Thả các bạn ở trạm trước cổng trường, đèn các lớp sẽ sáng lên.
+430|Lưu thẻ
+431|Xem mã
+432|Lập trình
+433|Lập trình và robot
+434|Trường nhỏ leo núi nhân tạo
+435|Vườn rau
+436|Vườn rau và làm nông
+437|Số trường có thể thay đổi do sáp nhập hoặc tạm đóng cửa.
+438|Đi học
+439|Tính khoảng cách đi học sẽ có sau khi kết nối bản đồ thực. Hiện chưa áp dụng vào kết quả.
+440|Phạm vi đi học
+441|Xe buýt trường
+442|Xe buýt trường hoặc taxi có đến khu nhà tôi không? Mấy giờ đón?
+443|Hỗ trợ đi học
+444|Đặc sắc
+445|Nhảy đến trường
+446|Đặt lại bộ lọc
+447|Chơi ›
+448|Những việc chúng tôi không làm
+449|Những trường bạn bấm trái tim sẽ hiện ở đây.
+450|Trường
+451|Tìm trường
+452|Điện thoại chính thức của trường
+453|Hãy gọi văn phòng giáo vụ của trường để hẹn ngày tham quan.
+454|Quy mô trường (tổng số học sinh)
+455|Thông tin cơ bản và số học sinh:
+456|Dành cho trường
+457|Cán bộ trường: sửa thông tin
+458|Khi cán bộ trường sửa thông tin và được quản trị viên duyệt, tin tức sẽ tự động được đăng.
+459|Nếu bạn là cán bộ của trường, hãy vào
+460|Xem tất cả trường ›
+461|Giới thiệu trường và chương trình đặc sắc:
+462|Giới thiệu trường và chương trình đặc sắc đang được bổ sung dần.
+463|Tin của trường: khi trường cập nhật thông tin, tin tức và quảng bá miễn phí sẽ tự động được tạo; video YouTube tiêu biểu của trường
+464|Trường sửa · giá trị từ dữ liệu công khai
+465|Quảng bá trường ›
+466|Loại trường
+467|Tên trường, khu vực, hoạt động (VD: cưỡi ngựa)
+468|Đăng ký thông tin trường
+469|Xem thông tin trường ›
+470|Được tạo tự động từ thông tin trường. Khi thông tin thay đổi, hình cũng thay đổi theo (có thể mất khoảng một ngày). Không dùng ảnh chụp.
+471|Khi trường cập nhật thông tin, tin sẽ được đăng ở mục Tin tức và Small School Ieum sẽ quảng bá miễn phí trong {n} tuần.
+472|Khi trường cập nhật thông tin, tin sẽ được đăng ở mục Tin tức và Small School Ieum sẽ quảng bá miễn phí.
+473|Chia sẻ địa chỉ trường · lưu mã QR
+474|Địa chỉ trường và mã QR
+475|Tìm trường
+476|Tìm trường ›
+477|Đến trang tìm trường
+478|Tổng hợp từ bài viết công khai trên trang web của trường. Không lưu bản gốc.
+479|Gắn lên trang chủ hoặc bảng tin của trang web trường, người bấm vào sẽ đến trang của trường trên Small School Ieum.
+480|Đã phản ánh thông tin trường sửa
+481|Tin mới do các trường đăng và "trường nhỏ hôm nay" thay đổi mỗi ngày ·
+482|Trung bình mỗi trường
+483|Khu học của từng trường và nơi có thể chuyển đến mà không cần chuyển nhà
+484|School Info công bố năm {n}: phân loại địa điểm (khu vực phường)
+485|School Info công bố năm {n}: số học sinh theo lớp
+486|School Info công bố năm {n}: số học sinh theo lớp và số giáo viên
+487|School Info công bố năm {n} (trường tiểu học có tối đa {n} học sinh). Giá trị do trường tự sửa được ghi riêng.
+488|Vui lòng hỏi trường
+489|Liên hệ trường
+490|Gọi cho trường
+491|Video của trường
+492|Cần chuyển vào khu học
+493|Sau khi chuyển nhà vào khu học của
+494|Cần chuyển nhà vào khu học
+495|Khu học (khu vực đi học):
+496|Khu học (khu vực của trường)
+497|Khu học và chuyển trường
+498|Dữ liệu công khai khu học, tính đến {n}
+499|Dữ liệu công khai khu học và thông báo của Sở Giáo dục. Hãy xác nhận việc phân trường chính xác với Sở Giáo dục quận/huyện.
+500|Xem chi tiết ở dịch vụ tra cứu khu học ↗
+501|Lớp
+502|Số lớp
+503|{n}–{n} em/lớp
+504|Tối đa {n} em/lớp
+505|Trung bình mỗi lớp
+506|Khối lớp
+507|Số học sinh theo lớp
+508|Số học sinh theo lớp là giá trị do trường sửa.
+509|Chúng tôi không thu thập thông tin phụ huynh. Với cán bộ trường, chỉ lưu email đăng nhập và chức vụ. Khi dùng tóm tắt AI chương trình giáo dục, chữ trích từ tài liệu (trừ dòng có số điện thoại, email) được gửi đến Claude API của Anthropic để tóm tắt, dịch vụ này không lưu tệp gốc. Chi tiết xem
+510|Phụ huynh và học sinh
+511|Học sinh
+512|Số học sinh
+513|Tình hình học sinh và lớp học
+514|Tự quản học sinh
+515|Mỗi ván {n}–{n} phút
+516|Mỗi ván khoảng {n} phút
+517|Chơi một ván và làm quen với một trường nhỏ hôm nay. Mỗi ngày, một trường nhỏ có thật trở thành sân khấu trò chơi.
+518|Tóm tắt nhanh
+519|Những việc chúng tôi làm
+520|Khu học dùng chung
+521|Nước ngoài
+522|Trường nhỏ đi trải nghiệm ở nước ngoài
+523|khai báo chuyển đến tại trung tâm hành chính phường/xã (주민센터)
+524|Trang chủ
+525|Trang web
+526|Hãy chuyển cho giáo viên phụ trách trang web
+527|Banner trang web (ngang)
+528|Sao chép mã gắn trang web
+529|Tài liệu quảng bá
+530|Thẻ và banner quảng bá
+531|trường chúng tôi
+532|Dịch vụ phi lợi nhuận do một giáo viên tiểu học đang công tác thực hiện, thay các thầy cô trường nhỏ không có thời gian quảng bá, để kết nối với những gia đình đang tìm trường. Hoạt động với tư cách cá nhân, không phải dịch vụ chính thức của Sở Giáo dục.
+533|Phóng to
+534|Cần xác nhận
+535|Hỗ trợ cần xem
+536|Thành phố/huyện/quận mong muốn
+537|Tỉnh/thành phố mong muốn
+538|Thời điểm mong muốn
+539|Quy mô lớp mong muốn
+540|Trang này được dịch tự động để tham khảo. Một số nội dung như giới thiệu trường vẫn giữ tiếng Hàn. Khi nộp đơn hỗ trợ hay chuyển trường, bản gốc tiếng Hàn và hướng dẫn của cơ quan chính thức là căn cứ.
+541|Chỉ dịch tiêu đề và tóm tắt chính sách hỗ trợ. Chi tiết như số tiền, điều kiện, thời hạn vẫn giữ tiếng Hàn; trước khi nộp đơn hãy kiểm tra nguồn chính thức và hỏi cơ quan phụ trách. Tư vấn đa ngôn ngữ: Tổng đài Danuri {n}-{n} ({n} ngày, {n} giờ)
+542|Xem bản gốc tiếng Hàn
+543|Trình duyệt này không dùng được chức năng vị trí. Hãy chọn tỉnh/thành phố để tìm.
+544|Hiện bạn không ở Hàn Quốc nên không thể hiển thị trường gần bạn.
+545|Tìm vị trí đang mất nhiều thời gian. Hãy nhấn lại sau ít phút.
+546|Hiện không tìm được vị trí. Hãy nhấn lại sau ít phút.
+547|Gần tôi
+548|Đang xếp theo khoảng cách gần tôi nhất
+549|Tắt vị trí của tôi
+550|Đang tìm vị trí…
+551|Tất cả thành phố/huyện/quận
+552|· gần nhất trước
+553|Đang hiển thị mục phù hợp điều kiện của tôi ·
+554|Điều kiện
+555|Hãy viết biệt danh từ {n}–{n} ký tự.
+556|Hãy viết câu hỏi từ {n}–{n} ký tự.
+557|Hãy xóa số điện thoại hoặc email trước khi gửi. Câu hỏi được công khai cho mọi người.
+558|Bạn vừa gửi câu hỏi. Vui lòng gửi lại sau {n} phút.
+559|Hiện có quá nhiều câu hỏi. Vui lòng gửi lại sau ít phút.
+560|Hiện chưa nhận câu hỏi. Vui lòng thử lại sau.
+561|Đã gửi câu hỏi. Cảm ơn bạn!
+562|Khi người quản lý kiểm tra và trả lời, câu hỏi sẽ hiện trong danh sách tin này.
+563|Đang gửi…
+564|Cổ vũ tuần này
+565|Hãy gửi lời cổ vũ đầu tiên của tuần!
+566|Xem trường
+567|Hãy nhấn vào thành phố/huyện/quận
+568|Xem toàn bộ bảng điểm cổ vũ
+569|Xem tất cả ›
+570|Đang chờ lời cổ vũ đầu tiên của tuần.
+571|Chưa có
+572|(đường chim bay)
+573|Phù hợp điều kiện của tôi:
+574|Không có mục phù hợp điều kiện của tôi
+575|Xem cách liên hệ
+576|Đã sao chép câu hỏi. Hãy dán vào ghi chú.
+577|Có thể không cần chuyển nhà
+578|Đang tải…
+579|Danh sách trường
+580|Một phần
+581|Chương trình đặc sắc
+582|Hướng dẫn nhập học và chuyển trường
+583|Gặp gỡ trường ›
+584|Quảng bá miễn phí dành cho trường đã cung cấp thông tin giáo dục mới nhất.
+585|Quảng cáo thiện ý:
+586|Không sao chép được. Hãy nhấn giữ để tự sao chép:
+587|Nhấn để tải video từ YouTube (youtube-nocookie.com)
+588|Đã lưu điều kiện trên trình duyệt này.
+589|Trò chơi {n} phút
+590|Đón các bạn và lên đường đến trường nhỏ hôm nay!
+591|Ném túi đậu làm vỡ quả cầu! Các bạn chạy ùa ra
+592|Nối sao trường nhỏ
+593|Mỗi ngôi sao là một học sinh! Nối sao để thắp sáng lớp học
+594|Tắt âm thanh
+595|Trường mới
+596|Cập nhật chương trình đặc sắc
+597|Cập nhật giới thiệu trường
+598|Cập nhật chăm sóc và đi học
+599|Cập nhật số học sinh
+600|Video mới của trường
+601|Hỏi đáp
+602|Hôm nay
+603|Hôm qua
+604|Người quản lý
+605|trả lời
+606|Người quản lý đang chuẩn bị câu trả lời.
+607|Chọn khu vực ở mục Tìm trường, hoặc
+608|ghi khu vực mong muốn ở đó để chỉ xem tin của khu vực ấy.
+609|Bấm trái tim ở trang trường để chỉ xem tin của trường đó.
+610|Chưa có tin của trường nào.
+611|Đã sao chép địa chỉ trường.
+612|Khu vực Gwangju
+613|Khu vực Jeonnam
+614|Quảng bá trường chúng tôi
+615|{n} chính sách hỗ trợ chuyển trường và định cư
+616|Tin tức trường nhỏ
+617|Bảng điểm cổ vũ trường nhỏ
+618| điểm
+619|Chưa có trường nào được cổ vũ.
+620|Không tìm thấy trường
+621|Không tìm thấy khu vực
+622|Không tìm thấy danh sách
+623|Báo cáo video
+624|· Ví dụ giả định
+625|Ví dụ giả định
+628|Ranh giới: Cục Thống kê Hàn Quốc ({n}) · vị trí là ước tính
+629|Trường nhỏ toàn quốc
+630|Hỗ trợ chuyển trường và định cư · Small School Ieum
+631|Tìm trường · Small School Ieum
+632|Tin tức · Small School Ieum
+633|Trường quan tâm · Small School Ieum
+634|Sân chơi · Small School Ieum
+635|Tìm trường tiểu học nhỏ (tối đa {n} học sinh) trên toàn Hàn Quốc theo khu vực, lĩnh vực quan tâm hoặc bản đồ.

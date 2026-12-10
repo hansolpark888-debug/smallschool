@@ -5,6 +5,7 @@
   "scripts": {
     "postinstall": "node scripts/copy-pdf-worker.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/build-i18n.mjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
@@ -12,7 +13,8 @@
     "sync": "node scripts/sync-public-data.mjs",
     "test:e2e": "node tests/smoke.mjs",
     "test": "node --test tests/sync.test.mjs tests/collect.test.mjs tests/import.test.mjs tests/collect-homepages.test.mjs && node --experimental-strip-types --no-warnings --test tests/news.test.mjs tests/polish.test.mjs",
-    "test:sql": "bash tests/sql/run.sh"
+    "test:sql": "bash tests/sql/run.sh",
+    "i18n": "node scripts/build-i18n.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.9.0",
