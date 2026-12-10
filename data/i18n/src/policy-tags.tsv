@@ -319,3 +319,16 @@
 지역을 누르거나 두 손가락으로 확대해 보세요	Tap a region or pinch to zoom	点击地区，或用两指放大	Нажмите на регион или увеличьте двумя пальцами	Nhấn vào khu vực hoặc dùng hai ngón tay để phóng to
 점을 누르면 학교가 보여요 · 두 손가락으로 확대	Tap a dot to see the school · pinch to zoom	点击圆点查看学校 · 两指放大	Нажмите на точку, чтобы увидеть школу · увеличение двумя пальцами	Nhấn vào chấm để xem trường · dùng hai ngón tay để phóng to
 생태·텃밭	Ecology & school garden	生态·菜园	Экология и огород	Sinh thái và vườn rau
+시·도를 누르면 시·군·구가 크게 보여요	Tap a province to see its cities & counties	点击省市，查看市·郡·区	Нажмите на регион — увидите города и уезды	Chạm vào tỉnh để xem thành phố, huyện
+시·군·구를 눌러 보세요	Tap a city or county	请点击市·郡·区	Нажмите на город или уезд	Chạm vào thành phố hoặc huyện
+점을 누르면 학교 이름과 학생 수가 보여요	Tap a dot to see the school name and students	点击圆点，查看学校名称和学生数	Нажмите на точку — увидите школу и число учеников	Chạm vào chấm để xem tên trường và số học sinh
+지금 조건에 맞는 학교가 없어요	No schools match these filters	没有符合当前条件的学校	Нет школ по этим условиям	Không có trường phù hợp điều kiện này
+목록 보기	See list	查看列表	Список	Xem danh sách
+작은학교 {n}곳	{n} small schools	{n}所小规模学校	Малых школ: {n}	{n} trường nhỏ
+학생 {n}명	{n} students	学生{n}名	Учеников: {n}	{n} học sinh
+경계: 통계청(2025)	Boundaries: Statistics Korea (2025)	边界：韩国统计厅(2025)	Границы: Статистика Кореи (2025)	Ranh giới: Cục Thống kê Hàn Quốc (2025)
+경계: 통계청(2025) · 위치는 대략값	Boundaries: Statistics Korea (2025) · locations approximate	边界：韩国统计厅(2025) · 位置为大致值	Границы: Статистика Кореи (2025) · места приблизительны	Ranh giới: Cục Thống kê HQ (2025) · vị trí gần đúng
+처음 크기로	Reset view	恢复原始大小	Исходный масштаб	Về kích thước ban đầu
+선택 풀기	Clear selection	取消选择	Снять выбор	Bỏ chọn
+지도 위치	Map location	地图位置	Где вы на карте	Vị trí bản đồ
+색이 진할수록 작은학교가 많아요	Darker color means more small schools	颜色越深，小规模学校越多	Чем темнее цвет, тем больше малых школ	Màu càng đậm càng nhiều trường nhỏ

@@ -1388,3 +1388,6 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .kmap .pin.out circle { transform: scale(.5); }
 .kmap.nat .map-hint { top: 10px; bottom: auto; left: 10px; transform: none; --tx: 0; }
 .kmap .map-sido-line { stroke-width: 1.1px; }
+.map-crumb { overflow: hidden; }
+.map-crumb button { white-space: nowrap; flex: none; }
+.map-crumb b { min-width: 0; }

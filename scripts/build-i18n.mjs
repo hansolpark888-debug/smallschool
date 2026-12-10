@@ -5,7 +5,7 @@
 // 정책 원문(data/policies.json)이 policy-ko.json 과 달라지면 그 칸 번역은 빠지고 한국어가 그대로 보인다(낡은 번역이 나오지 않게).
 import fs from 'node:fs';
 import path from 'node:path';
-import { schoolName, sigunguName } from './romanize.mjs';
+import { cyr, rr, schoolName, sigunguName } from './romanize.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const LANGS = ['zh', 'ru', 'vi', 'en'];
@@ -24,6 +24,13 @@ const PLACES = new Map();
 for (const s of SCHOOLS) {
   const n = schoolName(s.name); if (n) PLACES.set(s.name, n);
   const g = s.region_sigungu && sigunguName(s.region_sigungu); if (g) PLACES.set(s.region_sigungu, g);
+  // 지도 이름표용 짧은 이름: '해남군' → '해남', '화원초등학교' → '화원초' (components/KrMap.tsx 의 short·schoolShort 와 같은 규칙)
+  const sg = s.region_sigungu || '';
+  if (sg.length > 2 && /(시|군)$/.test(sg)) { const b = sg.slice(0, -1); PLACES.set(b, { en: rr(b), vi: rr(b), zh: rr(b), ru: cyr(b) }); }
+  if (n) {
+    const ss = s.name.replace(/초등학교/, '초').replace(/분교장$/, '분교');
+    if (ss !== s.name) PLACES.set(ss, { en: n.en.replace(/Elementary School/, 'ES'), ru: n.ru.replace(/^Начальная школа /, 'шк. '), vi: n.vi.replace(/^Trường Tiểu học /, 'TH '), zh: n.zh });
+  }
 }
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 fs.mkdirSync(path.join(ROOT, 'public/i18n'), { recursive: true });

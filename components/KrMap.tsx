@@ -13,6 +13,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { groupOf, sidoLabel } from '@/lib/regions';
 import type { School } from '@/lib/types';
 import { distKm, type LatLng } from '@/lib/geo';
+import { LANG_KEY } from '@/lib/i18n/langs';
 
 type Shape = { d: string; cx: number; cy: number; bbox: [number, number, number, number] };
 type MapData = { w: number; h: number; lng0: number; lat1: number; kx: number; s: number; sido: (Shape & { sido: string })[]; sigungu: (Shape & { sido: string; name: string; dx?: number })[] };
@@ -53,6 +54,9 @@ export default function KrMap({ schools, favs = [], area = '', sel = '', onPick,
   onPick?: (p: { area: string; sigungu?: string }) => void; me?: LatLng | null;
 }) {
   const [M, setM] = useState<MapData | null>(null);
+  // 외국어 보기면 이름표가 길어지니(Hwasan ES 등) 겹침 판정을 넓게
+  const [wide, setWide] = useState(1);
+  useEffect(() => { try { const l = localStorage.getItem(LANG_KEY); if (l && l !== 'ko') setWide(1.8); } catch { /* 저장소 막힘 */ } }, []);
   useEffect(() => { cache = cache || fetch('/kr-map.json').then((r) => r.json()); cache.then(setM).catch(() => { cache = null; }); }, []);
 
   // ---- 바탕 보기(전국 / 시도 / 내 위치) 계산 ----
@@ -385,14 +389,14 @@ export default function KrMap({ schools, favs = [], area = '', sel = '', onPick,
             {sidoLabel(r.sido)}<tspan className="map-n">{' ' + (sidoCnt[r.sido] || 0)}</tspan>
           </text>
         )) : null}
-        {sd && !selShape ? [...sgg].sort((a, b) => nOf(b.sido, b.name) - nOf(a.sido, a.name)).filter((r) => free(r.cx + (r.dx || 0), r.cy, 34 * k, 13 * k)).map((r) => {
+        {sd && !selShape ? [...sgg].sort((a, b) => nOf(b.sido, b.name) - nOf(a.sido, a.name)).filter((r) => free(r.cx + (r.dx || 0), r.cy, 34 * k * wide, 13 * k)).map((r) => {
           const nm = sgOf(r.sido, r.name), n = nOf(r.sido, r.name);
           return <text key={'l' + r.name} className={'map-name sgv' + (n ? '' : ' zero')} x={r.cx + (r.dx || 0)} y={r.cy} style={{ fontSize: `calc(var(--k, ${k}) * 12.5px)`, strokeWidth: `calc(var(--k, ${k}) * 3.5px)` }}>
             {short(nm)}{n ? <tspan className="map-n">{' ' + n}</tspan> : null}
           </text>;
         }) : null}
         {me ? sgg.filter((r) => inView(r.cx, r.cy)).map((r) => <text key={'m' + r.sido + r.name} className="map-name faint" x={r.cx} y={r.cy} style={{ fontSize: `calc(var(--k, ${k}) * 16px)`, strokeWidth: `calc(var(--k, ${k}) * 3px)` }}>{r.name}</text>) : null}
-        {nameSchoolsFree() && nameSchools.filter((s) => free(x(s.lng!), y(s.lat!), 80 * k, 20 * k)).slice(0, me ? 6 : 24).map((s) => {
+        {nameSchoolsFree() && nameSchools.filter((s) => free(x(s.lng!), y(s.lat!), 80 * k * wide, 20 * k)).slice(0, me ? 6 : 24).map((s) => {
           const sx = x(s.lng!) + dxOf(s.region_sigungu), right = sx > vb[0] + vb[2] * 0.62;
           return <text key={'n' + s.slug} className={'map-school' + (s.slug === card ? ' on' : '')} {...(right ? { x: sx - 10 * k, textAnchor: 'end' as const } : { x: sx + 10 * k })} y={y(s.lat!) + 5 * k} style={{ fontSize: `${(me ? 19 : 15) * k}px`, strokeWidth: `${5 * k}px` }}>{schoolShort(s.name)}</text>;
         })}
@@ -410,7 +414,7 @@ export default function KrMap({ schools, favs = [], area = '', sel = '', onPick,
         <div className="map-card" role="dialog" aria-label={cs.name} key={cs.slug}>
           <div className="map-card-txt">
             <b>{cs.name}</b>
-            <span>{sidoLabel(cs.region_sido)} {cs.region_sigungu}{cs.total_students != null ? ` · 학생 ${cs.total_students}명` : ''}</span>
+            <span>{sidoLabel(cs.region_sido)} {cs.region_sigungu}{cs.total_students != null ? <> · {`학생 ${cs.total_students}명`}</> : null}</span>
           </div>
           <Link href={`/schools/${cs.slug}`} className="btn small map-card-go">학교 보기</Link>
           <button type="button" className="map-card-x" aria-label="닫기" onClick={() => setCard(null)}>×</button>
@@ -418,11 +422,11 @@ export default function KrMap({ schools, favs = [], area = '', sel = '', onPick,
       ) : selShape ? (
         <div className="map-card map-sel" key={'sel' + sel}>
           <div className="map-card-txt">
-            <b>{sel} <em>작은학교 {selN}곳</em></b>
+            <b>{sel} <em>{`작은학교 ${selN}곳`}</em></b>
             <span>{selN ? '점을 누르면 학교 이름과 학생 수가 보여요' : '지금 조건에 맞는 학교가 없어요'}</span>
           </div>
           {selN ? <button type="button" className="btn small map-card-go" onClick={() => document.getElementById('result-count')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' })}>목록 보기</button> : null}
-          <button type="button" className="map-card-x" aria-label={`${sel} 선택 풀기`} onClick={() => onPick?.({ area, sigungu: '' })}>×</button>
+          <button type="button" className="map-card-x" aria-label="선택 풀기" onClick={() => onPick?.({ area, sigungu: '' })}>×</button>
         </div>
       ) : !touched && !me && !zoomed ? <p className="map-hint" aria-hidden="true">{area ? '시·군·구를 눌러 보세요' : '시·도를 누르면 시·군·구가 크게 보여요'}</p> : null}
       {!me ? (
