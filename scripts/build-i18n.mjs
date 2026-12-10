@@ -5,6 +5,7 @@
 // 정책 원문(data/policies.json)이 policy-ko.json 과 달라지면 그 칸 번역은 빠지고 한국어가 그대로 보인다(낡은 번역이 나오지 않게).
 import fs from 'node:fs';
 import path from 'node:path';
+import { schoolName, sigunguName } from './romanize.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const LANGS = ['zh', 'ru', 'vi', 'en'];
@@ -14,6 +15,16 @@ const KEYS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/i18n/ui-keys.json'
 const KO = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/i18n/policy-ko.json'), 'utf8'));
 const TAGS = fs.readFileSync(path.join(ROOT, 'data/i18n/src/policy-tags.tsv'), 'utf8').split('\n').filter(Boolean).map((l) => l.split('\t'));
 const TAG_COL = { en: 1, zh: 2, ru: 3, vi: 4 };
+// 학교 이름·시군구: 로마자/키릴 음역 + 'Elementary School' 등 (scripts/romanize.mjs). 새 학교도 저절로.
+const SCHOOLS = ['data/real-schools.json', 'data/national-schools.json'].flatMap((f) => {
+  const d = JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+  return Array.isArray(d) ? d : d.schools || Object.values(d)[0];
+});
+const PLACES = new Map();
+for (const s of SCHOOLS) {
+  const n = schoolName(s.name); if (n) PLACES.set(s.name, n);
+  const g = s.region_sigungu && sigunguName(s.region_sigungu); if (g) PLACES.set(s.region_sigungu, g);
+}
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 fs.mkdirSync(path.join(ROOT, 'public/i18n'), { recursive: true });
 for (const lang of LANGS) {
@@ -40,6 +51,7 @@ for (const lang of LANGS) {
   }
   const out = {};
   for (const [k, v] of Object.entries(ui)) out[norm(k)] = v;
+  for (const [ko, t] of PLACES) out[norm(ko)] = t[lang];
   for (const row of TAGS) if (row[TAG_COL[lang]]) out[norm(row[0])] = row[TAG_COL[lang]];
   let n = 0, stale = 0;
   for (const p of policies) {
@@ -54,5 +66,5 @@ for (const lang of LANGS) {
     }
   }
   fs.writeFileSync(path.join(ROOT, `public/i18n/${lang}.json`), JSON.stringify(out));
-  console.log(`i18n ${lang}: 화면 ${Object.keys(ui).length} · 정책 칸 ${n} · 꼬리표 ${TAGS.length}${stale ? ` · 원문 바뀌어 뺀 칸 ${stale}` : ''}`);
+  console.log(`i18n ${lang}: 화면 ${Object.keys(ui).length} · 정책 칸 ${n} · 꼬리표 ${TAGS.length} · 학교·지역 이름 ${PLACES.size}${stale ? ` · 원문 바뀌어 뺀 칸 ${stale}` : ''}`);
 }

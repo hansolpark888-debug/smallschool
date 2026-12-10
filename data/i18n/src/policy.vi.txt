@@ -12,7 +12,7 @@ m: Ngày 3/11/2026, Bộ Giáo dục chỉ định 43 Vùng tiên phong đổi m
 s: Hướng dẫn thủ tục chuyển trường tiểu học
 t: Thủ tục chuyển trường tiểu học và khu học (Nghị định thi hành Luật Giáo dục Tiểu học và Trung học, Điều 16, 17, 21)
 w: Mọi gia đình chuyển trường do chuyển nhà
-m: Khi học sinh tiểu học chuyển trường do chuyển nhà, trưởng trung tâm phường/xã nơi ở mới sẽ chỉ định trường, phụ huynh báo cho trường cũ và trường mới. Trường được phân phụ thuộc vào khu học do giám đốc giáo dục quy định. Các quy định đặc biệt như khu học chung hay chuyển vào trường nhỏ do từng Sở Giáo dục quy định riêng, nên cần hỏi Sở Giáo dục quận/huyện.
+m: Khi học sinh tiểu học chuyển trường do chuyển nhà, trưởng trung tâm phường/xã nơi ở mới sẽ chỉ định trường, phụ huynh báo cho trường cũ và trường mới. Trường được phân phụ thuộc vào khu học do giám đốc giáo dục quy định. Các quy định đặc biệt như khu học chung hay chuyển vào trường nhỏ do từng Sở Giáo dục quy định riêng, nên cần hỏi Phòng Giáo dục quận/huyện.
 @integration
 s: Khu học ở Jeonnam-Gwangju giữ nguyên
 t: Thành lập Thành phố đặc biệt hợp nhất Jeonnam-Gwangju, Sở Giáo dục hợp nhất và khu học

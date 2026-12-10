@@ -6,7 +6,7 @@
 5|AI & digital
 6|Save QR image
 7|QR code
-8|{n} disclosure
+8|{n} school data
 9|Pick {n}–{n} schools
 10|{n}–{n} students
 11|{n}–{n} (month)
@@ -67,7 +67,7 @@
 66| more schools
 67| schools
 68|joint school zone
-69|disclosure
+69|school data
 70|Student numbers may differ now due to transfers and enrollment after the disclosure.
 71|Schools where the number of teachers is equal to or greater than the number of students.
 72|Officially confirmed
@@ -111,12 +111,12 @@
 110|My preferences
 111|Nanta drumming
 112|Show schools near me
-113| basis
+113| figures
 114|Play and cheer for small schools
 115|Games
 116|Each game round adds cheer points for your region and your school. Scores reset every Monday.
 117|Cheer points by region and school from the games can be seen on the
-118|Rural study-abroad schools
+118|Rural study schools
 119|Rural study program
 120|Rural study living costs, joint school zones, city/county move-in support · sources and check dates shown
 121|Steer toward the side you hold
@@ -132,7 +132,7 @@
 131|Target cities/counties
 132|Eligible:
 133|Daejeon
-134|big
+134|bigger
 135|Within {n} min on foot
 136|Small schools that run a rural study program, where city students transfer for a period and learn in nature. Where housing or living-space information is confirmed, we include it.
 137|City (dong area)
@@ -171,7 +171,7 @@
 170|Woodworking
 171|Small schools that teach woodworking
 172|List
-173|Body
+173|Body & movement
 174|Dance
 175|Contact
 176|Musical
@@ -325,7 +325,7 @@
 324|Cycling
 325|Cycling & challenge activities
 326|Small school,
-327|Small schools where children grow bigger
+327|Small school, bigger growth
 328|A small island village school. A school bus and a puppy run along, with a cat on the roof and a family of ducks on the sea.
 329|small elementary schools
 330|Small schools
@@ -406,7 +406,7 @@
 405|Cheer points by region
 406|Find by region
 407|Support
-408|Support
+408|Benefits
 409|Support policies:
 410|Career
 411|Question
@@ -583,7 +583,7 @@
 582|Admission & transfer info
 583|Meet the school ›
 584|Free promotion given to the school for sharing up-to-date education information.
-585|Good ad:
+585|Free promotion:
 586|Couldn't copy. Long-press to copy it yourself:
 587|Tap to load the video from YouTube (youtube-nocookie.com)
 588|Preferences saved in this browser.

@@ -6,7 +6,7 @@
 5|AI và kỹ thuật số
 6|Lưu ảnh mã QR
 7|Mã QR
-8|công bố năm {n}
+8|số liệu công bố năm {n}
 9|Chọn {n}–{n} trường
 10|{n}–{n} học sinh
 11|Tháng {n}–{n}
@@ -29,8 +29,8 @@
 28|· Danh sách chưa được xác nhận đầy đủ
 29|· Khu vực thị trấn/xã
 30|· Chỉ hiển thị trường có tối đa {n} học sinh
-31|· Hãy xác nhận việc phân trường chính xác với Sở Giáo dục quận/huyện
-32|· Việc phân trường cuối cùng do Sở Giáo dục quận/huyện quyết định
+31|· Hãy xác nhận việc phân trường chính xác với Phòng Giáo dục quận/huyện
+32|· Việc phân trường cuối cùng do Phòng Giáo dục quận/huyện quyết định
 33|· Hãy hỏi trường về xe buýt hoặc taxi đưa đón
 34|· Trường sửa {n} {n} {n}
 35|· {n} em/lớp
@@ -78,13 +78,13 @@
 77|Quản trị viên
 78|Lĩnh vực giáo dục quan tâm
 79|Lĩnh vực quan tâm
-80|Trường quan tâm
-81|So sánh trường quan tâm, điều kiện của tôi (chỉ lưu trên thiết bị này)
-82|Đã thêm vào trường quan tâm. Có thể so sánh song song ở thẻ Trường quan tâm.
-83|Đã bỏ khỏi trường quan tâm.
-84|Sở Giáo dục quận/huyện phụ trách
+80|Đã lưu
+81|So sánh trường đã lưu, điều kiện của tôi (chỉ lưu trên thiết bị này)
+82|Đã thêm vào trường đã lưu. Có thể so sánh song song ở thẻ Trường đã lưu.
+83|Đã bỏ khỏi trường đã lưu.
+84|Phòng Giáo dục quận/huyện phụ trách
 85|Gwangju
-86|Park Hansol, giáo viên Trường Tiểu học Trung tâm Gwangju ·
+86|Park Hansol, giáo viên Trường Tiểu học Gwangju Jungang ·
 87|Số giáo viên
 88|Số giáo viên theo số liệu công bố, có thể khác hiện tại.
 89|Lĩnh vực giáo dục
@@ -113,8 +113,8 @@
 112|Xem trường gần tôi
 113| (năm)
 114|Vừa chơi vừa cổ vũ trường nhỏ
-115|Sân chơi
-116|Mỗi ván game ở Sân chơi được cộng vào điểm cổ vũ cho khu vực và trường của bạn. Điểm làm mới vào mỗi thứ Hai.
+115|Trò chơi
+116|Mỗi ván game ở Trò chơi được cộng vào điểm cổ vũ cho khu vực và trường của bạn. Điểm làm mới vào mỗi thứ Hai.
 117|Điểm cổ vũ theo khu vực và trường từ các trò chơi có thể xem ở
 118|Trường có chương trình du học nông thôn
 119|Du học nông thôn
@@ -168,10 +168,10 @@
 167|công khai cho mọi người
 168|Xem tất cả
 169|Chỉ khi tuyển sinh
-170|Mộc
+170|Làm mộc
 171|Trường nhỏ dạy làm mộc
 172|Danh sách
-173|Cơ thể
+173|Vận động
 174|Múa và nhảy
 175|Nơi liên hệ
 176|Nhạc kịch
@@ -237,7 +237,7 @@
 236|Hướng dẫn
 237|Đây là dịch vụ thông tin, không phải cơ quan phê duyệt chuyển trường ·
 238|Sổ tay hướng dẫn
-239|Đã kết nối nơi liên hệ · nội dung chưa xác nhận
+239|Có nơi liên hệ · nội dung chưa xác nhận
 240|Thông tin nên biết
 241|Cắm trại
 242|Trường nhỏ đi cắm trại
@@ -325,7 +325,7 @@
 324|Xe đạp
 325|Xe đạp và hoạt động thử thách
 326|Trường nhỏ,
-327|Ngôi trường nhỏ giúp các em lớn lên nhiều hơn
+327|Trường nhỏ, các em lớn khôn hơn
 328|Ngôi trường nhỏ ở làng đảo. Xe buýt trường và chú cún chạy, có mèo trên mái nhà và gia đình vịt trên biển.
 329|trường tiểu học nhỏ
 330|Trường nhỏ
@@ -366,7 +366,7 @@
 365|Tổng số học sinh
 366|Tổng số học sinh (em)
 367|Chuyển trường
-368|Phê duyệt chuyển trường hoặc phân trường (do Sở Giáo dục quận/huyện thực hiện)
+368|Phê duyệt chuyển trường hoặc phân trường (do Phòng Giáo dục quận/huyện thực hiện)
 369|Trường giúp học sinh chuyển đến thích nghi như thế nào?
 370|Chính sách hỗ trợ chuyển trường và định cư
 371|Chính sách hỗ trợ chuyển trường và định cư
@@ -497,7 +497,7 @@
 496|Khu học (khu vực của trường)
 497|Khu học và chuyển trường
 498|Dữ liệu công khai khu học, tính đến {n}
-499|Dữ liệu công khai khu học và thông báo của Sở Giáo dục. Hãy xác nhận việc phân trường chính xác với Sở Giáo dục quận/huyện.
+499|Dữ liệu công khai khu học và thông báo của Sở Giáo dục. Hãy xác nhận việc phân trường chính xác với Phòng Giáo dục quận/huyện.
 500|Xem chi tiết ở dịch vụ tra cứu khu học ↗
 501|Lớp
 502|Số lớp
@@ -583,7 +583,7 @@
 582|Hướng dẫn nhập học và chuyển trường
 583|Gặp gỡ trường ›
 584|Quảng bá miễn phí dành cho trường đã cung cấp thông tin giáo dục mới nhất.
-585|Quảng cáo thiện ý:
+585|Quảng bá miễn phí:
 586|Không sao chép được. Hãy nhấn giữ để tự sao chép:
 587|Nhấn để tải video từ YouTube (youtube-nocookie.com)
 588|Đã lưu điều kiện trên trình duyệt này.
@@ -629,6 +629,6 @@
 630|Hỗ trợ chuyển trường và định cư · Small School Ieum
 631|Tìm trường · Small School Ieum
 632|Tin tức · Small School Ieum
-633|Trường quan tâm · Small School Ieum
-634|Sân chơi · Small School Ieum
+633|Đã lưu · Small School Ieum
+634|Trò chơi · Small School Ieum
 635|Tìm trường tiểu học nhỏ (tối đa {n} học sinh) trên toàn Hàn Quốc theo khu vực, lĩnh vực quan tâm hoặc bản đồ.
