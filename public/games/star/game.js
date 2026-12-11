@@ -6,7 +6,7 @@
   const ITEM = {
     horse: { name: '승마', con: '말자리' }, swim: { name: '수영', con: '튜브자리' }, golf: { name: '골프', con: '깃발자리' },
     violin: { name: '오케스트라', con: '바이올린자리' }, drum: { name: '국악', con: '장구자리' }, robot: { name: '로봇', con: '로봇자리' },
-    carrot: { name: '텃밭', con: '당근자리' }, tree: { name: '숲', con: '나무자리' }, bike: { name: '자전거', con: '자전거자리' },
+    carrot: { name: '텃밭', con: '당근자리' }, tree: { name: '숲', con: '나무자리' }, bike: { name: '자전거', con: '자전거자리' }, star: { name: '천체', con: '반짝별자리' },
   };
   const SITE = '/schools/';
   const KEY = 'ieum-star-';
@@ -232,7 +232,7 @@
     tree: { name: '나무자리', closed: true, p: [[4.4, 0.4], [4.4, 2], [1.2, 2], [3.4, 4.6], [2, 4.6], [4, 7.2], [3, 7.2], [5, 10], [7, 7.2], [6, 7.2], [8, 4.6], [6.6, 4.6], [8.8, 2], [5.6, 2], [5.6, 0.4]] },
     bike: { name: '자전거자리', closed: false, p: [...circ(8, 2.2, 2.6, 2.1, Math.PI, -1), [2.2, 2.6], [4.6, 2.6], [6.6, 6.2], [3.4, 6.2], [4.6, 2.6], [6.6, 6.2], [7.8, 2.6], ...circ(8, 7.8, 2.6, 2.1, Math.PI, 1).slice(0, 8)] },
   };
-  const FEAT_SHAPE = { horse: 'horse', swim: 'swim', golf: 'golf', violin: 'violin', drum: 'drum', robot: 'robot', carrot: 'carrot', tree: 'tree', bike: 'bike' };
+  const FEAT_SHAPE = { horse: 'horse', swim: 'swim', golf: 'golf', violin: 'violin', drum: 'drum', robot: 'robot', carrot: 'carrot', tree: 'tree', bike: 'bike', star: 'star' };
   // 모양을 [-1,1] 안으로
   Object.values(SHAPES).forEach((s) => { const xs = s.p.map((q) => q[0]), ys = s.p.map((q) => q[1]); const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); const sc = 2 / Math.max(x1 - x0, y1 - y0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; s.u = s.p.map(([x, y]) => [(x - cx) * sc, (y - cy) * sc]); s.w = (x1 - x0) * sc / 2; s.h = (y1 - y0) * sc / 2; });
   function resample(s, n) {
