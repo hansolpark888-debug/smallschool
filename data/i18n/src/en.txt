@@ -635,3 +635,12 @@
 636|Special addition
 637|It has more than {n} students ({n} disclosure: {n}), but we introduce it as a special addition.
 638|It is not counted in school numbers or statistics.
+639|· shown in random order
+640|A free feature that introduces every small school in turn.
+641|For school staff
+642|Our free promotion introduces every small school in turn. There is nothing to prepare; please edit your school's information only when you want to change something.
+643|Our free promotion introduces every small school in turn. There is nothing to prepare.
+644|Page for school staff ›
+645|Ieum finds the education schools are already providing, organizes it and shares it.
+646|Teachers don't need to prepare anything.
+647|School news: news is created automatically when a school updates its information, a free promotion that introduces every small school in turn, and each school's YouTube video

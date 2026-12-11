@@ -167,7 +167,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           : qs.length ? <ul className="plain-list">{[...qOpen, ...qs.filter((q) => !qOpen.includes(q))].map((q) => readOnly ? <QuestionView key={q.id} q={q} /> : <QuestionAdmin key={q.id} q={q} />)}</ul> : <p className="meta">아직 질문이 없어요.</p>}
       </section>
       <section className="section" id="news"><h2>학교 소식·영상</h2>
-        <p className="meta">학교 수정을 승인하면 소식과 2주 무료 홍보(선한 광고)가 저절로 생깁니다. 신고가 들어온 소식은 숨기고, 영상은 내릴 수 있어요.</p>
+        <p className="meta">학교 수정을 승인하면 소식이 저절로 생깁니다. 선한 광고는 모든 학교가 차례로 한 번씩 나오는 순번제예요. 신고가 들어온 소식은 숨기고, 영상은 내릴 수 있어요.</p>
         {newsRows.length ? <ul className="plain-list">{newsRows.map((n) => readOnly ? <li key={n.id} className="row"><span><b>{n.schools?.name || ''}</b> · {n.title} <span className="meta">{new Date(n.created_at).toLocaleDateString('ko-KR')}{n.is_public ? '' : ' · 숨김'}</span></span></li> : <NewsAdmin key={n.id} n={{ id: n.id, title: n.title, kind: n.kind, is_public: n.is_public, created_at: n.created_at, school_id: n.school_id, school: n.schools?.name || '', hasVideo: !!n.schools?.youtube_id }} />)}</ul> : <p className="meta">아직 소식이 없습니다. (소식 표가 없으면 supabase/migrations/0007_news.sql 을 먼저 실행해 주세요.)</p>}
       </section>
       <section className="section" id="site-visits"><h2>사이트 전체 방문</h2>

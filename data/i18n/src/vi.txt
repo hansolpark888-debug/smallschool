@@ -635,3 +635,12 @@
 636|Bổ sung đặc biệt
 637|Trường có hơn {n} học sinh (công bố năm {n}: {n} em), nhưng được giới thiệu như một bổ sung đặc biệt.
 638|Không tính vào số trường và thống kê.
+639|· thứ tự ngẫu nhiên
+640|Quảng bá miễn phí giới thiệu lần lượt từng trường nhỏ.
+641|Gửi thầy cô phụ trách của trường
+642|Quảng bá miễn phí sẽ lần lượt giới thiệu từng trường nhỏ. Thầy cô không cần chuẩn bị gì, chỉ sửa thông tin khi muốn thay đổi nội dung.
+643|Quảng bá miễn phí sẽ lần lượt giới thiệu từng trường nhỏ. Thầy cô không cần chuẩn bị gì.
+644|Trang dành cho trường ›
+645|Ieum tự tìm, sắp xếp và giới thiệu những hoạt động giáo dục mà trường đang làm.
+646|Thầy cô không cần chuẩn bị gì thêm.
+647|Tin tức trường: tin tự động xuất hiện khi trường cập nhật thông tin; quảng bá miễn phí giới thiệu lần lượt từng trường nhỏ; video YouTube đại diện của trường

@@ -1406,3 +1406,9 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .cards-dots { display: flex; justify-content: center; gap: 5px; }
 .cards-dots i { width: 6px; height: 6px; border-radius: 50%; background: #cfd6e8; transition: width .2s; }
 .cards-dots i.on { background: #1b3a8c; width: 16px; border-radius: 3px; }
+
+/* 학교 부담 없음 안내 (2026-12-11): 학교 담당자·사이트 소개 맨 위 */
+.calm-note { background: #f3f7ff; border: 1px solid #dcebff; border-radius: 16px; padding: 14px 16px; margin: 4px 0 18px; }
+.calm-note p { margin: 0 0 6px; }
+.calm-note p:last-child { margin-bottom: 0; }
+.calm-head { font-weight: 700; color: var(--navy, #1b3a8c); font-size: 1.05rem; }

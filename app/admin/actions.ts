@@ -3,7 +3,7 @@ import { revalidatePath } from 'next/cache';
 import { getSessionUser } from '@/lib/supabase/server';
 import { getSchool } from '@/lib/data';
 import { PICKABLE, schoolToPayload } from '@/lib/payload';
-import { effectsOf, nextPromotionUntil, type Before } from '@/lib/news';
+import { effectsOf, type Before } from '@/lib/news';
 import type { SchoolPayload } from '@/lib/types';
 
 type Result = { ok: true } | { ok: false; error: string };
@@ -101,20 +101,19 @@ export async function setAutoDraftStatus(schoolId: string, status: 'published' |
 
 type SB = NonNullable<Awaited<ReturnType<typeof getSessionUser>>['sb']>;
 
-async function beforeOf(sb: SB, schoolId: string): Promise<(Before & { promotion_until?: string | null; last_verified_at?: string | null }) | null> {
+async function beforeOf(sb: SB, schoolId: string): Promise<(Before & { last_verified_at?: string | null }) | null> {
   const { data } = await sb.from('schools').select('slug').eq('id', schoolId).maybeSingle();
   const s = data?.slug ? await getSchool(data.slug) : null;
   if (!s) return null;
   const p = schoolToPayload(s);
-  return { ...p, youtube_id: s.youtube_id ?? null, youtube_title: s.youtube_title ?? null, promotion_until: s.promotion_until ?? null, last_verified_at: s.last_verified_at ?? null };
+  return { ...p, youtube_id: s.youtube_id ?? null, youtube_title: s.youtube_title ?? null, last_verified_at: s.last_verified_at ?? null };
 }
 
-/** 승인된 학교 수정 → 소식 1건(24시간 안이면 합침) + 선한 광고 기간 + 대표 영상 */
+/** 승인된 학교 수정 → 소식 1건(24시간 안이면 합침) + 대표 영상. 선한 광고는 순번제라 따로 없음(2026-12-11) */
 async function applyNewsEffects(sb: SB, schoolId: string, before: Awaited<ReturnType<typeof beforeOf>>, payload: SchoolPayload) {
   const now = new Date();
   const e = effectsOf(before, payload, { lastVerifiedAt: before?.last_verified_at, now });
   const patch: Record<string, unknown> = { last_verified_at: now.toISOString() };
-  if (e.promoDays) patch.promotion_until = nextPromotionUntil(before?.promotion_until, e.promoDays, now);
   if (e.youtube !== 'unchanged') { patch.youtube_id = e.youtube.id; patch.youtube_title = e.youtube.title; }
   const up = await sb.from('schools').update(patch).eq('id', schoolId);
   if (up.error) throw up.error;

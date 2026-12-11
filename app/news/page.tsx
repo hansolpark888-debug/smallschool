@@ -10,7 +10,7 @@ import { cardNews } from '@/lib/cardnews';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: '작은학교 소식', description: '전국 작은학교가 새로 알린 특색교육·홍보영상 소식과 날마다 바뀌는 오늘의 작은학교 소개를 모아 봅니다.', alternates: { canonical: '/news' } };
 
-// 소식피드: 학교가 정보를 고쳐 관리자 확인을 받으면 저절로 생기는 소식 + 선한 광고 + 확인된 지원정책
+// 소식피드: 학교가 정보를 고쳐 관리자 확인을 받으면 저절로 생기는 소식 + 선한 광고(오늘 차례인 학교, 순번제) + 확인된 지원정책
 export default async function NewsPage() {
   const [news, promos, policies, schools, qna] = await Promise.all([getNews(), getPromos(), getPolicies(), getSchools(), getQuestions()]);
   // 지원정책은 확인일이 있는 것 중 최근 3건만(소식의 5% 남짓)
@@ -29,8 +29,8 @@ export default async function NewsPage() {
       <AskBox />
       <NewsFeed items={items} ads={ads} />
       <aside className="news-cta">
-        <p><b>우리 학교 이야기를 알려 주세요.</b><br />학교 정보를 새로 고치면 소식에 올라가고, 작은학교 이음이 2주 동안 무료로 홍보해 드려요.</p>
-        <Link className="btn small" href="/school">우리 학교 알리기 ›</Link>
+        <p><b>학교 담당자 선생님께</b><br />선한 광고는 모든 작은학교를 차례로 한 번씩 소개해요. 따로 준비하실 것은 없고, 고치고 싶은 내용이 있을 때만 정보를 고쳐 주세요.</p>
+        <Link className="btn small" href="/school">학교 담당자 화면 ›</Link>
       </aside>
     </>
   );

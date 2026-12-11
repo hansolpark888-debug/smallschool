@@ -126,7 +126,7 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
         </details>
       </form>
       <div className="toolbar">
-        <p className="count" id="result-count" aria-live="polite">조건에 맞는 학교 {list.length}곳{me ? ' · 가까운 순' : ''}</p>
+        <p className="count" id="result-count" aria-live="polite">조건에 맞는 학교 {list.length}곳{me ? ' · 가까운 순' : ' · 순서는 무작위'}</p>
         <button type="button" className="btn ghost small" id="reset-filters" onClick={() => { setMe(null); update({ ...empty, view: f.view }); }}>필터 초기화</button>
       </div>
       {prefs ? <p className="meta">나의 조건과 맞는 항목 표시 중 · <a href="/prefs">조건</a></p> : null}

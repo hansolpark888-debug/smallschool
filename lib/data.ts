@@ -8,7 +8,8 @@ import { useSampleSchools } from './config';
 import { isJeonnamGwangju } from './regions';
 const DEMO_SCHOOLS = useSampleSchools ? SAMPLE_SCHOOLS : REAL_SCHOOLS;
 import type { AutoDraft, Policy, School, Submission } from './types';
-import type { NewsItem, PromoSchool, NewsKind } from './news';
+import type { NewsItem, PromoSchool } from './news';
+import { todaysTurn } from './news';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // 앱 안의 기본 자료(소개글·분야·학구 등). 데이터베이스를 연결해도 이 자료를 바탕으로 쓰고,
@@ -195,20 +196,12 @@ export const getQuestions = cache(async (limit = 40): Promise<NewsItem[]> => {
   return (data || []).map((r: any) => ({ id: 'qna-' + r.id, school_id: '', kind: 'qna' as const, title: r.body, summary: '', tags: [], created_at: r.answered_at || r.created_at, school: null, qna: { nickname: r.nickname, answer: r.answer } }));
 });
 
-/** 선한 광고 후보: 광고 기간이 남은 학교. 기간 계산은 조회할 때 날짜 비교로만(예약 작업 없음) */
+/** 선한 광고: 오늘 차례인 학교(순번제, 2026-12-11 사용자 결정). 모든 학교가 차례로 한 번씩, DB 조회 없이 날짜 계산만(lib/news.ts todaysTurn) */
 export const getPromos = cache(async (): Promise<PromoSchool[]> => {
-  const sb = await supabaseServer();
-  if (!sb) return [];
-  const { data, error } = await sb.from('schools').select('id, slug, promotion_until').eq('is_published', true).gt('promotion_until', new Date().toISOString()).limit(200);
-  if (error || !data?.length) { if (error) console.error('[ieum] 광고 DB 오류:', error.message); return []; }
-  const { data: kinds } = await sb.from('school_news').select('school_id, kind, created_at').in('school_id', data.map((r: any) => r.id)).order('created_at', { ascending: false });
-  const lastKind = new Map<string, NewsKind>();
-  (kinds || []).forEach((k: any) => { if (!lastKind.has(k.school_id)) lastKind.set(k.school_id, k.kind); });
   const all = await getSchools();
-  const bySlug = new Map(all.map((s) => [s.slug, s]));
-  return data.flatMap((r: any) => {
-    const s = bySlug.get(r.slug);
-    if (!s) return [];
-    return [{ slug: s.slug, name: s.name, region_sido: s.region_sido, region_sigungu: s.region_sigungu, slogan: s.slogan, tags: s.tags, programs: s.programs, total_students: s.total_students, promotion_until: r.promotion_until, last_kind: lastKind.get(r.id) || null }];
-  });
+  return todaysTurn(all).map((s) => ({
+    slug: s.slug, name: s.name, region_sido: s.region_sido, region_sigungu: s.region_sigungu, slogan: s.slogan, tags: s.tags, total_students: s.total_students, intro_title: s.intro_title || null,
+    programs: s.programs?.some((p) => p.title) ? s.programs : (s.special_programs || []).map((p) => ({ title: p.title, desc: '' })),
+    last_kind: null
+  }));
 });

@@ -1,7 +1,7 @@
 // 소식·광고 규칙 시험: node --experimental-strip-types --test tests/news.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { changed, effectsOf, nextPromotionUntil, youtubeId, interleave, adFor, dailyIntros, withDailyIntros, mixDaily } from '../lib/news.ts';
+import { changed, effectsOf, youtubeId, interleave, adFor, dailyIntros, withDailyIntros, mixDaily, todaysTurn, nextTurnDay } from '../lib/news.ts';
 
 const base = { name: 'x', region_sido: '광주권', region_sigungu: '동구', type: '동 지역', official_phone: '062-000-0000', website: '', total_students: 31, total_classes: 5, data_as_of: '2026-04-01', grades: [5, 5, 5, 5, 5, 6], tags: ['돌봄', '음악·오케스트라'], intro: '광주 도심 한가운데 있는 작은학교입니다. 아이들이 영화를 만들고 국악을 배웁니다.', slogan: '작아서 더 가까이', programs: [{ title: '학생 영화 제작', desc: '' }], care: '오후 7시까지 돌봄', transport: '', catchment: '', consultation: '교무실로 전화 후 방문', submitter_role: '교무부장' };
 const before = { ...base, youtube_id: null };
@@ -20,23 +20,21 @@ test('오탈자 수정은 실질 변경 아님', () => {
   assert.equal(changed('', '평일 오후 방문 가능합니다'), true);
 });
 
-test('바뀐 게 없으면 소식 없음, 30일에 한 번 7일 홍보', () => {
+test('바뀐 게 없으면 소식 없음', () => {
   const now = new Date('2026-12-06T00:00:00Z');
   assert.deepEqual(effectsOf(before, base, { now, lastVerifiedAt: '2026-12-01T00:00:00Z' }).news, null);
-  assert.equal(effectsOf(before, base, { now, lastVerifiedAt: '2026-12-01T00:00:00Z' }).promoDays, 0);
-  assert.equal(effectsOf(before, base, { now, lastVerifiedAt: '2026-10-01T00:00:00Z' }).promoDays, 7);
+  assert.deepEqual(effectsOf(before, base, { now, lastVerifiedAt: '2026-10-01T00:00:00Z' }).news, null);
 });
 
-test('특색교육 추가 → 소식 1건(14일), 여러 변화는 하나로', () => {
+test('특색교육 추가 → 소식 1건, 여러 변화는 하나로', () => {
   const e = effectsOf(before, { ...base, tags: [...base.tags, '생태·환경'], care: '오후 8시까지 돌봄, 방과후 수업 8가지 무료 운영' });
   assert.equal(e.news.kind, 'program');
   assert.match(e.news.summary, /생태·환경/);
   assert.match(e.news.summary, /돌봄/);
-  assert.equal(e.promoDays, 14);
 });
 
-test('첫 등록 30일, 영상 새로 등록하면 영상 소식', () => {
-  assert.equal(effectsOf(null, base).promoDays, 30);
+test('첫 등록은 새 학교 소식, 영상 새로 등록하면 영상 소식', () => {
+  assert.equal(effectsOf(null, base).news.kind, 'new');
   const e = effectsOf(before, { ...base, youtube_url: 'https://youtu.be/dQw4w9WgXcQ', youtube_title: '핑거스냅2' });
   assert.equal(e.news.kind, 'video');
   assert.deepEqual(e.youtube, { id: 'dQw4w9WgXcQ', title: '핑거스냅2' });
@@ -45,15 +43,25 @@ test('첫 등록 30일, 영상 새로 등록하면 영상 소식', () => {
   assert.equal(same.youtube, 'unchanged');
 });
 
-test('광고 기간은 지금부터 30일을 넘지 않음', () => {
-  const now = new Date('2026-12-06T00:00:00Z');
-  const u = nextPromotionUntil('2026-12-30T00:00:00Z', 14, now);
-  assert.equal(u, '2027-01-05T00:00:00.000Z');
+test('선한 광고 순번제: 모든 학교가 한 바퀴에 꼭 한 번, 차례 날짜가 맞음', () => {
+  const sc = Array.from({ length: 21 }, (_, i) => ({ slug: 's' + i }));
+  const seen = new Map();
+  const days = Math.ceil(21 / 8);
+  for (let d = 0; d < days; d++) {
+    const day = new Date(Date.parse('2026-12-11T00:00:00Z') + d * 86400_000).toISOString().slice(0, 10);
+    const t = todaysTurn(sc, day, 8);
+    assert.equal(t.length, 8);
+    t.forEach((s) => { if (!seen.has(s.slug)) seen.set(s.slug, day); });
+  }
+  assert.equal(seen.size, 21);
+  for (const [slug, day] of seen) assert.equal(nextTurnDay(sc, slug, '2026-12-11', 8), day);
+  assert.deepEqual(todaysTurn(sc, '2026-12-12', 8).map((s) => s.slug), todaysTurn(sc, '2026-12-12', 8).map((s) => s.slug));
+  assert.equal(nextTurnDay(sc, 'none', '2026-12-11', 8), null);
 });
 
 test('광고는 4개마다 1개, 같은 학교 연속 피함', () => {
   const items = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ school: { slug: i === 4 ? 'a' : 's' + i } }));
-  const ads = ['a', 'b'].map((slug) => adFor({ slug, name: slug, region_sido: '광주권', region_sigungu: '동구', tags: [], total_students: 10, promotion_until: '' }));
+  const ads = ['a', 'b'].map((slug) => adFor({ slug, name: slug, region_sido: '광주권', region_sigungu: '동구', tags: [], total_students: 10 }));
   const out = interleave(items, ads);
   assert.equal(out.length, 10);
   assert.equal(out[4].school.slug, 'b');
