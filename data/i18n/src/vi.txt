@@ -635,26 +635,12 @@
 636|Bổ sung đặc biệt
 637|Trường có hơn {n} học sinh (công bố năm {n}: {n} em), nhưng được giới thiệu như một bổ sung đặc biệt.
 638|Không tính vào số trường và thống kê.
-639|Các trường nhận được cổ vũ tuần này
-640|Mỗi ván chơi là một lời cổ vũ cho trường nhỏ. Không có xếp hạng. Mỗi thứ Hai bắt đầu lại.
-641|Hiện không tải được thông tin cổ vũ. Vui lòng thử lại sau.
-642|Tuần này có {n} trường nhận được cổ vũ
-643|· {n} lượt cổ vũ
-644|{n} trường
-645|Tên trường được xếp theo thứ tự chữ cái tiếng Hàn.
-646|Bạn cũng có thể cổ vũ ở mục ‘Cổ vũ’ cuối trang của từng trường.
-647|Xem tất cả các trường nhận được cổ vũ tuần này
-648|Xem tất cả ›
-649|{n} lượt cổ vũ tuần này
-650|Mỗi ván chơi sẽ thêm một lượt cổ vũ cho trường này.
-651|Xem các lượt cổ vũ
-652|Các trường nhận được cổ vũ qua trò chơi có thể xem ở
-653|· thứ tự ngẫu nhiên
-654|Quảng bá miễn phí giới thiệu lần lượt từng trường nhỏ.
-655|Gửi thầy cô phụ trách của trường
-656|Quảng bá miễn phí sẽ lần lượt giới thiệu từng trường nhỏ. Thầy cô không cần chuẩn bị gì, chỉ sửa thông tin khi muốn thay đổi nội dung.
-657|Quảng bá miễn phí sẽ lần lượt giới thiệu từng trường nhỏ. Thầy cô không cần chuẩn bị gì.
-658|Trang dành cho trường ›
-659|Ieum tự tìm, sắp xếp và giới thiệu những hoạt động giáo dục mà trường đang làm.
-660|Thầy cô không cần chuẩn bị gì thêm.
-661|Tin tức trường: tin tự động xuất hiện khi trường cập nhật thông tin; quảng bá miễn phí giới thiệu lần lượt từng trường nhỏ; video YouTube đại diện của trường
+639|· thứ tự ngẫu nhiên
+640|Quảng bá miễn phí giới thiệu lần lượt từng trường nhỏ.
+641|Gửi thầy cô phụ trách của trường
+642|Quảng bá miễn phí sẽ lần lượt giới thiệu từng trường nhỏ. Thầy cô không cần chuẩn bị gì, chỉ sửa thông tin khi muốn thay đổi nội dung.
+643|Quảng bá miễn phí sẽ lần lượt giới thiệu từng trường nhỏ. Thầy cô không cần chuẩn bị gì.
+644|Trang dành cho trường ›
+645|Ieum tự tìm, sắp xếp và giới thiệu những hoạt động giáo dục mà trường đang làm.
+646|Thầy cô không cần chuẩn bị gì thêm.
+647|Tin tức trường: tin tự động xuất hiện khi trường cập nhật thông tin; quảng bá miễn phí giới thiệu lần lượt từng trường nhỏ; video YouTube đại diện của trường
