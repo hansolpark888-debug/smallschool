@@ -5,8 +5,9 @@ import { isDemoMode } from '@/lib/config';
 import { getSessionUser } from '@/lib/supabase/server';
 import type { CurriculumAnalysis, SchoolPayload } from '@/lib/types';
 import { PayloadSchema } from '@/lib/validate';
+import { findSameNameSchools, type SchoolHit } from '@/lib/school-match';
 
-type Result<T> = { ok: true; data: T } | { ok: false; error: string; fieldErrors?: Record<string, string> };
+type Result<T> = { ok: true; data: T } | { ok: false; error: string; fieldErrors?: Record<string, string>; existing?: SchoolHit[] };
 
 /**
  * 교육과정 분석 (2026-12-09 바뀜): 단어 세기로는 '교육 분야 후보'만 찾고, 소개 초안·프로그램 후보는 만들지 않습니다.
@@ -26,6 +27,11 @@ export async function submitSchool(payload: SchoolPayload, opts: { targetSchoolI
     const fieldErrors: Record<string, string> = {};
     parsed.error.issues.forEach((i) => { const k = String(i.path[0] ?? 'form'); if (!fieldErrors[k]) fieldErrors[k] = i.message; });
     return { ok: false, error: `확인이 필요한 항목이 ${Object.keys(fieldErrors).length}개 있습니다.`, fieldErrors };
+  }
+  // 이미 목록에 있는 학교를 '새 학교'로 다시 내면 중복 학교가 생김 → 같은 이름·같은 시·군·구면 막고 '정보 고치기'로 안내
+  if (!opts.targetSchoolId) {
+    const same = findSameNameSchools(parsed.data.name, parsed.data.region_sigungu);
+    if (same.length) return { ok: false, error: `${same[0].name}은(는) 이미 작은학교 이음에 있어요. 새로 등록하지 말고 '정보 고치기'로 내 주세요. 써 주신 내용은 그대로 옮겨 쓸 수 있어요.`, fieldErrors: { name: '이미 있는 학교예요. 아래 \'정보 고치기\'를 눌러 주세요.' }, existing: same };
   }
   const { sb, user } = await getSessionUser();
   if (!sb || !user) return { ok: false, error: '로그인 후 제출할 수 있습니다.' };
@@ -49,4 +55,10 @@ export async function demoHomepageDraft(): Promise<Result<{ analysis: Curriculum
   const { DEMO_TEXT, DEMO_SOURCES } = await import('@/lib/collect/demo');
   const a = analyzeByKeywords(DEMO_TEXT);
   return { ok: true, data: { analysis: { ...a, method_note: '데모: 실제 학교 홈페이지가 아니라 가상 예시 페이지 글로 만든 초안입니다. ' + a.method_note }, sources: DEMO_SOURCES } };
+}
+
+/** 새 학교 양식: 학교명을 쓰면 이미 있는 학교인지 바로 알려 줌(시·군·구와 상관없이 같은 이름 모두). */
+export async function checkSchoolName(name: string): Promise<SchoolHit[]> {
+  if (!name || name.trim().length < 2) return [];
+  return findSameNameSchools(name).slice(0, 5);
 }

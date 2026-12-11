@@ -12,6 +12,7 @@ import QuestionAdmin from '@/components/QuestionAdmin';
 import { getSessionUser } from '@/lib/supabase/server';
 import { getSchool } from '@/lib/data';
 import { PICKABLE, schoolToPayload } from '@/lib/payload';
+import { findSameNameSchools } from '@/lib/school-match';
 import type { AutoDraft, SchoolPayload, Submission } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -143,6 +144,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             {s.payload.curriculum_meta?.path || s.payload.curriculum_meta?.text ? <p><span className="badge new">교육과정 발췌본 새로 올라옴</span>{!readOnly && pdfBy.get(s.id) ? <> <a href={pdfBy.get(s.id)} target="_blank" rel="noopener noreferrer">발췌본 PDF 열기</a></> : null}</p> : null}
             {!readOnly && (s.status === 'pending' || s.status === 'needs_changes') ? <PolishHelper id={s.id} pdfUrl={pdfBy.get(s.id) || null} pages={s.payload.curriculum_meta?.pages || null} excerpt={s.payload.curriculum_meta?.text || null} submittedIntro={s.payload.intro}
               current={{ name: s.payload.name, slogan: String(before?.slogan ?? s.payload.slogan ?? ''), tags: (before?.tags ?? s.payload.tags) || [], intro: String(before?.intro ?? s.payload.intro ?? ''), programs: (before?.programs ?? s.payload.programs) || [] }} /> : null}
+            {s.kind === 'new' ? (() => { const dup = findSameNameSchools(s.payload.name); return dup.length ? <div className="notice warn"><p className="notice-title">이미 있는 학교와 이름이 같아요 — 승인하면 같은 학교가 두 번 생겨요</p>
+              <p>{dup.map((h, i) => <span key={h.slug}>{i ? ' · ' : ''}<Link href={`/schools/${h.slug}`}>{h.name}</Link> ({h.region_sigungu})</span>)}. 승인하지 말고, 제출 내용을 기존 학교에 반영한 뒤 &lsquo;반려&rsquo;에 &ldquo;이미 등록된 학교라 기존 학교에 반영했어요. 다음부터는 &lsquo;정보 고치기&rsquo;로 내 주세요&rdquo;라고 남겨 주세요.</p></div> : null; })() : null}
             {s.review_note ? <p className="meta">이전 메모: {s.review_note}</p> : null}
             {pub ? <p className="meta">공개자료 값: 학생 {pub.total_students ?? '—'}명 · {pub.total_classes ?? '—'}학급 · 학년별 {pub.grades.map((g: any) => g ?? '—').join(', ')}. 다르게 승인하면 &quot;학교 수정값&quot;으로 저장되고 공개자료 값은 남습니다.</p> : null}
             <div className="table-scroll"><table className="compare">

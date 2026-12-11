@@ -1,9 +1,11 @@
 'use client';
 import Link from 'next/link';
-import { partLabel } from '@/lib/regions';
+import { partLabel, sidoLabel } from '@/lib/regions';
 import { useRouter } from 'next/navigation';
-import { useRef, useState, useTransition } from 'react';
-import { analyzeCurriculum, demoHomepageDraft, submitSchool } from '@/app/school/actions';
+import { useEffect, useRef, useState, useTransition } from 'react';
+import { analyzeCurriculum, checkSchoolName, demoHomepageDraft, submitSchool } from '@/app/school/actions';
+import { normSchoolName } from '@/lib/school-name';
+import type { SchoolHit } from '@/lib/school-match';
 import { extractDoc, makeExcerpt, pickPages } from '@/lib/curriculum/extract';
 import { stripPersonalLines } from '@/lib/curriculum/keyword';
 import { supabaseBrowser } from '@/lib/supabase/client';
@@ -26,6 +28,9 @@ interface Props {
   autoDraft?: AutoDraft | null;     // 학교 홈페이지 자동 초안 (있으면 불러오기)
   demoHomepage?: boolean;           // 데모 모드: 가상 홈페이지 예시로 체험
 }
+
+const CARRY_KEY = 'ieum-new-school-draft';
+const hitPlace = (h: SchoolHit) => `${sidoLabel(h.region_sido)} ${h.region_sigungu}${h.total_students != null ? ` · 학생 ${h.total_students}명` : ''}`;
 
 export default function SchoolForm(props: Props) {
   const { initial, mode, regions, tags, types } = props;
@@ -53,6 +58,41 @@ export default function SchoolForm(props: Props) {
   const [picked, setPicked] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const locked = mode !== 'new' && !!props.targetSchoolId;
+  // 이미 있는 학교를 '새 학교'로 쓰고 있으면 알려 주고, 써 둔 내용을 들고 '정보 고치기'로 옮겨 감 (2026-12-11)
+  const [existing, setExisting] = useState<SchoolHit[]>([]);
+  const [carry, setCarry] = useState<SchoolPayload | null>(null);
+  const isNew = !props.targetSchoolId;
+  async function checkName(name: string) {
+    if (!isNew) return;
+    try { setExisting(await checkSchoolName(name)); } catch { /* 확인 못 해도 제출 때 다시 봄 */ }
+  }
+  function goFix(slug: string) {
+    try { sessionStorage.setItem(CARRY_KEY, JSON.stringify(d)); } catch { /* 저장 못 해도 이동 */ }
+    router.push(`/school/fix/${slug}`);
+  }
+  useEffect(() => {
+    if (isNew) return;
+    try {
+      const raw = sessionStorage.getItem(CARRY_KEY);
+      const c = raw ? (JSON.parse(raw) as SchoolPayload) : null;
+      if (c && normSchoolName(c.name) === normSchoolName(initial.name)) setCarry(c);
+    } catch { /* 없음 */ }
+  }, [isNew, initial.name]);
+  function loadCarry() {
+    if (!carry) return;
+    const keep: Partial<SchoolPayload> = {};
+    const skip = new Set(['name', 'region_sido', 'region_sigungu', 'type', 'curriculum_meta']);
+    for (const [k, v] of Object.entries(carry)) {
+      if (skip.has(k)) continue;
+      const empty = v === null || v === undefined || v === '' || (Array.isArray(v) && (v.length === 0 || v.every((x) => x === null || x === '')));
+      if (!empty) (keep as Record<string, unknown>)[k] = v;
+    }
+    if (carry.curriculum_meta) keep.curriculum_meta = carry.curriculum_meta;
+    set(keep);
+    try { sessionStorage.removeItem(CARRY_KEY); } catch { /* 무시 */ }
+    setCarry(null);
+    toast('새 학교 양식에 써 두신 내용을 불러왔어요. 지금 공개된 내용과 비교해 다듬어 주세요.');
+  }
   const set = (x: Partial<SchoolPayload>) => setD((p) => ({ ...p, ...x }));
   const numOrNull = (v: string) => (v.trim() === '' ? null : Math.max(0, parseInt(v, 10) || 0));
 
@@ -109,6 +149,7 @@ export default function SchoolForm(props: Props) {
       const r = await submitSchool({ ...d, programs: d.programs.filter((p) => p.title || p.desc) }, { targetSchoolId: props.targetSchoolId, submissionId: props.submissionId });
       if (!r.ok) {
         setErrs(r.fieldErrors || {}); setFormErr(r.error);
+        if (r.existing?.length) setExisting(r.existing);
         const first = Object.keys(r.fieldErrors || {})[0];
         if (first) document.getElementById('r-' + first)?.focus();
         return;
@@ -133,6 +174,8 @@ export default function SchoolForm(props: Props) {
 
   return (
     <>
+      {carry ? <div className="notice"><p className="notice-title">새 학교 양식에 써 두신 내용이 있어요</p><p>아래 칸은 지금 공개된 내용이에요. 써 두신 내용을 불러오면 빈칸이 아닌 항목만 덮어써요. 불러온 뒤 지금 글과 비교해 다듬어 주세요.</p>
+        <div className="row"><button type="button" className="btn small" id="load-carry" onClick={loadCarry}>써 둔 내용 불러오기</button><button type="button" className="btn ghost small" onClick={() => { try { sessionStorage.removeItem(CARRY_KEY); } catch { /* 무시 */ } setCarry(null); }}>안 불러오기</button></div></div> : null}
       {props.reviewNote ? <div className="notice"><p className="notice-title">관리자 수정 요청</p><p>{props.reviewNote}</p></div> : null}
       {!props.canSubmit ? <div className="notice warn"><p className="notice-title">지금은 제출할 수 없습니다</p><p>{props.cannotSubmitReason} 교육과정 분석은 미리 써 볼 수 있습니다.</p></div> : null}
 
@@ -172,7 +215,10 @@ export default function SchoolForm(props: Props) {
       <form className="stack" id="reg-form" noValidate onSubmit={submit}>
         <fieldset><legend>기본 정보</legend>
           {locked ? <p className="meta">학교명·지역·유형을 바꿔야 하면 관리자에게 따로 요청해 주세요.</p> : null}
-          {text('name', '학교명 (필수)', { readOnly: locked, placeholder: '예: ○○초등학교' })}
+          {isNew ? <div className="field"><label htmlFor="r-name">학교명 (필수)</label>
+            <input id="r-name" type="text" value={d.name} placeholder="예: ○○초등학교" onChange={(e) => { set({ name: e.target.value }); if (existing.length) setExisting([]); }} onBlur={(e) => checkName(e.target.value)} />
+            {err('name')}</div> : text('name', '학교명 (필수)', { readOnly: locked, placeholder: '예: ○○초등학교' })}
+          {existing.length ? <ExistingBox hits={existing} onFix={goFix} /> : null}
           <div className="grid-2">
             <div className="field"><label htmlFor="r-region_sido">시·도 (필수)</label><select id="r-region_sido" disabled={locked} value={d.region_sido} onChange={(e) => set({ region_sido: e.target.value, region_sigungu: '' })}><option value="">선택</option>{Object.keys(regions).map((a) => <option key={a} value={a}>{partLabel(a)}</option>)}</select>{err('region_sido')}</div>
             <div className="field"><label htmlFor="r-region_sigungu">시·군·구 (필수)</label><select id="r-region_sigungu" disabled={locked} value={d.region_sigungu} onChange={(e) => set({ region_sigungu: e.target.value })}><option value="">선택</option>{(regions[d.region_sido] || []).map((s) => <option key={s}>{s}</option>)}</select>{err('region_sigungu')}</div>
@@ -223,7 +269,17 @@ export default function SchoolForm(props: Props) {
         <label className="check"><input type="checkbox" id="r-confirm" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} /> 학교 공식 정보만 입력했고, 학생 개인정보는 포함하지 않았습니다. 학교장 확인 후 공개되는 정보임을 이해합니다.</label>{err('confirm')}
         <div className="row"><button className="btn" type="submit" disabled={pending}>{pending ? '제출 중…' : mode === 'fix' ? '고친 내용 검토 요청' : mode === 'resubmit' ? '수정해서 다시 제출' : '검토 요청 제출'}</button><Link className="btn ghost" href="/school">취소</Link></div>
         {formErr ? <p className="err" id="r-form-err" role="alert">{formErr}</p> : null}
+        {formErr && existing.length ? <ExistingBox hits={existing} onFix={goFix} /> : null}
       </form>
     </>
   );
+}
+
+/** 이미 있는 학교 안내: 누르면 써 둔 내용을 들고 그 학교 '정보 고치기'로 감 */
+function ExistingBox({ hits, onFix }: { hits: SchoolHit[]; onFix: (slug: string) => void }) {
+  return (
+    <div className="notice warn" role="status"><p className="notice-title">이미 작은학교 이음에 있는 학교예요</p>
+      <p>새로 등록하면 같은 학교가 두 번 생겨요. 아래에서 우리 학교를 골라 &lsquo;정보 고치기&rsquo;로 내 주세요. 지금까지 써 두신 내용은 그대로 가져가요.</p>
+      <ul className="plain-list">{hits.map((h) => <li key={h.slug} className="row"><span><b>{h.name}</b> <span className="meta">{hitPlace(h)}</span></span><button type="button" className="btn small" onClick={() => onFix(h.slug)}>이 학교 정보 고치기</button></li>)}</ul>
+    </div>);
 }
