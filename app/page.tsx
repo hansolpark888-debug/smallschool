@@ -46,7 +46,7 @@ export default async function Home() {
       <section className="section home-news">
         <div className="toolbar"><h2>작은학교의 새로운 소식</h2><Link href="/news">전체 보기</Link></div>
         {homeNews.length || ad ? <div className="news-list">{homeNews.map((n) => <NewsCard key={n.id} n={n} />)}{ad ? <GoodAd ad={ad} /> : null}</div> : null}
-        {!ad ? <aside className="news-cta"><p><b>우리 학교 이야기를 알려 주세요.</b><br />학교 정보를 새로 고치면 소식에 올라가고, 작은학교 이음이 무료로 홍보해 드려요.</p><Link className="btn small" href="/school">우리 학교 알리기 ›</Link></aside> : null}
+        {!ad ? <aside className="news-cta"><p><b>학교 담당자 선생님께</b><br />선한 광고는 모든 작은학교를 차례로 한 번씩 소개해요. 따로 준비하실 것은 없어요.</p><Link className="btn small" href="/school">학교 담당자 화면 ›</Link></aside> : null}
       </section>
       <section className="section"><h2>지역으로 찾기</h2>
         <div className="area-grid">{Object.keys(AREAS).filter((a) => counts[a]).map((a) => (

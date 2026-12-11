@@ -635,3 +635,26 @@
 636|Special addition
 637|It has more than {n} students ({n} disclosure: {n}), but we introduce it as a special addition.
 638|It is not counted in school numbers or statistics.
+639|Schools that received cheers this week
+640|Each game you play becomes a cheer for a small school. There are no rankings. We start fresh every Monday.
+641|Cheers can't be loaded right now. Please try again in a moment.
+642|{n} schools received cheers this week
+643|· {n} cheers
+644|{n} schools
+645|Schools are listed in Korean alphabetical order.
+646|You can also cheer from ‘Cheer’ at the bottom of each school page.
+647|See all schools that received cheers this week
+648|See all ›
+649|{n} cheers this week
+650|Every game you play adds one cheer for this school.
+651|All cheers
+652|Schools that received cheers through the games are listed in
+653|· shown in random order
+654|A free feature that introduces every small school in turn.
+655|For school staff
+656|Our free promotion introduces every small school in turn. There is nothing to prepare; please edit your school's information only when you want to change something.
+657|Our free promotion introduces every small school in turn. There is nothing to prepare.
+658|Page for school staff ›
+659|Ieum finds the education schools are already providing, organizes it and shares it.
+660|Teachers don't need to prepare anything.
+661|School news: news is created automatically when a school updates its information, a free promotion that introduces every small school in turn, and each school's YouTube video

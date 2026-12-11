@@ -46,8 +46,8 @@ export default async function StatsPage() {
         <p>도시(동 지역) <b>{city}곳</b> · 읍·면 지역 <b>{all.length - city}곳</b>. 작은학교의 {Math.round(((all.length - city) / all.length) * 100)}%가 읍·면에 있지만, 도시 한가운데에도 작은학교가 있어요.</p>
         <p className="row">{LISTS.map((l) => <Link key={l.slug} className="btn secondary small" href={`/lists/${l.slug}`}>{l.title} 목록</Link>)}</p>
       </section>
-      <section className="section"><h2>지역별 응원 점수</h2>
-        <p>놀이터 게임으로 모인 지역·학교별 응원 점수는 <Link href="/cheer">응원 점수판</Link>에서 볼 수 있어요.</p>
+      <section className="section"><h2>이번 주 응원</h2>
+        <p>놀이터 게임으로 응원이 모인 학교는 <Link href="/cheer">응원 모아보기</Link>에서 볼 수 있어요.</p>
       </section>
       <p className="meta">통폐합·휴교로 학교 수는 달라질 수 있어요.</p>
     </>

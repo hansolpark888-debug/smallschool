@@ -1,7 +1,7 @@
 // 소식피드·선한 광고 규칙 (데이터베이스 없이도 시험할 수 있는 순수 함수만 모음)
 // - 소식은 관리자가 학교 수정을 승인할 때만 만들어짐. 문구는 고정 틀(AI 안 씀).
 // - 오탈자 수준의 수정은 소식으로 만들지 않음. 같은 학교의 24시간 안 소식은 하나로 합침.
-// - 선한 광고 기간: 첫 등록 30일, 실질적 갱신 14일, 바뀐 것 없이 다시 확인 7일(30일에 한 번). 지금부터 최대 30일까지만 쌓임.
+// - 선한 광고는 순번제(2026-12-11 사용자 결정): 모든 학교가 차례로 한 번씩 소개됨(todaysTurn). 정보를 고친 학교는 소식에만 올라가고 광고 기간은 따로 없음.
 import type { SchoolPayload } from './types';
 
 export type NewsKind = 'new' | 'program' | 'profile' | 'care' | 'consult' | 'stats' | 'video';
@@ -30,7 +30,7 @@ export interface PromoSchool {
   tags: string[];
   programs?: { title: string; desc: string }[];
   total_students: number | null;
-  promotion_until: string;
+  intro_title?: string | null;
   last_kind?: NewsKind | null;
 }
 
@@ -76,7 +76,6 @@ export function youtubeId(url: string | null | undefined): string | null {
 
 export interface Effects {
   news: { kind: NewsKind; title: string; summary: string; tags: string[] } | null;
-  promoDays: number; // 0이면 광고 기간 변화 없음
   youtube: { id: string | null; title: string | null } | 'unchanged';
 }
 
@@ -90,7 +89,7 @@ const TITLES: Record<NewsKind, string> = {
   video: '영상으로 우리 학교를 만나보세요'
 };
 
-/** 승인된 제출과 그 전 값을 비교해 소식·광고 기간·영상 변화를 정함 */
+/** 승인된 제출과 그 전 값을 비교해 소식·영상 변화를 정함 */
 export function effectsOf(before: Before | null, p: SchoolPayload & { youtube_url?: string; youtube_title?: string }, opts: { lastVerifiedAt?: string | null; now?: Date } = {}): Effects {
   const now = opts.now || new Date();
   const yid = youtubeId(p.youtube_url);
@@ -99,7 +98,7 @@ export function effectsOf(before: Before | null, p: SchoolPayload & { youtube_ur
   const youtube: Effects['youtube'] = yid !== prevId || (yid && ytitle !== (before?.youtube_title || null)) ? { id: yid, title: yid ? ytitle : null } : 'unchanged';
   const newVideo = !!yid && yid !== prevId;
   if (!before) {
-    return { news: { kind: 'new', title: TITLES.new, summary: clip(norm(p.slogan) || firstLine(p.intro)), tags: p.tags.slice(0, 3) }, promoDays: 30, youtube };
+    return { news: { kind: 'new', title: TITLES.new, summary: clip(norm(p.slogan) || firstLine(p.intro)), tags: p.tags.slice(0, 3) }, youtube };
   }
   const parts: { kind: NewsKind; label: string }[] = [];
   const addedTags = p.tags.filter((t) => !before.tags.includes(t));
@@ -115,9 +114,8 @@ export function effectsOf(before: Before | null, p: SchoolPayload & { youtube_ur
   if (newVideo) parts.push({ kind: 'video', label: '홍보영상' });
 
   if (!parts.length) {
-    // 바뀐 것 없이 다시 확인: 30일에 한 번만 7일 홍보, 소식은 만들지 않음
-    const last = opts.lastVerifiedAt ? Date.parse(opts.lastVerifiedAt) : 0;
-    return { news: null, promoDays: now.getTime() - last >= 30 * 86400_000 ? 7 : 0, youtube };
+    // 바뀐 것 없이 다시 확인: 소식은 만들지 않음(확인 날짜만 새로)
+    return { news: null, youtube };
   }
   // 소식 제목은 가장 눈에 띄는 변화 하나(영상 > 특색교육 > 상담 > 소개 > 돌봄 > 학생 현황), 요약에 바뀐 항목을 모두 적음
   const order: NewsKind[] = ['video', 'program', 'consult', 'profile', 'care', 'stats'];
@@ -126,15 +124,7 @@ export function effectsOf(before: Before | null, p: SchoolPayload & { youtube_ur
   let summary = `${labels.join(' · ')} 정보가 새로워졌어요.`;
   if (kind === 'program') summary = `${[...newProgs, ...addedTags].slice(0, 4).join(', ')} · ` + summary;
   if (kind === 'video' && ytitle) summary = `${ytitle} · ` + summary;
-  return { news: { kind, title: TITLES[kind], summary: clip(summary), tags: (addedTags.length ? addedTags : p.tags).slice(0, 3) }, promoDays: 14, youtube };
-}
-
-/** 광고 종료일: 지금부터 최대 30일까지만(무한 누적 방지) */
-export function nextPromotionUntil(current: string | null | undefined, days: number, now = new Date()) {
-  if (days <= 0) return current || null;
-  const cap = now.getTime() + 30 * 86400_000;
-  const base = Math.max(now.getTime(), current ? Date.parse(current) || 0 : 0);
-  return new Date(Math.min(cap, base + days * 86400_000)).toISOString();
+  return { news: { kind, title: TITLES[kind], summary: clip(summary), tags: (addedTags.length ? addedTags : p.tags).slice(0, 3) }, youtube };
 }
 
 const firstLine = (t: string) => norm((t || '').split(/(?<=[.!?다요])\s+/)[0]);
@@ -149,7 +139,7 @@ export function adFor(s: PromoSchool): Ad {
   const prog = s.programs?.find((p) => p.title);
   if (s.last_kind === 'consult') return { template: 'invite', school: s, headline: '새로운 친구를 기다립니다', sub: '방문·상담 안내가 새로 올라왔어요' };
   if (prog) return { template: 'program', school: s, headline: prog.title, sub: s.tags.slice(0, 3).join(' · ') || '특색교육' };
-  return { template: 'general', school: s, headline: s.slogan || '우리 아이의 새로운 학교', sub: [s.region_sigungu, s.total_students != null ? `전교생 ${s.total_students}명` : ''].filter(Boolean).join(' · ') };
+  return { template: 'general', school: s, headline: s.slogan || s.intro_title || '우리 아이의 새로운 학교', sub: [s.region_sigungu, s.total_students != null ? `전교생 ${s.total_students}명` : ''].filter(Boolean).join(' · ') };
 }
 
 /** 소식 사이에 광고 끼우기: 일반 소식 4개마다 1개, 같은 학교 광고는 한 화면에 한 번, 바로 앞 소식과 같은 학교는 피함 */
@@ -171,6 +161,33 @@ export const isAd = (x: unknown): x is Ad => !!x && typeof x === 'object' && 'te
 
 /** 무작위 섞기(광고 후보) */
 export function shuffle<T>(a: T[]): T[] { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
+// ---------- 선한 광고 순번제 (2026-12-11 사용자 결정) ----------
+// 모든 학교를 학교 주소(slug)로 섞은 고정 순서로 한 줄로 세우고, 날마다(한국 시간) TURN_PER_DAY 곳씩 차례로 소개함.
+// 정보를 고쳤는지와 상관없이 모든 학교에 같은 차례가 돌아옴(학교에 일을 더 만들지 않게). 예약 작업·DB 없이 날짜 계산만.
+export const TURN_START = '2026-12-11';
+export const TURN_PER_DAY = 8;
+const dayNo = (day: string) => Math.round((Date.parse(day + 'T00:00:00Z') - Date.parse(TURN_START + 'T00:00:00Z')) / 86400_000);
+/** 순번 줄(늘 같은 순서) */
+export function turnOrder<T extends { slug: string }>(schools: T[]): T[] { return [...schools].sort((a, b) => hash('turn:' + a.slug) - hash('turn:' + b.slug) || (a.slug < b.slug ? -1 : 1)); }
+/** 그날 차례인 학교들 */
+export function todaysTurn<T extends { slug: string }>(schools: T[], day = kstDay(), per = TURN_PER_DAY): T[] {
+  const o = turnOrder(schools), n = o.length;
+  if (!n) return [];
+  const start = (((dayNo(day) * per) % n) + n) % n;
+  return Array.from({ length: Math.min(per, n) }, (_, i) => o[(start + i) % n]);
+}
+/** 이 학교 차례가 오는 날(오늘 포함, 'YYYY-MM-DD'). 목록에 없으면 null */
+export function nextTurnDay<T extends { slug: string }>(schools: T[], slug: string, day = kstDay(), per = TURN_PER_DAY): string | null {
+  const o = turnOrder(schools), n = o.length, at = o.findIndex((s) => s.slug === slug);
+  if (at < 0) return null;
+  const d0 = dayNo(day);
+  for (let d = d0; d <= d0 + Math.ceil(n / per) + 1; d++) {
+    const start = (((d * per) % n) + n) % n;
+    if ((at - start + n) % n < Math.min(per, n)) return new Date(Date.parse(TURN_START + 'T00:00:00Z') + d * 86400_000).toISOString().slice(0, 10);
+  }
+  return null;
+}
 
 // ---------- 오늘의 작은학교 (학교가 아직 고치지 않아도 보이는 기본 소식) ----------
 // 이미 정리해 둔 학교 소개글(학교알리미 공시·학교 홈페이지 바탕, 문장마다 원문 대조)에서 날마다 몇 곳씩 골라 보여 줌.

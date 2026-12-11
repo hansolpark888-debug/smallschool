@@ -1,67 +1,43 @@
 import Link from 'next/link';
-import { loadBoard } from '@/lib/cheer';
+import { loadCheered } from '@/lib/cheer';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: '작은학교 응원 점수판',
-  description: '이번 주 지역별·학교별 작은학교 응원 점수. 놀이터 게임 한 판이 우리 지역과 우리 학교 응원 점수로 쌓여요.',
+  title: '이번 주 응원이 모인 학교',
+  description: '놀이터 게임 한 판으로 보낸 응원이 이번 주 어느 작은학교에 모였는지 지역별로 모아 봅니다.',
   alternates: { canonical: '/cheer' }
 };
 
-// 응원 점수판 (2026-12-09): 게임을 안 해도 이번 주 지역·학교 응원 점수를 보는 간단한 화면. 자료 lib/cheer.ts
-// 사용자 요청으로 간단하게: 이번 주만, 지역 5곳(나머지는 펼치기) + 학교 10곳.
-const n = (v: number) => v.toLocaleString('ko-KR');
+// 응원 모아보기 (2026-12-09 점수판으로 시작). 자료 lib/cheer.ts
+// 2026-12-11 사용자 결정: 학교끼리 비교·경쟁으로 보이지 않게 순위·점수·지역 합계를 빼고, 응원이 모인 학교를 지역별 가나다순으로만.
 const short = (s: string) => s.replace(/초등학교/, '초');
 
 export default async function CheerPage() {
-  const board = await loadBoard('week');
-  const regions = (board?.regions || []).filter((r) => r.score > 0);
-  const rmax = Math.max(1, ...regions.map((r) => r.score));
-  const schools = (board?.schools || []).slice(0, 10);
-  const bar = (r: { key: string; score: number }, i: number) => (
-    <div className={'bar-row' + (i < 3 ? ' podium' : '')} role="listitem" key={r.key}>
-      <span className="bar-l"><em>{i + 1}</em>{r.key}</span>
-      <span className="bar"><i style={{ width: `${(r.score / rmax) * 100}%` }} /></span>
-      <span className="bar-v">{n(r.score)}점</span>
-    </div>
-  );
-
+  const data = await loadCheered();
   return (
     <div className="cheer-page">
-      <h1>이번 주 응원 점수판</h1>
-      <p className="games-sub">놀이터 게임 한 판이 우리 지역과 우리 학교 응원 점수로 쌓여요. 매주 월요일에 새로 시작해요.</p>
+      <h1>이번 주 응원이 모인 학교</h1>
+      <p className="games-sub">놀이터 게임 한 판이 작은학교 응원이 돼요. 순위는 없어요. 매주 월요일에 새로 모아요.</p>
 
-      {!board ? (
-        <p className="cheer-empty">지금은 응원 점수를 불러올 수 없어요. 잠시 뒤에 다시 열어 주세요.</p>
-      ) : !regions.length ? (
+      {!data ? (
+        <p className="cheer-empty">지금은 응원 소식을 불러올 수 없어요. 잠시 뒤에 다시 열어 주세요.</p>
+      ) : !data.count ? (
         <p className="cheer-empty">이번 주 첫 응원을 기다리고 있어요!</p>
       ) : (
         <>
-          <section className="cheer-card" aria-labelledby="cr-h"><h2 id="cr-h">지역</h2>
-            <div className="bars cheer-bars" role="list">{regions.slice(0, 5).map(bar)}</div>
-            {regions.length > 5 ? (
-              <details className="cheer-more"><summary>나머지 지역 보기</summary>
-                <div className="bars cheer-bars" role="list">{regions.slice(5).map((r, i) => bar(r, i + 5))}</div>
-              </details>
-            ) : null}
-          </section>
-
-          <section className="cheer-card" aria-labelledby="cs-h"><h2 id="cs-h">학교</h2>
-            {schools.length ? (
-              <ol className="cheer-list">{schools.map((s, i) => (
-                <li key={s.key} className={i < 3 ? 'podium' : undefined}>
-                  <span className="cr-rank">{i + 1}</span>
-                  <Link className="cr-name" href={`/schools/${s.key}`}><b>{short(s.name)}</b><span>{s.sido} {s.sg}</span></Link>
-                  <span className="cr-score"><b>{n(s.score)}</b>점</span>
-                </li>))}</ol>
-            ) : <p className="meta">아직 응원받은 학교가 없어요.</p>}
-          </section>
+          <p className="cheer-total"><b>{`이번 주 ${data.count.toLocaleString('ko-KR')}곳에 응원이 모였어요`}</b>{data.plays ? ` · 응원 ${data.plays.toLocaleString('ko-KR')}번` : null}</p>
+          {data.groups.map(([sido, list]) => (
+            <section className="cheer-card" key={sido} aria-label={sido}><h2>{sido} <span className="meta">{`${list.length}곳`}</span></h2>
+              <ul className="cheer-names">{list.map((s) => <li key={s.key}><Link href={`/schools/${s.key}`}><b>{short(s.name)}</b><span>{s.sg}</span></Link></li>)}</ul>
+            </section>
+          ))}
+          <p className="meta">학교 이름은 가나다순이에요.</p>
         </>
       )}
 
       <div className="cheer-cta">
         <Link className="btn" href="/games">게임하고 응원 보태기 ›</Link>
-        <p className="meta">우리 학교 점수는 학교 화면 맨 아래에서도 볼 수 있어요.</p>
+        <p className="meta">학교 화면 맨 아래 &lsquo;응원하기&rsquo;에서도 응원할 수 있어요.</p>
       </div>
     </div>
   );

@@ -1406,3 +1406,18 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .cards-dots { display: flex; justify-content: center; gap: 5px; }
 .cards-dots i { width: 6px; height: 6px; border-radius: 50%; background: #cfd6e8; transition: width .2s; }
 .cards-dots i.on { background: #1b3a8c; width: 16px; border-radius: 3px; }
+
+/* 응원 모아보기 (2026-12-11): 순위·점수 없이 응원이 모인 학교 이름만 */
+.cheer-total { background: #fff6d6; border-radius: 14px; padding: 12px 14px; margin: 0 0 14px; }
+.cheer-names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cheer-names a { display: inline-flex; align-items: baseline; gap: 5px; padding: 8px 12px; min-height: 40px; border-radius: 999px; background: var(--surface-2); color: var(--fg); text-decoration: none; font-size: .875rem; }
+.cheer-names a:hover { background: #fff6d6; }
+.cheer-names a span { font-size: .75rem; color: var(--fg-3); }
+.cheer-sum-names { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cheer-sum-names li { padding: 5px 10px; border-radius: 999px; background: var(--surface-2); font-size: .8125rem; }
+.cheer-sum p { margin: 0 0 8px; font-size: .875rem; color: var(--fg-2); }
+/* 학교 부담 없음 안내 (2026-12-11): 학교 담당자·사이트 소개 맨 위 */
+.calm-note { background: #f3f7ff; border: 1px solid #dcebff; border-radius: 16px; padding: 14px 16px; margin: 4px 0 18px; }
+.calm-note p { margin: 0 0 6px; }
+.calm-note p:last-child { margin-bottom: 0; }
+.calm-head { font-weight: 700; color: var(--navy, #1b3a8c); font-size: 1.05rem; }
