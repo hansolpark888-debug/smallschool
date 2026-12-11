@@ -6,7 +6,7 @@
   const ITEM = {
     horse: { name: '승마', verb: '승마 타임' }, swim: { name: '수영', verb: '수영 타임' }, golf: { name: '골프', verb: '골프 타임' },
     violin: { name: '오케스트라', verb: '오케스트라 타임' }, drum: { name: '국악', verb: '국악 타임' }, robot: { name: '로봇', verb: '로봇 타임' },
-    carrot: { name: '텃밭', verb: '텃밭 타임' }, tree: { name: '숲', verb: '숲 타임' }, bike: { name: '자전거', verb: '자전거 타임' },
+    carrot: { name: '텃밭', verb: '텃밭 타임' }, tree: { name: '숲', verb: '숲 타임' }, bike: { name: '자전거', verb: '자전거 타임' }, sea: { name: '갯벌', verb: '갯벌 타임' },
   };
   const SITE = '/schools/';
   const GAME_LEN = 60;
@@ -129,6 +129,16 @@
     } else if (type === 'tree') {
       add(cyl(0.08, 0.12, 0.5, 6), C.trunk, 0, 0.25, 0, g);
       add(new T.ConeGeometry(0.5, 0.7, 8), C.tree, 0, 0.75, 0, g); add(new T.ConeGeometry(0.4, 0.6, 8), C.tree2, 0, 1.15, 0, g); add(new T.ConeGeometry(0.28, 0.5, 8), C.tree, 0, 1.5, 0, g);
+    } else if (type === 'sea') { // 갯벌 칠게
+      const k = M('#e8683c'), kd = M('#b8452a');
+      add(sph(0.36, 14), k, 0, 0.42, 0, g).scale.set(1.2, 0.55, 0.9);
+      [-1, 1].forEach((s) => {
+        add(sph(0.15, 10), k, s * 0.52, 0.62, 0.18, g).scale.set(1, 0.8, 0.7);
+        add(cyl(0.035, 0.035, 0.3, 6), kd, s * 0.38, 0.5, 0.14, g).rotation.z = s * 1.1;
+        add(cyl(0.025, 0.025, 0.22, 6), kd, s * 0.12, 0.66, 0.2, g);
+        add(sph(0.06, 8), C.white, s * 0.12, 0.8, 0.2, g); add(sph(0.032, 6), C.dark, s * 0.12, 0.81, 0.25, g);
+        for (let i = 0; i < 3; i++) add(cyl(0.025, 0.02, 0.36, 5), kd, s * 0.5, 0.28, -0.2 + i * 0.16, g).rotation.z = s * 0.9;
+      });
     } else if (type === 'bike') {
       [-0.4, 0.4].forEach((x) => add(new T.TorusGeometry(0.26, 0.04, 6, 18), C.dark, x, 0.3, 0, g));
       const f = (x, y, l, r) => { const o = add(cyl(0.03, 0.03, l, 6), C.red, x, y, 0, g); o.rotation.z = r; };
