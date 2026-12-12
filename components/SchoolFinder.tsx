@@ -131,7 +131,7 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
       </div>
       {prefs ? <p className="meta">나의 조건과 맞는 항목 표시 중 · <a href="/prefs">조건</a></p> : null}
       {list.length === 0
-        ? <div className="empty"><p>조건에 맞는 학교가 없습니다. 필터를 줄이거나 다른 지역을 선택해 보세요.</p><button type="button" className="btn secondary" onClick={() => update({ ...empty, view: f.view })}>필터 초기화</button></div>
+        ? <div className="empty"><p>조건에 맞는 학교가 없어요. 필터를 줄이거나 다른 지역을 선택해 보세요.</p><button type="button" className="btn secondary" onClick={() => update({ ...empty, view: f.view })}>필터 초기화</button></div>
         : <>
           <div className="list">{sorted.slice(0, shown).map((s) => <SchoolCard key={s.slug} s={s} hits={prefs ? matchPrefs(s, prefs) : null} km={dist?.[s.slug]} />)}</div>
           {list.length > shown ? <div className="more-row"><button type="button" className="btn secondary" onClick={() => setShown(shown + PAGE)}>{Math.min(PAGE, list.length - shown)}곳 더 보기 <span className="meta">({shown}/{list.length})</span></button></div> : null}

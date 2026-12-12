@@ -13,8 +13,8 @@ export default function PolishHelper({ id, current, excerpt, pdfUrl, pages, subm
 
   async function copy() {
     const text = buildPolishPrompt(current, excerpt, submittedIntro);
-    try { await navigator.clipboard.writeText(text); toast('요청문을 복사했습니다. ChatGPT에 붙여넣고, 발췌본 PDF도 함께 첨부해 주세요.'); }
-    catch { setRaw(text); toast('복사가 막혀 아래 칸에 요청문을 넣었습니다. 직접 복사해 주세요.'); }
+    try { await navigator.clipboard.writeText(text); toast('요청문을 복사했어요. ChatGPT에 붙여넣고, 발췌본 PDF도 함께 첨부해 주세요.'); }
+    catch { setRaw(text); toast('복사가 막혀 아래 칸에 요청문을 넣었어요. 직접 복사해 주세요.'); }
   }
   return (
     <details className="polish-helper">
@@ -25,12 +25,12 @@ export default function PolishHelper({ id, current, excerpt, pdfUrl, pages, subm
       </ol>
       <div className="field"><label htmlFor={`polish-${id}`}>다듬은 결과 붙여넣기</label>
         <textarea id={`polish-${id}`} rows={8} value={raw} onChange={(e) => setRaw(e.target.value)} placeholder={'[한 줄 소개]\n…\n[교육 분야]\n…\n[학교 소개]\n…\n[대표 프로그램]\n- 이름: 설명'} /></div>
-      {parsed ? <p className="meta">{got.length ? `알아본 칸: ${got.join(', ')}` : '형식을 알아보지 못했습니다. [학교 소개] 같은 제목 줄이 있는지 확인해 주세요.'}
+      {parsed ? <p className="meta">{got.length ? `알아본 칸: ${got.join(', ')}` : '형식을 알아보지 못했어요. [학교 소개] 같은 제목 줄이 있는지 확인해 주세요.'}
         {parsed.notes.length ? <><br />바뀐 점: {parsed.notes.join(' / ')}</> : null}</p> : null}
       <button type="button" className="btn secondary small" disabled={pending || !got.length} onClick={() => start(async () => {
         const r = await applyPolished(id, { slogan: parsed?.slogan, tags: parsed?.tags, intro: parsed?.intro, programs: parsed?.programs });
         if (!r.ok) { toast(r.error); return; }
-        setRaw(''); toast('제출 내용에 넣었습니다. 아래 비교표에서 확인하고 항목별로 골라 승인하세요.');
+        setRaw(''); toast('제출 내용에 넣었어요. 아래 비교표에서 확인하고 항목별로 골라 승인하세요.');
       })}>제출 내용에 넣기 (아직 공개 안 됨)</button>
     </details>
   );

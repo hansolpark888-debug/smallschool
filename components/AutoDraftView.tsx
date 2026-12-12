@@ -13,7 +13,7 @@ export default function AutoDraftView({ d }: { d: Pick<AutoDraft, 'analysis' | '
       {a.programs.length ? <ul className="pol-mini">{a.programs.map((p, i) => <li key={i}><b>{p.title}</b> <span className="meta">{p.desc}</span></li>)}</ul> : null}
       <div className="sources"><p className="meta">출처 (공개 페이지, 원문은 저장하지 않음)</p>
         <ul>{d.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> <span className="meta">수집 {fmtDate(s.fetched_at)}</span></li>)}</ul></div>
-      <p className="meta">학교 확인 전 자동 초안입니다.</p>
+      <p className="meta">학교 확인 전 자동 초안이에요.</p>
     </section>
   );
 }

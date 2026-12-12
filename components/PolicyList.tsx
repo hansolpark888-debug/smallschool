@@ -72,7 +72,6 @@ export default function PolicyList({ policies, regions, schoolNames = {} }: { po
   return (
     <>
       <p className="i18n-only i18n-bar" role="note">지원정책의 제목·요약만 번역했어요. 금액·자격·신청 기간 등 자세한 내용은 한국어 원문 그대로이며, 신청 전에 꼭 공식 출처와 담당 기관에 확인하세요. 다국어 상담: 다누리콜센터 1577-1366 (365일 24시간)</p>
-      <p className="pol-ask"><label htmlFor="pf-area">어디로 이사 가세요?</label></p>
       <form id="pol-form" className="filters" onSubmit={(e) => e.preventDefault()}>
         <div><label htmlFor="pf-area">시·도</label><select id="pf-area" value={area} onChange={(e) => { setArea(e.target.value); setSg(''); }}><option value="">시·도 고르기</option>{Object.keys(regions).map((a) => <option key={a} value={a}>{a}{countBy[a] ? ` (${countBy[a]})` : ' (정리 전)'}</option>)}</select></div>
         <div><label htmlFor="pf-sg">시·군·구</label><select id="pf-sg" value={sg} onChange={(e) => setSg(e.target.value)}><option value="">전체</option>{sgList.map((s) => <option key={s}>{s}</option>)}</select></div>
@@ -82,15 +81,18 @@ export default function PolicyList({ policies, regions, schoolNames = {} }: { po
       {area || sg || all
         ? <p className="count" aria-live="polite">정책 {list.length}건 <span className="meta">(공식 공고 확인 {official}건{area ? ' · 전국 공통 포함' : ''})</span></p>
         : <p className="count" aria-live="polite">시·도를 고르면 그곳 정책이 나와요. 지금은 전국 공통 {shown.length}건 · <button type="button" className="linklike" onClick={() => setAll(true)}>전체 {list.length}건 보기</button></p>}
-      <p className="meta">제목을 누르면 자세한 내용과 출처가 펼쳐져요.</p>
       <div className="stack">
-        {shown.length === 0 ? <div className="empty"><p>조건에 맞는 정책이 없습니다.</p></div> : shown.map((p) => (
+        {shown.length === 0 ? <div className="empty"><p>조건에 맞는 정책이 없어요.</p></div> : shown.map((p) => (
           <details className="policy pol-card" key={p.id} id={`policy-${p.id}`} open={openId === p.id || undefined}>
+            {/* 목록 줄: 분류·지역·확인 한 줄 → 한 줄 요약(제목) → 정책 이름 → 꼬리표 글자 한 줄 (SEED 2차, 2026-12-12) */}
             <summary>
-            <div className="row" style={{ gap: 6 }}><span className="badge cat">{p.category}</span><PolicyBadge status={p.status} /><span className="meta">{where(p)} · {p.year}</span></div>
-            {p.short ? <p className="pshort-lg pline"><KindIcon kind={p.kind} size={20} />{p.short}</p> : null}
-            <PolicyTags p={p} />
-            <h2 className={p.short ? 'ptitle-sub' : undefined}>{p.title}</h2>
+              <span className="pol-ic"><KindIcon kind={p.kind} size={20} /></span>
+              <span className="pol-main">
+                <span className="pol-meta">{p.category} · {where(p)} · {p.year} <PolicyBadge status={p.status} /></span>
+                {p.short ? <span className="pol-short">{p.short}</span> : null}
+                <h2 className={p.short ? 'ptitle-sub' : 'pol-h'}>{p.title}</h2>
+                <PolicyTags p={p} />
+              </span>
             </summary>
             <dl className="kv"><dt>주관</dt><dd>{p.agency}</dd><dt>대상</dt><dd>{p.who ? <><b>{p.who}</b><br /></> : null}{p.target}</dd></dl>
             <p>{p.summary}</p>

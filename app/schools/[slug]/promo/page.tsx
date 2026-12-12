@@ -38,7 +38,7 @@ export default async function PromoPage({ params }: { params: Promise<{ slug: st
         <p className="meta">학교 홈페이지 첫 화면이나 알림판에 붙이면, 누른 사람이 작은학교 이음의 학교 화면으로 와요.</p>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="promo-img" src={`${card}?type=banner`} width={728} height={180} alt={`${s.name} 배너`} loading="lazy" />
-        <div className="row"><a className="btn small" href={`${card}?type=banner&download`} download>배너 저장</a><CopyButton text={bannerCode} label="홈페이지에 붙일 코드 복사" okMsg="배너 코드를 복사했습니다. 홈페이지 편집기의 HTML 칸에 붙여 넣으세요." /></div>
+        <div className="row"><a className="btn small" href={`${card}?type=banner&download`} download>배너 저장</a><CopyButton text={bannerCode} label="홈페이지에 붙일 코드 복사" okMsg="배너 코드를 복사했어요. 홈페이지 편집기의 HTML 칸에 붙여 넣으세요." /></div>
         <details className="area"><summary><b>코드 보기</b><span className="meta">홈페이지 담당 선생님께 전해 주세요</span></summary><pre className="code">{bannerCode}</pre></details>
       </section>
 

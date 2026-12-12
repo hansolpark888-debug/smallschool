@@ -19,7 +19,7 @@ export default function FavoritesView({ schools, policyCount, zones = {} }: { sc
   }, []);
   if (favs === null) return <p className="meta">불러오는 중…</p>;
   const mine = favs.map((slug) => schools.find((s) => s.slug === slug)).filter(Boolean) as School[];
-  if (!mine.length) return <div className="empty"><p>하트를 누른 학교가 여기 모입니다.</p><Link className="btn" href="/schools">학교 찾기</Link></div>;
+  if (!mine.length) return <div className="empty"><p>하트를 누른 학교가 여기 모여요.</p><Link className="btn" href="/schools">학교 찾기</Link></div>;
   const sel = picks.map((p) => mine.find((s) => s.slug === p)).filter(Boolean) as School[];
   const rows: [string, (s: School) => React.ReactNode][] = [
     ['지역', (s) => `${sidoLabel(s.region_sido)} ${s.region_sigungu}`],
@@ -36,7 +36,7 @@ export default function FavoritesView({ schools, policyCount, zones = {} }: { sc
     <>
       <section className="section"><h2>나란히 비교하기</h2><p className="meta">2~3곳 고르기</p>
         <div className="checks">{mine.map((s) => <label className="check" key={s.slug}><input type="checkbox" checked={picks.includes(s.slug)} onChange={(e) => setPicks(e.target.checked ? [...picks, s.slug] : picks.filter((x) => x !== s.slug))} /> {s.name}</label>)}</div>
-        {sel.length > 3 ? <p className="meta">최대 3곳까지 비교할 수 있습니다. 하나를 해제해 주세요.</p> : sel.length < 2 ? <p className="meta">비교하려면 2곳 이상 선택해 주세요.</p> : (
+        {sel.length > 3 ? <p className="meta">최대 3곳까지 비교할 수 있어요. 하나를 해제해 주세요.</p> : sel.length < 2 ? <p className="meta">비교하려면 2곳 이상 선택해 주세요.</p> : (
           <div className="cmp" style={{ ['--n' as string]: sel.length }}>
             <div className="cmp-row cmp-head"><span className="cmp-l">학교</span><div className="cmp-v">{sel.map((s) => <Link key={s.slug} href={`/schools/${s.slug}`}>{s.name.replace(/등학교$/, '')}</Link>)}</div></div>
             {rows.map(([l, f]) => <div className="cmp-row" key={l}><span className="cmp-l">{l}</span><div className="cmp-v">{sel.map((s) => <span key={s.slug}>{f(s)}</span>)}</div></div>)}

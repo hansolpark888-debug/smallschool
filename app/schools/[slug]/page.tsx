@@ -74,7 +74,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         {s.intro
           ? null
           : !detailed ? <p className="meta">{sidoLabel(s.region_sido)} 지역 학교 소개와 특색교육은 차례로 정리하고 있어요.{s.website ? <> 자세한 교육 활동은 <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 볼 수 있어요.</> : null}</p>
-          : <p className="meta"><b>확인 안 됨</b>: 학교 소개 없음.{s.homepage_collected_at ? (Object.values(s.tag_basis || {}).some((b) => /자동 (분석|판독)/.test(b)) ? '' : ' 홈페이지에서 근거 글을 찾지 못했습니다.') : (s.verification_status === 'verified_public' ? '' : '')}{s.website ? <> <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 직접 볼 수 있습니다.</> : null}</p>}
+          : <p className="meta"><b>확인 안 됨</b>: 학교 소개 없음.{s.homepage_collected_at ? (Object.values(s.tag_basis || {}).some((b) => /자동 (분석|판독)/.test(b)) ? '' : ' 홈페이지에서 근거 글을 찾지 못했어요.') : (s.verification_status === 'verified_public' ? '' : '')}{s.website ? <> <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 직접 볼 수 있어요.</> : null}</p>}
       </section>
 
       {s.programs && s.programs.length ? (
@@ -99,7 +99,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
               <div className="grade-bar" role="listitem" key={g.grade}><span>{g.grade}학년</span><Dots n={g.students} label={`${g.grade}학년 ${maskCount(g.students)}`} /><span className="v">{maskCount(g.students)}</span></div>
             ))}
           </div>) : null}
-        {ov.grades ? <p className="ov">학년별 학생 수는 학교가 고친 값입니다.</p> : null}
+        {ov.grades ? <p className="ov">학년별 학생 수는 학교가 고친 값이에요.</p> : null}
         {s.school_note ? <p className="school-note">{s.school_note}</p> : null}
         <p className="meta">재학생 수(모집 인원 아님){s.school_edited_at ? ` · 학교 수정 ${fmtDate(s.school_edited_at)}` : ''}</p>
       </section>
@@ -123,7 +123,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
       </section>
 
       <section className="section"><h2 id="support-h">이 학교로 전학·이사할 때 확인할 지원</h2>
-        {!detailed && !pols.length ? <p className="meta">{sidoLabel(s.region_sido)} 지역 지원정책은 정리 중이에요.</p> : matches.length ? <SchoolPolicies matches={matches} schoolName={s.name} sigungu={s.region_sigungu} /> : <p className="meta">이 지역에 확인된 정책 정보가 아직 없습니다.</p>}
+        {!detailed && !pols.length ? <p className="meta">{sidoLabel(s.region_sido)} 지역 지원정책은 정리 중이에요.</p> : matches.length ? <SchoolPolicies matches={matches} schoolName={s.name} sigungu={s.region_sigungu} /> : <p className="meta">이 지역에 확인된 정책 정보가 아직 없어요.</p>}
         <p className="meta">신청 전 기관 공고 확인 · <Link href="/support">전체 보기</Link></p>
       </section>
 
@@ -131,7 +131,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         <p>{s.consultation || '학교 교무실로 전화해 방문 날짜를 정해 보세요.'}</p>
         <div><p className="meta">학교 공식 전화{isSample ? ' (가상 번호)' : ''}</p><p className="phone" id="phone">{s.official_phone || '등록되지 않음'}</p></div>
         <div className="row">
-          {s.official_phone ? <CopyButton text={s.official_phone} label="번호 복사" okMsg="전화번호를 복사했습니다." /> : null}
+          {s.official_phone ? <CopyButton text={s.official_phone} label="번호 복사" okMsg="전화번호를 복사했어요." /> : null}
           {s.official_phone && !isSample ? <a className="btn small" href={`tel:${s.official_phone.replace(/[^0-9+]/g, '')}`}>전화 걸기</a> : null}
         </div>
         <AskList />

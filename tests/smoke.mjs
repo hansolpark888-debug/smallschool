@@ -149,7 +149,7 @@ try {
   await check('홈페이지 자동 초안 체험(데모): 가상 예시라고 밝히고 출처·수집일 표시', async () => {
     await page.goto(BASE + '/school/fix/garam'); await hydrated('#load-auto');
     await page.click('#load-auto');
-    await page.waitForFunction(() => (document.querySelector('#r-file-status')?.textContent || '').includes('불러왔습니다'));
+    await page.waitForFunction(() => (document.querySelector('#r-file-status')?.textContent || '').includes('불러왔어요'));
     const t = await page.textContent('.analysis');
     ok(t.includes('데모') && t.includes('가상 예시'), '데모 표시');
     ok(t.includes('example.org') || (await page.locator('.analysis a[href*="example.org"]').count()) > 0, '출처');
