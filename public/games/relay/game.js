@@ -141,7 +141,7 @@
     [cur, next, ...old].forEach((r) => r && scene.remove(r.o)); old = [];
     shirt = ['#4a7bd8', '#e5484d', '#3fa66a', '#f29a2e'][(school.students | 0) % 4];
     cur = mkRunner(0); cur.state = 'run'; cur.x = 0; next = mkRunner(1); next.x = LEG - ZONE + 0.5;
-    rivals.forEach((r) => { r.x = 0; r.vv = 0; r.ahead = undefined; }); clearHurdles(true); layHurdles(6, LEG - ZONE - 5, 2);
+    rivals.forEach((r) => { r.x = 0; r.vv = 0; r.ahead = undefined; }); clearHurdles(true); layHurdles(6, LEG - ZONE - 5, 2); tiles.forEach((g, k) => (g.position.x = k * 60 - 60)); camX.v = 0;
     st = { mode: 'play', t: 0, score: 0, best: best0(), hearts: 3, legs: 0, perfect: 0, drops: 0, trips: 0, lastFoot: '', taps: 0, legEnd: LEG, zoneStart: LEG - ZONE, fever: 0, combo: 0, air: 0, jumps: 0, crash: 0, endReason: '', auto: st.auto, autoT: 0, dist: 0, maxV: 0, feet: 0, pen: 0 };
     hud();
   }
