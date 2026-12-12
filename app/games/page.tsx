@@ -2,11 +2,11 @@ import CheerSummary from '@/components/CheerSummary';
 
 export const metadata = {
   title: '놀면서 작은학교 응원하기',
-  description: '한 판 하고, 오늘의 작은학교 한 곳을 알아 가요. 통학버스·폴짝 등굣길·운동회 박 터뜨리기·별빛 잇기·텃밭 일손 — 날마다 실제 작은학교가 무대가 되는 짧은 게임.',
+  description: '한 판 하고, 오늘의 작은학교 한 곳을 알아 가요. 통학버스·폴짝 등굣길·운동회 박 터뜨리기·별빛 잇기·텃밭 일손·눈사람 굴리기·운동회 이어달리기 — 날마다 실제 작은학교가 무대가 되는 짧은 게임.',
   alternates: { canonical: '/games' }
 };
 
-// 보여 주는 순서(2026-12-07 사용자): 통학버스 → 폴짝 → 박 터뜨리기 → 별빛 잇기 → 텃밭 일손(2026-12-11 추가)
+// 보여 주는 순서(2026-12-07 사용자): 통학버스 → 폴짝 → 박 터뜨리기 → 별빛 잇기 → 텃밭 일손(2026-12-11 추가) → 눈사람 굴리기·이어달리기(2026-12-12 추가)
 const GAMES = [
   {
     href: '/game', img: '/game/promo-bus.jpg', vid: '/game/promo-bus.mp4', name: '작은학교 통학버스', len: '60초', how: '누르고 있는 쪽으로 운전',
@@ -26,7 +26,16 @@ const GAMES = [
   },
   {
     href: '/games/farm', img: '/games/promo-farm.jpg', vid: '/games/promo-farm.mp4', name: '텃밭 일손', len: '60초', how: '쓱쓱 그어 뽑고 거두기',
-    line: '학교 텃밭의 잡초는 쏙, 익은 작물은 리어카로! 강아지 바둑이를 쓰다듬으면 한 줄을 싹 달리고, 고양이 나비는 두더지를 잡아 줘요.',
+    line: '학교 텃밭의 잡초는 쏙, 익은 작물은 리어카로! 강아지 바둑이를 쓰다듬으면 한 줄을 싹 달리고, 고양이 나비는 두더지를 잡아 줘요.'
+  },
+  {
+    href: '/games/snow', img: '/games/promo-snow.jpg', vid: '/games/promo-snow.mp4', name: '눈사람 굴리기', len: '60초', how: '누른 채 끌어 굴리기',
+    line: '눈 오는 운동장에서 눈덩이를 굴려 키우고 몸통·머리를 올려 눈사람을! 썰매 발판을 밟으면 슝, 친구 눈뭉치는 피해요.',
+    badge: '새 게임'
+  },
+  {
+    href: '/games/relay', img: '/games/promo-relay.jpg', vid: '/games/promo-relay.mp4', name: '운동회 이어달리기', len: '60초', how: '왼발·오른발 번갈아 톡톡',
+    line: '1·2학년부터 선생님까지 바통을 이어 달려요. 허들은 폴짝, 친구 손에 딱 붙었을 때 바통! 강아지·토끼·오리팀을 이겨요.',
     badge: '새 게임'
   }
 ];
