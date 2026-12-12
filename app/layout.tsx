@@ -6,6 +6,9 @@ import './globals.css';
 import './tidy.css';
 import './guide.css';
 import './i18n.css';
+// 글꼴: 윈도우에서 맑은 고딕 대신 Pretendard(OFL), 필요한 글자 조각만 받음 — SEED 권장 (2026-12-12)
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import './seed.css';
 import { isDemoMode, SITE_URL, useSampleSchools } from '@/lib/config';
 import { REAL_META } from '@/lib/real-schools';
 import TabBar from '@/components/TabBar';
@@ -47,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800&display=swap" />
       </head>
       <body>
         {/* 구글 검색 결과의 사이트 이름 '작은학교 이음' (WebSite 구조화 데이터) */}

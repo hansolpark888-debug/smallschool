@@ -1,0 +1,143 @@
+/* ===== SEED 정돈 (2026-12-12): 당근 디자인 시스템 SEED 의 원칙을 참고해 차분하게 =====
+   참고: https://github.com/daangn/seed-design (Apache-2.0, Copyright 2025 주식회사 당근마켓)
+   가져온 것: 회색 단계·글자 크기 사다리(t1~t10)·굵기 3단·글꼴 순서·그림자 수치 같은 '수치와 원칙'.
+   쓰지 않는 것: 당근 로고·이름·캐릭터·당근 주황 등 당근 브랜드 요소.
+   1) 색: 글자·선·바탕은 회색 단계, 남색은 주 버튼·링크·고른 표시, 노랑은 첫 화면 강조에만.
+   2) 글자: 시스템 글꼴(윈도우는 Pretendard), 크기는 11~26px 단계, 굵기는 400·500·700 세 가지.
+   3) 상자: 상자 속 상자 대신 구역 사이 8px 회색 띠와 1px 선, 그림자는 떠 있는 것에만.
+   첫 화면 3D 장면·로고·놀이터 게임 화면은 건드리지 않음. */
+:root {
+  --gray-100: #f7f8f9; --gray-200: #f3f4f5; --gray-300: #eeeff1; --gray-400: #dcdee3; --gray-500: #d1d3d8;
+  --gray-600: #b0b3ba; --gray-700: #868b94; --gray-800: #555d6d; --gray-900: #2a3038; --gray-1000: #1a1c20;
+
+  --font-seed: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans KR", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  --font-body: var(--font-seed);
+  --font-display: var(--font-seed);
+
+  /* 글자 크기 사다리 (SEED t1~t10, rem 이라 휴대폰 글자 크기 설정을 따름) */
+  --t1: .6875rem; --t2: .75rem; --t3: .8125rem; --t4: .875rem; --t5: 1rem;
+  --t6: 1.125rem; --t7: 1.25rem; --t8: 1.375rem; --t9: 1.5rem; --t10: 1.625rem;
+
+  /* 색 역할 */
+  --fg: var(--gray-1000); --fg-2: var(--gray-900); --fg-3: #6b717d; --muted: var(--gray-800);
+  --navy-ink: var(--gray-1000);
+  --line: var(--gray-300); --panel-line: var(--gray-400); --field-line: var(--gray-500);
+  --surface-2: var(--gray-200); --band: var(--gray-200);
+  --sky-line: var(--gray-300);
+  --shadow: 0 1px 4px rgba(0, 0, 0, .08);
+  --shadow-float: 0 2px 10px rgba(0, 0, 0, .1);
+}
+
+body { font-size: var(--t5); line-height: 1.6; }
+
+/* 제목: 남색 대신 기본 글자색, 굵기 700 */
+h1, h2, .card-title, .big-stat .n { color: var(--fg); font-weight: 700; }
+h1 { font-size: var(--t10); line-height: 1.35; letter-spacing: -.02em; }
+h2 { font-size: var(--t7); line-height: 1.4; letter-spacing: -.01em; }
+h3 { font-size: var(--t6); line-height: 1.45; font-weight: 700; }
+.eyebrow { color: var(--muted); letter-spacing: 0; }
+
+/* ----- 3) 상자 줄이기: 판 테두리 대신 구역 사이 8px 회색 띠 ----- */
+main > :is(.section, .detail-head, .filters, .list, .contact, .curr, form.stack, .sub-card, .auth-box, .auto-draft) {
+  border: 0; border-radius: 0; box-shadow: none; background: transparent; padding-inline: 0;
+}
+main > :is(.section, .detail-head, .contact, .curr, .sub-card, .auto-draft) + :is(.section, .detail-head, .contact, .curr, .sub-card, .auto-draft, form.stack) {
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+  padding-top: 24px; border-top: 8px solid var(--band);
+}
+.section h2 { padding-bottom: 0; border-bottom: 0; }
+/* 안내·바로가기·빈 화면: 테두리 없는 회색 바탕 상자 */
+main > :is(.notice, .support-cta, .empty) { border: 0; border-radius: 12px; background: var(--surface-2); box-shadow: none; }
+main > .notice.warn { background: var(--warn-soft); }
+/* 지도는 가는 선 한 겹 */
+main > .map-box, .map-box { border: 1px solid var(--line); border-radius: 12px; box-shadow: none; }
+/* 지원정책: 하나하나 상자 대신 목록 줄 */
+main > .policy { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding-inline: 0; box-shadow: none; }
+.policy:target, .policy:has(details[open]) { box-shadow: none; }
+/* 표(항목 이름/내용): 바깥 테두리 없이 줄만 */
+.kv { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.big-stat, .grade-bars, .program, .pol-mini, .table-scroll { border: 1px solid var(--line); box-shadow: none; }
+.big-stat { border-color: var(--line); }
+
+/* 학교 카드 목록: 줄로 구분, 떠오르는 움직임 없음 */
+.card, .card:hover { box-shadow: none; transform: none; }
+.card:hover .card-title { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.card-title { font-size: var(--t6); }
+.stats { font-size: var(--t4); color: var(--muted); gap: 10px; }
+.stats b { font-weight: 700; font-size: var(--t4); }
+
+/* ----- 1) 색: 태그는 회색 작은 꼬리표 ----- */
+.tags { gap: 4px; }
+.tag { font-size: var(--t2); font-weight: 500; line-height: 16px; color: var(--muted); background: var(--surface-2); padding: 3px 6px; border-radius: 4px; }
+.tag::before { content: none; }
+.tag-draft { border-bottom: 0; }
+.tag-more { color: var(--fg-3); }
+.special-line b { color: var(--fg); }
+
+/* 칩: 회색 테두리, 고르면 진한 회색 채움 */
+.chip { box-shadow: inset 0 0 0 1px var(--field-line); color: var(--fg); font-weight: 500; }
+.chip[aria-pressed="true"], .cheer-chips .chip[aria-current] { background: var(--fg); color: #fff; box-shadow: none; font-weight: 700; }
+.chip-n { background: var(--surface-2); color: var(--muted); font-weight: 700; }
+.chip[aria-pressed="true"] .chip-n { background: rgba(255, 255, 255, .2); color: #fff; }
+
+/* 버튼: 주 버튼은 남색 채움, 나머지는 회색 채움 (테두리 없음) */
+.btn { border: 0; border-radius: 10px; font-weight: 700; color: var(--fg); background: var(--surface-2); box-shadow: none; min-height: 44px; }
+.btn:hover { background: var(--gray-300); box-shadow: none; }
+.btn:not(.secondary):not(.ghost):not(.danger) { background: var(--navy); color: #fff; border: 0; }
+.btn:not(.secondary):not(.ghost):not(.danger):hover { background: #15307a; }
+.btn.ghost { background: transparent; }
+.btn:active { transform: scale(.97); }
+
+/* 검색창·입력칸: 회색 바탕 검색창, 입력칸은 가는 회색 선 */
+.search { border: 1px solid transparent; border-radius: 10px; background: var(--surface-2); box-shadow: none; }
+.search input { background: transparent; }
+.search:focus-within { border-color: var(--fg); box-shadow: none; }
+input, select, textarea { border-color: var(--field-line); border-radius: 10px; }
+input:focus, select:focus, textarea:focus { border-color: var(--fg); box-shadow: none; }
+
+/* 꼬리표(배지)·항목 이름 */
+.kv dt { background: transparent; color: var(--muted); font-weight: 500; padding-inline: 0; }
+.badge { border-radius: 4px; font-weight: 500; }
+
+/* 상단바·탭바: 남색 굵은 선 대신 1px 회색 선 */
+.topbar { border-bottom: 1px solid var(--line); }
+.topbar-link { border: 1px solid var(--line); box-shadow: none; background: var(--surface); color: var(--fg); }
+.tabbar { box-shadow: inset 0 1px 0 var(--line); }
+.tabbar a[aria-current="page"] { color: var(--fg); }
+.proto-banner { color: var(--fg-3); }
+
+/* 소식·광고·응원 줄의 남색 덩어리를 덜 진하게 */
+.news-kind { color: var(--muted); }
+.news-collection { border-left-color: var(--line); }
+.match { color: var(--fg); background: var(--surface-2); }
+
+/* 움직임: 짧고 잔잔하게 (SEED 50~300ms) */
+main > * { animation-duration: .25s; }
+.list > .card { animation: none; }
+
+/* 학교 화면 한눈 요약: 바깥 상자 없이 줄만 */
+.glance { box-shadow: none; border-radius: 0; background: transparent; border-block: 1px solid var(--line); }
+.glance > div { padding-inline: 0; grid-template-columns: 4.6em 1fr; }
+.section p.intro-title { color: var(--fg); font-size: var(--t6); }
+.steps li::before { background: var(--surface-2); color: var(--fg); }
+.sticky-actions .btn, .sticky-actions .fav-btn { box-shadow: var(--shadow-float); }
+
+/* 언어 버튼: 다른 상단 버튼과 같은 회색 선 */
+.lang-btn { border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.lang-btn:hover { background: var(--surface-2); }
+.lang-btn.on { background: var(--surface-2); }
+
+/* 첫 화면: 남색 판 바깥의 하늘색 줄무늬 띠를 없애 한 겹으로 (판 안의 장면·입구는 그대로) */
+main > .hero { background: none; padding: 0; }
+
+/* 지원정책: 꼬리표는 금액만 남색, 나머지는 회색 / 종류 그림표도 회색 한 가지 */
+.pol-ask label { font-family: var(--font-seed); font-weight: 700; font-size: var(--t7); color: var(--fg); }
+.ptag { border-radius: 4px; }
+.ptag.perk { background: var(--surface-2); color: var(--muted); }
+.kicon.k-house, .kicon.k-school, .kicon.k-care, .kicon.k-info { background: var(--surface-2); color: var(--muted); }
+
+/* 안내 상자는 어디서든 회색 바탕 한 겹 */
+.notice { background: var(--surface-2); border: 0; box-shadow: none; }
+.notice.warn { background: var(--warn-soft); }
+.notice-title { color: var(--fg); }
