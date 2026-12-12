@@ -141,3 +141,11 @@ main > .hero { background: none; padding: 0; }
 .notice { background: var(--surface-2); border: 0; box-shadow: none; }
 .notice.warn { background: var(--warn-soft); }
 .notice-title { color: var(--fg); }
+
+/* 학교 찾기 아래 '더 둘러보기' 링크: 가로로 감기는 회색 칩 */
+.link-hub { gap: 10px; }
+.hub-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.hub-label { font-size: var(--t3); color: var(--muted); margin-top: 6px; }
+.hub-chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--surface-2); color: var(--fg); font-size: var(--t4); font-weight: 500; text-decoration: none; }
+.hub-chip:hover { background: var(--gray-300); }
+.hub-chip:active { transform: scale(.97); }
