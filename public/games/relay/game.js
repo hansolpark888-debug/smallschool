@@ -1,6 +1,6 @@
-/* 작은학교 운동회 이어달리기 (v1, 2026-12-12) — 학교 운동회 계주
+/* 작은학교 운동회 이어달리기 (v3, 2026-12-12) — 학교 운동회 계주
    아래 왼발·오른발 버튼을 번갈아 누르면 빨라짐(같은 발 두 번이면 휘청, 세 번이면 꽈당). 노란 바통 구역에서 앞서 출발한 친구와 가까울 때 '바통!'
-   너무 일찍 내밀면 바통을 떨어뜨리고(하트 -1), 구역을 지나도 하트 -1(3개). 완벽한 바통 세 번이면 응원단 7초 점수 2배.
+   트랙 허들은 가운데 '폴짝'으로 넘음(걸리면 꽈당 하트 -1). 너무 일찍 내밀면 바통을 떨어뜨리고(하트 -1), 구역을 지나도 하트 -1(3개). 완벽한 바통 세 번이면 응원단 7초 점수 2배.
    1·2학년 → 3·4학년 → 5·6학년 → 선생님 순서로 이어 달리고, 강아지·토끼·오리팀과 겨룸. three.js r170, schools.js 필요. */
 (() => {
   'use strict';
@@ -86,7 +86,7 @@
   function hearts(n, max = 3) { return '♥'.repeat(Math.max(0, n)) + '♡'.repeat(Math.max(0, max - Math.max(0, n))); }
 
   // ══ 운동회 이어달리기 ══
-  const GAME = 60, LEG = 58, ZONE = 14; // 한 사람 달리는 거리, 바통 구역 길이(m)
+  const GAME = 60, LEG = 52, ZONE = 12; // 한 사람 달리는 거리, 바통 구역 길이(m)
   scene.background = new T.Color('#bfe3ff'); scene.fog = new T.Fog('#bfe3ff', 40, 90);
   scene.add(new T.HemisphereLight('#ffffff', '#9fcf9f', 1.7));
   const sun = new T.DirectionalLight('#fff1d6', 2.2); sun.position.set(6, 14, 10); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 10, bottom: -10, near: 1, far: 40 }); scene.add(sun, sun.target);
@@ -121,14 +121,19 @@
   let shirt = '#4a7bd8';
   function mkRunner(k) { const tm = TEAM[k % 4]; const o = kid(tm.name === '선생님' ? '#1b3a8c' : shirt, k, { band: '#e5484d', pants: tm.name === '선생님' ? '#17213f' : '#2a3b6a' }); o.scale.setScalar(tm.sc); o.rotation.y = Math.PI / 2; scene.add(o); return { o, k, x: 0, v: 0, ph: 0, tm, state: 'wait' }; }
   // 맞수: 학교 동물들
-  const RIV = [{ kind: 'dog', name: '강아지팀', v: 7.7 }, { kind: 'bunny', name: '토끼팀', v: 8.4 }, { kind: 'duck', name: '오리팀', v: 7.0 }];
+  const RIV = [{ kind: 'dog', name: '강아지팀', v: 6.1 }, { kind: 'bunny', name: '토끼팀', v: 6.7 }, { kind: 'duck', name: '오리팀', v: 5.5 }];
   const rivals = RIV.map((r, i) => { const o = animal(r.kind); o.scale.setScalar(1.15); o.rotation.y = Math.PI / 2; scene.add(o); return { ...r, o, x: 0, lane: LANES[i + 1], ph: Math.random() * 6 }; });
 
   const spd = document.createElement('canvas'); spd.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none'; document.body.insertBefore(spd, $('fx')); const sx = spd.getContext('2d'); const lines = [];
   function drawSpeed(dt, v) { const w = innerWidth, h = innerHeight; if (spd.width !== w) { spd.width = w; spd.height = h; } sx.clearRect(0, 0, w, h); const k = clamp((v - 6) / 5, 0, 1) + (dash > 0 ? 0.6 : 0); if (k > 0 && Math.random() < k * 1.2) lines.push({ x: w + 20, y: rnd(h * 0.12, h * 0.75), l: rnd(60, 180), s: rnd(1400, 2400), a: rnd(0.25, 0.6) * Math.min(1, k) }); sx.lineCap = 'round'; for (let i = lines.length - 1; i >= 0; i--) { const L = lines[i]; L.x -= L.s * dt; if (L.x + L.l < 0) { lines.splice(i, 1); continue; } sx.strokeStyle = `rgba(255,255,255,${L.a})`; sx.lineWidth = 3; sx.beginPath(); sx.moveTo(L.x, L.y); sx.lineTo(L.x + L.l, L.y); sx.stroke(); } }
   let dash = 0, shake = 0;
+  // 허들: 네 줄 모두 같은 자리에. 가운데 버튼 '폴짝'으로 넘음
+  const hurdles = [];
+  function mkHurdle(x) { const g = grp(); LANES.forEach((z) => { add(box(0.08, 0.7, 0.08), '#ffffff', 0, 0.35, z - 0.58, g); add(box(0.08, 0.7, 0.08), '#ffffff', 0, 0.35, z + 0.58, g); add(box(0.5, 0.04, 0.1), '#ffffff', -0.2, 0.02, z - 0.58, g); add(box(0.5, 0.04, 0.1), '#ffffff', -0.2, 0.02, z + 0.58, g); for (let k = 0; k < 4; k++) add(box(0.1, 0.22, 0.29), k % 2 ? '#ffffff' : '#e5484d', 0, 0.62, z - 0.435 + k * 0.29, g); }); g.position.x = x; scene.add(g); hurdles.push({ x, o: g, hit: false, done: false }); }
+  function layHurdles(from, to, n) { let x = from; for (let i = 0; i < n; i++) { x += rnd(7, 11); if (x > to) break; mkHurdle(x); } }
+  function clearHurdles(all) { for (let i = hurdles.length - 1; i >= 0; i--) if (all || hurdles[i].x < (cur ? cur.x : 0) - 25) { scene.remove(hurdles[i].o); hurdles.splice(i, 1); } }
   // 버튼(왼발·바통·오른발)
-  const pad = document.createElement('div'); pad.id = 'pad'; pad.innerHTML = '<button id="fL" aria-label="왼발">왼발</button><button id="bt" aria-label="바통 넘기기">바통!</button><button id="fR" aria-label="오른발">오른발</button>'; $('hud').appendChild(pad);
+  const pad = document.createElement('div'); pad.id = 'pad'; pad.innerHTML = '<button id="fL" aria-label="왼발">왼발</button><button id="bt" aria-label="폴짝 또는 바통">폴짝</button><button id="fR" aria-label="오른발">오른발</button>'; $('hud').appendChild(pad);
 
   let st = { mode: 'title', score: 0, best: 0 };
   let cur = null, next = null, old = [];
@@ -136,8 +141,8 @@
     [cur, next, ...old].forEach((r) => r && scene.remove(r.o)); old = [];
     shirt = ['#4a7bd8', '#e5484d', '#3fa66a', '#f29a2e'][(school.students | 0) % 4];
     cur = mkRunner(0); cur.state = 'run'; cur.x = 0; next = mkRunner(1); next.x = LEG - ZONE + 0.5;
-    rivals.forEach((r) => { r.x = 0; r.vv = 0; r.ahead = undefined; });
-    st = { mode: 'play', t: 0, score: 0, best: best0(), hearts: 3, legs: 0, perfect: 0, drops: 0, trips: 0, lastFoot: '', taps: 0, legEnd: LEG, zoneStart: LEG - ZONE, fever: 0, combo: 0, endReason: '', auto: st.auto, autoT: 0, dist: 0, maxV: 0, feet: 0, pen: 0 };
+    rivals.forEach((r) => { r.x = 0; r.vv = 0; r.ahead = undefined; }); clearHurdles(true); layHurdles(6, LEG - ZONE - 5, 2);
+    st = { mode: 'play', t: 0, score: 0, best: best0(), hearts: 3, legs: 0, perfect: 0, drops: 0, trips: 0, lastFoot: '', taps: 0, legEnd: LEG, zoneStart: LEG - ZONE, fever: 0, combo: 0, air: 0, jumps: 0, crash: 0, endReason: '', auto: st.auto, autoT: 0, dist: 0, maxV: 0, feet: 0, pen: 0 };
     hud();
   }
   const sfx = {
@@ -150,34 +155,36 @@
   };
   // 발 누르기: 왼발·오른발을 번갈아. 같은 발 두 번이면 휘청(세 번 연속이면 꽈당)
   function foot(side) {
-    if (st.mode !== 'play' || !cur || cur.state !== 'run' || st.pen > 0) return;
+    if (st.mode !== 'play' || !cur || cur.state !== 'run' || st.pen > 0 || st.air > 0) return;
     st.taps++;
     if (side === st.lastFoot) { st.same = (st.same || 0) + 1; cur.v *= 0.72; tone(330, 0, 0.08, 0.05, 'triangle', 260); float('휘청', cur.x, 2.2 * cur.tm.sc, LANES[0], 'soft', 0.5); if (st.same >= 2) { st.trips++; st.pen = 1.0; cur.v = 0; st.same = 0; st.combo = 0; sfx.trip(); vib(50); float('어이쿠, 꽈당!', cur.x, 2.4, LANES[0], 'big'); } return; }
     st.same = 0; st.lastFoot = side; st.feet++; st.combo++;
     const vmax = 11.5 * cur.tm.sp * (st.fever > 0 ? 1.12 : 1) * (dash > 0 ? 1.3 : 1); cur.v = Math.min(vmax, cur.v + 1.7 * (1 - cur.v / (vmax + 1.5)) + 0.35); sfx.step(side === 'L'); burst(cur.x - 0.3, 0.05, LANES[0] + (side === 'L' ? 0.15 : -0.15), ['#c9785e', '#e8a48a'], 3, 1.2, 1.5); if (cur.v > 9) shake = Math.max(shake, 0.06);
     $(side === 'L' ? 'fL' : 'fR').classList.add('hit'); setTimeout(() => $(side === 'L' ? 'fL' : 'fR').classList.remove('hit'), 90);
   }
+  function jump() { if (st.mode !== 'play' || !cur || st.pen > 0 || st.air > 0) return; st.air = 0.48; cur.v *= 0.97; tone(420, 0, 0.18, 0.06, 'triangle', 760); }
+  function mid() { if (st.mode !== 'play' || !cur) return; const inZone = next && next.state === 'wait' && cur.x >= st.zoneStart - 1.5; if (inZone) pass(); else jump(); }
   function pass() {
     if (st.mode !== 'play' || !cur || !next || next.state === 'run') return;
     const inZone = cur.x >= st.zoneStart - 1.5; if (!inZone) return;
     const gap = next.x - cur.x;
-    if (gap > 2.3) { // 너무 일찍 내밀어 떨어뜨림
+    if (gap > 1.9) { // 너무 일찍 내밀어 떨어뜨림
       st.hearts--; st.drops++; st.pen = 1.1; cur.v *= 0.3; sfx.drop(); vib(60); float('앗, 바통을 떨어뜨렸어요', cur.x, 2.4, LANES[0], 'big'); st.combo = 0; if (st.hearts <= 0) finish('drop'); return;
     }
-    const perfect = gap <= 1.1, pts = perfect ? 200 : 100; doPass(perfect ? '착! 완벽한 바통' : '바통 터치!', pts, perfect);
+    const perfect = gap <= 0.8, pts = perfect ? 200 : 100; doPass(perfect ? '착! 완벽한 바통' : '바통 터치!', pts, perfect);
   }
   function doPass(txt, pts, perfect) {
     st.score += Math.round(pts * (st.fever > 0 ? 2 : 1)); st.legs++; if (perfect) { st.perfect++; st.perfRow = (st.perfRow || 0) + 1; } else st.perfRow = 0;
     sfx.pass(perfect); float(`${txt} +${pts}`, next.x, 2.6, LANES[0], perfect ? 'big' : 'gold');
     burst(next.x, 1.2, LANES[0], ['#ffd45c', '#ffffff', '#ff8a65'], perfect ? 14 : 6, 2.5, 3);
     next.state = 'run'; next.v = Math.max(next.v, cur.v * (perfect ? 1.1 : 0.8)); if (perfect) { dash = 1.6; shake = 0.25; tone(300, 0, 0.45, 0.08, 'sawtooth', 1200, 2400); noise(0.5, 3000, 0.1, 'highpass'); float('슝! 대시', next.x + 1, 3.2, LANES[0], 'big'); } cur.state = 'done'; old.push(cur); if (old.length > 3) scene.remove(old.shift().o);
-    cur = next; st.lastFoot = ''; st.legEnd = cur.x + LEG; st.zoneStart = st.legEnd - ZONE; next = mkRunner(cur.k + 1); next.x = st.zoneStart + 0.5;
+    cur = next; st.lastFoot = ''; st.air = 0; st.legEnd = cur.x + LEG; st.zoneStart = st.legEnd - ZONE; next = mkRunner(cur.k + 1); next.x = st.zoneStart + 0.5; clearHurdles(false); layHurdles(cur.x + 3, st.zoneStart - 4, Math.min(4, 2 + st.legs));
     if (st.perfRow >= 3) { st.perfRow = 0; st.fever = 7; $('fever').textContent = '응원단 출동! 점수 2배'; $('fever').classList.add('on'); sfx.cheer(); flash(0.3); }
     if (st.legs === 2) toast(`${school.short} 운동회`, school.fact, 3);
     if (cur.tm.name === '선생님') toast('선생님 차례!', '선생님도 바통을 받아 달려요', 1.6);
   }
-  ['fL', 'fR', 'bt'].forEach((id) => $(id).addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (paused) return; id === 'bt' ? pass() : foot(id === 'fL' ? 'L' : 'R'); }, { passive: false }));
-  addEventListener('keydown', (e) => { if (e.repeat || st.mode !== 'play') return; if (e.code === 'ArrowLeft' || e.code === 'KeyF') foot('L'); else if (e.code === 'ArrowRight' || e.code === 'KeyJ') foot('R'); else if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); pass(); } });
+  ['fL', 'fR', 'bt'].forEach((id) => $(id).addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (paused) return; id === 'bt' ? mid() : foot(id === 'fL' ? 'L' : 'R'); }, { passive: false }));
+  addEventListener('keydown', (e) => { if (e.repeat || st.mode !== 'play') return; if (e.code === 'ArrowLeft' || e.code === 'KeyF') foot('L'); else if (e.code === 'ArrowRight' || e.code === 'KeyJ') foot('R'); else if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); mid(); } });
 
   function runAnim(r, dt, vis) { const u = r.o.userData; r.ph += dt * (4 + r.v * 1.6); const sw = Math.sin(r.ph) * Math.min(1, r.v / 3 + 0.15); u.legL.rotation.x = sw * 0.9; u.legR.rotation.x = -sw * 0.9; u.armL.rotation.x = -sw * 1.0; u.armR.rotation.x = sw * 1.0; u.b.position.y = Math.abs(sw) * 0.08; u.b.rotation.x = Math.min(0.25, r.v * 0.03); }
   function update(dt) {
@@ -189,11 +196,15 @@
       st.t += dt; if (st.t >= GAME) finish('time');
       dash = Math.max(0, dash - dt); shake = Math.max(0, shake - dt * 2); st.pen = Math.max(0, st.pen - dt); st.fever = Math.max(0, st.fever - dt); if (st.fever <= 0) $('fever').classList.remove('on');
       // 자동(시험용): 박자 맞춰 번갈아, 가까우면 바통
-      if (st.auto) { st.autoT -= dt; if (st.autoT <= 0) { st.autoT = 0.11 + Math.random() * 0.03; foot(st.lastFoot === 'L' ? 'R' : 'L'); } if (next && next.x - cur.x < 1.0 && cur.x > st.zoneStart - 1) pass(); }
+      if (st.auto) { st.autoT -= dt; if (st.autoT <= 0) { st.autoT = (window.__bot || 0.11) + Math.random() * 0.03; foot(st.lastFoot === 'L' ? 'R' : 'L'); } if (next && next.x - cur.x < 0.7 && cur.x > st.zoneStart - 1) pass(); const h = hurdles.find((h) => !h.done && h.x > cur.x); if (h && (h.x - cur.x) / Math.max(cur.v, 0.5) < 0.24 + (Math.random() - 0.5) * 0.1) jump(); }
       // 달리는 사람
-      cur.v *= Math.exp(-dt * 0.9); if (st.pen > 0) cur.v *= Math.exp(-dt * 6);
-      cur.x += cur.v * dt; st.dist += cur.v * dt; st.score += Math.round(cur.v * dt * 10); st.maxV = Math.max(st.maxV, cur.v);
-      runAnim(cur, dt); cur.o.position.set(cur.x, 0, LANES[0]); if (st.pen > 0) { cur.o.userData.b.rotation.x = 1.2; cur.o.userData.b.position.y = 0.1; }
+      if (st.air <= 0) cur.v *= Math.exp(-dt * 1.3); if (st.pen > 0) cur.v *= Math.exp(-dt * 6);
+      const px = cur.x; st.air = Math.max(0, st.air - dt);
+      cur.x += cur.v * dt; st.dist += cur.v * dt;
+      const hy = st.air > 0 ? Math.sin(Math.PI * (1 - st.air / 0.48)) * 1.1 * cur.tm.sc : 0;
+      hurdles.forEach((h) => { if (h.done || px > h.x || cur.x < h.x) return; h.done = true; if (hy > 0.25) { st.jumps++; const pts = Math.round(40 * (st.fever > 0 ? 2 : 1)); st.score += pts; float(`폴짝! +${pts}`, h.x, 2.4, LANES[0], 'gold'); burst(h.x, 0.8, LANES[0], ['#ffffff', '#ffd45c'], 5, 2, 2); } else { h.hit = true; st.crash++; st.hearts--; st.pen = 1.0; cur.v = 0; st.combo = 0; st.perfRow = 0; sfx.trip(); vib(60); shake = 0.3; float('허들에 걸려 꽈당!', cur.x, 2.4, LANES[0], 'big'); if (st.hearts <= 0) finish('drop'); } });
+      hurdles.forEach((h) => { if (h.hit && h.o.rotation.z > -1.45) h.o.rotation.z -= dt * 8; }); st.score += Math.round(cur.v * dt * 10); st.maxV = Math.max(st.maxV, cur.v);
+      runAnim(cur, dt); cur.o.position.set(cur.x, hy, LANES[0]); if (st.air > 0) { const u = cur.o.userData; u.legL.rotation.x = -1.1; u.legR.rotation.x = 0.7; } if (st.pen > 0) { cur.o.userData.b.rotation.x = 1.2; cur.o.userData.b.position.y = 0.1; }
       // 기다리는 다음 사람: 가까워지면 출발
       if (next && next.state === 'wait') { const d = next.x - cur.x; const go = d < 7; const tv = go ? Math.min(cur.v * 0.6 + 0.6, 7) : 0; next.v = lerp(next.v, tv, 1 - Math.exp(-dt * 2.2)); next.x += next.v * dt; runAnim(next, dt); next.o.position.set(next.x, 0, LANES[0] + 0.25); next.o.rotation.y = go ? Math.PI / 2 : Math.PI / 2 - 0.9;
         if (!go) { const u = next.o.userData; u.armR.rotation.z = 2.4 + Math.sin(clock * 6) * 0.3; }
@@ -201,7 +212,7 @@
         if (next.x > st.legEnd) { st.hearts--; st.drops++; sfx.whistle(); float('삐익! 구역을 지났어요', next.x, 2.5, LANES[0], 'big'); doPass('다시 출발', 0, false); cur.v *= 0.4; if (st.hearts <= 0) finish('drop'); } }
       old.forEach((r) => { r.v *= Math.exp(-dt * 2.5); r.x += r.v * dt; runAnim(r, dt); r.o.position.set(r.x, 0, LANES[0] - 0.05); if (r.v < 0.4) { const u = r.o.userData; u.armL.rotation.z = -2.6 + Math.sin(clock * 9) * 0.3; u.armR.rotation.z = 2.6; r.o.rotation.y = Math.PI / 2 + 0.6; } });
       // 맞수
-      rivals.forEach((r, i) => { const want = clamp(r.v + Math.sin(st.t * 0.7 + i * 2) * 0.9 + clamp((st.dist - r.x) * 0.1, -1.2, 1.2), 3, 12); r.vv = lerp(r.vv || 0, want, 1 - Math.exp(-dt * 1.5)); r.x += r.vv * dt; r.ph += dt * 12; r.o.position.set(r.x, Math.abs(Math.sin(r.ph)) * 0.25, r.lane); const u = r.o.userData; u.legs.forEach((l, j) => (l.rotation.x = Math.sin(r.ph + j * 1.6) * 0.8)); });
+      rivals.forEach((r, i) => { const want = clamp(r.v + Math.min(1.6, st.t * 0.03) + Math.sin(st.t * 0.7 + i * 2) * 0.9 + clamp((st.dist - r.x) * 0.06, -0.6, 1.4), 3, 13); const hy = hurdles.some((h) => Math.abs(h.x - r.x) < 0.9) ? 0.7 : 0; r.vv = lerp(r.vv || 0, want, 1 - Math.exp(-dt * 1.5)); r.x += r.vv * dt; r.ph += dt * 12; r.o.position.set(r.x, Math.abs(Math.sin(r.ph)) * 0.25 + hy, r.lane); const u = r.o.userData; u.legs.forEach((l, j) => (l.rotation.x = Math.sin(r.ph + j * 1.6) * 0.8)); });
       // 앞지르기
       rivals.forEach((r) => { const ahead = st.dist > r.x; if (r.ahead !== undefined && ahead && !r.ahead) { st.score += 50; float(`${r.name} 앞질렀어요! +50`, cur.x, 3, LANES[0], 'gold'); } r.ahead = ahead; });
       // 바통 위치
@@ -209,16 +220,16 @@
     } else if (st.mode === 'done') { [cur, ...old].forEach((r) => { if (!r) return; r.v *= Math.exp(-dt * 2); r.x += r.v * dt; runAnim(r, dt); r.o.position.x = r.x; }); }
     // 구역 표시·카메라
     zoneM.position.x = st.zoneStart + ZONE / 2; finM.position.x = st.legEnd;
-    const nearZone = cur && cur.x >= st.zoneStart - 6 && next && next.state === 'wait'; $('bt').classList.toggle('on', !!nearZone);
-    if (nearZone) { const gap = next.x - cur.x; $('bt').classList.toggle('now', gap <= 1.1 && cur.x >= st.zoneStart - 1.5); }
+    const nearZone = cur && cur.x >= st.zoneStart - 6 && next && next.state === 'wait'; $('bt').classList.toggle('on', !!nearZone); if (!nearZone) $('bt').classList.remove('now'); const lab = nearZone ? '바통!' : '폴짝'; if ($('bt').textContent !== lab) $('bt').textContent = lab; const hz = cur && hurdles.find((h) => !h.done && h.x > cur.x && h.x - cur.x < 7); $('bt').classList.toggle('jmp', !nearZone && !!hz);
+    if (nearZone) { const gap = next.x - cur.x; $('bt').classList.toggle('now', gap <= 0.8 && cur.x >= st.zoneStart - 1.5); }
     // 트랙 조각 돌려쓰기
     const cx = cur ? cur.x : 0; tiles.forEach((g) => { while (g.position.x + 60 < cx - 40) g.position.x += 180; });
-    back.position.x = cx * 0.92;
+    back.position.x = cx * 0.97;
     camAt(cx, dt);
     hud();
   }
   const camX = { v: 0 };
-  function camAt(x, dt, snap) { camX.v = snap ? x : lerp(camX.v, x, 1 - Math.exp(-dt * 6)); const port = innerWidth / innerHeight < 0.9; const v = cur ? cur.v : 0; const jx = (Math.random() - 0.5) * shake, jy = (Math.random() - 0.5) * shake; cam.position.set(camX.v - (port ? 5.5 : 7) + jx, (port ? 9.5 : 7) + jy, port ? 13 : 11); cam.lookAt(camX.v + (port ? 2.5 : 5), 0, -1.6); cam.fov = (port ? 56 : 42) + Math.min(10, v * 0.8) + (dash > 0 ? 5 : 0); cam.updateProjectionMatrix(); drawSpeed(dt, v); sun.position.set(camX.v + 6, 14, 10); sun.target.position.set(camX.v, 0, 0); }
+  function camAt(x, dt, snap) { camX.v = snap ? x : lerp(camX.v, x, 1 - Math.exp(-dt * 5)); const port = innerWidth / innerHeight < 0.9; const v = cur ? cur.v : 0; const jx = (Math.random() - 0.5) * shake, jy = (Math.random() - 0.5) * shake; cam.position.set(camX.v - 0.4 + jx, (port ? 4.6 : 3.2) + jy, port ? 12.5 : 9); cam.lookAt(camX.v + (port ? 0.6 : 2.0), 0.6, -1.6); cam.fov = (port ? 62 : 45) + Math.min(6, Math.max(0, v - 6) * 0.9) + (dash > 0 ? 4 : 0); cam.updateProjectionMatrix(); drawSpeed(dt, v); sun.position.set(camX.v + 6, 14, 10); sun.target.position.set(camX.v, 0, 0); }
   function hud() {
     if (st.mode !== 'play') return; const left = Math.max(0, Math.ceil(GAME - st.t));
     $('score').textContent = st.score.toLocaleString('ko-KR'); $('best').textContent = '최고 ' + Math.max(st.best, st.score).toLocaleString('ko-KR');
@@ -226,17 +237,17 @@
     $('hearts').textContent = hearts(st.hearts); $('bLeg').textContent = `바통 ${st.legs}`; $('bWho').textContent = cur ? cur.tm.name : '';
     const rank = 1 + rivals.filter((r) => r.x > st.dist).length; $('bRank').textContent = `${rank}등`;
   }
-  function endMsg(r) { if (r !== 'drop') sfx.whistle(); return r === 'drop' ? '바통을 세 번 놓쳤어요' : '삐익! 경기 끝'; }
+  function endMsg(r) { if (r !== 'drop') sfx.whistle(); return r === 'drop' ? '하트를 다 잃었어요' : '삐익! 경기 끝'; }
   function endInfo() {
     const rank = 1 + rivals.filter((r) => r.x > st.dist).length, beat = rivals.filter((r) => r.x <= st.dist).map((r) => r.name);
-    return { reason: st.endReason === 'drop' ? '앗, 바통 실수가 세 번 나왔어요' : rank === 1 ? `${school.short} 계주팀 1등!` : `${school.short} 계주팀 ${rank}등으로 들어왔어요`,
-      stats: [st.legs, st.perfect, Math.round(st.dist) + 'm'], goal: beat.length ? `앞지른 팀: <b>${beat.join(' · ')}</b>` : '토끼팀이 가장 빨라요. 왼발·오른발을 꼭 번갈아!' };
+    return { reason: st.endReason === 'drop' ? '앗, 넘어지고 놓치고… 하트를 다 썼어요' : rank === 1 ? `${school.short} 계주팀 1등!` : `${school.short} 계주팀 ${rank}등으로 들어왔어요`,
+      stats: [st.legs, st.perfect, Math.round(st.dist) + 'm'], goal: beat.length ? `앞지른 팀: <b>${beat.join(' · ')}</b> · 넘은 허들 <b>${st.jumps}</b>` : '토끼팀이 가장 빨라요. 왼발·오른발을 꼭 번갈아!' };
   }
   function shareText() { return `운동회 이어달리기 · ${school.name} 계주팀이 바통 ${st.legs}번 넘기고 ${Math.round(st.dist)}m 달렸어요! ${st.score.toLocaleString('ko-KR')}점`; }
   function onSchool() { drawSign(); }
-  function onResize(w, h) { cam.fov = w / h < 0.9 ? 56 : 42; }
+  function onResize(w, h) { cam.fov = w / h < 0.9 ? 62 : 45; }
   function onResume() {}
-  const TEST = { set auto(v) { st.auto = v; }, foot, pass, rivals, get cur() { return cur; } };
+  const TEST = { set auto(v) { st.auto = v; }, foot, pass, jump, hurdles, get st() { return st; }, rivals, get cur() { return cur; } };
   // 첫 화면
   cur = mkRunner(0); cur.o.position.set(0, 0, LANES[0]); next = mkRunner(1); next.x = LEG - ZONE + 0.5; next.o.position.set(next.x, 0, LANES[0]); rivals.forEach((r) => r.o.position.set(0, 0, r.lane)); st.zoneStart = LEG - ZONE; st.legEnd = LEG;
 

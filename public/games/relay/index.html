@@ -145,8 +145,9 @@ body{background:#bfe3ff}
 #pad{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:10px;padding:0 12px;justify-content:center;pointer-events:auto}
 #pad button{flex:1;max-width:170px;height:96px;border:0;border-radius:24px;font:900 22px 'Gothic A1',sans-serif;color:#1b3a8c;background:#fff;box-shadow:0 6px 0 #b8cdee;touch-action:none;-webkit-user-select:none;user-select:none}
 #pad button.hit{transform:translateY(4px);box-shadow:0 2px 0 #b8cdee;background:#eef3fe}
-#pad #bt{flex:0 0 0;max-width:0;padding:0;overflow:hidden;opacity:0;transition:.15s;background:#ffd45c;color:#5a3a1e;box-shadow:0 6px 0 #d9a520}
-#pad #bt.on{flex:0 0 104px;max-width:104px;opacity:1}
+#pad #bt{flex:0 0 100px;max-width:100px;transition:background .12s;background:#dfe9fb;color:#1b3a8c;box-shadow:0 6px 0 #a9bde2}
+#pad #bt.jmp{background:#7fd16b;color:#fff;box-shadow:0 6px 0 #4e9e3e}
+#pad #bt.on{background:#ffd45c;color:#5a3a1e;box-shadow:0 6px 0 #d9a520}
 #pad #bt.now{background:#ff8a65;color:#fff;box-shadow:0 6px 0 #d4643a;animation:beat .4s infinite}
 .hint{top:auto!important;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 112px)!important}
 .toast{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 104px)}
@@ -167,7 +168,7 @@ body{background:#bfe3ff}
   <div class="att"><div class="bucket"><span id="hearts">♥♥♥</span><span id="bRank">1등</span><span id="bLeg">바통 0</span><span id="bWho"></span></div></div>
   <div class="flow" id="flowBox"><div class="pill" id="flow">×2</div></div>
   <div class="fever" id="fever"></div>
-  <div class="hint" id="hint"><b>왼발 · 오른발</b> 번갈아 톡톡!</div>
+  <div class="hint" id="hint"><b>왼발 · 오른발</b> 번갈아 톡톡, 허들엔 <b>폴짝</b>!</div>
   <div class="toast" id="toast"><b></b><span></span></div>
 </div>
 <div class="end-tide" id="tideMsg"></div>
@@ -178,7 +179,7 @@ body{background:#bfe3ff}
     <span class="kicker n">오늘의 학교 운동회</span>
     <h1>운동회 이어달리기</h1>
     <p class="sub" id="sMeta"></p>
-    <div class="how"><i>1</i><span>아래 <b>왼발·오른발</b>을 번갈아 톡톡 눌러 달려요. 같은 발을 연달아 누르면 휘청해요</span><i>2</i><span>노란 <b>바통 구역</b>에서 친구 손이 닿을 만큼 가까워지면 <b>바통!</b></span><i>3</i><span>너무 일찍 내밀면 바통을 떨어뜨려요. 세 번 실수하면 경기 끝</span></div>
+    <div class="how"><i>1</i><span>아래 <b>왼발·오른발</b>을 번갈아 톡톡 눌러 달려요. 같은 발을 연달아 누르면 휘청해요</span><i>2</i><span><b>허들</b>이 다가오면 가운데 <b>폴짝</b>! 걸리면 꽈당, 하트 -1</span><i>3</i><span>노란 <b>바통 구역</b>에선 가운데 버튼이 <b>바통!</b>으로 바뀌어요. 친구 손에 딱 붙었을 때 눌러요</span></div>
     <div class="feat"><div class="dot">달리기</div><div id="sFeat"></div></div>
     <button class="btn" id="go">출발!</button>
     <div class="pick">다른 학교 <select id="pickSchool" aria-label="다른 학교로 해 보기"></select></div>
