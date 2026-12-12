@@ -55,5 +55,5 @@ body:has(.sticky-actions) { padding-bottom: calc(var(--tabbar-h) + 90px + env(sa
 .hero-stage.is-2d .hero-poster { display: none; }
 
 /* 하단 메뉴 6칸 (게임 탭 포함) */
-.tabbar { grid-template-columns: repeat(5, 1fr); }
-.tabbar::before { width: calc((100% - 8px) / 5); }
+.tabbar { grid-template-columns: repeat(6, 1fr); }
+.tabbar::before { width: calc((100% - 8px) / 6); }
