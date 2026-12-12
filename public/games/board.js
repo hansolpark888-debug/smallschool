@@ -16,7 +16,7 @@
   } catch (e) { /* */ }
   if (window.IeumBoard) return;
   // 응원 점수 배율: app/api/game/route.ts 의 GAMES rate 와 같아야 함 (서버가 최종 계산). 잘한 한 판이 어느 게임이든 비슷하게 쌓이도록.
-  const RATE = { bus: 1, hop: 2, bak: 1, star: 1, farm: 0.3 }, CHEER_MAX = 10000;
+  const RATE = { bus: 1, hop: 2, bak: 1, star: 1, farm: 0.3, snow: 0.4, relay: 0.35 }, CHEER_MAX = 10000;
   const cheerOf = (game, score) => Math.min(CHEER_MAX, Math.round(score * (RATE[game] || 1)));
   const SIDOS = ['서울', '전남광주', '부산', '대구', '인천', '대전', '울산', '세종', '경기', '강원', '충북', '충남', '전북', '경북', '경남', '제주'];
   const CSS = `

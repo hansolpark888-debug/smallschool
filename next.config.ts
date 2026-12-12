@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
   },
   // 통학버스 게임(정적 파일 public/game/index.html)을 /game 주소로, 폴짝 등굣길(public/games/hop)을 /games/hop 으로, 운동회 박 터뜨리기(public/games/bak)를 /games/bak 으로, 별빛 잇기(public/games/star)를 /games/star 로, 텃밭 일손(public/games/farm)을 /games/farm 으로
   async rewrites() {
-    return [{ source: '/game', destination: '/game/index.html' }, { source: '/games/hop', destination: '/games/hop/index.html' }, { source: '/games/bak', destination: '/games/bak/index.html' }, { source: '/games/star', destination: '/games/star/index.html' }, { source: '/games/farm', destination: '/games/farm/index.html' }];
+    return [{ source: '/game', destination: '/game/index.html' }, { source: '/games/hop', destination: '/games/hop/index.html' }, { source: '/games/bak', destination: '/games/bak/index.html' }, { source: '/games/star', destination: '/games/star/index.html' }, { source: '/games/farm', destination: '/games/farm/index.html' }, { source: '/games/snow', destination: '/games/snow/index.html' }, { source: '/games/relay', destination: '/games/relay/index.html' }];
   },
   async headers() {
     return [{

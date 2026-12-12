@@ -8,7 +8,9 @@ const GAMES = [
   { href: '/games/hop', vid: '/games/hop/promo-hop.mp4', poster: '/games/hop/promo-hop.jpg', tag: '한 판 1~2분', name: '작은학교 폴짝 등굣길', sub: '꾹 눌렀다 떼면 폴짝! 징검돌 건너 등교해요' },
   { href: '/games/bak', vid: '/games/promo-bak.mp4', poster: '/games/promo-bak.jpg', tag: '한 판 1~2분', name: '운동회 박 터뜨리기', sub: '오재미를 던져 박을 펑! 친구들이 달려 나와요' },
   { href: '/games/star', vid: '/games/promo-star.mp4', poster: '/games/promo-star.jpg', tag: '한 판 2분', name: '작은학교 별빛 잇기', sub: '별 하나가 학생 한 명! 별을 이어 교실에 불을 켜요' },
-  { href: '/games/farm', vid: '/games/promo-farm.mp4', poster: '/games/promo-farm.jpg', tag: '새 게임', name: '작은학교 텃밭 일손', sub: '쓱쓱 그어 잡초 뽑고 수확! 바둑이·나비가 도와줘요' }
+  { href: '/games/farm', vid: '/games/promo-farm.mp4', poster: '/games/promo-farm.jpg', tag: '60초 게임', name: '작은학교 텃밭 일손', sub: '쓱쓱 그어 잡초 뽑고 수확! 바둑이·나비가 도와줘요' },
+  { href: '/games/snow', vid: '/games/promo-snow.mp4', poster: '/games/promo-snow.jpg', tag: '새 게임', name: '작은학교 눈사람 굴리기', sub: '눈덩이를 굴려 운동장에 눈사람을 세워요' },
+  { href: '/games/relay', vid: '/games/promo-relay.mp4', poster: '/games/promo-relay.jpg', tag: '새 게임', name: '운동회 이어달리기', sub: '왼발·오른발 톡톡! 허들 넘고 바통을 착!' }
 ];
 let nextInline = 1; // 목록 사이 카드는 GAMES 순서대로 돌아가며(폴짝→박→별빛→버스…), 첫 화면 카드는 늘 통학버스
 
