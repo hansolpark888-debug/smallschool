@@ -13,6 +13,8 @@ import SchoolPolicies from '@/components/SchoolPolicies';
 import { fmtDate, maskCount, perClass } from '@/lib/format';
 import TagBasis from '@/components/TagBasis';
 import ZoneMap from '@/components/ZoneMap';
+import { ArrivalsTrend, MiddleSchools, PerChild } from '@/components/SchoolInsights';
+import { getInsight } from '@/lib/insights';
 import { isDemoMode } from '@/lib/config';
 import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
 import ShareBox from '@/components/ShareBox';
@@ -48,6 +50,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
   const inDb = isDemoMode || !s.id.startsWith('si-');
   const ovNote = (f: 'total_students' | 'total_classes', unit: string) => ov[f] ? <span className="ov">학교 수정 · 공개자료 값 {String(ov[f]!.public ?? '—')}{unit}</span> : null;
   const ld = schoolJsonLd(s);
+  const ins = getInsight(s.public_id || s.id);
   return (
     <>
       {isSample ? null : <VisitPing slug={s.slug} />}
@@ -101,8 +104,11 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
           </div>) : null}
         {ov.grades ? <p className="ov">학년별 학생 수는 학교가 고친 값이에요.</p> : null}
         {s.school_note ? <p className="school-note">{s.school_note}</p> : null}
+        <ArrivalsTrend d={ins} edited={!!ov.total_students} />
         <p className="meta">재학생 수(모집 인원 아님){s.school_edited_at ? ` · 학교 수정 ${fmtDate(s.school_edited_at)}` : ''}</p>
       </section>
+
+      <PerChild d={ins} students={s.total_students} edited={!!ov.total_students} />
 
       <section className="section"><h2>생활·통학 정보</h2>
         <dl className="kv">
@@ -117,6 +123,8 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         </dl>
         <ZoneMap id={s.public_id || s.id} name={s.name} url={s.schoolzone_url} sido={s.region_sido} />
       </section>
+
+      <MiddleSchools d={ins} />
 
       <section className="section"><h2>이 학교로 전학 오려면</h2>
         <TransferSteps s={s} />
