@@ -13,7 +13,7 @@ export default async function SupportPage() {
   return (
     <>
       <h1>전학·정주 지원 정책</h1>
-      <p className="meta warn-text">신청 전 기관 공고 확인 · 지원 자격은 기관이 판단</p>
+      <p className="lead-line">신청 전에 기관 공고를 꼭 확인해요. 지원 자격은 기관이 정해요.</p>
       <PolicyList policies={policies} regions={AREAS} schoolNames={schoolNames} />
     </>
   );

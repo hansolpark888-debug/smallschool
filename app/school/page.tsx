@@ -41,7 +41,7 @@ export default async function SchoolHome({ searchParams }: { searchParams: Promi
       <h1>학교 담당자</h1>
       {/* 2026-12-11 사용자 결정: 학교에 일·경쟁 부담을 주지 않는다는 것을 맨 위에 담담하게 */}
       <div className="calm-note"><p className="calm-head">선생님들은 아이들만 가르치세요. 알리는 일은 이음이 할게요.</p>
-        <p>전국 전교생 60명 이하 초등학교 {REAL_META.count.toLocaleString('ko-KR')}곳은 학교알리미 공개자료와 학교 홈페이지 글로 <b>이미 정리되어 있어요</b>. 따로 준비하실 것은 없어요.</p>
+        <p>전국 전교생 60명 이하 초등학교 {REAL_META.count.toLocaleString('ko-KR')}곳은 학교알리미 공개자료와 학교 홈페이지 글로 <b>이미 정리되어 있어요</b>. 따로 준비할 것은 없어요.</p>
         <p>고치고 싶은 내용이 있을 때만 우리 학교를 찾아 &lsquo;정보 고치기&rsquo;를 눌러 주세요. 고친 내용은 관리자 확인 뒤 공개돼요.</p></div>
       <section className="school-find" aria-labelledby="sf-h">
         <h2 id="sf-h">1. 우리 학교 찾기</h2>
@@ -56,10 +56,10 @@ export default async function SchoolHome({ searchParams }: { searchParams: Promi
       </section>
       <div className="notice"><p className="notice-title">선한 광고는 모든 학교가 차례로</p><p>모든 작은학교가 차례로 한 번씩 홈과 <Link href="/news">소식</Link>의 &lsquo;선한 광고&rsquo;로 소개돼요. 정보를 고치지 않아도 차례가 와요. 정보를 고치면 공개될 때 소식에 &lsquo;새로워졌어요&rsquo;로 한 번 올라가요. 학교 화면의 공유하기·QR코드는 필요할 때만 쓰시면 돼요.</p></div>
       {isDemoMode ? (
-        <div className="notice warn"><p className="notice-title">데모 모드</p><p>데이터베이스(Supabase)가 아직 연결되지 않아 로그인과 제출은 꺼져 있습니다. 양식과 교육과정 분석(단어 분석)은 미리 써 볼 수 있습니다.</p>
+        <div className="notice warn"><p className="notice-title">데모 모드</p><p>데이터베이스(Supabase)가 아직 연결되지 않아 로그인과 제출은 꺼져 있어요. 양식과 교육과정 분석(단어 분석)은 미리 써 볼 수 있어요.</p>
           <div className="row"><Link className="btn secondary small" href="/school/register">등록 양식 미리 보기</Link></div></div>
       ) : !user ? (
-        <div className="auth-box"><p>이메일로 로그인하면 등록·수정할 수 있습니다. 비밀번호 없이 메일로 받은 링크를 누르면 됩니다.</p><Link className="btn" href="/login?next=/school">이메일로 로그인</Link></div>
+        <div className="auth-box"><p>이메일로 로그인하면 등록·수정할 수 있어요. 비밀번호 없이 메일로 받은 링크를 누르면 돼요.</p><Link className="btn" href="/login?next=/school">이메일로 로그인</Link></div>
       ) : (
         <>
           <div className="row"><span className="meta">{user.email} 로그인됨{role === 'admin' ? ' · 관리자' : ''}</span>
@@ -78,7 +78,7 @@ export default async function SchoolHome({ searchParams }: { searchParams: Promi
                 <p className="meta">제출 {new Date(s.created_at).toLocaleString('ko-KR')} · 최근 변경 {new Date(s.updated_at).toLocaleString('ko-KR')}</p>
                 {s.review_note ? <p className="meta">관리자 메모: {s.review_note}</p> : null}
                 {s.status !== 'approved' ? <Link className="btn ghost small" href={`/school/edit/${s.id}`}>제출 내용 수정</Link> : null}
-              </div>)) : <p className="meta">아직 제출한 내용이 없습니다.</p>}
+              </div>)) : <p className="meta">아직 제출한 내용이 없어요.</p>}
           </section>
         </>
       )}

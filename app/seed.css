@@ -112,8 +112,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--fg); box-shadow:
 .news-collection { border-left-color: var(--line); }
 .match { color: var(--fg); background: var(--surface-2); }
 
-/* 움직임: 짧고 잔잔하게 (SEED 50~300ms) */
-main > * { animation-duration: .25s; }
+/* 움직임: 짧고 잔잔하게 (SEED 50~300ms) — 7)에서 더 줄임 */
 .list > .card { animation: none; }
 
 /* 학교 화면 한눈 요약: 바깥 상자 없이 줄만 */
@@ -149,3 +148,96 @@ main > .hero { background: none; padding: 0; }
 .hub-chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--surface-2); color: var(--fg); font-size: var(--t4); font-weight: 500; text-decoration: none; }
 .hub-chip:hover { background: var(--gray-300); }
 .hub-chip:active { transform: scale(.97); }
+
+/* ===== SEED 2차 (2026-12-12) ===== */
+/* 1) 하단 메뉴 5칸: 아이콘 24px, 글자 12px, 고른 칸만 진하게 */
+.tabbar svg { width: 24px; height: 24px; transition: none; }
+.tabbar a { font-size: var(--t2); color: var(--gray-700); gap: 3px; }
+.tabbar a[aria-current="page"] { color: var(--fg); font-weight: 700; }
+.tabbar a[aria-current="page"] svg { stroke-width: 2.3; transform: none; }
+.tabbar a:active svg { transform: scale(.94); }
+
+/* 2) 상단바: 상자 버튼 대신 아이콘과 글자만 (지구본 옆 'Language' 글자는 외국인 가족이 찾기 쉽게 남김, 2026-12-10 결정) */
+.lang-btn, .lang-btn.on { height: 40px; min-width: 40px; width: auto; padding: 0 6px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); flex-direction: row; gap: 4px; }
+.lang-btn svg { width: 20px; height: 20px; stroke-width: 1.8; }
+.lang-btn .lang-code { font-size: var(--t3); font-weight: 500; }
+.lang-btn.on { color: var(--fg); }
+.lang-btn.on .lang-code { font-weight: 700; }
+.lang-btn:hover { background: var(--surface-2); }
+.bgm-btn { width: 40px; height: 40px; color: var(--muted); }
+.bgm-btn.on { color: var(--navy); background: var(--surface-2); }
+.topbar-link, .topbar-link:hover { border: 0; box-shadow: none; background: transparent; padding: 8px 4px; font-size: var(--t3); font-weight: 500; color: var(--muted); white-space: nowrap; width: auto; border-radius: 8px; }
+@media (max-width: 480px) {
+  .topbar-link { width: calc(3.2em + 8px); white-space: normal; text-align: center; font-size: var(--t1); line-height: 1.2; padding: 4px 2px; }
+  .bgm-btn { width: 32px; min-width: 32px; height: 36px; }
+  .lang-btn, .lang-btn.on { flex-direction: column; gap: 1px; height: 40px; padding: 0 2px; }
+  .lang-btn .lang-code { font-size: var(--t1); line-height: 1.1; }
+}
+
+/* 3) 지원정책: 한 줄 메타 + 요약 제목 + 정책 이름 + 꼬리표는 글자 한 줄 */
+.lead-line { color: var(--muted); font-size: var(--t4); margin-top: -4px; }
+#pol-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#pol-form select { min-height: 44px; font-size: var(--t4); padding-inline: 10px; }
+.pol-card > summary { display: flex; gap: 12px; align-items: flex-start; padding-block: 4px; }
+.pol-ic .kicon { width: 40px; height: 40px; border-radius: 10px; }
+.pol-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.pol-meta { font-size: var(--t3); color: var(--gray-700); }
+.pol-meta .badge { background: none; padding: 0; font-size: inherit; font-weight: 500; letter-spacing: 0; }
+.pol-meta .badge.verified { color: #1f7a4d; }
+.pol-meta .badge.sample, .pol-meta .badge.pending { color: var(--warn); }
+.pol-short { font-size: var(--t6); font-weight: 700; line-height: 1.4; color: var(--fg); }
+.pol-card > summary h2.ptitle-sub { font-size: var(--t4); font-weight: 400; color: var(--muted); margin: 0; line-height: 1.45; }
+.pol-card > summary h2.pol-h { font-size: var(--t6); line-height: 1.4; margin: 0; }
+.pol-main .ptags { display: block; margin: 2px 0 0; font-size: var(--t3); color: var(--muted); line-height: 1.5; }
+.pol-main .ptag { display: inline; padding: 0; background: none; border-radius: 0; box-shadow: none; font-size: inherit; font-weight: 400; color: inherit; }
+.pol-main .ptag + .ptag::before { content: " · "; color: var(--gray-600); }
+.pol-main .ptag.money { color: var(--navy); font-weight: 700; }
+.pol-main .ptag.warn { color: var(--warn); font-weight: 500; }
+
+/* 4) 홈 아래: 소식은 줄 목록, 광고·지원정책 바로가기는 회색 상자 한 가지, 지역은 회색 칸 */
+.news-list, .home-news .news-list { gap: 0; }
+.news-card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 16px 0; background: transparent; }
+.news-kind, .news-policy .news-kind, .news-video .news-kind { color: var(--muted); font-weight: 500; }
+.news-collection { border-left: 0; }
+.news-title { font-size: var(--t6); }
+.news-sum { color: var(--muted); font-size: var(--t4); }
+.news-cta { background: var(--surface-2); border-radius: 12px; }
+.good-ad, .good-ad.ad-program, .good-ad.ad-invite { background: var(--surface-2); color: var(--fg); border-radius: 12px; margin-top: 16px; }
+.good-ad::after, .good-ad.ad-program::after, .good-ad.ad-invite::after { content: none; }
+.ad-label { color: var(--muted); font-weight: 500; letter-spacing: 0; opacity: 1; }
+.ad-icon, .ad-program .ad-icon, .ad-invite .ad-icon { background: var(--surface); stroke: var(--fg); }
+.ad-head { font-size: var(--t7); letter-spacing: -.02em; }
+.ad-sub, .ad-where { color: var(--muted); opacity: 1; }
+.ad-go, .ad-program .ad-go, .ad-invite .ad-go, .ad-general .ad-go { background: var(--navy); color: #fff; padding: 8px 14px; }
+.ad-note { color: var(--gray-700); opacity: 1; }
+.area-tile, .area-tile.wide { background: var(--surface-2); box-shadow: none; color: var(--fg); min-height: 48px; }
+.area-tile:hover { background: var(--gray-300); }
+.area-tile span { color: var(--muted); }
+.support-cta b { color: var(--fg); }
+.support-cta > span:last-child { background: none; width: auto; height: auto; color: var(--gray-700); font-size: var(--t9); }
+.toolbar > a { color: var(--muted); font-size: var(--t4); text-decoration: none; }
+.toolbar > a::after { content: " ›"; }
+
+/* 5) 학교 화면: 분야 꼬리표와 활동 단추를 같은 회색 모양으로 (활동은 누르면 그 활동 학교 찾기) */
+.acts { gap: 4px; margin: 6px 0 4px; }
+.act { font-size: var(--t2); font-weight: 500; line-height: 16px; padding: 4px 8px; border: 0; border-radius: 4px; background: var(--surface-2); color: var(--fg); }
+.act:hover { border: 0; background: var(--gray-300); }
+.program { box-shadow: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 12px 0; background: transparent; }
+.program:last-child { border-bottom: 0; }
+.program b { font-size: var(--t5); }
+
+/* 7) 움직임 줄이기: 화면이 떠오르는 효과·깜빡임·튀는 효과 끄기, 누를 때 반응만 짧게.
+   첫 화면 3D 장면·버스 행렬·놀이터 게임·소리 버튼 물결은 그대로 */
+main > *, main > *:nth-child(n) { animation: none; }
+.brand-mark circle { animation: none; }
+.proto-banner .wrap::before { animation: none; }
+.dots i, .hero-dots i { animation: none; }
+.fav-btn[aria-pressed="true"] svg { animation: none; }
+.fav-btn:active svg { transform: scale(.9); }
+.support-cta, .support-cta:hover, .support-cta > span:last-child, .support-cta:hover > span:last-child { transform: none; transition: none; }
+.btn, .chip, .hub-chip, .area-tile, .act { transition: background-color .15s ease, color .15s ease; }
+.toast { animation-duration: .2s; animation-timing-function: ease-out; }
+.ask-open { background: var(--surface-2); border: 0; }
+.ask-open b { color: var(--fg); }
+.ask-open > span:last-child { color: var(--gray-700); }
+.ask-ic { background: var(--surface); color: var(--fg); }

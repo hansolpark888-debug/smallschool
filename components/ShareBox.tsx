@@ -10,8 +10,8 @@ export default function ShareBox({ name, url }: { name: string; url: string }) {
   const [qr, setQr] = useState(false);
   const shareUrl = `${url}?utm_source=share&utm_medium=social`;
   async function copy(v = url) {
-    try { await navigator.clipboard.writeText(v); toast('학교 주소를 복사했습니다.'); }
-    catch { toast('복사하지 못했습니다. 길게 눌러 직접 복사해 주세요: ' + v); }
+    try { await navigator.clipboard.writeText(v); toast('학교 주소를 복사했어요.'); }
+    catch { toast('복사하지 못했어요. 길게 눌러 직접 복사해 주세요: ' + v); }
   }
   async function share() {
     track('share');

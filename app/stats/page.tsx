@@ -8,7 +8,7 @@ import { LISTS } from '@/lib/lists';
 export const dynamic = 'force-dynamic';
 export const metadata = {
   title: '전국 작은학교 통계',
-  description: `전국 전교생 ${REAL_META.max_students}명 이하 초등학교 수와 학생 수를 시·도별, 학교 규모별로 정리했습니다. 학교알리미 ${REAL_META.year} 공시 기준.`,
+  description: `전국 전교생 ${REAL_META.max_students}명 이하 초등학교 수와 학생 수를 시·도별, 학교 규모별로 정리했어요. 학교알리미 ${REAL_META.year} 공시 기준.`,
   alternates: { canonical: '/stats' }
 };
 

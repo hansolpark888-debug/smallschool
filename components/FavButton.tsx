@@ -15,7 +15,7 @@ export default function FavButton({ slug, name }: { slug: string; name: string }
     const f = lsGet<string[]>(K.fav, []);
     const next = f.includes(slug) ? f.filter((x) => x !== slug) : [...f, slug];
     lsSet(K.fav, next);
-    toast(next.includes(slug) ? '관심학교에 담았어요. 관심학교 탭에서 나란히 비교할 수 있어요.' : '관심학교에서 뺐습니다.');
+    toast(next.includes(slug) ? '관심학교에 담았어요. 관심학교 탭에서 나란히 비교할 수 있어요.' : '관심학교에서 뺐어요.');
   }
   return (
     <button type="button" className="fav-btn" aria-pressed={on} aria-label={`${name} 관심학교 ${on ? '해제' : '추가'}`} onClick={toggle} data-fav={slug}>

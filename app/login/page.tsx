@@ -12,7 +12,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const next = sp.next && sp.next.startsWith('/') && !sp.next.startsWith('//') ? sp.next : '/school';
   const forAdmin = next.startsWith('/admin');
   if (isDemoMode) {
-    return (<><h1>로그인</h1><div className="notice warn"><p>데모 모드라 로그인할 수 없습니다. 데이터베이스(Supabase)를 연결하면 열립니다.</p></div></>);
+    return (<><h1>로그인</h1><div className="notice warn"><p>데모 모드라 로그인할 수 없어요. 데이터베이스(Supabase)를 연결하면 열립니다.</p></div></>);
   }
   // 이미 로그인돼 있으면 바로 가려던 곳으로
   const { user } = await getSessionUser();

@@ -4,7 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 
 // 로그인 메일 보내기.
 // 메일 링크가 '요청한 브라우저'에서만 되던 방식(pkce)을 쓰지 않고, 어느 기기·앱에서 열어도 되는 방식(implicit)으로 보냅니다.
-// 예: 컴퓨터에서 요청하고 휴대폰 네이버 메일 앱에서 링크를 눌러도 로그인됩니다(링크를 연 기기에서 로그인).
+// 예: 컴퓨터에서 요청하고 휴대폰 네이버 메일 앱에서 링크를 눌러도 로그인돼요(링크를 연 기기에서 로그인).
 function friendly(message: string): string {
   if (/rate limit|security purposes|too many/i.test(message))
     return '메일을 짧은 시간에 여러 번 요청해서 잠시 막혔어요. 이미 받은 메일이 있으면 가장 최근 메일의 링크를 눌러 주세요. 없으면 1시간쯤 뒤에 다시 받아 주세요.';
@@ -20,7 +20,7 @@ export default function LoginForm({ next, siteUrl }: { next: string; siteUrl: st
     e.preventDefault();
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || '';
-    if (!url || !key) { setMsg('데이터베이스가 연결되지 않아 로그인할 수 없습니다.'); return; }
+    if (!url || !key) { setMsg('데이터베이스가 연결되지 않아 로그인할 수 없어요.'); return; }
     const sb = createClient(url, key, { auth: { flowType: 'implicit', persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
     setBusy(true); setMsg('');
     const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: `${siteUrl}/auth/confirm?next=${encodeURIComponent(next)}` } });

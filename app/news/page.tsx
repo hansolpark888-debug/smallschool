@@ -29,7 +29,7 @@ export default async function NewsPage() {
       <AskBox />
       <NewsFeed items={items} ads={ads} />
       <aside className="news-cta">
-        <p><b>학교 담당자 선생님께</b><br />선한 광고는 모든 작은학교를 차례로 한 번씩 소개해요. 따로 준비하실 것은 없고, 고치고 싶은 내용이 있을 때만 정보를 고쳐 주세요.</p>
+        <p><b>학교 담당자 선생님께</b><br />선한 광고는 모든 작은학교를 차례로 한 번씩 소개해요. 따로 준비할 것은 없고, 고치고 싶은 내용이 있을 때만 정보를 고쳐 주세요.</p>
         <Link className="btn small" href="/school">학교 담당자 화면 ›</Link>
       </aside>
     </>

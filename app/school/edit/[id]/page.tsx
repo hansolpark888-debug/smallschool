@@ -20,7 +20,7 @@ export default async function EditSubmission({ params }: { params: Promise<{ id:
   return (
     <>
       <h1>제출 내용 수정</h1>
-      <SchoolForm initial={sub.payload} mode="resubmit" submissionId={sub.id} targetSchoolId={sub.target_school_id} reviewNote={sub.review_note} regions={REGIONS} tags={TAGS} types={SCHOOL_TYPES} canSubmit={sub.status !== 'approved'} cannotSubmitReason="이미 승인된 제출입니다. 학교 상세 화면에서 새로 고치기를 요청해 주세요." />
+      <SchoolForm initial={sub.payload} mode="resubmit" submissionId={sub.id} targetSchoolId={sub.target_school_id} reviewNote={sub.review_note} regions={REGIONS} tags={TAGS} types={SCHOOL_TYPES} canSubmit={sub.status !== 'approved'} cannotSubmitReason="이미 승인된 제출이에요. 학교 상세 화면에서 새로 고치기를 요청해 주세요." />
     </>
   );
 }

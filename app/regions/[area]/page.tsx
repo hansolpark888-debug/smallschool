@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ area: str
   const d = await load((await params).area);
   if (!d) return { title: '지역을 찾을 수 없음', robots: { index: false } };
   const title = `${d.area} 작은학교 ${d.count}곳`;
-  const description = `${d.area} 전교생 ${REAL_META.max_students}명 이하 초등학교 ${d.count}곳(학생 ${d.students.toLocaleString('ko-KR')}명)을 시·군·구별로 모았습니다. 학교알리미 ${REAL_META.year} 공시 기준.`;
+  const description = `${d.area} 전교생 ${REAL_META.max_students}명 이하 초등학교 ${d.count}곳(학생 ${d.students.toLocaleString('ko-KR')}명)을 시·군·구별로 모았어요. 학교알리미 ${REAL_META.year} 공시 기준.`;
   return { title, description, alternates: { canonical: areaPath(d.area) }, openGraph: { title, description, url: areaPath(d.area) } };
 }
 

@@ -49,7 +49,7 @@ export default function SchoolForm(props: Props) {
     setAnalysis(a); setSrcs(sources);
     setPicked(a.tags.filter((t) => t.suggested).map((t) => t.tag));
     set({ curriculum_meta: { filename: label, analyzed_at: new Date().toISOString(), method: a.method } });
-    setStatus(`${label}을 불러왔습니다. 아래에서 고르고 고쳐 주세요.`);
+    setStatus(`${label}을 불러왔어요. 아래에서 고르고 고쳐 주세요.`);
   }
   async function loadDemo() {
     const r = await demoHomepageDraft();
@@ -113,15 +113,15 @@ export default function SchoolForm(props: Props) {
     // 화면이 다 준비되기 전에 고른 파일도 놓치지 않도록 입력칸에서 직접 다시 읽음
     const file = fileState || fileInput.current?.files?.[0] || null;
     if (!file) { setStatus('먼저 파일을 골라 주세요.'); return; }
-    if (file.size > 100 * 1024 * 1024) { setStatus('100MB 이하 파일만 올릴 수 있습니다.'); return; }
-    setBusy(true); setStatus('파일에서 글자를 읽는 중입니다…');
+    if (file.size > 100 * 1024 * 1024) { setStatus('100MB 이하 파일만 올릴 수 있어요.'); return; }
+    setBusy(true); setStatus('파일에서 글자를 읽는 중이에요…');
     try {
       const doc = await extractDoc(file);
       const isPdf = file.name.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf';
       const sel = doc.pages.length > 3 ? pickPages(doc.pages) : { text: doc.text, picked: doc.pages.map((_, i) => i + 1) };
       let path: string | null = null;
       if (isPdf && props.canSubmit) {
-        setStatus(`${doc.pages.length}쪽 중 소개에 쓸 만한 ${sel.picked.length}쪽으로 발췌본을 만드는 중입니다…`);
+        setStatus(`${doc.pages.length}쪽 중 소개에 쓸 만한 ${sel.picked.length}쪽으로 발췌본을 만드는 중이에요…`);
         try { path = await saveExcerpt(await makeExcerpt(file, sel.picked)); } catch { path = null; }
       }
       const r = await analyzeCurriculum(doc.text);
@@ -131,20 +131,20 @@ export default function SchoolForm(props: Props) {
       set({ curriculum_meta: { filename: file.name, analyzed_at: new Date().toISOString(), method: r.data.method, path, pages: sel.picked.length ? `${sel.picked.join(',')} / ${doc.pages.length}` : null, text: stripPersonalLines(sel.text).slice(0, 60_000) } });
       setStatus(`${file.name} 분석 완료${path ? ` · ${doc.pages.length}쪽 중 ${sel.picked.length}쪽 발췌본을 관리자에게 전달하도록 보관했어요` : ''}`);
     } catch (e) {
-      setStatus((e as Error).message || '분석하지 못했습니다.');
+      setStatus((e as Error).message || '분석하지 못했어요.');
     } finally { setBusy(false); }
   }
   function addProgram(p: Program) {
-    if (d.programs.length >= 5) { toast('대표 프로그램은 5개까지입니다.'); return; }
+    if (d.programs.length >= 5) { toast('대표 프로그램은 5개까지예요.'); return; }
     set({ programs: [...d.programs, { title: p.title.replace(/…$/, '').slice(0, 30), desc: p.desc.slice(0, 200) }] });
-    toast('대표 프로그램에 추가했습니다. 이름과 설명을 다듬어 주세요.');
+    toast('대표 프로그램에 추가했어요. 이름과 설명을 다듬어 주세요.');
   }
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
     setErrs({}); setFormErr('');
     if (!confirm) { setErrs({ confirm: '확인란에 체크해 주세요.' }); setFormErr('확인란에 체크해 주세요.'); return; }
-    if (!props.canSubmit) { setFormErr(props.cannotSubmitReason || '지금은 제출할 수 없습니다.'); return; }
+    if (!props.canSubmit) { setFormErr(props.cannotSubmitReason || '지금은 제출할 수 없어요.'); return; }
     start(async () => {
       const r = await submitSchool({ ...d, programs: d.programs.filter((p) => p.title || p.desc) }, { targetSchoolId: props.targetSchoolId, submissionId: props.submissionId });
       if (!r.ok) {
@@ -154,7 +154,7 @@ export default function SchoolForm(props: Props) {
         if (first) document.getElementById('r-' + first)?.focus();
         return;
       }
-      toast('제출했습니다. 관리자 검토 후 공개됩니다.');
+      toast('제출했어요. 관리자 검토 후 공개돼요.');
       router.push('/school');
       router.refresh();
     });
@@ -177,18 +177,18 @@ export default function SchoolForm(props: Props) {
       {carry ? <div className="notice"><p className="notice-title">새 학교 양식에 써 두신 내용이 있어요</p><p>아래 칸은 지금 공개된 내용이에요. 써 두신 내용을 불러오면 빈칸이 아닌 항목만 덮어써요. 불러온 뒤 지금 글과 비교해 다듬어 주세요.</p>
         <div className="row"><button type="button" className="btn small" id="load-carry" onClick={loadCarry}>써 둔 내용 불러오기</button><button type="button" className="btn ghost small" onClick={() => { try { sessionStorage.removeItem(CARRY_KEY); } catch { /* 무시 */ } setCarry(null); }}>안 불러오기</button></div></div> : null}
       {props.reviewNote ? <div className="notice"><p className="notice-title">관리자 수정 요청</p><p>{props.reviewNote}</p></div> : null}
-      {!props.canSubmit ? <div className="notice warn"><p className="notice-title">지금은 제출할 수 없습니다</p><p>{props.cannotSubmitReason} 교육과정 분석은 미리 써 볼 수 있습니다.</p></div> : null}
+      {!props.canSubmit ? <div className="notice warn"><p className="notice-title">지금은 제출할 수 없어요</p><p>{props.cannotSubmitReason} 교육과정 분석은 미리 써 볼 수 있어요.</p></div> : null}
 
       <section className="curr" aria-labelledby="curr-h">
         <h2 id="curr-h">자동으로 채우기</h2>
         {props.autoDraft ? (
           <div className="auto-src">
-            <p className="meta"><span className="badge auto">자동 작성 초안</span> 학교 홈페이지 공개 페이지 {props.autoDraft.sources.length}쪽을 {fmtDate(props.autoDraft.collected_at)}에 모아 정리한 초안이 있습니다.</p>
+            <p className="meta"><span className="badge auto">자동 작성 초안</span> 학교 홈페이지 공개 페이지 {props.autoDraft.sources.length}쪽을 {fmtDate(props.autoDraft.collected_at)}에 모아 정리한 초안이 있어요.</p>
             <div className="row"><button type="button" className="btn secondary small" id="load-auto" onClick={() => loadDraft(props.autoDraft!.analysis, props.autoDraft!.sources, '학교 홈페이지 자동 초안')}>홈페이지 초안 불러오기</button></div>
           </div>
         ) : props.demoHomepage ? (
           <div className="auto-src">
-            <p className="meta"><span className="badge auto">데모</span> 정식 운영에서는 관리자가 학교 홈페이지의 공개 페이지(학교소개·특색교육 등)를 모아 초안을 만들어 둡니다. 지금은 데이터베이스가 연결되지 않아 <b>가상 예시 페이지</b>로만 체험할 수 있습니다.</p>
+            <p className="meta"><span className="badge auto">데모</span> 정식 운영에서는 관리자가 학교 홈페이지의 공개 페이지(학교소개·특색교육 등)를 모아 초안을 만들어 둡니다. 지금은 데이터베이스가 연결되지 않아 <b>가상 예시 페이지</b>로만 체험할 수 있어요.</p>
             <div className="row"><button type="button" className="btn secondary small" id="load-auto" onClick={loadDemo}>홈페이지 초안 체험하기 (가상 예시)</button></div>
           </div>
         ) : null}
@@ -206,8 +206,8 @@ export default function SchoolForm(props: Props) {
               <ul className="tag-evidence">{analysis.tags.map((t) => (
                 <li key={t.tag}><label className="check"><input type="checkbox" className="sugg-tag" value={t.tag} checked={picked.includes(t.tag)} onChange={(e) => setPicked(e.target.checked ? [...picked, t.tag] : picked.filter((x) => x !== t.tag))} /> <b>{t.tag}</b>{t.score != null ? <span className="meta"> {t.score}회</span> : null}</label>
                   {t.evidence.length ? <ul className="evidence">{t.evidence.map((ev, i) => <li key={i}>{ev}</li>)}</ul> : null}</li>))}</ul>
-              <button type="button" className="btn secondary small" id="apply-tags" onClick={() => { set({ tags: Array.from(new Set([...d.tags, ...picked])) }); toast(`분야 ${picked.length}개를 양식에 반영했습니다.`); }}>고른 분야를 양식에 반영</button>
-            </> : <p className="meta">찾은 교육 분야가 없습니다.</p>}
+              <button type="button" className="btn secondary small" id="apply-tags" onClick={() => { set({ tags: Array.from(new Set([...d.tags, ...picked])) }); toast(`분야 ${picked.length}개를 양식에 반영했어요.`); }}>고른 분야를 양식에 반영</button>
+            </> : <p className="meta">찾은 교육 분야가 없어요.</p>}
             <p className="meta">단어 분석은 교육 분야 후보를 찾는 데만 써요. 소개글과 대표 프로그램은 지금 쓰신 그대로 두고, 제출하시면 관리자가 교육과정 발췌본과 지금 글을 함께 읽고 다듬어 드려요.</p>
           </div>) : null}
       </section>
@@ -233,17 +233,17 @@ export default function SchoolForm(props: Props) {
             <div className="field"><label htmlFor="r-total_classes">학급 수 (필수)</label><input id="r-total_classes" type="number" min={0} inputMode="numeric" value={d.total_classes ?? ''} onChange={(e) => set({ total_classes: numOrNull(e.target.value) })} />{err('total_classes')}</div>
           </div>
           {text('data_as_of', '기준일 (필수)', { type: 'date', hint: props.publicHint || '학생 수를 확인한 날짜. 학교알리미 공시 기준일 등.' })}
-          <div className="field"><span className="hint" style={{ margin: '0 0 4px' }}>학년별 학생 수 (선택). 공개 화면에서 1~2명은 &quot;3명 미만&quot;으로 표시됩니다.</span>
+          <div className="field"><span className="hint" style={{ margin: '0 0 4px' }}>학년별 학생 수 (선택). 공개 화면에서 1~2명은 &quot;3명 미만&quot;으로 표시돼요.</span>
             <div className="grid-3">{d.grades.map((g, i) => <div className="field" key={i}><label htmlFor={`r-g${i + 1}`}>{i + 1}학년</label><input id={`r-g${i + 1}`} type="number" min={0} inputMode="numeric" value={g ?? ''} onChange={(e) => { const n = [...d.grades]; n[i] = numOrNull(e.target.value); set({ grades: n }); }} /></div>)}</div>{err('grades')}
           </div>
         </fieldset>
         <fieldset><legend>교육 활동 꾸미기</legend>
-          {text('slogan', '한 줄 소개', { maxLength: 40, hint: '학교 이름 아래에 크게 보입니다. 40자 이내.' })}
+          {text('slogan', '한 줄 소개', { maxLength: 40, hint: '학교 이름 아래에 크게 보여요. 40자 이내.' })}
           <div className="checks" role="group" aria-label="교육 분야">{tags.map((t, i) => <label className="check" key={t}><input type="checkbox" id={`r-tag-${i}`} checked={d.tags.includes(t)} onChange={(e) => set({ tags: e.target.checked ? [...d.tags, t] : d.tags.filter((x) => x !== t) })} /> {t}</label>)}</div>{err('tags')}
           {area('intro', '학교 소개 (필수)', '특색교육, 수업 모습, 지역 연계 활동 등. 학생을 알아볼 수 있는 내용은 빼 주세요.')}
           <div className="field"><span className="label-like">대표 프로그램 (최대 5개)</span>
             <div className="stack" style={{ gap: 8 }}>
-              {d.programs.length === 0 ? <p className="meta">아직 없습니다. 교육과정 분석 결과에서 추가하거나 직접 추가하세요.</p> : d.programs.map((p, i) => (
+              {d.programs.length === 0 ? <p className="meta">아직 없어요. 교육과정 분석 결과에서 추가하거나 직접 추가하세요.</p> : d.programs.map((p, i) => (
                 <div className="prog-row" key={i}>
                   <div className="field"><label htmlFor={`r-pt-${i}`}>프로그램 {i + 1} 이름</label><input id={`r-pt-${i}`} maxLength={30} value={p.title} onChange={(e) => { const n = [...d.programs]; n[i] = { ...p, title: e.target.value }; set({ programs: n }); }} /></div>
                   <div className="field"><label htmlFor={`r-pd-${i}`}>설명</label><textarea id={`r-pd-${i}`} style={{ minHeight: 56 }} maxLength={200} value={p.desc} onChange={(e) => { const n = [...d.programs]; n[i] = { ...p, desc: e.target.value }; set({ programs: n }); }} /></div>
@@ -254,7 +254,7 @@ export default function SchoolForm(props: Props) {
           </div>
         </fieldset>
         <fieldset><legend>대표 홍보영상 (선택)</legend>
-          <p className="meta">유튜브 주소 하나만 받아요. 영상·사진 파일은 올리지 않습니다. 학교가 공개하고 공유할 권한이 있는 영상만 넣어 주세요. 학생 얼굴이 나오면 보호자 동의를 확인해 주세요.</p>
+          <p className="meta">유튜브 주소 하나만 받아요. 영상·사진 파일은 올리지 않아요. 학교가 공개하고 공유할 권한이 있는 영상만 넣어 주세요. 학생 얼굴이 나오면 보호자 동의를 확인해 주세요.</p>
           {text('youtube_title', '영상 제목', { maxLength: 60, placeholder: '예: 우리 학교를 소개합니다' })}
           {text('youtube_url', '유튜브 주소', { type: 'url', placeholder: 'https://youtu.be/…', hint: '지우고 제출하면 영상이 내려갑니다. 승인되면 학교 화면과 소식에 올라가요.' })}
         </fieldset>
@@ -264,7 +264,7 @@ export default function SchoolForm(props: Props) {
           {area('transport', '통학', '예: 통학버스 2대(○○리·△△리), 아침 8시 출발 / 군 무료 통학택시')}
           {area('catchment', '학구 제도', '공동통학구 등. 교육청 공고와 다르게 적지 않도록 주의해 주세요.')}
           {area('consultation', '방문·상담 방법 (필수)', '예: 평일 오후 교무실로 전화 후 방문 일정 협의')}
-          {text('submitter_role', '작성자 직위 (필수)', { placeholder: '예: 교무부장', hint: '이름과 개인 연락처는 받지 않습니다.' })}
+          {text('submitter_role', '작성자 직위 (필수)', { placeholder: '예: 교무부장', hint: '이름과 개인 연락처는 받지 않아요.' })}
         </fieldset>
         <label className="check"><input type="checkbox" id="r-confirm" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} /> 학교 공식 정보만 입력했고, 학생 개인정보는 포함하지 않았습니다. 학교장 확인 후 공개되는 정보임을 이해합니다.</label>{err('confirm')}
         <div className="row"><button className="btn" type="submit" disabled={pending}>{pending ? '제출 중…' : mode === 'fix' ? '고친 내용 검토 요청' : mode === 'resubmit' ? '수정해서 다시 제출' : '검토 요청 제출'}</button><Link className="btn ghost" href="/school">취소</Link></div>
