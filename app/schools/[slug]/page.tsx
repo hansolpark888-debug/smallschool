@@ -13,7 +13,7 @@ import SchoolPolicies from '@/components/SchoolPolicies';
 import { fmtDate, maskCount, perClass } from '@/lib/format';
 import TagBasis from '@/components/TagBasis';
 import ZoneMap from '@/components/ZoneMap';
-import { ArrivalsTrend, MiddleSchools, PerChild } from '@/components/SchoolInsights';
+import { Arrivals, PerChild } from '@/components/SchoolInsights';
 import { getInsight } from '@/lib/insights';
 import { isDemoMode } from '@/lib/config';
 import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
@@ -104,7 +104,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
           </div>) : null}
         {ov.grades ? <p className="ov">학년별 학생 수는 학교가 고친 값이에요.</p> : null}
         {s.school_note ? <p className="school-note">{s.school_note}</p> : null}
-        <ArrivalsTrend d={ins} edited={!!ov.total_students} />
+        <Arrivals d={ins} />
         <p className="meta">재학생 수(모집 인원 아님){s.school_edited_at ? ` · 학교 수정 ${fmtDate(s.school_edited_at)}` : ''}</p>
       </section>
 
@@ -123,8 +123,6 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         </dl>
         <ZoneMap id={s.public_id || s.id} name={s.name} url={s.schoolzone_url} sido={s.region_sido} />
       </section>
-
-      <MiddleSchools d={ins} />
 
       <section className="section"><h2>이 학교로 전학 오려면</h2>
         <TransferSteps s={s} />

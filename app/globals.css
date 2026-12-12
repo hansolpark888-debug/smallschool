@@ -1413,7 +1413,7 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .calm-note p:last-child { margin-bottom: 0; }
 .calm-head { font-weight: 700; color: var(--navy, #1b3a8c); font-size: 1rem; }
 
-/* 아이 한 명에게 돌아가는 것 · 전학 온 아이들 · 졸업하면 가는 중학교 (components/SchoolInsights.tsx) */
+/* 아이 한 명에게 돌아가는 것 · 해마다 전학 온 아이들 (components/SchoolInsights.tsx) */
 .per-child { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .pc-tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
 .pc-k { font-size: .8125rem; color: var(--muted); }
@@ -1422,12 +1422,7 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .arrivals { margin-top: 14px; display: grid; gap: 6px; }
 .arr-line { margin: 0; }
 .arr-line b { margin-right: 6px; }
-.trend { width: 100%; max-width: 420px; height: auto; display: block; }
-.trend-line { stroke: var(--accent, #2f6fde); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
-.trend-dot { fill: var(--surface, #fff); stroke: var(--accent, #2f6fde); stroke-width: 2; }
-.trend-dot.last { fill: var(--accent, #2f6fde); }
-.trend-v { font-size: 11px; fill: var(--fg); font-variant-numeric: tabular-nums; }
-.trend-y { font-size: 10px; fill: var(--muted, #777); }
-.ms-list { list-style: none; padding: 0; margin: 6px 0 10px; display: grid; gap: 6px; }
-.ms-list li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
-.ms-small { margin-left: 6px; font-size: .75rem; }
+.arr-years { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.arr-years li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; display: flex; gap: 8px; align-items: baseline; }
+.arr-years span { font-size: .8125rem; color: var(--muted); }
+.arr-years b { font-variant-numeric: tabular-nums; }
