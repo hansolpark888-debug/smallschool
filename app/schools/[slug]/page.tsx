@@ -20,6 +20,8 @@ import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
 import ShareBox from '@/components/ShareBox';
 import YouTube from '@/components/YouTube';
 import VisitPing from '@/components/VisitPing';
+import VillageCard from '@/components/VillageCard';
+import { hasVillage } from '@/lib/village';
 import { absUrl, areaPath, jsonLdString, schoolDescription, schoolJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -123,6 +125,8 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         </dl>
         <ZoneMap id={s.public_id || s.id} name={s.name} url={s.schoolzone_url} sido={s.region_sido} />
       </section>
+
+      {!isSample && hasVillage(s.region_sido, s.region_sigungu) ? <VillageCard schoolId={s.id} schoolName={s.name} sigungu={s.region_sigungu} policies={all} /> : null}
 
       <section className="section"><h2>이 학교로 전학 오려면</h2>
         <TransferSteps s={s} />
