@@ -123,6 +123,9 @@
   { const g = grp(); g.position.set(5.5, 0, 7); add(box(1.2, 1.6, 1.2), '#ff8a65', 0, 0.8, 0, g); const s = add(box(0.9, 0.12, 2.6), '#ffd45c', 0, 0.75, 1.6, g); s.rotation.x = 0.55; add(box(1.3, 0.2, 1.3), '#ffffff', 0, 1.7, 0, g); obst.push({ x: 5.5, z: 7, r: 0.95, o: g, kind: '미끄럼틀' }); }
   // 웅덩이(녹은 곳): 지나가면 눈덩이가 줄어요
   const puddles = [{ x: 0.5, z: 1.5, r: 1.3 }, { x: -2.5, z: 10, r: 1.0 }];
+  // 썰매 발판: 지나가면 슝! 빨라져요
+  const pads = [{ x: -7, z: -2, a: 0 }, { x: 7, z: 3, a: Math.PI }, { x: 1.5, z: -11, a: Math.PI / 2 }, { x: -3, z: 6.5, a: -Math.PI / 4 }];
+  pads.forEach((p) => { const g = grp(); g.position.set(p.x, 0.03, p.z); g.rotation.y = p.a; const b = add(box(2.2, 0.04, 1.1), new T.MeshLambertMaterial({ color: '#6fa8ff', transparent: true, opacity: 0.85 }), 0, 0, 0, g, false); for (let k = 0; k < 3; k++) { const c = add(cone(0.28, 0.5, 3), '#ffffff', -0.6 + k * 0.6, 0.04, 0, g, false); c.rotation.z = -Math.PI / 2; c.scale.set(1, 1, 0.2); } p.g = g; });
   puddles.forEach((p) => { const m = add(new T.CircleGeometry(p.r, 24), new T.MeshLambertMaterial({ color: '#9cc6e8', transparent: true, opacity: 0.85 }), p.x, 0.015, p.z, scene, false); m.rotation.x = -Math.PI / 2; });
   // 내리는 눈
   const flakeG = new T.BufferGeometry(), FN = 500, fp = new Float32Array(FN * 3); for (let i = 0; i < FN; i++) { fp[i * 3] = rnd(-16, 16); fp[i * 3 + 1] = rnd(0, 14); fp[i * 3 + 2] = rnd(-20, 16); }
@@ -168,6 +171,8 @@
   function pickGoal(f) { f.tx = rnd(-FW / 2 + 1.5, FW / 2 - 1.5); f.tz = rnd(-FD / 2 + 1.5, FD / 2 - 2); }
   const dog = { o: animal('dog'), x: -12, z: -14, on: false, t: 0, fed: 0 };
   dog.o.scale.setScalar(1.1); scene.add(dog.o); dog.o.visible = false;
+  const snowball = { on: false, m: add(sph(0.22, 10), '#ffffff', 0, -9, 0), mark: add(new T.RingGeometry(0.45, 0.62, 24), new T.MeshBasicMaterial({ color: '#e5484d', transparent: true, opacity: 0.75 }), 0, 0.04, 0, scene, false) };
+  snowball.mark.rotation.x = -Math.PI / 2; snowball.mark.visible = false; snowball.m.visible = false;
   const snowmen = []; // 다 만든 눈사람
   const cheer = []; // 눈사람 옆에서 손뼉 치는 친구
 
@@ -179,6 +184,7 @@
     for (let i = 0; i < snow.length; i++) snow[i] = 1; paintAll();
     ball.x = 0; ball.z = 9; ball.vx = ball.vz = 0; ball.r = 0.35; makeFriends();
     dog.on = false; dog.o.visible = false; dog.t = 0;
+    snowball.on = false; snowball.m.visible = false; snowball.mark.visible = false; ball.boost = 0;
     st = { mode: 'play', t: 0, score: 0, best: best0(), hearts: 3, made: 0, pieces: 0, acc: 0, crash: 0, phase: 'body', biggest: 0, grow: 0, endReason: '', gust: [20, 40], auto: st.auto };
     placeSpot(); for (let i = 0; i < 4; i++) spawnItem(); itemT = 0; hud();
   }
@@ -209,9 +215,9 @@
   };
 
   function crash(what, x, z) {
-    if (st.mode !== 'play' || ball.cool > 0) return; ball.cool = 0.9;
-    const sp = Math.hypot(ball.vx, ball.vz);
-    if (sp > 2.6 && ball.r > 0.45) {
+    if (st.mode !== 'play' || ball.cool > 0) return; ball.cool = 1.4;
+    const nx = ball.x - x, nz = ball.z - z, nd = Math.hypot(nx, nz) || 1, sp = -(ball.vx * nx + ball.vz * nz) / nd; // 부딪히는 쪽으로 빠르기
+    if (sp > 3.4 && ball.r > 0.45) { shake = 0.6;
       st.hearts--; st.crash++; const lost = ball.r * 0.22; ball.r = Math.max(0.35, ball.r - lost); sfx.crash(); vib(60); flash(0.25, '#dfefff');
       burst(ball.x, ball.r, ball.z, ['#ffffff', '#eaf4ff'], 16, 3.5, 4); float(`꽝! ${what}`, ball.x, ball.r * 2 + 0.6, ball.z, 'big');
       if (ball.items.length) { const it = ball.items.pop(); ball.m.remove(it.o); }
@@ -268,8 +274,8 @@
     // 자동(시험용): 자리/소품/눈 많은 곳으로
     if (st.auto) { const ready = ball.r >= need(); let tx = spot.x, tz = spot.z; if (!ready) { let bestv = -1; for (let k = 0; k < 30; k++) { const x = clamp(ball.x + rnd(-6, 6), -FW / 2 + 1, FW / 2 - 1), z = clamp(ball.z + rnd(-6, 6), -FD / 2 + 1, FD / 2 - 1); const [i, j] = cellOf(x, z); const v = (snow[j * GX + i] || 0) - Math.hypot(x - ball.x, z - ball.z) * 0.03; if (v > bestv && obst.every((o) => Math.hypot(x - o.x, z - o.z) > o.r + ball.r + 0.8)) { bestv = v; tx = x; tz = z; } } st.autoT = st.autoT || { x: tx, z: tz, t: 0 }; st.autoT.t -= dt; if (st.autoT.t <= 0 || Math.hypot(ball.x - st.autoT.x, ball.z - st.autoT.z) < 1) st.autoT = { x: tx, z: tz, t: 1.2 }; tx = st.autoT.x; tz = st.autoT.z; } target = { x: tx, z: tz }; holding = true; }
     // 움직임
-    const maxSp = 7.2 / (1 + (ball.r - 0.35) * 0.75);
-    if (holding && target) { const dx = target.x - ball.x, dz = target.z - ball.z, d = Math.hypot(dx, dz); const want = Math.min(maxSp, d * 3); const k = 1 - Math.exp(-dt * 4.5); ball.vx += ((dx / (d || 1)) * want - ball.vx) * k; ball.vz += ((dz / (d || 1)) * want - ball.vz) * k; aim.visible = true; aim.position.set(target.x, 0.03, target.z); }
+    const maxSp = (8.6 / (1 + (ball.r - 0.35) * 0.6)) * (ball.boost > 0 ? 1.7 : 1); ball.boost = Math.max(0, (ball.boost || 0) - dt);
+    if (holding && target) { const dx = target.x - ball.x, dz = target.z - ball.z, d = Math.hypot(dx, dz); const want = Math.min(maxSp, d * 3.5); const k = 1 - Math.exp(-dt * 5.5); ball.vx += ((dx / (d || 1)) * want - ball.vx) * k; ball.vz += ((dz / (d || 1)) * want - ball.vz) * k; aim.visible = true; aim.position.set(target.x, 0.03, target.z); }
     else { const k = Math.exp(-dt * 2.2); ball.vx *= k; ball.vz *= k; aim.visible = false; }
     const sp = Math.hypot(ball.vx, ball.vz);
     ball.x += ball.vx * dt; ball.z += ball.vz * dt;
@@ -289,6 +295,13 @@
     }
     // 웅덩이
     puddles.forEach((p) => { if (Math.hypot(ball.x - p.x, ball.z - p.z) < p.r && ball.r > 0.36) { ball.r = Math.max(0.35, ball.r - dt * 0.18); if (Math.random() < dt * 6) { float('녹아요!', ball.x, ball.r * 2 + 0.3, ball.z, 'soft', 0.6); noise(0.1, 3000, 0.04, 'highpass'); } } });
+    // 썰매 발판
+    pads.forEach((p) => { p.g.children.forEach((c, k) => { if (k) c.position.x = -0.6 + k * 0.6 - 0.6 + ((clock * 1.5 + k * 0.33) % 1) * 0.6; }); if (Math.hypot(ball.x - p.x, ball.z - p.z) < 1.1 + ball.r * 0.5 && (ball.boost || 0) <= 0.2) { ball.boost = 1.3; const dx = Math.cos(p.a), dz = -Math.sin(p.a); const v = Math.max(sp, 9); ball.vx = dx * v * 1.2; ball.vz = dz * v * 1.2; st.boosts = (st.boosts || 0) + 1; st.score += 30; tone(500, 0, 0.35, 0.08, 'sawtooth', 1400, 2500); noise(0.4, 2500, 0.1, 'highpass'); float('슝! +30', ball.x, ball.r * 2 + 0.5, ball.z, 'gold'); shake = 0.4; } });
+    // 눈보라(빠를 때 뒤로 튀는 눈)
+    if (sp > 5 && Math.random() < dt * 20) burst(ball.x - ball.vx * 0.05, 0.1, ball.z - ball.vz * 0.05, ['#ffffff', '#eaf4ff'], 2, 1.5, 2);
+    // 눈싸움: 25초부터 친구가 눈뭉치를 던져요(빨간 표시 자리에 떨어짐)
+    if (st.t > 25 && !snowball.on && (st.sbT = (st.sbT || 3) - dt) <= 0) { const f = friends[(Math.random() * friends.length) | 0]; if (f && f.fall <= 0) { st.sbT = rnd(2.8, 4.2) - Math.min(1.2, (st.t - 25) * 0.03); snowball.on = true; snowball.t = 0; snowball.fx = f.x; snowball.fz = f.z; snowball.tx = ball.x + ball.vx * 0.5; snowball.tz = ball.z + ball.vz * 0.5; snowball.mark.visible = true; snowball.m.visible = true; snowball.mark.position.set(snowball.tx, 0.04, snowball.tz); f.o.userData.armR.rotation.x = -2.5; tone(700, 0, 0.12, 0.05, 'sine', 1200); } }
+    if (snowball.on) { snowball.t += dt / 1.1; const k = Math.min(1, snowball.t); snowball.m.position.set(lerp(snowball.fx, snowball.tx, k), 1 + Math.sin(k * Math.PI) * 4, lerp(snowball.fz, snowball.tz, k)); snowball.mark.scale.setScalar(0.6 + k * 0.6); if (k >= 1) { snowball.on = false; snowball.m.visible = false; snowball.mark.visible = false; burst(snowball.tx, 0.2, snowball.tz, ['#ffffff'], 8, 2, 2.5); noise(0.12, 1200, 0.12, 'lowpass'); if (Math.hypot(ball.x - snowball.tx, ball.z - snowball.tz) < ball.r + 0.7) { ball.r = Math.max(0.35, ball.r * 0.92); st.hitBy = (st.hitBy || 0) + 1; float('퍽! 눈뭉치', ball.x, ball.r * 2 + 0.5, ball.z, 'soft'); shake = 0.35; vib(25); } else { st.dodged = (st.dodged || 0) + 1; st.score += 20; float('휙~ 피했어요 +20', snowball.tx, 1, snowball.tz, 'gold', 0.7); } } }
     st.biggest = Math.max(st.biggest, ball.r);
     // 굴리기 그림
     ball.g.position.set(ball.x, ball.r, ball.z); ball.m.scale.setScalar(ball.r);
@@ -325,11 +338,11 @@
       const sp = f.sp + (st.t || 0) * 0.012; f.x += (dx / (d || 1)) * sp * dt; f.z += (dz / (d || 1)) * sp * dt; f.o.rotation.y = Math.atan2(dx, dz);
       const w = Math.sin(clock * 9 + f.ph); u.legL.rotation.x = w * 0.6; u.legR.rotation.x = -w * 0.6; u.armL.rotation.x = -w * 0.5; u.armR.rotation.x = w * 0.5;
       f.o.position.set(f.x, Math.abs(w) * 0.05, f.z);
-      if (st.mode === 'play' && Math.hypot(f.x - ball.x, f.z - ball.z) < ball.r + 0.35) { const fast = Math.hypot(ball.vx, ball.vz) > 2.6 && ball.r > 0.45; crash('친구랑 쿵', f.x, f.z); if (fast) { f.fall = 1.4; float('꽈당!', f.x, 1.6, f.z, 'soft'); } const nx = ball.x - f.x, nz = ball.z - f.z, nd = Math.hypot(nx, nz) || 1; ball.vx = nx / nd * 2.5; ball.vz = nz / nd * 2.5; f.x -= nx / nd * 0.4; f.z -= nz / nd * 0.4; }
+      if (st.mode === 'play' && Math.hypot(f.x - ball.x, f.z - ball.z) < ball.r + 0.35) { const fast = -(ball.vx * (ball.x - f.x) + ball.vz * (ball.z - f.z)) / (Math.hypot(ball.x - f.x, ball.z - f.z) || 1) > 3.4 && ball.r > 0.45; crash('친구랑 쿵', f.x, f.z); if (fast) { f.fall = 1.4; float('꽈당!', f.x, 1.6, f.z, 'soft'); } const nx = ball.x - f.x, nz = ball.z - f.z, nd = Math.hypot(nx, nz) || 1; ball.vx = nx / nd * 2.5; ball.vz = nz / nd * 2.5; f.x -= nx / nd * 0.4; f.z -= nz / nd * 0.4; }
     });
   }
   const camLook = new T.Vector3(0, 0, 4);
-  function camTo(x, z, dt) { const k = 1 - Math.exp(-dt * 3); camLook.x = lerp(camLook.x, x * 0.75, k); camLook.z = lerp(camLook.z, clamp(z, -FD / 2 + 4, FD / 2), k); const far = innerWidth / innerHeight < 0.9 ? 1 : 0.8; cam.position.set(camLook.x, 12.5 * far + ball.r * 3, camLook.z + 9.5 * far + ball.r * 2); cam.lookAt(camLook.x, 0, camLook.z - 1.2); sun.position.set(camLook.x + 6, 16, camLook.z + 8); sun.target.position.set(camLook.x, 0, camLook.z); }
+  function camTo(x, z, dt) { const k = 1 - Math.exp(-dt * 3); camLook.x = lerp(camLook.x, x * 0.75, k); camLook.z = lerp(camLook.z, clamp(z, -FD / 2 + 4, FD / 2), k); const far = innerWidth / innerHeight < 0.9 ? 1 : 0.8; const sp = Math.hypot(ball.vx, ball.vz); shake = Math.max(0, shake - dt * 3); cam.position.set(camLook.x + (Math.random() - 0.5) * shake, 12.5 * far + ball.r * 3, camLook.z + 9.5 * far + ball.r * 2 + (Math.random() - 0.5) * shake); cam.fov = (innerWidth / innerHeight < 0.9 ? 55 : 42) + Math.min(7, sp * 0.5); cam.updateProjectionMatrix(); cam.lookAt(camLook.x, 0, camLook.z - 1.2); sun.position.set(camLook.x + 6, 16, camLook.z + 8); sun.target.position.set(camLook.x, 0, camLook.z); }
   function hud() {
     if (st.mode !== 'play') return; const left = Math.max(0, Math.ceil(GAME - st.t));
     $('score').textContent = st.score.toLocaleString('ko-KR'); $('best').textContent = '최고 ' + Math.max(st.best, st.score).toLocaleString('ko-KR');
@@ -339,11 +352,12 @@
   function endMsg(r) { return r === 'crash' ? '눈덩이가 와르르!' : `눈사람 ${st.made}개 완성!`; }
   function endInfo() {
     return { reason: st.endReason === 'crash' ? '앗, 세 번 부딪혀서 눈덩이가 부서졌어요' : st.made ? `${school.short} 운동장에 눈사람 ${st.made}개가 섰어요!` : `${school.short} 운동장에서 눈을 굴렸어요`,
-      stats: [st.made, st.acc, (st.biggest * 2).toFixed(1) + 'm'], goal: st.made ? '' : '눈덩이를 키워 노란 동그라미에 굴려 넣으면 몸통, 한 번 더 하면 머리가 올라가요' };
+      stats: [st.made, st.acc, (st.biggest * 2).toFixed(1) + 'm'], goal: st.made ? `썰매 발판 슝 <b>${st.boosts || 0}</b>번 · 눈뭉치 피하기 <b>${st.dodged || 0}</b>번` : '눈덩이를 키워 노란 동그라미에 굴려 넣으면 몸통, 한 번 더 하면 머리가 올라가요' };
   }
   function shareText() { return `눈사람 굴리기 · ${school.name} 운동장에 눈사람 ${st.made}개를 세웠어요! ${st.score.toLocaleString('ko-KR')}점`; }
   function onSchool() { drawSign(); }
   function onResize(w, h) { cam.fov = w / h < 0.9 ? 55 : 42; }
+  let shake = 0;
   const TEST = { set auto(v) { st.auto = v; }, ball, spot };
   // 첫 화면: 눈 덮인 운동장
   for (let i = 0; i < snow.length; i++) snow[i] = 1; paintAll(); placeSpot(); makeFriends();
