@@ -2,20 +2,20 @@
 .glance { display: grid; gap: 0; margin: 14px 0 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; background: var(--surface); }
 .glance > div { display: grid; grid-template-columns: 4.2em 1fr; align-items: baseline; padding: 9px 14px; border-top: 1px solid var(--line); }
 .glance > div:first-child { border-top: 0; }
-.glance dt { color: var(--muted); font-size: .8125rem; font-weight: 600; }
-.glance dd { margin: 0; font-size: .9375rem; min-width: 0; }
+.glance dt { color: var(--muted); font-size: .8125rem; font-weight: 500; }
+.glance dd { margin: 0; font-size: 1rem; min-width: 0; }
 .glance dd.muted { color: var(--muted); }
 .glance a { text-decoration: none; color: inherit; }
 .glance a b { color: var(--accent, #1b3a8c); }
 
 .steps { list-style: none; counter-reset: st; padding: 0; margin: 0 0 10px; display: grid; gap: 12px; }
 .steps li { counter-increment: st; display: grid; grid-template-columns: 30px 1fr; column-gap: 10px; row-gap: 2px; }
-.steps li::before { content: counter(st); grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; background: #ffd45c; color: #1b3a8c; font-weight: 800; display: grid; place-items: center; font-size: .875rem; }
-.steps li > span { color: var(--fg); font-size: .9375rem; line-height: 1.6; }
+.steps li::before { content: counter(st); grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; background: #ffd45c; color: #1b3a8c; font-weight: 700; display: grid; place-items: center; font-size: .875rem; }
+.steps li > span { color: var(--fg); font-size: 1rem; line-height: 1.6; }
 
 .ask-list { margin-top: 4px; border-radius: 12px; background: color-mix(in srgb, var(--bg) 10%, transparent); padding: 10px 14px; }
 .ask-list summary { cursor: pointer; font-weight: 700; }
-.ask-list ol { margin: 10px 0 12px; padding-left: 1.3em; display: grid; gap: 6px; font-size: .9375rem; line-height: 1.5; }
+.ask-list ol { margin: 10px 0 12px; padding-left: 1.3em; display: grid; gap: 6px; font-size: 1rem; line-height: 1.5; }
 
 .school-tools .row { margin-top: 10px; }
 
@@ -35,7 +35,7 @@ body:has(.sticky-actions) { padding-bottom: calc(var(--tabbar-h) + 90px + env(sa
 .pol-ask label { font-family: 'Gothic A1', sans-serif; font-weight: 800; font-size: 1.125rem; color: #1b3a8c; }
 .pol-card > summary { list-style: none; cursor: pointer; position: relative; padding-right: 26px; }
 .pol-card > summary::-webkit-details-marker { display: none; }
-.pol-card > summary::after { content: "›"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%) rotate(90deg); font-size: 1.4rem; color: var(--muted); transition: transform .2s; }
+.pol-card > summary::after { content: "›"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%) rotate(90deg); font-size: 1.375rem; color: var(--muted); transition: transform .2s; }
 .pol-card[open] > summary::after { transform: translateY(-50%) rotate(-90deg); }
 .pol-card > summary h2 { margin-bottom: 0; }
 .pol-card[open] > summary { margin-bottom: 12px; }
@@ -44,10 +44,10 @@ body:has(.sticky-actions) { padding-bottom: calc(var(--tabbar-h) + 90px + env(sa
 .cmp { display: grid; gap: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; background: var(--surface); }
 .cmp-row { padding: 10px 12px; border-top: 1px solid var(--line); }
 .cmp-row:first-child { border-top: 0; }
-.cmp-l { display: block; color: var(--muted); font-size: .8125rem; font-weight: 600; margin-bottom: 3px; }
-.cmp-v { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 10px; font-size: .9375rem; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.cmp-l { display: block; color: var(--muted); font-size: .8125rem; font-weight: 500; margin-bottom: 3px; }
+.cmp-v { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 10px; font-size: 1rem; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
 .cmp-head { background: var(--accent-soft, #eef3ff); }
-.cmp-head .cmp-v a { font-weight: 800; color: #1b3a8c; }
+.cmp-head .cmp-v a { font-weight: 700; color: #1b3a8c; }
 
 /* 첫 화면: 3D 가 뜨기 전 정지 그림 (HeroArt) */
 .hero-stage .hero-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }

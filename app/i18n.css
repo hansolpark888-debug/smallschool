@@ -8,18 +8,18 @@ html[data-lang] .i18n-only { display: block; }
 .lang-btn:hover { background: #dfe8ff; }
 .lang-btn:focus-visible { outline: 2px solid #1b3a8c; outline-offset: 2px; }
 .lang-btn.on { background: #fff4cc; }
-.lang-code { font-size: .625rem; font-weight: 800; line-height: 1; letter-spacing: .01em; }
+.lang-code { font-size: .6875rem; font-weight: 700; line-height: 1; letter-spacing: .01em; }
 .lang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; min-width: 190px; padding: 6px; border-radius: 14px; background: #fff; box-shadow: 0 10px 30px rgba(20, 30, 60, .18), 0 0 0 1px var(--line); display: grid; }
-.lang-menu button { text-align: left; font: inherit; font-size: .9375rem; padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--fg); cursor: pointer; }
+.lang-menu button { text-align: left; font: inherit; font-size: 1rem; padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--fg); cursor: pointer; }
 .lang-menu button:hover, .lang-menu button[aria-checked="true"] { background: var(--surface-2); font-weight: 700; }
 .lang-note { margin: 4px 6px 2px; font-size: .75rem; line-height: 1.4; color: var(--muted, #6b7280); }
 .i18n-bar { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; font-size: .8125rem; line-height: 1.45; background: #fff8e1; color: #6b4e00; }
 .i18n-orig { margin: 8px 0; font-size: .875rem; }
-.i18n-orig summary { cursor: pointer; color: #1b3a8c; font-weight: 600; }
+.i18n-orig summary { cursor: pointer; color: #1b3a8c; font-weight: 500; }
 .i18n-orig p { margin: 6px 0 0; color: var(--muted, #555); }
 /* 번역하면 글이 길어지는 곳 */
 html[data-lang] .topbar-link { display: none; } /* 학교 담당자용 링크: 학부모용 번역 화면에서는 숨김 */
-html[data-lang] .tabbar a span { font-size: .625rem; line-height: 1.05; text-align: center; max-width: 100%; overflow-wrap: anywhere; }
+html[data-lang] .tabbar a span { font-size: .6875rem; line-height: 1.05; text-align: center; max-width: 100%; overflow-wrap: anywhere; }
 
 html[data-lang] .glance dt { overflow-wrap: anywhere; hyphens: auto; }
 html[data-lang] main h1, html[data-lang] main h2 { overflow-wrap: anywhere; hyphens: auto; }
@@ -35,4 +35,4 @@ html[data-lang] .glance > div { grid-template-columns: minmax(5.5em, 36%) 1fr; c
 }
 @media (max-width: 350px) { .brand-plate { height: 27px; } .topbar-in { gap: 4px; } }
 /* 번역 화면에서 학교 이름 아래 한국어 원래 이름(찾아갈 때·물어볼 때 쓰게) */
-html[data-lang] .ko-name { margin: 0; font-size: .8125rem; font-weight: 600; color: var(--muted, #6b7280); }
+html[data-lang] .ko-name { margin: 0; font-size: .8125rem; font-weight: 500; color: var(--muted, #6b7280); }
