@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.smallschool.ieum",
+      "sha256_cert_fingerprints": [
+        "4A:AF:A2:93:EF:06:AE:9F:72:7E:91:0B:B7:EE:EA:F3:91:74:4B:34:9B:34:C8:47:B9:60:CE:84:FC:FF:91:8B"
+      ]
+    }
+  }
+]
