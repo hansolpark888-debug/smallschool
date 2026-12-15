@@ -363,7 +363,7 @@
   };
   const S = { mode: 'load', met: new Set() };
   const input = { jx: 0, jy: 0, on: false, keys: {} };
-  let you = null, dog = null, cat = null;
+  let you = null;
   if (HOST) document.body.classList.add('host');
 
   // ── 통신 ──
@@ -442,17 +442,18 @@
   const hashN = (s) => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h); };
   function ensureOther(id, n, c) {
     let o = others.get(id);
-    if (o && (o.n !== n || o.c !== c)) { scene.remove(o.a.g, o.a.sh, o.tag); others.delete(id); o = null; }
+    if (o && (o.n !== n || o.c !== c)) { const pk = o.pet ? KLIST.indexOf(o.pet.kind) : -1; dropOther(id); o = ensureOther(id, n, c); setOtherPet(o, pk); return o; }
     if (!o) {
-      const h = hashN(id), a = actor(kid(SHIRTS[c % 8] || SHIRTS[0], h % 4, { tail: h % 3 === 0, hat: h % 5 === 0 ? SHIRTS[c % 8] : null }), CX + rnd(-3, 3), CZ + 12);
+      const a = actor(kidFor(id, c), CX + rnd(-3, 3), CZ + 12);
       o = { id, n, c, a, tag: nameTag(n, false), out: false, tx: a.x, tz: a.z, tf: 0, seen: now(), first: true };
       others.set(id, o);
     }
     return o;
   }
+  function kidFor(id, c) { return kid(SHIRTS[c % 8] || SHIRTS[0], hashN(id) % 4, { hat: SHIRTS[c % 8] || SHIRTS[0] }); }
   function setOtherOut(o, out) { if (o.out === out) return; o.out = out; scene.remove(o.tag); o.tag = nameTag((out ? '👻 ' : '') + o.n, out); }
   function setOtherTarget(o, x, z, f) { if (o.first) { o.a.x = x; o.a.z = z; o.a.face = f; o.first = false; } o.tx = x; o.tz = z; o.tf = f; o.seen = now(); }
-  function dropOther(id) { const o = others.get(id); if (!o) return; scene.remove(o.a.g, o.a.sh, o.tag); others.delete(id); }
+  function dropOther(id) { const o = others.get(id); if (!o) return; scene.remove(o.a.g, o.a.sh, o.tag); if (o.pet) scene.remove(o.pet.g, o.pet.sh); others.delete(id); }
   function updOthers(dt, t) {
     others.forEach((o) => {
       const a = o.a, d = Math.hypot(o.tx - a.x, o.tz - a.z);
@@ -460,16 +461,25 @@
       if (walkTo(a, o.tx, o.tz, clamp(d * 1.6, 2, 9), dt, 0.12)) turnTo(a, o.tf, dt, 6);
       animKid(a.g, a.sp, t, dt); place(a);
       o.tag.position.set(a.x, groundY(a.x, a.z) + 2.25, a.z);
+      if (o.pet) { follow(o.pet, a, dt, t); animCrit(o.pet, t, dt); }
     });
   }
 
-  // ── 비둘기 ──
+  // ── 동물 친구 (살금살금 다가가 잡으면 나를 따라다님) ──
   const PIG_FACTS = [
     ['비둘기는 걸을 때 고개를 까딱여요', '머리를 잠깐씩 멈춰 세상을 또렷하게 보려는 거예요'],
     ['비둘기는 먼 곳에서도 집을 찾아와요', '그래서 옛날에는 편지를 나르는 전서구로 썼어요'],
     ['비둘기는 엄마·아빠 모두 젖을 먹여요', '목 안 주머니에서 만든 "비둘기 젖"으로 새끼를 키워요'],
-    ['비둘기는 물을 쭉 빨아 마셔요', '다른 새들처럼 고개를 젖히지 않아도 돼요'],
   ];
+  const KINDS = {
+    pigeon: { n: '비둘기', emo: '🐦', fact: null, sc: 1, r: 1.9, spd: 0.9 },
+    dog: { n: '강아지', emo: '🐶', fact: ['강아지가 친구가 됐어요', '강아지는 사람보다 냄새를 1만 배 넘게 잘 맡아요'], sc: 0.85, r: 2.0, spd: 1.4 },
+    cat: { n: '고양이', emo: '🐱', fact: ['고양이가 친구가 됐어요', '고양이는 하루에 12~16시간쯤 잠을 자요'], sc: 0.75, r: 1.9, spd: 1.0 },
+    rabbit: { n: '토끼', emo: '🐰', fact: ['토끼가 친구가 됐어요', '토끼 앞니는 평생 계속 자라서 풀을 갉아 닳게 해요'], sc: 1.05, r: 1.9, spd: 1.2 },
+    pig: { n: '돼지', emo: '🐷', fact: ['돼지가 친구가 됐어요', '돼지는 땀을 거의 못 흘려서 진흙 목욕으로 몸을 식혀요'], sc: 0.95, r: 2.1, spd: 0.8 },
+    horse: { n: '조랑말', emo: '🐴', fact: ['조랑말이 친구가 됐어요', '말은 선 채로도 꾸벅꾸벅 잠깐씩 잘 수 있어요'], sc: 1.15, r: 2.5, spd: 1.3 },
+  };
+  const KLIST = Object.keys(KINDS);
   function pigeonMesh() {
     const g = new T.Group(), b = grp(g);
     const body = add(sph(0.2, 12), '#8f97a6', 0, 0.26, 0, b); body.scale.set(0.9, 0.85, 1.35);
@@ -479,23 +489,66 @@
     [-1, 1].forEach((sd) => { add(sph(0.02, 6), '#ff7a3a', sd * 0.06, 0.025, 0.055, h); add(sph(0.009, 5), '#111', sd * 0.072, 0.028, 0.06, h); });
     const wings = []; [-1, 1].forEach((sd) => { const w = grp(b); w.position.set(sd * 0.15, 0.32, 0); const m = add(sph(0.13, 8), '#7c8494', sd * 0.03, 0, -0.05, w); m.scale.set(0.35, 0.62, 1.35); add(box(0.04, 0.02, 0.12), '#3f4552', sd * 0.04, -0.03, -0.12, w); wings.push([w, sd]); });
     const tail = add(box(0.17, 0.03, 0.22), '#4f5664', 0, 0.23, -0.31, b); tail.rotation.x = 0.35;
-    [-1, 1].forEach((sd) => add(cyl(0.016, 0.016, 0.13, 5), '#e07a5f', sd * 0.06, 0.065, 0.02, b));
-    g.userData = { b, h, wings }; g.scale.setScalar(1.7); return g;
+    const legs = [-1, 1].map((sd) => add(cyl(0.016, 0.016, 0.13, 5), '#e07a5f', sd * 0.06, 0.065, 0.02, b));
+    g.userData = { b, h, wings, legs, tail }; g.scale.setScalar(1.7); return g;
   }
-  const PIG_AREA = [-24, 28, 27, 64];
-  const pigeons = [];
-  function pigSpot(awayX, awayZ) {
-    for (let k = 0; k < 20; k++) { const x = rnd(PIG_AREA[0], PIG_AREA[2]), z = rnd(PIG_AREA[1], PIG_AREA[3]); if (!free(x, z)) continue; if (awayX !== undefined && Math.hypot(x - awayX, z - awayZ) < 12) continue; return [x, z]; }
+  // 네 발 동물: animal() 과 같은 뼈대(b,h,legs,tail)라 animDog 로 움직임
+  function beast(kind) {
+    if (kind === 'dog' || kind === 'cat') return animal(kind);
+    const g = new T.Group(), b = grp(g), legs = [];
+    if (kind === 'rabbit') {
+      const C = '#f7f3ee'; const body = add(sph(0.3, 14), C, 0, 0.3, -0.02, b); body.scale.set(0.95, 0.9, 1.15);
+      const h = grp(b); h.position.set(0, 0.62, 0.2); add(sph(0.22, 14), C, 0, 0, 0, h);
+      [-1, 1].forEach((sd) => { const e = add(sph(0.07, 8), C, sd * 0.08, 0.3, -0.03, h); e.scale.set(0.7, 3.2, 0.5); e.rotation.z = -sd * 0.12; const ein = add(sph(0.045, 8), '#ffb3c1', sd * 0.08, 0.3, 0.0, h); ein.scale.set(0.6, 2.8, 0.3); ein.rotation.z = -sd * 0.12; add(sph(0.035, 8), '#2b1f2a', sd * 0.09, 0.03, 0.18, h); add(sph(0.035, 8), '#ff9aa8', sd * 0.13, -0.05, 0.15, h); });
+      add(sph(0.03, 6), '#ff8fa3', 0, -0.03, 0.22, h);
+      [[-0.13, 0.15], [0.13, 0.15], [-0.15, -0.14], [0.15, -0.14]].forEach(([x, z]) => legs.push(add(cyl(0.05, 0.05, 0.14, 8), C, x, 0.07, z, b)));
+      const tail = add(sph(0.09, 8), '#ffffff', 0, 0.32, -0.36, b);
+      g.userData = { b, h, legs, tail, hop: true, ph: Math.random() * 6 }; return g;
+    }
+    if (kind === 'pig') {
+      const C = '#ffb6c1'; const body = add(sph(0.36, 14), C, 0, 0.38, 0, b); body.scale.set(1, 0.9, 1.35);
+      const h = grp(b); h.position.set(0, 0.55, 0.42); add(sph(0.26, 14), C, 0, 0, 0, h);
+      const sn = add(cyl(0.11, 0.12, 0.1, 14), '#ff9aaa', 0, -0.04, 0.25, h); sn.rotation.x = PI / 2;
+      [-1, 1].forEach((sd) => { add(sph(0.022, 6), '#b5546a', sd * 0.04, -0.04, 0.31, h); const e = add(cone(0.08, 0.14, 4), C, sd * 0.15, 0.22, 0, h); e.rotation.z = -sd * 0.5; add(sph(0.035, 8), '#17213f', sd * 0.1, 0.06, 0.2, h); });
+      [[-0.18, 0.25], [0.18, 0.25], [-0.18, -0.25], [0.18, -0.25]].forEach(([x, z]) => legs.push(add(cyl(0.07, 0.07, 0.2, 8), C, x, 0.1, z, b)));
+      const tail = add(new T.TorusGeometry(0.06, 0.02, 6, 12, PI * 1.6), C, 0, 0.45, -0.48, b);
+      g.userData = { b, h, legs, tail, ph: Math.random() * 6 }; return g;
+    }
+    // 조랑말
+    const C = '#b07a4f', D = '#4a2e20';
+    const body = add(sph(0.38, 14), C, 0, 0.78, 0, b); body.scale.set(0.85, 0.8, 1.55);
+    const nk = add(cyl(0.13, 0.17, 0.55, 10), C, 0, 1.08, 0.48, b); nk.rotation.x = 0.55;
+    const h = grp(b); h.position.set(0, 1.35, 0.68); const hd = add(sph(0.18, 12), C, 0, 0, 0.05, h); hd.scale.set(0.85, 0.9, 1.5);
+    add(sph(0.12, 10), '#d9b08a', 0, -0.05, 0.27, h).scale.set(1, 0.8, 0.9);
+    [-1, 1].forEach((sd) => { add(sph(0.032, 8), '#17213f', sd * 0.12, 0.05, 0.12, h); const e = add(cone(0.05, 0.14, 4), C, sd * 0.08, 0.18, -0.04, h); e.rotation.z = -sd * 0.2; });
+    const mane = add(box(0.06, 0.12, 0.5), D, 0, 1.2, 0.4, b); mane.rotation.x = 0.55;
+    [[-0.17, 0.38], [0.17, 0.38], [-0.17, -0.38], [0.17, -0.38]].forEach(([x, z]) => { const l = add(cyl(0.065, 0.06, 0.62, 8), C, x, 0.31, z, b); legs.push(l); add(cyl(0.07, 0.07, 0.07, 8), D, 0, -0.3, 0, l); });
+    const tail = add(cyl(0.05, 0.08, 0.5, 6), D, 0, 0.72, -0.62, b); tail.rotation.x = -0.5;
+    g.userData = { b, h, legs, tail, ph: Math.random() * 6 }; return g;
+  }
+  function critterMesh(kind) { const g = kind === 'pigeon' ? pigeonMesh() : beast(kind); if (kind !== 'pigeon') g.scale.multiplyScalar(KINDS[kind].sc * KS); return g; }
+  const FIELD = [-24, 26, 27, 66];
+  const critters = [];
+  // 자리: 운동장(비둘기) / 둘레(다른 동물)
+  const HOMES = { pigeon: [FIELD], dog: [[-22, 22, -6, 36], [18, 22, 28, 40]], cat: [[-26, 9, -5, 19], [-24, 50, -12, 64]], rabbit: [[4, 62, 26, 70], [-24, 36, -14, 50]], pig: [[16, 50, 28, 64], [-12, 58, 0, 66]], horse: [[18, 30, 28, 48]] };
+  function spotIn(rect, awayX, awayZ) {
+    for (let k = 0; k < 30; k++) { const x = rnd(rect[0], rect[2]), z = rnd(rect[1], rect[3]); if (!free(x, z) || inBed(x, z, 0.6, 0.6)) continue; if (Math.abs(x - CX) < HW && Math.abs(z - CZ) < HD && k < 25) continue; if (awayX !== undefined && Math.hypot(x - awayX, z - awayZ) < 9) continue; return [x, z]; }
     return [CX - 16, CZ + 10];
   }
-  function makePigeons(n) {
-    for (let i = 0; i < n; i++) {
-      const g = pigeonMesh(); scene.add(g); const [x, z] = pigSpot();
-      pigeons.push({ g, x, z, y: 0, st: 'walk', tx: x, tz: z, wait: rnd(0, 3), face: rnd(0, TAU), ph: rnd(0, 6), peck: 0, sh: blob(0.55), fl: null, ct: 0, wary: 0 });
+  function makeCritters() {
+    const plan = { pigeon: 7, dog: 3, cat: 3, rabbit: 4, pig: 3, horse: 2 };
+    for (const kind in plan) for (let i = 0; i < plan[kind]; i++) {
+      const home = HOMES[kind][i % HOMES[kind].length], g = critterMesh(kind); scene.add(g); const [x, z] = spotIn(home);
+      critters.push({ kind, home, g, x, z, y: 0, st: 'walk', tx: x, tz: z, wait: rnd(0, 3), face: rnd(0, TAU), ph: rnd(0, 6), peck: 0, sp: 0, sh: blob(kind === 'horse' ? 1.3 : kind === 'pigeon' ? 0.55 : 0.85), fl: null });
     }
   }
-  function pigFly(p, fromX, fromZ) {
-    const [x1, z1] = pigSpot(fromX, fromZ); p.st = 'fly'; p.fl = { x0: p.x, z0: p.z, x1, z1, k: 0, dur: Math.hypot(x1 - p.x, z1 - p.z) / 9 + 0.8 };
+  function critFly(p, fromX, fromZ) {
+    if (p.kind !== 'pigeon') { // 땅 동물: 반대쪽으로 우다다 도망
+      const a = Math.atan2(p.x - fromX, p.z - fromZ); let tx = p.x + Math.sin(a) * 7, tz = p.z + Math.cos(a) * 7;
+      if (!free(tx, tz)) { const s = spotIn(p.home, fromX, fromZ); tx = s[0]; tz = s[1]; }
+      p.st = 'flee'; p.tx = tx; p.tz = tz; p.ft = 2.5; return;
+    }
+    const [x1, z1] = spotIn(FIELD, fromX, fromZ); p.st = 'fly'; p.fl = { x0: p.x, z0: p.z, x1, z1, k: 0, dur: Math.hypot(x1 - p.x, z1 - p.z) / 9 + 0.8 };
     p.face = Math.atan2(x1 - p.x, z1 - p.z);
   }
   function peopleNear(x, z, r, fast) {
@@ -503,46 +556,76 @@
     for (const o of others.values()) if (Math.hypot(o.a.x - x, o.a.z - z) < r && (!fast || o.a.sp > 3.4)) return o.a;
     return null;
   }
-  function updPigeons(dt, t) {
-    pigeons.forEach((p) => {
-      const u = p.g.userData;
+  function turnF(p, ang, dt, k = 6) { let da = ang - p.face; da = Math.atan2(Math.sin(da), Math.cos(da)); p.face += da * Math.min(1, dt * k); }
+  // 따라오기 (내 동물·다른 사람 동물 공통)
+  function follow(p, ow, dt, t) {
+    const bx = ow.x - Math.sin(ow.face) * 1.7 + Math.cos(ow.face) * 0.7, bz = ow.z - Math.cos(ow.face) * 1.7 - Math.sin(ow.face) * 0.7;
+    const dx = bx - p.x, dz = bz - p.z, d = Math.hypot(dx, dz);
+    if (d > 28) { p.x = bx; p.z = bz; }
+    if (d > 0.35) { const s = Math.min(9, d * 1.8) * dt; p.x += dx / d * Math.min(s, d); p.z += dz / d * Math.min(s, d); p.sp = Math.min(9, d * 1.8); turnF(p, Math.atan2(dx, dz), dt, 8); }
+    else { p.sp = lerp(p.sp, 0, Math.min(1, dt * 6)); turnF(p, Math.atan2(ow.x - p.x, ow.z - p.z), dt, 3); }
+  }
+  function animCrit(p, t, dt) {
+    const u = p.g.userData, gy = groundY(p.x, p.z);
+    if (p.kind === 'pigeon') {
+      const flying = p.st === 'fly' || (p.st === 'pet' && p.sp > 3.2);
+      u.wings.forEach(([w, sd]) => (w.rotation.z = flying ? sd * (0.3 + Math.sin(t * 34 + p.ph) * 0.9) : 0));
+      if (p.st !== 'fly') p.y = gy + (p.st === 'pet' ? clamp((p.sp - 2.5) * 0.35, 0, 1.2) : 0);
+      const walking = p.sp > 0.1 && p.sp < 3.2;
+      u.h.position.z = 0.2 + (walking ? Math.max(0, Math.sin(t * 14 + p.ph)) * 0.06 : 0);
+      u.h.position.y = 0.49 - (p.peck > 0 ? Math.max(0, Math.sin(t * 9 + p.ph)) * 0.2 : 0);
+    } else {
+      animDog(p.g, p.sp, t, dt);
+      p.y = gy + (u.hop ? Math.abs(Math.sin(t * 9 + p.ph)) * Math.min(1, p.sp / 1.5) * 0.35 : 0);
+      if (p.kind === 'cat' && p.sp < 0.1) u.h.rotation.x = 0.15 + Math.sin(t * 1.2 + p.ph) * 0.08;
+    }
+    p.g.position.set(p.x, p.y, p.z); p.g.rotation.y = p.face;
+    const lift = p.y - gy; p.sh.position.set(p.x, gy + 0.035, p.z); p.sh.visible = lift < 3; p.sh.scale.setScalar((p.kind === 'horse' ? 1.3 : p.kind === 'pigeon' ? 0.55 : 0.85) * clamp(1 - lift / 5, 0.3, 1));
+  }
+  function updCritters(dt, t) {
+    critters.forEach((p) => {
+      const K = KINDS[p.kind];
       if (p.st === 'walk') {
         const scare = peopleNear(p.x, p.z, 3.3, true) || peopleNear(p.x, p.z, 0.9, false);
-        if (scare) { pigFly(p, scare.x, scare.z); if (scare === you) { SFX.whoosh(); float('푸드덕!', p.x, 1.4, p.z, 's'); } }
+        if (scare) { critFly(p, scare.x, scare.z); if (scare === you) { SFX.whoosh(); float(p.kind === 'pigeon' ? '푸드덕!' : '우다다!', p.x, 1.4, p.z, 's'); } }
         else {
           p.wait -= dt;
-          if (p.wait <= 0) { if (Math.random() < 0.45) { p.peck = rnd(1, 2.2); } else { for (let k = 0; k < 6; k++) { const x = p.x + rnd(-3, 3), z = p.z + rnd(-3, 3); if (free(x, z) && x > PIG_AREA[0] && x < PIG_AREA[2] && z > PIG_AREA[1] && z < PIG_AREA[3]) { p.tx = x; p.tz = z; break; } } } p.wait = rnd(1.5, 4); }
+          if (p.wait <= 0) { if (Math.random() < 0.45) p.peck = rnd(1, 2.4); else { for (let k = 0; k < 6; k++) { const x = p.x + rnd(-3, 3), z = p.z + rnd(-3, 3), H0 = p.home; if (free(x, z) && !inBed(x, z, 0.6, 0.6) && x > H0[0] - 2 && x < H0[2] + 2 && z > H0[1] - 2 && z < H0[3] + 2) { p.tx = x; p.tz = z; break; } } } p.wait = rnd(1.5, 4); }
           const dx = p.tx - p.x, dz = p.tz - p.z, d = Math.hypot(dx, dz);
-          if (d > 0.1 && p.peck <= 0) { const s = Math.min(0.9 * dt, d); p.x += dx / d * s; p.z += dz / d * s; let da = Math.atan2(dx, dz) - p.face; da = Math.atan2(Math.sin(da), Math.cos(da)); p.face += da * Math.min(1, dt * 6); }
+          if (d > 0.1 && p.peck <= 0) { const s = Math.min(K.spd * dt, d); p.x += dx / d * s; p.z += dz / d * s; p.sp = K.spd; turnF(p, Math.atan2(dx, dz), dt); } else p.sp = lerp(p.sp, 0, Math.min(1, dt * 6));
           p.peck -= dt;
-          u.h.position.z = 0.2 + (d > 0.1 && p.peck <= 0 ? Math.max(0, Math.sin(t * 14 + p.ph)) * 0.06 : 0);
-          u.h.position.y = 0.49 - (p.peck > 0 ? Math.max(0, Math.sin(t * 9 + p.ph)) * 0.2 : 0);
-          u.wings.forEach(([w, sd]) => (w.rotation.z = 0));
-          p.y = groundY(p.x, p.z);
         }
+      } else if (p.st === 'flee') {
+        p.ft -= dt; const dx = p.tx - p.x, dz = p.tz - p.z, d = Math.hypot(dx, dz);
+        if (d > 0.2 && p.ft > 0) { const s = Math.min(6.5 * dt, d), nx = p.x + dx / d * s, nz = p.z + dz / d * s; if (free(nx, nz)) { p.x = nx; p.z = nz; } else p.ft = 0; p.sp = 6.5; turnF(p, Math.atan2(dx, dz), dt, 10); }
+        else { p.st = 'walk'; p.tx = p.x; p.tz = p.z; p.wait = rnd(0.5, 2); }
       } else if (p.st === 'fly') {
         const f = p.fl; f.k += dt / f.dur; const k = Math.min(1, f.k);
         p.x = lerp(f.x0, f.x1, k); p.z = lerp(f.z0, f.z1, k); p.y = lerp(groundY(f.x0, f.z0), groundY(f.x1, f.z1), k) + Math.sin(k * PI) * (3 + f.dur);
-        u.wings.forEach(([w, sd]) => (w.rotation.z = sd * (0.3 + Math.sin(t * 34 + p.ph) * 0.9)));
         if (k >= 1) { p.st = 'walk'; p.tx = p.x; p.tz = p.z; p.wait = rnd(0.5, 2); }
-      } else if (p.st === 'held') {
-        p.ct += dt; const hp = new T.Vector3(); you.g.updateMatrixWorld(true); you.g.userData.armR.children[1].getWorldPosition(hp);
-        p.x = hp.x; p.y = hp.y - 0.25; p.z = hp.z; p.face = you.face;
-        u.wings.forEach(([w, sd]) => (w.rotation.z = sd * Math.sin(t * 20) * 0.25));
-        if (p.ct > 1.3) { pigFly(p, you.x, you.z); float('구구~ 안녕', p.x, p.y + 0.6, p.z, 'g s', 0.9); you.g.userData.pose = false; }
-      }
-      p.g.position.set(p.x, p.y, p.z); p.g.rotation.y = p.face;
-      p.sh.position.set(p.x, groundY(p.x, p.z) + 0.035, p.z); p.sh.visible = p.y - groundY(p.x, p.z) < 3; p.sh.scale.setScalar(0.55 * clamp(1 - (p.y - groundY(p.x, p.z)) / 5, 0.3, 1));
+      } else if (p.st === 'pet') { if (you) follow(p, you, dt, t); }
+      animCrit(p, t, dt);
     });
   }
-  function nearPigeon() { let best = null, bd = 1.9; pigeons.forEach((p) => { if (p.st !== 'walk') return; const d = Math.hypot(p.x - you.x, p.z - you.z); if (d < bd) { bd = d; best = p; } }); return best; }
-  let pigN = 0;
-  function grabPigeon(p) {
-    if (you.sp > 2.6) { pigFly(p, you.x, you.z); SFX.whoosh(); float('푸드덕! 살금살금 다가가요', p.x, 1.6, p.z, 's', 1.2); return; }
-    p.st = 'held'; p.ct = 0; ME.k.pig++; const first = ME.k.pig === 1; const pts = 40 + (first ? 30 : 0);
-    addScore(pts, p.x, p.z, `비둘기 +${pts}`); SFX.great(); vib(25); S.met.add('비둘기');
-    const f = PIG_FACTS[pigN++ % PIG_FACTS.length]; toast('🐦', f[0], f[1], 2.8);
-    const u = you.g.userData; u.pose = true; u.armL.rotation.x = u.armR.rotation.x = -1.2; u.armL.rotation.z = 0.25; u.armR.rotation.z = -0.25;
+  function nearCritter() { let best = null, bd = 9; critters.forEach((p) => { if (p.st !== 'walk') return; const d = Math.hypot(p.x - you.x, p.z - you.z); if (d < KINDS[p.kind].r && d < bd) { bd = d; best = p; } }); return best; }
+  let pigN = 0, myPet = null; const petKinds = new Set();
+  function grabCritter(p) {
+    if (you.sp > 2.6) { critFly(p, you.x, you.z); SFX.whoosh(); float('앗! 살금살금 다가가요', p.x, 1.6, p.z, 's', 1.2); return; }
+    const K = KINDS[p.kind];
+    if (myPet && myPet !== p) { myPet.st = 'walk'; myPet.tx = myPet.x; myPet.tz = myPet.z; myPet.wait = rnd(1, 3); float('또 만나~', myPet.x, 1.4, myPet.z, 'g s', 0.9); }
+    myPet = p; p.st = 'pet'; const first = !petKinds.has(p.kind); petKinds.add(p.kind); ME.k.pig = petKinds.size; S.met.add(K.n);
+    const pts = 40 + (first ? 30 : 0); addScore(pts, p.x, p.z, `${K.n} 친구 +${pts}`); SFX.great(); vib(25); burst(p.x, 1, p.z, ['#ffd23f', '#ff8fa3', '#ffffff'], 10, 1.6, 2.4, 0.7);
+    const f = p.kind === 'pigeon' ? PIG_FACTS[pigN++ % PIG_FACTS.length] : K.fact; toast(K.emo, f[0], f[1], 2.8);
+    ME.pk = KLIST.indexOf(p.kind); ME.dirty = true;
+  }
+  // 다른 사람이 데리고 다니는 동물
+  function setOtherPet(o, pk) {
+    const kind = KLIST[pk] || null;
+    if ((o.pet && o.pet.kind) === kind) return;
+    if (o.pet) { scene.remove(o.pet.g, o.pet.sh); o.pet = null; }
+    if (!kind) return;
+    const g = critterMesh(kind); scene.add(g);
+    o.pet = { kind, g, x: o.a.x - 1.5, z: o.a.z + 1, y: 0, face: 0, sp: 0, ph: rnd(0, 6), peck: 0, st: 'pet', sh: blob(kind === 'horse' ? 1.3 : kind === 'pigeon' ? 0.55 : 0.85) };
   }
 
   // ── 화단 곤충 ──
@@ -656,7 +739,7 @@
   // ── 장소 팻말 ──
   const signs = [];
   function makeSigns() {
-    [[-15.5, 19.5, '🦋', '곤충 채집'], [9.6, 71, '🥕', '텃밭 관찰'], [CX - 17, CZ - 10, '🐦', '비둘기'], [CX, CZ - HD - 1.2, '⭕', 'OX 운동장']].forEach(([x, z, e, tx]) => { const s = label(e, tx); s.position.set(x, 3.3, z); s.base = 3.3; signs.push(s); });
+    [[-15.5, 19.5, '🦋', '곤충 채집'], [9.6, 71, '🥕', '텃밭 관찰'], [CX - 17, CZ - 10, '🐾', '동물 친구'], [CX, CZ - HD - 1.2, '⭕', 'OX 운동장']].forEach(([x, z, e, tx]) => { const s = label(e, tx); s.position.set(x, 3.3, z); s.base = 3.3; signs.push(s); });
   }
 
   // ── 문제 기본값 ──
@@ -688,7 +771,7 @@
 
   // ── 문제 진행 상태(폰·진행자 공통 보기) ──
   const Q = { ph: 'lobby', qid: 0, qn: 0, text: '', end: 0, ans: null, exp: '', lockAt: 0, revSeen: -1, endSeen: false, lockSent: -1 };
-  const ME = { id: '', n: '', c: 0, alive: true, score: 0, k: { bug: 0, pig: 0, crop: 0 }, known: false };
+  const ME = { pk: -1, id: '', n: '', c: 0, alive: true, score: 0, k: { bug: 0, pig: 0, crop: 0 }, known: false };
   function addScore(v, x, z, txt, cls = 'y') { ME.score = Math.max(0, ME.score + v); ME.dirty = true; if (txt) float(txt, x, 2, z, cls); updChips(); }
   function updChips() { $('kBug').textContent = ME.k.bug; $('kPig').textContent = ME.k.pig; $('kCrop').textContent = ME.k.crop; $('kScore').textContent = ME.score.toLocaleString('ko-KR') + '점'; }
 
@@ -699,12 +782,11 @@
   actBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); audio(); doAction(); actBtn.classList.add('hit'); setTimeout(() => actBtn.classList.remove('hit'), 90); });
   function doAction() {
     if (!you || you.lock || S.mode !== 'play') return;
-    if (pigeons.some((p) => p.st === 'held')) return;
-    const p = nearPigeon();
-    if (p && !Bugs.closeBug()) { grabPigeon(p); return; }
+    const p = nearCritter();
+    if (p && (!Bugs.closeBug() || Math.hypot(p.x - you.x, p.z - you.z) < 1.2)) { grabCritter(p); return; }
     if (Bugs.near()) Bugs.swingNet();
   }
-  function myMsg(t, extra) { return Object.assign({ t, i: ME.id, n: ME.n, c: ME.c, x: Math.round(you.x * 10) / 10, z: Math.round(you.z * 10) / 10, f: Math.round(you.face * 100) / 100, s: ME.score, k: [ME.k.bug, ME.k.pig, ME.k.crop] }, extra || {}); }
+  function myMsg(t, extra) { return Object.assign({ t, i: ME.id, n: ME.n, c: ME.c, x: Math.round(you.x * 10) / 10, z: Math.round(you.z * 10) / 10, f: Math.round(you.face * 100) / 100, s: ME.score, k: [ME.k.bug, ME.k.pig, ME.k.crop], pk: ME.pk }, extra || {}); }
   function sendMe(t = 'p', extra) { if (!net || !you) return; net.send(myMsg(t, extra)); lastSent = { x: you.x, z: you.z, t: now() }; ME.dirty = false; }
   function onDown(d) {
     if (!d || d.t !== 's') return;
@@ -713,7 +795,7 @@
     (d.P || []).forEach((p) => {
       const [id, n, c, x, z, f, al] = p; nPlayers++; if (al) nAlive++;
       if (id === ME.id) { ME.known = true; if (ME.alive !== !!al) { ME.alive = !!al; updMe(); } return; }
-      seen.add(id); const o = ensureOther(id, n, c); setOtherOut(o, !al); setOtherTarget(o, x, z, f);
+      seen.add(id); const o = ensureOther(id, n, c); setOtherOut(o, !al); setOtherTarget(o, x, z, f); setOtherPet(o, p[8] ?? -1);
     });
     others.forEach((o, id) => { if (!seen.has(id)) dropOther(id); });
     $('aliveTag').textContent = `방 ${room} · 살아남은 선생님 ${nAlive}/${nPlayers}`;
@@ -761,8 +843,8 @@
     $('fTitle').textContent = (W.win && W.win.length) ? '끝까지 살아남은 선생님' : '오늘의 OX 퀴즈 끝!';
     $('fWin').innerHTML = (W.win && W.win.length) ? W.win.map((n) => `<b style="font-size:18px;color:#1d3b36">${esc(n)}</b>`).join(' · ') : '';
     const aw = (k, lab) => `<div><b>${W[k] ? esc(W[k][0]) : '-'}</b>${lab}${W[k] ? ` ${W[k][1]}` : ''}</div>`;
-    $('fRes').innerHTML = aw('bug', '🦋 곤충 박사') + aw('pig', '🐦 비둘기 친구') + aw('crop', '🥕 관찰왕');
-    const all = ['배추흰나비', '호랑나비', '칠성무당벌레', '고추잠자리', '방아깨비', '꿀벌', '비둘기', '무', '당근', '감자', '고구마'];
+    $('fRes').innerHTML = aw('bug', '🦋 곤충 박사') + aw('pig', '🐾 동물 친구') + aw('crop', '🥕 관찰왕');
+    const all = ['배추흰나비', '호랑나비', '칠성무당벌레', '고추잠자리', '방아깨비', '꿀벌', '비둘기', '강아지', '고양이', '토끼', '돼지', '조랑말', '무', '당근', '감자', '고구마'];
     $('fChips').innerHTML = all.map((n) => `<span class="${S.met.has(n) ? '' : 'no'}">${n}</span>`).join('');
     S.mode = 'final'; $('final').classList.add('on'); SFX.great();
   }
@@ -772,19 +854,13 @@
     drivePlayer(dt, 7.2, 2.0);
     animKid(you.g, you.sp, t, dt);
     place(you);
-    // 바둑이·나비
-    const dx = you.x - dog.x, dz = you.z - dog.z, d = Math.hypot(dx, dz);
-    if (d > 2.2) walkTo(dog, you.x - Math.sin(you.face) * 1.6 + 0.6, you.z - Math.cos(you.face) * 1.6, Math.min(8.5, d * 1.6), dt, 0.3); else { dog.sp = lerp(dog.sp, 0, dt * 6); turnTo(dog, Math.atan2(dx, dz), dt, 4); }
-    if (d > 26) { dog.x = you.x - 2; dog.z = you.z + 1; }
-    animDog(dog.g, dog.sp, t, dt); place(dog);
-    cat.g.userData.h.rotation.x = 0.25 + Math.sin(t * 1.2) * 0.08; place(cat);
     // 카메라
     const qOn = Q.ph === 'q' || Q.ph === 'lock';
     camD.tx = you.x; camD.ty = 1.2; camD.tz = you.z - 1.5; camD.D = cam.aspect > 1 ? (qOn ? 17 : 12) : (qOn ? 22 : 16); camD.pitch = qOn ? 0.82 : 0.7; camD.yaw = 0;
     // 버튼
     if (you.lock) setAct(null);
     else if (Bugs.closeBug()) setAct('잠자리채', true);
-    else if (nearPigeon()) setAct('잡기!', true);
+    else if (nearCritter()) setAct('잡기!', true);
     else if (Bugs.near()) setAct('잠자리채', false);
     else setAct(null);
     // 문제 중
@@ -799,13 +875,18 @@
       zEl.textContent = zn ? `지금 나는 ${zn} 쪽` : (Math.abs(you.x - CX) <= HW && Math.abs(you.z - CZ) <= HD ? '가운데 선 위예요! 한쪽으로' : '운동장 O·X 칸으로 가요!');
       if (!zn && Q.ph === 'q') { const a = Math.atan2(CX - you.x, CZ - you.z); arrow.visible = Math.hypot(CX - you.x, CZ - you.z) > 4; arrow.position.set(you.x + Math.sin(a) * 1.5, groundY(you.x, you.z) + 0.12, you.z + Math.cos(a) * 1.5); aimArrow(a); } else arrow.visible = false;
     } else { zEl.classList.remove('on'); arrow.visible = false; }
-    // 보내기 (사람 수가 많을수록 천천히)
-    sendT -= dt;
-    const iv = clamp(nPlayers / 18, 1, 3), moved = Math.hypot(you.x - lastSent.x, you.z - lastSent.z) > 0.25;
-    if (sendT <= 0 && (moved || ME.dirty || now() - lastSent.t > 5 || !ME.known)) { sendMe(); sendT = ME.known ? iv : 1.5; }
     // 연결 상태
     if ((netOk && now() - lastDn > 8) || (!netOk && now() - S.joinT > 6)) { $('aliveTag').textContent = `방 ${room} · 진행자 화면을 기다리는 중…`; }
   }
+
+  // 보내기는 화면 그리기와 따로 (느린 폰에서도 제때 보내게). 사람 수가 많을수록 천천히.
+  let sendLast = 0;
+  setInterval(() => {
+    if (S.mode !== 'play' && S.mode !== 'final') return;
+    const t = now(); sendT -= sendLast ? t - sendLast : 0.25; sendLast = t;
+    const iv = clamp(nPlayers / 18, 1, 3), moved = Math.hypot(you.x - lastSent.x, you.z - lastSent.z) > 0.25;
+    if (sendT <= 0 && (moved || ME.dirty || t - lastSent.t > 5 || !ME.known)) { sendMe(); sendT = ME.known ? iv : 1.5; }
+  }, 250);
 
   function joinRoom() {
     const r = $('inRoom').value.replace(/\D/g, ''), n = $('inName').value.trim().replace(/\s+/g, ' ').slice(0, 8);
@@ -813,8 +894,7 @@
     if (!n) { $('err').textContent = '이름을 넣어 주세요'; $('inName').focus(); return; }
     room = r; ME.n = n; store.set('ieum-ox-me', { n, c: ME.c, r });
     audio(); $('start').classList.remove('on'); S.mode = 'play'; S.joinT = now(); document.body.classList.add('playing');
-    you.g.visible = you.sh.visible = true; dog.g.visible = dog.sh.visible = true;
-    scene.remove(you.g); const old = you; you = actor(kid(SHIRTS[ME.c], hashN(ME.id) % 4, { hat: SHIRTS[ME.c] }), old.x, old.z); scene.remove(old.sh); you.face = PI;
+    scene.remove(you.g); const old = you; you = actor(kidFor(ME.id, ME.c), old.x, old.z); scene.remove(old.sh); you.face = PI;
     net = makeNet(room, 'dn', onDown, (st) => { if (st === 'err' || st === 'senderr') $('aliveTag').textContent = '연결이 끊겼어요. 새로고침해 주세요'; });
     sendMe(); updMe(); updChips();
     $('hint').textContent = touch ? '화면을 누른 채 밀면 움직여요 · 살짝 밀면 살금살금' : '방향키나 WASD로 움직여요 (Shift 살금살금)'; $('hint').style.opacity = 1; setTimeout(() => ($('hint').style.opacity = 0), 5000);
@@ -824,7 +904,7 @@
 
   // ═════════ 진행자 ═════════
   const H = { room: '', players: new Map(), qs: [], qi: 0, ph: 'lobby', qid: 0, qn: 0, cur: null, qend: 0, lockAt: 0, last: null, W: null, snapT: 0, dirty: true, lobby: true };
-  function hostSave() { store.set('ieum-ox-host', { room: H.room, qi: H.qi, qid: H.qid, qn: H.qn, ph: H.ph === 'q' || H.ph === 'lock' ? 'rev' : H.ph, last: H.last, W: H.W, players: [...H.players.values()].map((p) => ({ id: p.id, n: p.n, c: p.c, x: p.x, z: p.z, f: p.f, alive: p.alive, s: p.s, k: p.k })) }); }
+  function hostSave() { store.set('ieum-ox-host', { room: H.room, qi: H.qi, qid: H.qid, qn: H.qn, ph: H.ph === 'q' || H.ph === 'lock' ? 'rev' : H.ph, last: H.last, W: H.W, players: [...H.players.values()].map((p) => ({ id: p.id, n: p.n, c: p.c, x: p.x, z: p.z, f: p.f, alive: p.alive, s: p.s, k: p.k, pk: p.pk })) }); }
   function newRoom() { return String(1000 + Math.floor(Math.random() * 9000)); }
   function joinUrl() { const base = location.origin + location.pathname.replace(/index\.html$/, ''); return base + '?r=' + H.room + (NETK === 'local' ? '&net=local' : ''); }
   function drawQR(cv, text) {
@@ -838,13 +918,13 @@
     let p = H.players.get(m.i);
     const n = String(m.n || '선생님').slice(0, 8), c = clamp(m.c | 0, 0, 7);
     if (!p) { p = { id: m.i, n, c, x: +m.x || 0, z: +m.z || 0, f: +m.f || 0, alive: H.ph === 'lobby', s: 0, k: [0, 0, 0], fin: null }; H.players.set(m.i, p); H.dirty = true; }
-    p.n = n; p.c = c; p.x = clamp(+m.x || 0, -80, 90); p.z = clamp(+m.z || 0, -40, 130); p.f = +m.f || 0; p.s = Math.max(0, m.s | 0); if (Array.isArray(m.k)) p.k = m.k.slice(0, 3).map((v) => Math.max(0, v | 0)); p.seen = now();
+    p.n = n; p.c = c; p.x = clamp(+m.x || 0, -80, 90); p.z = clamp(+m.z || 0, -40, 130); p.f = +m.f || 0; p.s = Math.max(0, m.s | 0); if (Array.isArray(m.k)) p.k = m.k.slice(0, 3).map((v) => Math.max(0, v | 0)); p.pk = clamp(m.pk ?? -1, -1, KLIST.length - 1); p.seen = now();
     if (m.t === 'fin' && m.q === H.qid) p.fin = { q: m.q, zn: m.zn === 'O' || m.zn === 'X' ? m.zn : null };
-    const o = ensureOther(p.id, p.n, p.c); setOtherTarget(o, p.x, p.z, p.f);
+    const o = ensureOther(p.id, p.n, p.c); setOtherTarget(o, p.x, p.z, p.f); setOtherPet(o, p.pk);
   }
   const active = (p) => now() - (p.seen || -99) < 40;
   function snapshot() {
-    const P = []; H.players.forEach((p) => { if (active(p)) P.push([p.id, p.n, p.c, p.x, p.z, p.f, p.alive ? 1 : 0, p.s]); });
+    const P = []; H.players.forEach((p) => { if (active(p)) P.push([p.id, p.n, p.c, p.x, p.z, p.f, p.alive ? 1 : 0, p.s, p.pk ?? -1]); });
     const d = { t: 's', ph: H.ph, qid: H.qid, qn: H.qn, P };
     if (H.ph === 'q' && H.cur) { d.q = H.cur.q; d.left = Math.max(0, Math.round((H.qend - now()) * 10) / 10); }
     if (H.ph === 'rev' && H.last) Object.assign(d, H.last);
@@ -900,7 +980,7 @@
       hq.classList.add('on'); $('hqNum').textContent = '오늘의 OX 퀴즈 끝'; $('hqTime').textContent = '';
       $('hqText').textContent = H.W.win.length ? '🏆 ' + H.W.win.join(' · ') : '🏆 수고하셨어요!';
       const a = (k, l) => (H.W[k] ? `${l} ${esc(H.W[k][0])}(${H.W[k][1]})` : '');
-      $('hqRes').innerHTML = `<small>${[a('bug', '🦋 곤충 박사'), a('pig', '🐦 비둘기 친구'), a('crop', '🥕 관찰왕')].filter(Boolean).join(' · ')}</small>`;
+      $('hqRes').innerHTML = `<small>${[a('bug', '🦋 곤충 박사'), a('pig', '🐾 동물 친구'), a('crop', '🥕 관찰왕')].filter(Boolean).join(' · ')}</small>`;
     } else hq.classList.remove('on');
   }
   function hostStart() {
@@ -971,7 +1051,7 @@
       if (S.mode === 'play' || S.mode === 'final') updPlay(dt, tAll);
       else if (S.mode === 'host') updHost(dt, tAll);
       else if (S.mode === 'title') { camD.yaw += dt * 0.07; if (you) { animKid(you.g, 0, tAll, dt); place(you); } }
-      updOthers(dt, tAll); updPigeons(dt, tAll); Bugs.update(dt, tAll); Crops.update(dt, tAll); updCourt(dt, tAll);
+      updOthers(dt, tAll); updCritters(dt, tAll); Bugs.update(dt, tAll); Crops.update(dt, tAll); updCourt(dt, tAll);
       signs.forEach((s, i) => (s.position.y = s.base + Math.sin(tAll * 2.2 + i) * 0.15));
       const meOn = S.mode === 'play' && you;
       if (you) { meMark.position.set(you.x, groundY(you.x, you.z) + 2.05 + Math.sin(tAll * 4) * 0.08, you.z); meMark.rotation.y = tAll * 2; meRing.position.set(you.x, groundY(you.x, you.z) + 0.05, you.z); }
@@ -998,7 +1078,7 @@
     const r = (QS.get('r') || '').replace(/\D/g, '').slice(0, 6); $('inRoom').value = r || (sv.r || ''); if (r) $('roomField').style.display = 'none'; }
   $('sw').innerHTML = SHIRTS.map((c, i) => `<button type="button" style="background:${c}" data-i="${i}" aria-label="옷 색 ${i + 1}"></button>`).join('');
   const swUp = () => $('sw').querySelectorAll('button').forEach((b) => b.classList.toggle('on', +b.dataset.i === ME.c));
-  $('sw').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; ME.c = +b.dataset.i; swUp(); if (you) { const o = you; you = actor(kid(SHIRTS[ME.c], hashN(ME.id) % 4, { hat: SHIRTS[ME.c] }), o.x, o.z); you.face = o.face; scene.remove(o.g, o.sh); } };
+  $('sw').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; ME.c = +b.dataset.i; swUp(); if (you) { const o = you; you = actor(kidFor(ME.id, ME.c), o.x, o.z); you.face = o.face; scene.remove(o.g, o.sh); } };
   swUp();
   $('go').onclick = joinRoom;
   $('inName').addEventListener('keydown', (e) => { if (e.key === 'Enter') joinRoom(); });
@@ -1007,11 +1087,9 @@
       if (typeof DecompressionStream === 'undefined') throw Error('nostream');
       await loadSchool((p) => { $('loadBar').firstChild.style.width = Math.round(p * 100) + '%'; });
       try { await document.fonts.ready; } catch (e) {}
-      Bugs.build(); Crops.build(); makePigeons(9); makeSigns();
-      cat = actor(animal('cat'), -9.4, 15.8, 0.8); cat.g.scale.multiplyScalar(0.7); cat.face = 0.5;
+      Bugs.build(); Crops.build(); makeCritters(); makeSigns();
       if (HOST) { hostStart(); return; }
-      you = actor(kid(SHIRTS[ME.c], hashN(ME.id) % 4, { hat: SHIRTS[ME.c] }), CX + rnd(-6, 6), CZ + HD + 4 + rnd(0, 3)); you.face = PI;
-      dog = actor(animal('dog'), you.x - 1.5, you.z + 1.5, 0.9); dog.g.scale.multiplyScalar(0.8);
+      you = actor(kidFor(ME.id, ME.c), CX + rnd(-6, 6), CZ + HD + 4 + rnd(0, 3)); you.face = PI;
       Object.assign(camD, { tx: CX, ty: 0, tz: CZ, D: 60, pitch: 0.85, yaw: camS.yaw });
       $('load').textContent = '학교 문이 열렸어요!'; $('go').disabled = false; S.mode = 'title';
       if (QS.get('auto')) { if (!$('inName').value) $('inName').value = QS.get('auto'); joinRoom(); }
@@ -1020,5 +1098,5 @@
     }
   })();
 
-  window.__ox = { hostOnMsg, S, Q, H, ME, get you() { return you; }, others, pigeons, Bugs, Crops, zoneOf, input, camD, doAction, hostAskQ, hostEnd, snapshot, nearPigeon, C: { CX, CZ, HW, HD } };
+  window.__ox = { hostOnMsg, S, Q, H, ME, get you() { return you; }, others, critters, Bugs, Crops, zoneOf, input, camD, doAction, hostAskQ, hostEnd, snapshot, nearCritter, C: { CX, CZ, HW, HD } };
 })();
