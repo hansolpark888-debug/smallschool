@@ -56,12 +56,12 @@ button{font:inherit;border:0;cursor:pointer}
 .chip.fin{background:#c2298a}
 #tr{display:flex;gap:8px;align-items:center;pointer-events:auto}
 #net{width:12px;height:12px;border-radius:50%;background:#aaa}#net.ok{background:#2fae5c}#net.bad{background:#e5484d}
-#fs{background:var(--glass);border-radius:14px;min-height:40px;padding:0 14px;font-weight:700;font-size:14px}
+#fs,#snd{background:var(--glass);border-radius:14px;min-height:40px;padding:0 14px;font-weight:700;font-size:14px}#snd.need{background:#ffd84a;animation:beat .6s infinite alternate}
 #banner{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:6;background:#ffd84a;color:var(--ink);border-radius:16px;padding:8px 20px;font-family:Jua,sans-serif;font-size:clamp(20px,1.8vw,30px)}
 </style>
 <div id="top">
   <div id="brand"><h1 id="title">비둘기 OX 퀴즈</h1><span class="chip" id="stage"></span></div>
-  <div id="tr"><span id="net" title="연결 상태"></span><button id="fs">전체 화면 (F)</button></div>
+  <div id="tr"><span id="net" title="연결 상태"></span><button id="snd" type="button">소리 켜기</button><button id="fs" type="button">전체 화면 (F)</button></div>
 </div>
 <div id="banner" hidden></div>
 

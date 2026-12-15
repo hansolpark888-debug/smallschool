@@ -95,13 +95,14 @@ label{display:block;font-weight:700;margin:2px 0 6px}
   #cf{display:flex;gap:8px}
   #ci{flex:1;font-size:16px;padding:10px 12px;border-radius:14px;border:2px solid #cdd8e4}
   #cs{min-width:64px;min-height:46px;border-radius:14px;background:var(--sky);color:#fff;font-weight:700}
-  #leave{display:block;margin:16px auto 0;background:none;color:#7a8a99;font-size:14px;text-decoration:underline;min-height:44px}
+  #sfx,#leave{display:block;margin:16px auto 0;background:none;color:#7a8a99;font-size:14px;text-decoration:underline;min-height:44px}
   </style>
   <div id="chatc">
     <ul id="cl" aria-live="polite"></ul>
     <div id="quick"></div>
     <form id="cf"><input id="ci" maxlength="80" placeholder="채팅 (대형 화면에 보여요)" autocomplete="off" enterkeyhint="send"><button id="cs" type="submit">보내기</button></form>
   </div>
+  <button id="sfx" type="button" class="lnk"></button>
   <button id="leave" type="button">다른 이름으로 다시 들어가기</button>
 </section>
 
