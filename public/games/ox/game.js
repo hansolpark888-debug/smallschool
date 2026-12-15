@@ -747,7 +747,7 @@
     hideQ(); courtFx = { t: 4.5, ans: d.ans };
     const iWasOut = (d.out || []).includes(ME.id);
     $('revAns').innerHTML = `정답은 <b class="${d.ans === 'O' ? 'o' : 'x'}">${d.ans}</b>`;
-    if (d.all) { $('revH').textContent = '모두 틀렸어요!'; $('revP').textContent = '이번 문제는 없던 걸로 해요. ' + (d.e || ''); SFX.good(); }
+    if (d.all) { $('revH').textContent = '모두 틀렸어요!'; $('revP').textContent = (d.e ? d.e + ' · ' : '') + '이번 문제는 없던 걸로 하고 다 같이 살아요'; SFX.good(); }
     else if (iWasOut) { $('revH').textContent = '아쉽게 탈락 👻'; $('revP').textContent = (d.e ? d.e + ' · ' : '') + '계속 둘러보며 놀 수 있어요'; SFX.bad(); vib(120); ME.alive = false; updMe(); }
     else if (ME.alive) { $('revH').textContent = '살았어요! 🎉'; $('revP').textContent = d.e || `${d.left}명이 살아남았어요`; SFX.great(); burst(you.x, 1.5, you.z, ['#ffd23f', '#9be36b', '#ff8fa3', '#7fc8f8'], 18, 3, 4); }
     else { $('revH').textContent = `${d.left}명 남았어요`; $('revP').textContent = d.e || ''; }
