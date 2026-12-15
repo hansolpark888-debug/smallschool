@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비둘기 OX 퀴즈 · 대형 화면</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#2f6fc0;--o:#2f7fc9;--x:#e5484d;--ink:#14202e;--glass:rgba(255,255,255,.88);--good:#2fae5c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe2f4;color:var(--ink);font:16px/1.4 "Noto Sans KR",system-ui,sans-serif}
+canvas#v{position:fixed;inset:0;width:100%;height:100%;display:block}
+.jua,h1,h2{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400}
+button{font:inherit;border:0;cursor:pointer}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="v" aria-label="3D 광주중앙초 운동장 OX 퀴즈"></canvas>
+
+<style>
+#load{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(#3f74c4,#9cc3ea 70%,#e9d9c0);color:#fff;text-align:center;transition:opacity .6s}
+#load.gone{opacity:0;pointer-events:none}
+#load h1{font-size:clamp(40px,6vw,72px);margin:12px 0 6px;line-height:1.05}
+.lbar{width:min(420px,80vw);height:14px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden;margin:22px auto 10px}
+.lbar i{display:block;height:100%;width:0;background:#fff;border-radius:9px;transition:width .2s}
+</style>
+<div id="load"><div>
+  <svg width="140" height="92" viewBox="0 0 120 80" aria-hidden="true"><path d="M14 52c10-2 20-8 30-18 8-8 18-14 30-14 10 0 16 6 18 12l12-2-10 8c-2 14-16 22-34 22-14 0-28-3-46-8z" fill="#fff"/><path d="M50 34c8-18 26-28 44-30-6 10-16 22-30 30z" fill="#e3ecf7"/><circle cx="88" cy="30" r="2.6" fill="#e2761a"/><path d="M78 40c4 4 10 5 14 3" stroke="#2f7a55" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+  <h1>비둘기 OX 퀴즈</h1>
+  <div>광주중앙초 운동장에 비둘기들이 모여요</div>
+  <div class="lbar"><i id="lb"></i></div>
+  <div id="lt">학교를 불러오는 중…</div>
+</div></div>
+
+<style>
+#labels{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;padding:3px 10px 3px 5px;border-radius:14px;background:rgba(255,255,255,.92);font-weight:700;font-size:clamp(13px,1.05vw,18px);white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2);will-change:transform}
+.tag i{width:14px;height:14px;border-radius:50%;flex:none}
+.tag.far{font-size:11px;padding:1px 6px 1px 3px;opacity:.85}
+.tag.far i{width:9px;height:9px}
+.tag.champ{background:#ffd84a;font-size:clamp(18px,1.6vw,28px)}
+.tag.pop::after{content:attr(data-pop);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-family:Jua,sans-serif;font-size:28px;color:var(--good);text-shadow:0 2px 0 #fff,0 0 8px #fff;animation:up 2s ease-out}
+@keyframes up{from{transform:translate(-50%,10px);opacity:0}20%{opacity:1}to{transform:translate(-50%,-30px);opacity:0}}
+</style>
+<div id="labels"></div>
+
+<style>
+#top{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;padding:16px 20px;pointer-events:none}
+#brand{background:var(--glass);border-radius:16px;padding:8px 16px;display:flex;gap:10px;align-items:center}
+#brand h1{margin:0;font-size:clamp(18px,1.6vw,26px);color:var(--sky);line-height:1.1}
+.chip{display:inline-block;padding:4px 12px;border-radius:12px;background:var(--sky);color:#fff;font-weight:700;font-size:15px}
+.chip.fin{background:#c2298a}
+#tr{display:flex;gap:8px;align-items:center;pointer-events:auto}
+#net{width:12px;height:12px;border-radius:50%;background:#aaa}#net.ok{background:#2fae5c}#net.bad{background:#e5484d}
+#fs,#snd{background:var(--glass);border-radius:14px;min-height:40px;padding:0 14px;font-weight:700;font-size:14px}#snd.need{background:#ffd84a;animation:beat .6s infinite alternate}
+#banner{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:6;background:#ffd84a;color:var(--ink);border-radius:16px;padding:8px 20px;font-family:Jua,sans-serif;font-size:clamp(20px,1.8vw,30px)}
+</style>
+<div id="top">
+  <div id="brand"><h1 id="title">비둘기 OX 퀴즈</h1><span class="chip" id="stage"></span></div>
+  <div id="tr"><span id="net" title="연결 상태"></span><button id="snd" type="button">소리 켜기</button><button id="fs" type="button">전체 화면 (F)</button></div>
+</div>
+<div id="banner" hidden></div>
+
+<style>
+#qcard{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;width:min(1000px,54vw);background:rgba(255,255,255,.95);border-radius:22px;padding:10px 20px 12px;box-shadow:0 6px 26px rgba(20,32,46,.22);display:flex;align-items:center;gap:16px}
+#qa{flex:none;display:grid;place-items:center;width:clamp(64px,5.4vw,96px);aspect-ratio:1;border-radius:50%;color:#fff;font-family:Jua,sans-serif;font-size:clamp(44px,4vw,72px);animation:stamp .5s cubic-bezier(.2,1.6,.4,1)}
+#qa.so{background:var(--o)}#qa.sx{background:var(--x)}
+#qbody{flex:1;text-align:center}
+#q{margin:0;font-family:Jua,sans-serif;font-size:clamp(22px,2.1vw,40px);line-height:1.2;word-break:keep-all}
+#tline{display:flex;align-items:center;gap:12px;margin-top:8px}
+.tbar{flex:1;height:10px;border-radius:7px;background:#e6edf5;overflow:hidden}
+#barfill{display:block;height:100%;width:0;background:var(--sky);border-radius:7px;transition:width .1s linear}
+#timer{font-family:Jua,sans-serif;font-size:clamp(24px,2vw,36px);min-width:2em;color:var(--sky)}
+#cc{font-weight:700;font-size:clamp(13px,1vw,16px);color:#5b6b7c;white-space:nowrap}
+.hurry #timer{color:var(--x);animation:beat .5s infinite alternate}.hurry #barfill{background:var(--x)}
+@keyframes beat{to{transform:scale(1.15)}}
+#explain{position:fixed;left:50%;bottom:clamp(130px,15vh,170px);transform:translateX(-50%);z-index:6;max-width:min(900px,54vw);background:rgba(20,32,46,.82);color:#fff;border-radius:16px;padding:8px 20px;font-size:clamp(16px,1.3vw,24px);text-align:center;word-break:keep-all}
+.stamp{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-8deg);z-index:7;font-family:Jua,sans-serif;font-size:clamp(56px,6.5vw,124px);color:#fff;padding:0 .35em;border-radius:.25em;animation:stamp .5s cubic-bezier(.2,1.6,.4,1)}
+.stamp.so{background:var(--o)}.stamp.sx{background:var(--x)}
+@keyframes stamp{from{transform:translate(-50%,-50%) rotate(-8deg) scale(2.4);opacity:0}}
+</style>
+<div id="qcard" hidden>
+  <b id="qa" hidden></b>
+  <div id="qbody"><p id="q"></p>
+  <div id="tline"><span class="tbar"><i id="barfill"></i></span><span id="cc"></span><span id="timer"></span></div></div>
+</div>
+<div id="stamp" class="stamp" hidden></div>
+<div id="explain" hidden></div>
+
+<style>
+#counts{position:fixed;left:0;right:0;bottom:14px;z-index:5;display:none;justify-content:space-between;padding:0 clamp(16px,3vw,48px);pointer-events:none}
+.playing #counts{display:flex}
+.cnt{display:flex;align-items:center;gap:12px;background:var(--glass);border-radius:22px;padding:6px 22px 6px 8px}
+.cnt b{display:grid;place-items:center;width:clamp(54px,4.4vw,80px);height:clamp(54px,4.4vw,80px);border-radius:50%;color:#fff;font-family:Jua,sans-serif;font-size:clamp(34px,3vw,56px)}
+.cnt.o b{background:var(--o)}.cnt.x b{background:var(--x)}
+.cnt span{font-family:Jua,sans-serif;font-size:clamp(34px,3vw,56px)}
+.cnt small{font-size:16px;margin-left:2px}
+</style>
+<div id="counts">
+  <div class="cnt o"><b>O</b><span id="oc">0</span><small>마리</small></div>
+    <div class="cnt x"><span id="xc">0</span><small>마리</small><b>X</b></div>
+</div>
+
+<style>
+#chatw{position:fixed;right:16px;bottom:clamp(110px,13vh,130px);z-index:4;width:min(360px,22vw);pointer-events:none}
+#chat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+#chat li{background:rgba(255,255,255,.9);border-radius:16px 16px 4px 16px;padding:6px 12px;max-width:100%;font-size:clamp(15px,1.15vw,20px);box-shadow:0 2px 8px rgba(0,0,0,.12);animation:pop .3s ease-out;word-break:break-all}
+#chat li b{margin-right:8px}
+#chat li:nth-last-child(n+6){display:none}#chat li:nth-last-child(n+4){opacity:.6}
+@keyframes pop{from{transform:translateY(10px);opacity:0}}
+#side{position:fixed;left:16px;bottom:clamp(110px,13vh,130px);z-index:4;width:min(240px,18vw);background:var(--glass);border-radius:18px;padding:12px 14px}
+#sideTitle{margin:0 0 6px;font-size:18px;color:var(--sky)}
+#sideList{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#sideList li,#boardList li{display:flex;align-items:center;gap:8px;font-weight:700}
+#sideList li i,#boardList li i{width:14px;height:14px;border-radius:50%;flex:none}
+#sideList li span,#boardList li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sideList li b{width:1.4em;color:#5b6b7c}
+#sideList li em,#boardList li em{font-style:normal;color:var(--sky)}
+</style>
+<div id="chatw"><ul id="chat" aria-live="polite"></ul></div>
+<aside id="side" hidden><h2 id="sideTitle"></h2><ul id="sideList"></ul></aside>
+
+<style>
+#lobby{position:fixed;left:clamp(16px,3vw,48px);top:50%;transform:translateY(-46%);z-index:6;display:flex;gap:24px;align-items:center;background:#fff;border-radius:28px;padding:22px 30px 22px 22px;box-shadow:0 10px 40px rgba(20,32,46,.25)}
+#qr{width:clamp(170px,14vw,250px);aspect-ratio:1}
+#qr svg{width:100%;height:100%;display:block}
+#lobby h2{margin:0;font-size:clamp(30px,2.8vw,50px);line-height:1.1;color:var(--sky)}
+#lobby p{margin:8px 0;font-size:clamp(16px,1.3vw,22px)}
+#joinUrl{font-family:Jua,sans-serif;font-size:clamp(26px,2.4vw,42px);color:var(--ink)}
+#lobbyN{display:inline-block;margin-top:6px;background:#ffd84a;border-radius:12px;padding:4px 14px;font-weight:900;font-size:clamp(18px,1.5vw,26px)}
+#board{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:rgba(20,32,46,.35)}
+#board>div{background:#fff;border-radius:28px;padding:24px 36px;width:min(760px,80vw);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#board h2{margin:0 0 12px;font-size:clamp(32px,3vw,52px);color:var(--sky);text-align:center}
+#boardList{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;font-size:clamp(18px,1.5vw,26px)}
+#boardList li{break-inside:avoid;padding:4px 0}
+#boardList li b{width:1.6em;font-family:Jua,sans-serif;color:#5b6b7c}
+#boardList li:nth-child(-n+3) b{color:#c2298a}
+.big{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:7;text-align:center;pointer-events:none}
+.big.low{top:auto;bottom:clamp(180px,22vh,240px);transform:translateX(-50%)}
+#bigT{margin:0;font-family:Jua,sans-serif;font-size:clamp(70px,8vw,150px);line-height:1;color:#fff;text-shadow:0 6px 0 #c2298a,0 10px 30px rgba(0,0,0,.35)}
+.champ #bigT{text-shadow:0 6px 0 #b8860b,0 10px 30px rgba(0,0,0,.35);color:#ffd84a}
+#bigS{margin-top:14px;display:inline-block;background:rgba(20,32,46,.8);color:#fff;border-radius:18px;padding:8px 22px;font-family:Jua,sans-serif;font-size:clamp(22px,2vw,38px);line-height:1.25;word-break:keep-all}
+#bigS:empty{display:none}
+#bigS small{font-family:"Noto Sans KR",sans-serif;font-size:.5em;opacity:.85}
+#conf{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;display:none}.confetti #conf{display:block}#conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}.big.champ{top:24%}.big.top{top:auto;bottom:clamp(120px,16vh,180px);transform:translateX(-50%)}
+</style>
+<div id="lobby" hidden>
+  <div id="qr" aria-label="참가 주소 QR 코드"></div>
+  <div>
+    <h2>폰으로 들어와서<br>비둘기가 되세요</h2>
+    <p>QR을 찍거나 주소를 입력하세요</p>
+    <div id="joinUrl"></div>
+    <span id="lobbyN">0마리 입장</span>
+  </div>
+</div>
+<div id="board" hidden><div><h2>지금 순위</h2><ol id="boardList"></ol></div></div>
+<style>
+#inset{position:fixed;right:16px;top:70px;z-index:1;width:min(560px,34vw);aspect-ratio:16/9;border-radius:18px;box-shadow:0 0 0 4px #fff,0 8px 30px rgba(20,32,46,.35);pointer-events:none}
+#inset span{position:absolute;left:10px;top:-14px;background:#c2298a;color:#fff;border-radius:10px;padding:2px 12px;font-family:Jua,sans-serif;font-size:clamp(16px,1.3vw,22px)}
+</style>
+<div id="inset" hidden><span>지붕 응원석</span></div>
+<div id="conf"></div>
+<div id="big" class="big" hidden><p id="bigT"></p><div id="bigS"></div></div>
+
+<script src="/ox/screen.js"></script>
+</body>
+</html>
