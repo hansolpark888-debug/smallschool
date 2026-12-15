@@ -1,5 +1,5 @@
 'use client';
-/* 우리 아이 맞춤 학교 찾기 (2026-12-15 시안). 다섯 가지 질문 → 잘 어울리는 작은학교 세 곳 + 그 학교에서 보내는 하루.
+/* 우리 아이 맞춤 학교 찾기 (2026-12-15, 첫 화면 입구). 다섯 가지 질문 → 잘 어울리는 작은학교 세 곳 + 그 학교에서 보내는 하루.
    - 자료: public/match/schools.json (scripts/build-match-schools.py). 하루 이야기는 학교 소개글 문장·공시 특색사업 제목·돌봄 공시만 씀(지어내지 않음).
    - 순위·점수는 보여 주지 않음. 같은 답이면 같은 결과(공유용). 답은 어디에도 저장하지 않음(주소 # 뒤 숫자로만 공유).
    - 3D 장면: public/vendor/match3d.js (첫 화면·블로그 그림과 같은 캐릭터). 질문마다 아이가 학교에 한 걸음씩. */
@@ -237,6 +237,7 @@ export default function MatchQuiz() {
           <h1>우리 아이와 꼭 맞는 작은학교, 찾아볼까요?</h1>
           <p className="lead-line">질문 다섯 개면 돼요. 답할 때마다 아이가 학교에 한 걸음씩 가까워져요. 아이가 좋아하는 것과 지낼 곳을 고르면 잘 어울리는 학교 세 곳과 그 학교에서 보내는 하루를 보여 드려요.</p>
           <button type="button" className="btn mq-big" disabled={!S} onClick={() => { setA(EMPTY); setStep(0); go('q'); }}>{S ? '시작하기' : err ? '학교 자료를 불러오지 못했어요' : '학교 자료를 불러오는 중이에요…'}</button>
+          <a className="btn secondary mq-full mq-skip" href="/schools">질문 없이 지도·목록으로 보기</a>
           <p className="mq-fine">답한 내용은 어디에도 저장하지 않아요. 전국 전교생 60명 이하 초등학교 1,731곳 중에서 찾아요(학교알리미 2026년 공시 기준).</p>
         </section>
       ) : null}
@@ -288,6 +289,7 @@ export default function MatchQuiz() {
                 <button type="button" className="btn secondary mq-grow" onClick={() => { setPage((p) => (p + 1) % Math.max(1, Math.ceil(Math.min(R.list.length, 30) / 3))); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>다른 세 곳 더 보기</button>
                 <button type="button" className="btn secondary mq-grow" onClick={restart}>다시 해 보기</button>
               </div>
+              <a className="mq-all" href="/schools">지도·목록으로 모든 학교 보기 ›</a>
             </div>
           </div>
         </section>

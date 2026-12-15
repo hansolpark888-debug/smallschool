@@ -303,3 +303,5 @@ main > *, main > *:nth-child(n) { animation: none; }
 .mq-share .mq-row { padding-top: 8px; }
 .mq-share .btn.secondary { background: var(--surface); font-size: var(--t4); white-space: nowrap; padding-inline: 10px; }
 .mq-toast { position: fixed; left: 50%; bottom: calc(var(--tabbar-h, 60px) + 24px); transform: translateX(-50%); background: var(--gray-1000); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: var(--t4); box-shadow: var(--shadow-float); z-index: 50; }
+.mq-skip { margin-top: 8px; }
+.mq-all { display: block; margin-top: 12px; text-align: center; font-size: var(--t4); color: var(--muted); text-decoration: none; }

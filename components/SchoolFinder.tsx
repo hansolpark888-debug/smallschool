@@ -92,7 +92,7 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
           <button type="button" data-view="list" aria-pressed={f.view !== 'map'} onClick={() => update({ view: 'list' })}>목록</button>
         </div>
       </div>
-      {stats ? <p className="meta find-stats">{stats} · <Link href="/prefs">나의 조건</Link></p> : null}
+      {stats ? <p className="meta find-stats">{stats} · <Link href="/prefs">나의 조건</Link> · <Link href="/match">질문으로 찾기</Link></p> : null}
       <div className="search find-search" role="search">
         <input id="f-q" type="search" aria-label="학교 검색" placeholder="학교 이름·지역·활동(승마 등)" value={f.q} onChange={(e) => update({ q: e.target.value })} />
       </div>
