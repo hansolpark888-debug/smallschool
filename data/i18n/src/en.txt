@@ -644,3 +644,15 @@
 645|Ieum finds the education schools are already providing, organizes it and shares it.
 646|Teachers don't need to prepare anything.
 647|School news: news is created automatically when a school updates its information, a free promotion that introduces every small school in turn, and each school's YouTube video
+648|Small schools where kids ride unicycles
+649|Elementary kids riding on just one wheel?
+650|Schools whose records mention unicycle activities.
+651|Small schools where kids make their own films
+652|A school where kids become directors and shoot films?
+653|Schools whose records mention kids writing scripts, filming and making movies.
+654|Small schools where kids write their own books
+655|A school where elementary kids write their own books?
+656|Schools whose records mention book writing, publishing class anthologies or poetry books, or book launch events.
+657|Small schools with ziplines & tree climbing
+658|A school with forest adventures like ziplines or tree climbing?
+659|Schools whose records mention zipline or tree-climbing activities.
