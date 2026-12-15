@@ -644,3 +644,15 @@
 645|Ieum tự tìm, sắp xếp và giới thiệu những hoạt động giáo dục mà trường đang làm.
 646|Thầy cô không cần chuẩn bị gì thêm.
 647|Tin tức trường: tin tự động xuất hiện khi trường cập nhật thông tin; quảng bá miễn phí giới thiệu lần lượt từng trường nhỏ; video YouTube đại diện của trường
+648|Trường nhỏ nơi học sinh đạp xe một bánh
+649|Học sinh tiểu học chạy xe chỉ với một bánh?
+650|Những trường có hoạt động xe đạp một bánh được ghi trong tài liệu.
+651|Trường nhỏ nơi học sinh tự làm phim
+652|Ngôi trường nơi các em làm đạo diễn và quay phim?
+653|Những trường có hoạt động học sinh viết kịch bản, quay và làm phim được ghi trong tài liệu.
+654|Trường nhỏ nơi các em viết sách của riêng mình
+655|Có trường mà học sinh tiểu học tự viết sách của mình?
+656|Những trường có hoạt động viết sách, xuất bản tuyển tập, tập thơ hay lễ ra mắt sách được ghi trong tài liệu.
+657|Trường nhỏ có đu dây zipline và leo cây
+658|Ngôi trường phiêu lưu trong rừng với zipline hay leo cây?
+659|Những trường có hoạt động zipline hoặc leo cây được ghi trong tài liệu.
