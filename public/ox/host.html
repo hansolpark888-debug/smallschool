@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>비둘기 OX 퀴즈 · 진행자</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#2f6fc0;--o:#2f7fc9;--x:#e5484d;--ink:#14202e;--bg:#eef3f8;--pink:#c2298a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Noto Sans KR",system-ui,sans-serif}
+body{padding:max(12px,env(safe-area-inset-top)) 14px 40px;max-width:980px;margin:0 auto}
+h1,h2,.jua{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400}
+h1{margin:4px 0 10px;font-size:30px;color:var(--sky);line-height:1.1}
+h2{margin:0 0 10px;font-size:22px}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;cursor:pointer;min-height:46px;border-radius:14px;padding:0 16px;font-weight:700;background:#e4ebf3;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffb21e;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.card{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 4px 18px rgba(20,32,46,.07)}
+input,textarea{border:2px solid #cdd8e4;border-radius:12px;padding:9px 11px;background:#fff;font-size:16px}
+[hidden]{display:none!important}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<h1>비둘기 OX 퀴즈 · 진행자</h1>
+
+<form id="login" class="card" hidden>
+  <h2>진행자 번호</h2>
+  <div class="row"><input id="pin" inputmode="numeric" autocomplete="off" placeholder="4자리 번호" style="width:160px"><button type="submit" style="background:var(--sky);color:#fff">들어가기</button></div>
+</form>
+
+<style>
+#now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+#ph{display:inline-block;background:var(--sky);color:#fff;border-radius:10px;padding:3px 10px;font-weight:700;font-size:14px}
+#ph.fin{background:var(--pink)}
+#cq{margin:8px 0 4px;font-family:Jua,sans-serif;font-size:26px;line-height:1.25;word-break:keep-all}
+#ca{font-weight:900}
+#ct{font-family:Jua,sans-serif;font-size:44px;color:var(--sky);text-align:right;line-height:1}
+#counts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+#counts span{border-radius:12px;padding:6px 12px;font-weight:900;background:#eef3f8}
+#counts .o{background:#dcebfa;color:#1d5c9a}#counts .x{background:#fde3e3;color:#a3252a}
+#nextq{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff8dc;font-size:15px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.big button{min-height:64px;font-size:19px;border-radius:16px}
+#bNext{background:var(--sky);color:#fff}
+#bReveal{background:#2fae5c;color:#fff}
+#bFinal{background:var(--pink);color:#fff}
+#bBoard,#bFinish{background:#eef3f8}
+#auto{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700}
+#auto input{width:22px;height:22px}
+</style>
+<section id="main" hidden>
+  <div class="card">
+    <div id="now">
+      <div>
+        <span id="ph"></span>
+        <p id="cq"></p>
+        <div id="ca"></div>
+      </div>
+      <div id="ct"></div>
+    </div>
+    <div id="counts"></div>
+    <div id="nextq"></div>
+    <div class="big">
+      <button id="bNext" type="button">다음 문제 내기</button>
+      <button id="bReveal" type="button">정답 공개</button>
+      <button id="bBoard" type="button">순위 보여 주기</button>
+      <button id="bFinal" type="button">결승 시작</button>
+      <button id="bFinish" type="button">우승 발표</button>
+    </div>
+    <label id="auto"><input type="checkbox" id="autoRv" checked> 시간이 끝나면 2초 뒤 정답 자동 공개</label>
+  </div>
+
+  <div class="card">
+    <h2>설정</h2>
+    <div class="row">
+      <label>제한 시간 <input id="sSec" type="number" min="5" max="120" style="width:80px"> 초</label>
+      <label>결승 인원 <input id="sFin" type="number" min="1" max="30" style="width:80px"> 명</label>
+      <button id="sSave" type="button">저장</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <input id="sTitle" maxlength="40" placeholder="화면 제목" style="flex:1;min-width:200px">
+    </div>
+    <div class="row" style="margin-top:10px">
+      <input id="sBanner" maxlength="60" placeholder="대형 화면 위쪽 알림 (예: 잠시 후 결승!)" style="flex:1;min-width:200px">
+      <button id="bBanner" type="button">알림 띄우기</button><button id="bBannerOff" type="button">알림 끄기</button>
+    </div>
+  </div>
+
+  <style>
+  #qp,#qf{width:100%;min-height:180px;font-size:15px;line-height:1.5;resize:vertical}
+  .hint{font-size:14px;color:#5b6b7c;margin:0 0 8px}
+  #qerr{color:var(--x);font-weight:700;margin-top:6px}
+  </style>
+  <div class="card">
+    <h2>문제</h2>
+    <p class="hint">한 줄에 한 문제씩: <b>문제 | O 또는 X | 설명(없어도 됨)</b>. 예선은 맞히면 10점, 결승은 틀리면 탈락이에요. 처음 들어 있는 문제는 예시입니다.</p>
+    <label for="qp"><b>예선 문제</b></label>
+    <textarea id="qp"></textarea>
+    <label for="qf" style="display:block;margin-top:10px"><b>결승 문제</b> (넉넉히 넣어 두세요)</label>
+    <textarea id="qf"></textarea>
+    <div id="qerr"></div>
+    <div class="row" style="margin-top:8px"><button id="qSave" type="button" style="background:var(--sky);color:#fff">문제 저장</button></div>
+  </div>
+
+  <style>
+  #pl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+  #pl li{display:flex;align-items:center;gap:8px;background:#f5f8fb;border-radius:12px;padding:4px 6px 4px 10px}
+  #pl li i{width:14px;height:14px;border-radius:50%;flex:none}
+  #pl li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+  #pl li em{font-style:normal;font-size:13px;color:#5b6b7c;white-space:nowrap}
+  #pl li button{min-height:36px;padding:0 10px;font-size:13px;background:#fff}
+  </style>
+  <div class="card">
+    <h2 id="plh">참가자</h2>
+    <ul id="pl"></ul>
+  </div>
+
+  <div class="card">
+    <h2>다시 하기</h2>
+    <div class="row">
+      <button id="rScore" type="button">참가자는 두고 점수만 처음으로</button>
+      <button id="rChat" type="button">채팅 지우기</button>
+      <button id="rAll" type="button" style="background:#fde3e3;color:#a3252a">모두 지우고 처음부터</button>
+    </div>
+    <p class="hint" style="margin-top:10px">대형 화면: <a href="screen.html" target="_blank" rel="noopener">screen.html 열기</a> · 참가 주소: 작은학교.kr/ox</p>
+  </div>
+</section>
+
+<style>
+#dlg{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(20,32,46,.5);padding:20px}
+#dlg>div{background:#fff;border-radius:20px;padding:20px;max-width:380px;text-align:center}
+#dlg p{margin:0 0 16px}
+#dy{background:var(--x);color:#fff;margin-left:6px}#dn{background:#eef3f8}
+</style>
+<div id="dlg" hidden><div><p id="dm"></p><button id="dn" type="button">취소</button><button id="dy" type="button">확인</button></div></div>
+<script src="host.js"></script>
+</body>
+</html>
