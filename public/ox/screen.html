@@ -158,6 +158,11 @@ button{font:inherit;border:0;cursor:pointer}
   </div>
 </div>
 <div id="board" hidden><div><h2>지금 순위</h2><ol id="boardList"></ol></div></div>
+<style>
+#inset{position:fixed;right:16px;top:70px;z-index:1;width:min(560px,34vw);aspect-ratio:16/9;border-radius:18px;box-shadow:0 0 0 4px #fff,0 8px 30px rgba(20,32,46,.35);pointer-events:none}
+#inset span{position:absolute;left:10px;top:-14px;background:#c2298a;color:#fff;border-radius:10px;padding:2px 12px;font-family:Jua,sans-serif;font-size:clamp(16px,1.3vw,22px)}
+</style>
+<div id="inset" hidden><span>지붕 응원석</span></div>
 <div id="conf"></div>
 <div id="big" class="big" hidden><p id="bigT"></p><div id="bigS"></div></div>
 
