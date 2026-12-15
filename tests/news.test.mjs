@@ -89,12 +89,14 @@ test('오늘의 작은학교 섞기: 모아보기는 소개 2곳마다, 정책�
   assert.deepEqual(out.map((x) => x.id), ['l0', 'i0', 'i1', 'l1', 'i2', 'i3', 'p0', 'i4', 'i5', 'p1']);
 });
 
-test('카드뉴스는 다른 소식과 날짜순, 14일 지나면 오늘의 작은학교 뒤로 밀림', () => {
+test('소식 순서: 이틀 안 새 소식 → 오늘의 작은학교 사이에 3~14일 소식 → 오래된 소식', () => {
   const now = new Date('2026-12-30T00:00:00Z');
-  const cards = { id: 'cards-a', kind: 'cards', created_at: '2026-12-10T09:00:00Z' };
-  const fresh = { id: 'news-b', created_at: '2026-12-28T00:00:00Z' };
-  const intro = [{ id: 'intro-1' }];
-  assert.deepEqual(withDailyIntros([cards, fresh], intro, now).map((x) => x.id), ['news-b', 'intro-1', 'cards-a']);
-  const early = new Date('2026-12-12T00:00:00Z');
-  assert.deepEqual(withDailyIntros([cards, { id: 'old', created_at: '2026-11-01T00:00:00Z' }], intro, early).map((x) => x.id), ['cards-a', 'intro-1', 'old']);
+  const cards = { id: 'cards-a', kind: 'cards', created_at: '2026-12-20T09:00:00Z' };
+  const fresh = { id: 'news-b', created_at: '2026-12-29T00:00:00Z' };
+  const old = { id: 'old', created_at: '2026-11-01T00:00:00Z' };
+  const intro = [{ id: 'i0' }, { id: 'i1' }, { id: 'i2' }];
+  assert.deepEqual(withDailyIntros([cards, fresh, old], intro, now).map((x) => x.id), ['news-b', 'i0', 'i1', 'cards-a', 'i2', 'old']);
+  // 사이에 끼울 자리가 모자라면 오늘의 작은학교 뒤에 날짜순
+  const c2 = { id: 'cards-c', created_at: '2026-12-19T00:00:00Z' };
+  assert.deepEqual(withDailyIntros([cards, c2], [{ id: 'i0' }], now).map((x) => x.id), ['i0', 'cards-a', 'cards-c']);
 });

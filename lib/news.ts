@@ -236,9 +236,18 @@ export function mixDaily(intros: NewsItem[], lists: NewsItem[], extra: NewsItem[
   return [...res, ...extra.slice(k)];
 }
 
-/** 학교가 올린 최근 소식(14일 안) → 오늘의 작은학교·모아보기 → 그보다 오래된 소식 순서 */
+/** 소식 순서(2026-12-15 사용자: "소식이 매일 바뀌어야 하는데 안 바뀐다" → 맨 위가 날마다 바뀌게):
+ *  1) 이틀 안에 올라온 새 소식(학교 소식·카드뉴스·묻고 답하기)
+ *  2) 오늘의 작은학교·모아보기(날마다 바뀜) 사이사이에 3~14일 된 소식을 2개마다 1개씩 끼움
+ *  3) 그보다 오래된 소식 */
 export function withDailyIntros(items: NewsItem[], intros: NewsItem[], now = new Date()) {
-  const cut = now.getTime() - 14 * 86400_000;
+  const t = now.getTime(), fresh = t - 2 * 86400_000, cut = t - 14 * 86400_000;
   const sorted = [...items].sort((a, b) => (b.created_at > a.created_at ? 1 : -1));
-  return [...sorted.filter((n) => Date.parse(n.created_at) >= cut), ...intros, ...sorted.filter((n) => Date.parse(n.created_at) < cut)];
+  const at = (n: NewsItem) => Date.parse(n.created_at);
+  const top = sorted.filter((n) => at(n) >= fresh);
+  const recent = sorted.filter((n) => at(n) < fresh && at(n) >= cut);
+  const old = sorted.filter((n) => at(n) < cut);
+  const mid: NewsItem[] = []; let r = 0;
+  intros.forEach((n, i) => { mid.push(n); if (i % 2 === 1 && r < recent.length) mid.push(recent[r++]); });
+  return [...top, ...mid, ...recent.slice(r), ...old];
 }
