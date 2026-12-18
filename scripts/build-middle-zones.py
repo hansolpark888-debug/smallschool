@@ -48,6 +48,10 @@ for code, r in st.items():
     b = ba.get(code, {})
     if len(cand) > 1 and b.get('LTTUD'):
         cand = [min(cand, key=lambda i: km((b['LTTUD'], b['LGTUD']), (loc[i]['lat'], loc[i]['lng'])) or 1e9)]
+    # 이름만 같고 다른 지역 학교와 짝지어지지 않게, 학교알리미 좌표와 3km 안일 때만 짝지음
+    if len(cand) == 1 and b.get('LTTUD'):
+        d = km((b['LTTUD'], b['LGTUD']), (loc[cand[0]]['lat'], loc[cand[0]]['lng']))
+        if d is None or d > 3: cand = []
     if len(cand) == 1: b2s[cand[0]] = code
 s2b = {v: k for k, v in b2s.items()}
 
@@ -58,6 +62,12 @@ for sr in rd.iterShapeRecords():
     if not g.is_valid: g = g.buffer(0)
     geoms.append(g); zid.append(d['HAKGUDO_ID']); zinfo[d['HAKGUDO_ID']] = {'name': d['HAKGUDO_NM'].strip(), 'shared': d['HAKGUDO_GB'] == '1', 'office': d['EDU_NM']}
 tree = STRtree(geoms)
+zgeom = {z: g for z, g in zip(zid, geoms)}
+def near_zone(z, lat, lng, m=15000):
+    # 연계 CSV 에 다른 지역 학교가 섞인 줄이 있어, 구역 경계에서 15km 넘게 떨어진 학교는 빼요
+    g = zgeom.get(z)
+    if g is None or lat is None: return True
+    return g.distance(Point(*to5186.transform(lng, lat))) <= m
 def zones_at(lat, lng):
     if lat is None: return []
     p = Point(*to5186.transform(lng, lat))
@@ -68,7 +78,7 @@ def mid_list(zs, here):
     for z in zs:
         for bid in members[z]:
             L = loc.get(bid)
-            if not L or L['운영상태'] != '운영' or bid in seen: continue
+            if not L or L['운영상태'] != '운영' or bid in seen or not near_zone(z, L['lat'], L['lng']): continue
             seen.add(bid); code = b2s.get(bid); r = st.get(code)
             out.append({'name': L['학교명'], 'code': code, 'students': r['COL_S_SUM'] if r else None, 'km': km(here, (L['lat'], L['lng'])), 'zone': z})
     return sorted(out, key=lambda m: (m['km'] is None, m['km'] or 0))
@@ -95,11 +105,12 @@ for s in elem:
 mz = {}
 for code, s in small_mid.items():
     bid = s2b.get(code); zs = zones_of.get(bid, []) if bid else []
+    zs = [z for z in zs if near_zone(z, s.get('lat'), s.get('lng'))]
     if not zs: zs = zones_at(s.get('lat'), s.get('lng'))
     own = [z for z in zs if not zinfo.get(z, {}).get('shared')] or zs
     lines = []
     for z in own:
-        zi = zinfo.get(z); n_mid = len([b for b in members[z] if loc.get(b, {}).get('운영상태') == '운영'])
+        zi = zinfo.get(z); n_mid = len([b for b in members[z] if loc.get(b, {}).get('운영상태') == '운영' and near_zone(z, loc[b]['lat'], loc[b]['lng'])])
         if not zi: continue
         if n_mid <= 1:
             lines.append(f"이 학교만 있는 구역({zi['name']})이에요. 이 구역 초등학교를 졸업하면 추첨 없이 이 학교로 배정돼요.")

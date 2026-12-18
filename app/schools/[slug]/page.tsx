@@ -20,7 +20,7 @@ import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
 import ShareBox from '@/components/ShareBox';
 import YouTube from '@/components/YouTube';
 import VisitPing from '@/components/VisitPing';
-import { NextMiddle, Feeders } from '@/components/MiddleLinks';
+import { NextMiddle, Feeders, RuralAdmission } from '@/components/MiddleLinks';
 import { absUrl, areaPath, jsonLdString, schoolDescription, schoolJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -130,6 +130,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
       </section>
 
       {mid ? <Feeders id={s.id} office={s.office} /> : <NextMiddle id={s.public_id || s.id} office={s.office} />}
+      {mid && s.type === '읍·면 지역' ? <RuralAdmission /> : null}
 
       {mid ? null : <section className="section"><h2>이 학교로 전학 오려면</h2>
         <TransferSteps s={s} />
