@@ -1426,3 +1426,24 @@ a.bar-row:hover .bar i { background: #ffc933; }
 .arr-years li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; display: flex; gap: 8px; align-items: baseline; }
 .arr-years span { font-size: .8125rem; color: var(--muted); }
 .arr-years b { font-variant-numeric: tabular-nums; }
+
+/* 초등 ↔ 중학교 잇기 목록 (components/MiddleLinks.tsx, 2026-12-18) */
+.link-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.link-list li { padding: 8px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--card, #fff); }
+.link-list a { font-weight: 700; }
+
+/* 홈: 학교급 버튼·'9년 작은학교' (2026-12-18, 3D 장면은 그대로) */
+.level-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.level-row a { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; background: rgba(255, 255, 255, .12); color: #fff; font-size: .875rem; font-weight: 700; text-decoration: none; }
+.level-row a b { color: #ffd45c; }
+.level-row a:hover { background: rgba(255, 255, 255, .2); }
+.nine-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 6px; margin: 10px 0 8px; }
+.nine-school { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 14px; background: var(--surface-2, #f2f4f8); color: var(--fg, #1a1c20); text-decoration: none; }
+.nine-school b { font-size: 1rem; }
+.nine-school.mid { background: #1b3a8c; color: #fff; }
+.nine-school.mid .meta { color: #dfe7fb; }
+.nine-arrow { align-self: center; font-size: 1.4rem; color: #1b3a8c; font-weight: 900; }
+.level-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 12px; padding: 4px; border-radius: 12px; background: var(--surface-2, #f2f4f8); }
+.level-tabs a { min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 9px; color: var(--muted, #555d6d); font-weight: 700; text-decoration: none; }
+.level-tabs a[aria-current="page"] { background: #fff; color: var(--fg, #1a1c20); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.next-mid { margin: 6px 0 0; font-size: .8125rem; color: #1b3a8c; font-weight: 700; }

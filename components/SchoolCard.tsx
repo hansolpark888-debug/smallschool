@@ -29,6 +29,7 @@ export default function SchoolCard({ s, hits, km }: { s: School; hits?: string[]
         {s.tags.slice(0, 3).map((t) => <span className="tag" key={t}>{t}</span>)}
         {s.tags.length > 3 ? <span className="tag tag-more" title={s.tags.slice(3).join(', ')}>+{s.tags.length - 3}</span> : null}
       </div>
+      {s.next_middle ? <p className="next-mid">초·중 9년 작은학교 · 졸업하면 {s.next_middle}</p> : null}
       {s.special_programs?.length ? <p className="special-line"><b>특색</b>{s.special_programs[0].title}</p> : null}
       {hits ? <p className="match">{hits.length ? '나의 조건과 맞는 항목: ' + hits.join(', ') : '나의 조건과 맞는 항목 없음'}</p> : null}
       {s.school_edited_at ? <p className="meta">학교가 고친 정보 반영</p> : null}
