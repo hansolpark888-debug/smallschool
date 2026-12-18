@@ -49,3 +49,19 @@ export function Feeders({ id, office }: { id: string; office?: string | null }) 
     </section>
   );
 }
+
+/* 읍·면 작은 중학교: 대입 농어촌학생 특별전형 자격 안내 (2026-12-18 사용자: 중학교는 학업·진로·대입에 초점)
+   유불리·합격을 말하지 않고 공식 자격 기준만. 근거: 고등교육법 시행령 제29조, 대교협 「대학입학전형기본사항」 */
+const LAW29 = 'https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%A0%EB%93%B1%EA%B5%90%EC%9C%A1%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C29%EC%A1%B0';
+export function RuralAdmission() {
+  return (
+    <section className="section"><h2>대입 &lsquo;농어촌학생 특별전형&rsquo; 알아 두기</h2>
+      <p>이 학교는 읍·면에 있어요. 대학 입시에는 읍·면 학교 학생을 따로 뽑는 정원 외 &lsquo;농어촌학생 특별전형&rsquo;이 있어요. 자격은 두 가지 가운데 하나예요.</p>
+      <ul className="link-list">
+        <li><b>6년 유형</b><span className="meta"> · 중학교 입학부터 고등학교 졸업까지 읍·면(또는 도서·벽지) 학교에 다니고, 그동안 학생과 부모가 모두 읍·면에 살아요.</span></li>
+        <li><b>12년 유형</b><span className="meta"> · 초등학교 입학부터 고등학교 졸업까지 읍·면 학교에 다니고, 학생 본인이 읍·면에 살아요.</span></li>
+      </ul>
+      <p className="meta">자격과 뽑는 인원은 대학마다, 해마다 달라요. 고등학교 종류(특목고 등)나 행정구역이 바뀐 경우 인정하지 않는 대학도 있으니 꼭 대학별 모집요강을 확인하세요. 근거: <a href={LAW29} target="_blank" rel="noopener noreferrer">고등교육법 시행령 제29조</a> · 한국대학교육협의회 「대학입학전형기본사항」</p>
+    </section>
+  );
+}
