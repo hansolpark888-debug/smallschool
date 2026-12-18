@@ -20,6 +20,7 @@ import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
 import ShareBox from '@/components/ShareBox';
 import YouTube from '@/components/YouTube';
 import VisitPing from '@/components/VisitPing';
+import { NextMiddle, Feeders, RuralAdmission } from '@/components/MiddleLinks';
 import { absUrl, areaPath, jsonLdString, schoolDescription, schoolJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -51,11 +52,14 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
   const ovNote = (f: 'total_students' | 'total_classes', unit: string) => ov[f] ? <span className="ov">학교 수정 · 공개자료 값 {String(ov[f]!.public ?? '—')}{unit}</span> : null;
   const ld = schoolJsonLd(s);
   const ins = getInsight(s.public_id || s.id);
+  const mid = s.level === 'middle';
   return (
     <>
       {isSample ? null : <VisitPing slug={s.slug} />}
       {ld ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(ld) }} /> : null}
-      <nav className="meta"><Link href="/schools">학교 찾기</Link> › <Link href={areaPath(s.region_sido)}>{sidoLabel(s.region_sido)}</Link> › <Link href={`${areaPath(s.region_sido)}#sg-${encodeURIComponent(s.region_sigungu)}`}>{s.region_sigungu}</Link> › {s.name}</nav>
+      {mid
+        ? <nav className="meta"><Link href="/middle">작은 중학교</Link> › {sidoLabel(s.region_sido)} › {s.region_sigungu} › {s.name}</nav>
+        : <nav className="meta"><Link href="/schools">학교 찾기</Link> › <Link href={areaPath(s.region_sido)}>{sidoLabel(s.region_sido)}</Link> › <Link href={`${areaPath(s.region_sido)}#sg-${encodeURIComponent(s.region_sigungu)}`}>{s.region_sigungu}</Link> › {s.name}</nav>}
       <header className="detail-head">
         <div className="row"><SchoolBadge s={s} /><span className="meta">{s.region_sigungu} <span className="area">{sidoLabel(s.region_sido)}</span> · {s.type}</span></div>
         <div className="card-head"><h1>{s.name}</h1><FavButton slug={s.slug} name={s.name} /></div>
@@ -76,6 +80,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
         <TagBasis s={s} />
         {s.intro
           ? null
+          : mid ? <p className="meta">중학교 소개와 특색교육은 아직 정리 전이에요.{s.website ? <> 자세한 교육 활동은 <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 볼 수 있어요.</> : null}</p>
           : !detailed ? <p className="meta">{sidoLabel(s.region_sido)} 지역 학교 소개와 특색교육은 차례로 정리하고 있어요.{s.website ? <> 자세한 교육 활동은 <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 볼 수 있어요.</> : null}</p>
           : <p className="meta"><b>확인 안 됨</b>: 학교 소개 없음.{s.homepage_collected_at ? (Object.values(s.tag_basis || {}).some((b) => /자동 (분석|판독)/.test(b)) ? '' : ' 홈페이지에서 근거 글을 찾지 못했어요.') : (s.verification_status === 'verified_public' ? '' : '')}{s.website ? <> <a href={s.website} target="_blank" rel="noopener noreferrer">학교 홈페이지</a>에서 직접 볼 수 있어요.</> : null}</p>}
       </section>
@@ -112,24 +117,27 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
 
       <section className="section"><h2>생활·통학 정보</h2>
         <dl className="kv">
-          <dt>돌봄</dt><dd>{s.care || '학교에 문의해 주세요'}</dd>
+          {mid ? null : <><dt>돌봄</dt><dd>{s.care || '학교에 문의해 주세요'}</dd></>}
           <dt>통학</dt><dd>{s.transport || <><b>확인 필요</b> · 통학버스·택시 운행은 학교에 물어보세요{inDb && !isSample ? <span className="meta dd-note">학교 담당자라면 <Link href={`/school/fix/${s.slug}`}>정보 고치기</Link>에서 채워 주세요</span> : null}</>}</dd>
-          <dt>학구(학교 구역)</dt><dd>{s.catchment || (s.office ? `학구와 전입 요건은 ${s.office}에 확인해 주세요.` : '관할 교육지원청 확인 필요')}{s.catchment_basis ? <span className="meta dd-note">근거: <a href={s.catchment_basis.url} target="_blank" rel="noopener">{s.catchment_basis.office} 「{s.catchment_basis.title}」({s.catchment_basis.date})</a> · 정확한 배정은 교육지원청에 확인</span> : s.catchment_source ? <span className="meta dd-note">{s.catchment_source} · 정확한 배정은 교육지원청에 확인</span> : null}</dd>
+          <dt>{mid ? '학교군·중학구' : '학구(학교 구역)'}</dt><dd>{s.catchment || (s.office ? `학구와 전입 요건은 ${s.office}에 확인해 주세요.` : '관할 교육지원청 확인 필요')}{s.catchment_basis ? <span className="meta dd-note">근거: <a href={s.catchment_basis.url} target="_blank" rel="noopener">{s.catchment_basis.office} 「{s.catchment_basis.title}」({s.catchment_basis.date})</a> · 정확한 배정은 교육지원청에 확인</span> : s.catchment_source ? <span className="meta dd-note">{s.catchment_source} · 정확한 배정은 교육지원청에 확인</span> : null}</dd>
           {s.housing_note ? <><dt>주거</dt><dd>{s.housing_note}</dd></> : null}
           {s.address ? <><dt>주소</dt><dd>{s.address}</dd></> : null}
           <dt>홈페이지</dt><dd>{s.website ? <a href={s.website} target="_blank" rel="noopener noreferrer">{s.website}</a> : '등록되지 않음'}</dd>
           {s.teachers != null ? <><dt>교사 수</dt><dd>{s.teachers}명</dd></> : null}
           <dt>마지막 확인일</dt><dd>{fmtDate(s.last_checked)}</dd>
         </dl>
-        <ZoneMap id={s.public_id || s.id} name={s.name} url={s.schoolzone_url} sido={s.region_sido} />
+        {mid ? null : <ZoneMap id={s.public_id || s.id} name={s.name} url={s.schoolzone_url} sido={s.region_sido} />}
       </section>
 
-      <section className="section"><h2>이 학교로 전학 오려면</h2>
+      {mid ? <Feeders id={s.id} office={s.office} /> : <NextMiddle id={s.public_id || s.id} office={s.office} />}
+      {mid && s.type === '읍·면 지역' ? <RuralAdmission /> : null}
+
+      {mid ? null : <section className="section"><h2>이 학교로 전학 오려면</h2>
         <TransferSteps s={s} />
-      </section>
+      </section>}
 
       <section className="section"><h2 id="support-h">이 학교로 전학·이사할 때 확인할 지원</h2>
-        {!detailed && !pols.length ? <p className="meta">{sidoLabel(s.region_sido)} 지역 지원정책은 정리 중이에요.</p> : matches.length ? <SchoolPolicies matches={matches} schoolName={s.name} sigungu={s.region_sigungu} /> : <p className="meta">이 지역에 확인된 정책 정보가 아직 없어요.</p>}
+        {mid ? <p className="meta">중학교에 맞는 지원 정책은 아직 정리 전이에요. 지역 정책은 대상 학교급(초·중)을 꼭 확인해 주세요.</p> : !detailed && !pols.length ? <p className="meta">{sidoLabel(s.region_sido)} 지역 지원정책은 정리 중이에요.</p> : matches.length ? <SchoolPolicies matches={matches} schoolName={s.name} sigungu={s.region_sigungu} /> : <p className="meta">이 지역에 확인된 정책 정보가 아직 없어요.</p>}
         <p className="meta">신청 전 기관 공고 확인 · <Link href="/support">전체 보기</Link></p>
       </section>
 

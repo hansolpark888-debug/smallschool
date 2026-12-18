@@ -23,8 +23,14 @@ export function SchoolSummary({ s, matches }: { s: School; matches: PolicyMatch[
   const pc = perClass(s);
   const pols = matches.filter((m) => (m.fit === 'school' || m.fit === 'region') && m.policy.kind !== 'info').length;
   const zone = s.catchment ? zoneKind(s) : null;
-  const rows: [string, React.ReactNode][] = [
-    ['학생', s.total_students != null ? <><b>{s.total_students}명</b>{pc != null ? ` · 학급당 ${pc}명` : ''}</> : '확인 필요'],
+  const students: [string, React.ReactNode] = ['학생', s.total_students != null ? <><b>{s.total_students}명</b>{pc != null ? ` · 학급당 ${pc}명` : ''}</> : '확인 필요'];
+  // 중학교: 돌봄·전학 대신 배정 방식(중학구=추첨 없이 / 학교군=지원·추첨). 지원 정책은 아직 중학교용으로 정리 전
+  const rows: [string, React.ReactNode][] = s.level === 'middle' ? [
+    students,
+    ['통학', s.transport ? s.transport : '확인 필요'],
+    ['배정', !s.catchment ? '교육지원청 확인' : s.catchment.includes('추첨 없이') ? '중학구 · 추첨 없이 배정' : '학교군 · 지원·추첨 배정']
+  ] : [
+    students,
     ['돌봄', s.care ? '돌봄교실 있음' : '확인 필요'],
     ['통학', s.transport ? s.transport : '확인 필요'],
     ['전학', zone ? ZONE_SHORT[zone] : '교육지원청 확인'],

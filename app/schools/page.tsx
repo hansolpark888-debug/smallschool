@@ -7,6 +7,8 @@ import { SCHOOL_TYPES } from '@/lib/school-types';
 import { isDemoMode, useSampleSchools } from '@/lib/config';
 import { REAL_META, isStandard } from '@/lib/real-schools';
 import Link from 'next/link';
+import LevelTabs from '@/components/LevelTabs';
+import { MIDDLE_SCHOOLS } from '@/lib/middle-schools';
 import { areaPath } from '@/lib/seo';
 import { groupOf } from '@/lib/regions';
 import { shuffle } from '@/lib/news';
@@ -24,6 +26,7 @@ export default async function SchoolsPage() {
     <>
       {/* Suspense 로 감싸면 React 가 큰 목록을 '나중에 끼워 넣기'로 따로 보내, 휴대폰에서 아래 링크 묶음만 먼저 보이는 일이 있어(2026-12-08) 첫 화면에 바로 그립니다 */}
       {/* 학교 순서는 열 때마다 무작위(2026-12-11 사용자 결정: 늘 위에 뜨는 학교가 없게, 순서가 순위처럼 보이지 않게). 검색·필터 결과도 이 순서를 따름 */}
+      {useSampleSchools ? null : <LevelTabs now="elem" elem={std.length} mid={MIDDLE_SCHOOLS.length} />}
       <SchoolFinder schools={shuffle(schools).map((s) => toLite(s))} regions={AREAS} tags={TAGS} types={SCHOOL_TYPES} stats={stats} />
       {/* 더 둘러보기: 줄글 링크 대신 가로로 감기는 칩 (2026-12-12) */}
       <nav className="section link-hub" aria-label="시·도별 학교 목록">

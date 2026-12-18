@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getSchools } from '@/lib/data';
+import { getMiddleSchools, getSchools } from '@/lib/data';
 import { absUrl, areaPath } from '@/lib/seo';
 import { groupOf } from '@/lib/regions';
 import { LISTS } from '@/lib/lists';
@@ -9,11 +9,13 @@ import { LISTS } from '@/lib/lists';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const schools = (await getSchools()).filter((s) => s.verification_status !== 'sample');
+  const middle = await getMiddleSchools();
   const areas = [...new Set(schools.map((s) => groupOf(s.region_sido)))];
   const day = (d?: string | null) => (d && !Number.isNaN(Date.parse(d)) ? new Date(d) : undefined);
   return [
     { url: absUrl('/'), changeFrequency: 'daily', priority: 1 },
     { url: absUrl('/schools'), changeFrequency: 'weekly', priority: 0.9 },
+    { url: absUrl('/middle'), changeFrequency: 'weekly', priority: 0.8 },
     { url: absUrl('/match'), changeFrequency: 'monthly', priority: 0.8 },
     { url: absUrl('/news'), changeFrequency: 'daily', priority: 0.8 },
     { url: absUrl('/stats'), changeFrequency: 'monthly', priority: 0.7 },
@@ -31,6 +33,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absUrl('/about'), changeFrequency: 'yearly', priority: 0.3 },
     { url: absUrl('/privacy'), changeFrequency: 'yearly', priority: 0.1 },
     ...areas.map((a) => ({ url: absUrl(areaPath(a)), changeFrequency: 'weekly' as const, priority: 0.8 })),
-    ...schools.map((s) => ({ url: absUrl(`/schools/${s.slug}`), lastModified: day(s.school_edited_at) || day(s.last_checked) || day(s.synced_at), changeFrequency: 'monthly' as const, priority: 0.6 }))
+    ...[...schools, ...middle].map((s) => ({ url: absUrl(`/schools/${s.slug}`), lastModified: day(s.school_edited_at) || day(s.last_checked) || day(s.synced_at), changeFrequency: 'monthly' as const, priority: 0.6 }))
   ];
 }
