@@ -4,6 +4,7 @@ import { supabaseServer } from './supabase/server';
 import { SAMPLE_SCHOOLS } from './sample-data';
 import POLICY_DATA from '../data/policies.json';
 import { REAL_SCHOOLS } from './real-schools';
+import { MIDDLE_BY_SLUG, MIDDLE_SCHOOLS } from './middle-schools';
 import { useSampleSchools } from './config';
 import { isJeonnamGwangju } from './regions';
 const DEMO_SCHOOLS = useSampleSchools ? SAMPLE_SCHOOLS : REAL_SCHOOLS;
@@ -107,7 +108,12 @@ export const getSchools = cache(async (): Promise<School[]> => {
   return [...merged, ...extra];
 });
 
+/** 작은 중학교(전교생 60명 이하) 목록. 아직 데이터베이스에 넣지 않아 앱 안 자료만 씀 */
+export const getMiddleSchools = cache(async (): Promise<School[]> => (useSampleSchools ? [] : MIDDLE_SCHOOLS));
+
 export const getSchool = cache(async (slug: string): Promise<School | null> => {
+  const mid = useSampleSchools ? null : MIDDLE_BY_SLUG.get(slug);
+  if (mid) return mid;
   const sb = await supabaseServer();
   if (!sb) return DEMO_SCHOOLS.find((s) => s.slug === slug) || null;
   const { data, error } = await sb.from('schools').select(SELECT).eq('slug', slug).maybeSingle();

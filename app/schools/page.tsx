@@ -28,6 +28,7 @@ export default async function SchoolsPage() {
       {/* 더 둘러보기: 줄글 링크 대신 가로로 감기는 칩 (2026-12-12) */}
       <nav className="section link-hub" aria-label="시·도별 학교 목록">
         <div className="hub-row">
+          <Link className="hub-chip" href="/middle">작은 중학교</Link>
           <Link className="hub-chip" href="/stats">전국 작은학교 통계</Link>
           <Link className="hub-chip" href="/lists/city">도시형 작은학교</Link>
           <Link className="hub-chip" href="/lists/rural-study">농산어촌 유학 학교</Link>

@@ -13,7 +13,7 @@ const clip = (t: string, n = 150) => (t.length > n ? t.slice(0, n - 1).trimEnd()
 
 /** 검색 결과·공유 미리보기에 쓰는 학교 한 줄 설명. 실제 자료만 이어 붙입니다. */
 export function schoolDescription(s: School) {
-  const head = `${sidoLabel(s.region_sido)} ${s.region_sigungu}${s.type ? ` ${s.type}` : ''}의 작은 초등학교`;
+  const head = `${sidoLabel(s.region_sido)} ${s.region_sigungu}${s.type ? ` ${s.type}` : ''}의 작은 ${s.level === 'middle' ? '중학교' : '초등학교'}`;
   const nums = [s.total_students != null ? `전교생 ${s.total_students}명` : '', s.total_classes ? `${s.total_classes}학급` : ''].filter(Boolean).join(' · ');
   const lead = s.intro_title || s.slogan || (s.intro ? firstSentence(s.intro) : '');
   const tags = s.tags.length ? `관심 분야: ${s.tags.slice(0, 4).join(', ')}` : '';
@@ -23,7 +23,7 @@ export function schoolDescription(s: School) {
 /** 구조화 데이터(schema.org). 비어 있는 값은 넣지 않고, 가상 예시 학교는 만들지 않음 */
 export function schoolJsonLd(s: School) {
   if (s.verification_status === 'sample') return null;
-  const o: Record<string, unknown> = { '@context': 'https://schema.org', '@type': 'ElementarySchool', name: s.name, url: absUrl(`/schools/${s.slug}`) };
+  const o: Record<string, unknown> = { '@context': 'https://schema.org', '@type': s.level === 'middle' ? 'MiddleSchool' : 'ElementarySchool', name: s.name, url: absUrl(`/schools/${s.slug}`) };
   if (s.address) o.address = { '@type': 'PostalAddress', streetAddress: s.address, addressRegion: sidoLabel(s.region_sido), addressLocality: s.region_sigungu, addressCountry: 'KR' };
   if (s.official_phone) o.telephone = s.official_phone;
   if (s.website) o.sameAs = [s.website];

@@ -22,7 +22,8 @@ interface F { q: string; area: string; sigungu: string; type: string; size: stri
 const empty: F = { q: '', area: '', sigungu: '', type: '', size: '', tags: [], view: 'map' };
 const PAGE = 40; // 전국 1,731곳이라 목록은 40곳씩 더 보기
 
-export default function SchoolFinder({ schools, regions, tags, types, stats }: { schools: School[]; regions: Record<string, string[]>; tags: readonly string[]; types: string[]; stats?: string }) {
+// storeKey: 지난 필터를 기억하는 칸(작은 중학교 화면은 따로 씀). extraLinks=false 면 초등 전용 링크(나의 조건·질문으로 찾기)를 숨김
+export default function SchoolFinder({ schools, regions, tags, types, stats, storeKey = K.filters, extraLinks = true, title = '학교 찾기' }: { schools: School[]; regions: Record<string, string[]>; tags: readonly string[]; types: string[]; stats?: string; storeKey?: string; extraLinks?: boolean; title?: string }) {
   const params = useSearchParams();
   const [f, setF] = useState<F>(empty);
   const [prefs, setPrefs] = useState<Prefs | null>(null);
@@ -38,11 +39,11 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
     if (params.get('area')) fromUrl.area = groupOf(params.get('area')!);
     if (params.get('sigungu')) { fromUrl.sigungu = params.get('sigungu')!; fromUrl.area = fromUrl.area || areaOfSigungu(regions, fromUrl.sigungu); }
     if (params.get('q')) fromUrl.q = params.get('q')!;
-    const saved = lsGet<F | null>(K.filters, null);
+    const saved = lsGet<F | null>(storeKey, null);
     setF(Object.keys(fromUrl).length ? { ...empty, view: saved?.view || 'map', ...fromUrl } : { ...empty, ...(saved || {}), area: groupOf(saved?.area || '') });
-    setPrefs(lsGet<Prefs | null>(K.prefs, null));
+    setPrefs(extraLinks ? lsGet<Prefs | null>(K.prefs, null) : null);
     setFavs(lsGet<string[]>(K.fav, []));
-  }, [params, regions]);
+  }, [params, regions, storeKey, extraLinks]);
   function findMe() {
     if (!('geolocation' in navigator)) { setGeo('이 브라우저에서는 위치 기능을 쓸 수 없어요. 시·도를 골라 찾아 주세요.'); return; }
     setGeo('wait');
@@ -56,7 +57,7 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
         : err.code === 3 ? '위치를 찾는 데 시간이 오래 걸려요. 잠시 뒤 다시 눌러 주세요.' : '지금은 위치를 찾을 수 없어요. 잠시 뒤 다시 눌러 주세요.');
     }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 });
   }
-  function update(p: Partial<F>) { setShown(PAGE); if (p.area) setMe(null); const n = { ...f, ...p }; if (p.area !== undefined && n.sigungu && !(regions[n.area] || []).includes(n.sigungu) && n.area) n.sigungu = ''; setF(n); lsSet(K.filters, n); }
+  function update(p: Partial<F>) { setShown(PAGE); if (p.area) setMe(null); const n = { ...f, ...p }; if (p.area !== undefined && n.sigungu && !(regions[n.area] || []).includes(n.sigungu) && n.area) n.sigungu = ''; setF(n); lsSet(storeKey, n); }
 
   // 지도에는 시·군·구 선택과 상관없이 같은 시·도 학교를 모두(고른 곳 밖은 흐리게) 보여 줌
   const mapList = useMemo(() => {
@@ -86,13 +87,13 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
   return (
     <>
       <div className="toolbar find-head">
-        <h1>학교 찾기</h1>
+        <h1>{title}</h1>
         <div className="seg" role="group" aria-label="보기 방식">
           <button type="button" data-view="map" aria-pressed={f.view === 'map'} onClick={() => update({ view: 'map' })}>지도</button>
           <button type="button" data-view="list" aria-pressed={f.view !== 'map'} onClick={() => update({ view: 'list' })}>목록</button>
         </div>
       </div>
-      {stats ? <p className="meta find-stats">{stats} · <Link href="/prefs">나의 조건</Link> · <Link href="/match">질문으로 찾기</Link></p> : null}
+      {stats ? <p className="meta find-stats">{stats}{extraLinks ? <> · <Link href="/prefs">나의 조건</Link> · <Link href="/match">질문으로 찾기</Link></> : null}</p> : null}
       <div className="search find-search" role="search">
         <input id="f-q" type="search" aria-label="학교 검색" placeholder="학교 이름·지역·활동(승마 등)" value={f.q} onChange={(e) => update({ q: e.target.value })} />
       </div>
@@ -116,14 +117,14 @@ export default function SchoolFinder({ schools, regions, tags, types, stats }: {
           <div><label htmlFor="f-type">학교 유형</label><select id="f-type" value={f.type} onChange={(e) => update({ type: e.target.value })}><option value="">전체 유형</option>{types.map((t) => <option key={t}>{t}</option>)}</select></div>
           <div><label htmlFor="f-size">학생 수</label><select id="f-size" value={f.size} onChange={(e) => update({ size: e.target.value })}>{SIZE.map((s) => <option key={s.v} value={s.v}>{s.l}</option>)}</select></div>
         </div>
-        <details className="tag-fold" open={f.tags.length > 0 || undefined}>
+        {tags.length ? <details className="tag-fold" open={f.tags.length > 0 || undefined}>
         <summary>관심 분야 {f.tags.length ? <><span className="chip-n">{f.tags.length}</span> <span className="meta">{f.tags.join(', ')}</span></> : <span className="meta">눌러서 고르기</span>}</summary>
         <div className="tag-groups" role="group" aria-label="교육 분야 (모두 포함하는 학교만 표시)">
           {TAG_GROUPS.map((g) => <div className="tag-group" key={g.name}><span className="tg-name">{g.name}</span><div className="chips">
             {g.tags.filter((t) => tags.includes(t)).map((t) => <button key={t} type="button" className="chip" data-tag={t} aria-pressed={f.tags.includes(t)} onClick={() => update({ tags: f.tags.includes(t) ? f.tags.filter((x) => x !== t) : [...f.tags, t] })}>{t}</button>)}
           </div></div>)}
         </div>
-        </details>
+        </details> : null}
       </form>
       <div className="toolbar">
         <p className="count" id="result-count" aria-live="polite">조건에 맞는 학교 {list.length}곳{me ? ' · 가까운 순' : ' · 순서는 무작위'}</p>
