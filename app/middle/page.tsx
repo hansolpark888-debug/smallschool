@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import SchoolFinder from '@/components/SchoolFinder';
 import { getMiddleSchools } from '@/lib/data';
 import { TAGS } from '@/lib/sample-data';
@@ -7,6 +6,8 @@ import { toLite } from '@/lib/lite';
 import { SCHOOL_TYPES } from '@/lib/school-types';
 import { MIDDLE_META } from '@/lib/middle-schools';
 import { shuffle } from '@/lib/news';
+import LevelTabs from '@/components/LevelTabs';
+import { REAL_SCHOOLS, isStandard } from '@/lib/real-schools';
 
 // 작은 중학교 찾기 (2026-12-18 사용자 결정: 중학교도 초등과 같은 기준 '전교생 60명 이하'로 먼저, 고등학교는 나중에)
 export const dynamic = 'force-dynamic';
@@ -19,7 +20,7 @@ export default async function MiddlePage() {
   const stats = `작은 중학교 ${schools.length}곳 · 학생 ${total.toLocaleString('ko-KR')}명 · 전교생 ${MIDDLE_META.max_students}명 이하 · 학교알리미 ${MIDDLE_META.year} 공시`;
   return (
     <>
-      <nav className="meta"><Link href="/schools">작은 초등학교 찾기</Link> · <b>작은 중학교</b></nav>
+      <LevelTabs now="mid" elem={REAL_SCHOOLS.filter(isStandard).length} mid={schools.length} />
       <SchoolFinder schools={shuffle(schools).map((s) => toLite(s))} regions={AREAS} tags={tags} types={SCHOOL_TYPES} stats={stats} storeKey="ieum.filters.middle" extraLinks={false} title="작은 중학교 찾기" />
       <section className="section">
         <h2>중학교는 어떻게 배정되나요?</h2>

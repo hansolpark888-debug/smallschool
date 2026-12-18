@@ -14,8 +14,10 @@ export function NextMiddle({ id, office }: { id: string; office?: string | null 
   if (!d || !d.middle.length) return null;
   const zone = d.zones.filter((z) => !z.shared).map((z) => z.name).join(', ') || d.zones.map((z) => z.name).join(', ');
   const one = d.middle_count === 1;
+  const small = d.middle.find((m) => m.id);
   return (
     <section className="section"><h2>졸업하면 이어지는 중학교</h2>
+      {small ? <p className="next-mid">초·중 9년 작은학교: 작은 중학교 {small.name}(학생 {small.students}명)로 이어질 수 있어요.</p> : null}
       <p>{one
         ? <>이 학교는 <b>{zone}</b>에 있어요. 이 구역 중학교는 한 곳이라 졸업하면 보통 이 학교로 배정돼요.</>
         : <>이 학교는 <b>{zone}</b>에 있어요. 이 구역 중학교 {d.middle_count}곳 가운데 지원·추첨으로 배정돼요. 가까운 순이에요.</>}</p>
