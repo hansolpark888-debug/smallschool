@@ -1,6 +1,7 @@
 // 공공데이터로 다시 읽은 우리 학교: 아이 한 명에게 돌아가는 것, 해마다 전학 온 아이들.
 // 자료와 계산은 lib/insights.ts · scripts/build-insights.py. 출처는 '자료 출처'(/about#sources)에 모아 둠.
 import Link from 'next/link';
+import { H2 } from './SectionNav';
 import { CLASSROOM_M2, NATIONAL_STUDENTS_PER_TEACHER, type Insight } from '@/lib/insights';
 
 const n0 = (v: number) => v.toLocaleString('ko-KR');
@@ -17,7 +18,7 @@ export function PerChild({ d, students, edited }: { d: Insight | null; students?
   } : p0;
   const rooms = p.field ? Math.round((p.field.per / CLASSROOM_M2) * 10) / 10 : 0;
   return (
-    <section className="section"><h2>아이 한 명에게 돌아가는 것</h2>
+    <section className="section"><H2 icon="heart">아이 한 명에게 돌아가는 것</H2>
       <div className="per-child">
         {p.teacher ? (
           <div className="pc-tile">
@@ -47,12 +48,12 @@ export function PerChild({ d, students, edited }: { d: Insight | null; students?
 const MIN_SHOWN = 3;
 
 /** '학생·학급 현황' 안에 넣는 해마다 전학 온 아이들. 3명 이상인 해만 보이고, 그런 해가 없으면 통째로 숨김 */
-export function Arrivals({ d }: { d: Insight | null }) {
+export function Arrivals({ d, mid }: { d: Insight | null; mid?: boolean }) {
   const ys = (d?.moved_in || []).filter(([, n]) => n >= MIN_SHOWN).sort((a, b) => b[0] - a[0]);
   if (!ys.length) return null;
   return (
     <div className="arrivals">
-      <p className="arr-line"><b>해마다 전학 온 아이들</b> 다른 학교에서 전학 와서 함께 다니게 된 아이들이에요.</p>
+      <p className="arr-line"><b>해마다 전학 온 {mid ? '학생' : '아이들'}</b> 다른 학교에서 전학 와서 함께 다니게 된 {mid ? '학생들' : '아이들'}이에요.</p>
       <ul className="arr-years">{ys.map(([y, n]) => <li key={y}><span>{y}학년도</span><b>{n}명</b></li>)}</ul>
     </div>
   );

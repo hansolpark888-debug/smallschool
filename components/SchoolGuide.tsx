@@ -6,6 +6,7 @@
 import type { School } from '@/lib/types';
 import type { PolicyMatch } from '@/lib/data';
 import { perClass } from '@/lib/format';
+import type { Insight } from '@/lib/insights';
 import CopyButton from './CopyButton';
 import FavButton from './FavButton';
 
@@ -91,6 +92,23 @@ export function StickyActions({ phone, slug, name }: { phone: string | null; slu
     <div className="sticky-actions" role="group" aria-label="이 학교에 연락하기">
       <FavButton slug={slug} name={name} />
       {phone ? <a className="btn" href={`tel:${phone.replace(/[^0-9+]/g, '')}`}>학교에 전화하기</a> : <a className="btn" href="#contact-h">연락 방법 보기</a>}
+    </div>
+  );
+}
+
+/** 작은 중학교 '한눈에' 카드 4칸: 전교생 · 선생님 한 분이 맡는 학생 · 한 명당 도서관 책 · 배정 (2026-12-19) */
+export function MiddleGlance({ s, ins }: { s: School; ins: Insight | null }) {
+  const t = ins?.per_child?.teacher;
+  const b = ins?.per_child?.books;
+  const n = s.total_students;
+  const zone = s.catchment?.match(/구역\(([^)]+)\)/)?.[1];
+  const lottery = !!s.catchment && !s.catchment.includes('추첨 없이');
+  return (
+    <div className="mid-glance" aria-label="한눈 요약">
+      <div><span className="k">전교생</span><b className="n">{n != null ? `${n}명` : '—'}</b><span className="s">{s.grades.map((g) => `${g.grade}학년 ${g.students}`).join(' · ')}</span></div>
+      {t && n ? <div><span className="k">선생님 한 분이 맡는 학생</span><b className="n">{Math.round((n / t.teachers) * 10) / 10}명</b><span className="s">선생님 {t.teachers}명</span></div> : null}
+      {b && n ? <div><span className="k">한 명당 학교도서관 책</span><b className="n">{Math.round(b.total / n).toLocaleString('ko-KR')}권</b><span className="s">도서관 전체 {b.total.toLocaleString('ko-KR')}권</span></div> : null}
+      <div><span className="k">배정</span><b className="n sm">{!s.catchment ? '교육지원청 확인' : lottery ? '지원·추첨' : '추첨 없이'}</b><span className="s">{zone ? `${zone}${lottery ? '' : ' 졸업생'}` : '정확한 배정은 교육지원청'}</span></div>
     </div>
   );
 }
