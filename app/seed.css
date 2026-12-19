@@ -327,3 +327,10 @@ main > .sec-nav + :is(.section, .contact, .auto-draft) { margin-inline: calc(-1 
 .mid-glance .n.sm { font-size: var(--t6); line-height: 1.6; }
 .mid-glance .s { font-size: var(--t2); color: var(--fg-3); word-break: keep-all; }
 @media (prefers-reduced-motion: reduce) { .sec-nav a { transition: none; } }
+
+/* 중학교 전학: 공공 서비스 안내 */
+.transfer-svc { border-top: 1px solid var(--line); padding-top: 12px; margin: 4px 0 8px; }
+.transfer-svc > p { margin: 0 0 6px; font-size: .9375rem; color: var(--fg); }
+.transfer-svc ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.transfer-svc li { font-size: .875rem; line-height: 1.6; color: var(--fg-2); }
+.transfer-svc a { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
