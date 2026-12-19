@@ -22,7 +22,7 @@ import { DETAILED_SIDO, sidoLabel } from '@/lib/regions';
 import ShareBox from '@/components/ShareBox';
 import YouTube from '@/components/YouTube';
 import VisitPing from '@/components/VisitPing';
-import { NextMiddle, Feeders, RuralAdmission } from '@/components/MiddleLinks';
+import { NextMiddle, Feeders, RuralAdmission, MiddleTransfer } from '@/components/MiddleLinks';
 import { absUrl, areaPath, jsonLdString, schoolDescription, schoolJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -57,7 +57,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
   const mid = s.level === 'middle';
   const rural = mid && s.type === '읍·면 지역';
   const nav = mid
-    ? [{ id: 'learn', label: '배움', icon: 'learn' as const }, { id: 'career', label: '진로', icon: 'career' as const }, { id: 'students', label: '학생', icon: 'students' as const }, { id: 'zone', label: '배정·통학', icon: 'zone' as const }, ...(rural ? [{ id: 'next', label: '진학', icon: 'next' as const }] : []), { id: 'contact', label: '문의', icon: 'contact' as const }]
+    ? [{ id: 'learn', label: '배움', icon: 'learn' as const }, { id: 'career', label: '진로', icon: 'career' as const }, { id: 'students', label: '학생', icon: 'students' as const }, { id: 'zone', label: '배정·통학', icon: 'zone' as const }, ...(rural ? [{ id: 'next', label: '진학', icon: 'next' as const }] : []), { id: 'transfer', label: '전학', icon: 'transfer' as const }, { id: 'contact', label: '문의', icon: 'contact' as const }]
     : [{ id: 'learn', label: '교육 활동', icon: 'learn' as const }, { id: 'students', label: '학생', icon: 'students' as const }, { id: 'life', label: '생활·통학', icon: 'zone' as const }, { id: 'transfer', label: '전학', icon: 'transfer' as const }, { id: 'support', label: '지원', icon: 'support' as const }, { id: 'contact', label: '문의', icon: 'contact' as const }];
   const facts = s.facts || [];
   return (
@@ -150,6 +150,7 @@ export default async function SchoolPage({ params }: { params: Promise<{ slug: s
       {mid ? <Feeders id={s.id} office={s.office} /> : <NextMiddle id={s.public_id || s.id} office={s.office} />}
       {rural ? <RuralAdmission /> : null}
 
+      {mid ? <MiddleTransfer catchment={s.catchment} office={s.office} name={s.name} /> : null}
       {mid ? null : <section className="section" id="transfer"><H2 icon="transfer">이 학교로 전학 오려면</H2>
         <TransferSteps s={s} />
       </section>}

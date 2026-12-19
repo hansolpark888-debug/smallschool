@@ -66,3 +66,32 @@ export function RuralAdmission() {
     </section>
   );
 }
+
+/* 작은 중학교로 전학 오려면 (2026-12-19 사용자: 같은 지역 안·다른 지역 전학 절차가 지역마다 복잡하니 설명)
+   근거: 초·중등교육법 시행령 제73조(중학교의 전학 등) — 학교군은 교육장이 추첨·배정, 중학구는 그 중학교장이 허가.
+   서류·기한은 시·도와 교육지원청마다 달라, 공통으로 확인된 것만 적고 '관할 교육지원청에 확인'을 붙임.
+   참고: 경기도교육청 「2025학년도 중등 학적 길라잡이」(전입학 서류·부분전입·3학년 전학 유의). */
+const LAW73 = 'https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B4%88%C2%B7%EC%A4%91%EB%93%B1%EA%B5%90%EC%9C%A1%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C73%EC%A1%B0';
+export function MiddleTransfer({ catchment, office, name }: { catchment?: string | null; office?: string | null; name: string }) {
+  const own = !!catchment && catchment.includes('추첨 없이');
+  const free = !!catchment && catchment.includes('자유학구');
+  const shared = !!catchment && catchment.includes('공동 구역');
+  const zone = catchment?.match(/구역\(([^)]+)\)/)?.[1];
+  const ofc = office || '관할 교육지원청';
+  const short = name.replace(/학교$/, '');
+  return (
+    <section className="section" id="transfer"><H2 icon="transfer">이 학교로 전학 오려면</H2>
+      <p>중학교 전학은 <b>가족이 이 학교 구역으로 이사(전입신고)</b>한 뒤, 새 주소를 맡은 교육지원청이나 학교에 신청하는 게 기본이에요. 어디에서 오느냐에 따라 순서가 조금 달라요.</p>
+      <ol className="steps">
+        <li><b>같은 구역 안에서 이사할 때</b><span>{zone ? `${zone} 안에서 집만 옮기면` : '같은 학교군·중학구 안에서 집만 옮기면'} 보통 다니던 학교에 그대로 다녀요. 전학할 일이 없어요.</span></li>
+        <li><b>같은 시·도의 다른 구역에서 이사 올 때</b><span>{own
+          ? <>이 학교는 중학구라 <b>{short} 교장의 전학 허가</b>로 받아요. 전입신고 뒤 학교에 연락해 전입학 서류를 내요.</>
+          : <>이 학교는 학교군이라 새 주소를 맡은 <b>{ofc}</b>에 전입학 배정을 신청하면, 교육장이 학교군 안에서 추첨·배정해요. 원하는 학교로 꼭 배정되는 건 아니에요.</>}</span></li>
+        <li><b>다른 시·도에서 이사 올 때</b><span>순서는 같지만 서류와 기한은 <b>이사 오는 지역(이 학교 쪽) 교육청 규칙</b>을 따라요. 다니던 학교에서 전학용 재학증명서를 떼고, {ofc}에 먼저 전화해 필요한 서류를 물어보세요.</span></li>
+      </ol>
+      <p className="meta" style={{ marginTop: 4 }}><b>대개 필요한 서류</b> · 새 주소가 나온 주민등록등본 · 전학용 재학증명서(발급 뒤 며칠 안에 내야 해요, 기한은 지역마다 달라요) · 부모 가운데 한 분만 함께 이사하면 가족관계증명서 등 추가 서류</p>
+      {free || shared ? <p className="next-mid">{free ? '이 학교에는 이웃 구역에서도 고를 수 있는 자유학구가 있어요.' : '이 학교에는 이웃 구역과 함께 쓰는 공동 구역이 있어요.'} 그 동네에 살면 이사 없이 이 학교를 고를 수 있는지 {ofc}에 물어보세요.</p> : null}
+      <p className="meta">3학년은 고등학교 원서 일정 때문에 전학 시기를 미리 학교와 상의하세요 · 근거: <a href={LAW73} target="_blank" rel="noopener">초·중등교육법 시행령 제73조</a>(학교군은 교육장 추첨·배정, 중학구는 학교장 허가) · 서류와 방법은 시·도와 교육지원청마다 달라 꼭 {ofc}에 확인하세요</p>
+    </section>
+  );
+}
