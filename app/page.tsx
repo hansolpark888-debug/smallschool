@@ -76,7 +76,7 @@ export default async function Home() {
       </section>
       <section className="section"><h2>지역으로 찾기</h2>
         <div className="area-grid">{Object.keys(AREAS).filter((a) => counts[a]).map((a) => (
-          <Link className={a === "전남광주" ? "area-tile wide" : "area-tile"} key={a} href={`/schools?area=${encodeURIComponent(a)}`}><b>{a}</b><span>{midCounts[a] ? <>초 {counts[a]} · 중 {midCounts[a]}</> : counts[a]}</span></Link>
+          <Link className={a === "전남광주" ? "area-tile wide" : "area-tile"} key={a} href={`/schools?area=${encodeURIComponent(a)}`}><b>{a}</b><span>{midCounts[a] ? <>초 <strong>{counts[a]}</strong> · 중 <strong>{midCounts[a]}</strong></> : <>초 <strong>{counts[a]}</strong></>}</span></Link>
         ))}</div>
       </section>
       <Link className="support-cta" href="/support"><span><b>전학·정주 지원 정책 {policies.length}건</b> <span className="meta">전국</span><br /><span className="meta">농산어촌유학 체류비, 공동통학구역, 시·군 전입 지원 · 출처와 확인일 표시</span></span><span aria-hidden="true">›</span></Link>
