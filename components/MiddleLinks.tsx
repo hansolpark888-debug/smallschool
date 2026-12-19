@@ -102,7 +102,7 @@ export function MiddleTransfer({ catchment, office, name }: { catchment?: string
       </div>
       <p className="meta" style={{ marginTop: 4 }}><b>대개 필요한 서류</b> · 새 주소가 나온 주민등록등본 · 전학용 재학증명서(발급 뒤 며칠 안에 내야 해요, 기한은 지역마다 달라요) · 부모 가운데 한 분만 함께 이사하면 가족관계증명서 등 추가 서류</p>
       {free || shared ? <p className="next-mid">{free ? '이 학교에는 이웃 구역에서도 고를 수 있는 자유학구가 있어요.' : '이 학교에는 이웃 구역과 함께 쓰는 공동 구역이 있어요.'} 그 동네에 살면 이사 없이 이 학교를 고를 수 있는지 {ofc}에 물어보세요.</p> : null}
-      <p className="meta">3학년은 고등학교 원서 일정 때문에 전학 시기를 미리 학교와 상의하세요 · 근거: <a href={LAW73} target="_blank" rel="noopener">초·중등교육법 시행령 제73조</a>(학교군은 교육장 추첨·배정, 중학구는 학교장 허가) · 서류와 방법은 시·도와 교육지원청마다 달라 꼭 {ofc}에 확인하세요 · 더 보기: <a href={EASYLAW_MOVE} target="_blank" rel="noopener">찾기쉬운 생활법령정보 「아이 전학시키기」</a></p>
+      <p className="meta">3학년은 고등학교 입학 내신 때문에 보통 10월 말까지만 전학을 받아요(예: 광주 2026학년도는 10월 31일까지), 일정을 미리 학교와 상의하세요 · 근거: <a href={LAW73} target="_blank" rel="noopener">초·중등교육법 시행령 제73조</a>(학교군은 교육장 추첨·배정, 중학구는 학교장 허가) · 서류와 방법은 시·도와 교육지원청마다 달라 꼭 {ofc}에 확인하세요 · 더 보기: <a href={EASYLAW_MOVE} target="_blank" rel="noopener">찾기쉬운 생활법령정보 「아이 전학시키기」</a></p>
     </section>
   );
 }
